@@ -39,7 +39,7 @@ public:
 
 private:
     ControlId();
-    virtual ~ControlId() Q_DECL_OVERRIDE;
+    ~ControlId() Q_DECL_OVERRIDE;
 
     qint64 currentId;
 };

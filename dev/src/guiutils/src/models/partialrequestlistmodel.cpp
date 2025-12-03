@@ -59,10 +59,7 @@ PartialRequestListModel* PartialRequestListModel::currentModel()
     return sCurrentModel;
 }
 
-PartialRequestListModel::~PartialRequestListModel()
-{
-
-}
+PartialRequestListModel::~PartialRequestListModel() = default;
 
 QHash<int, QByteArray> PartialRequestListModel::roleNames() const
 {

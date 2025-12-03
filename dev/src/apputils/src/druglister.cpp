@@ -239,7 +239,7 @@ void DrugLister::scanDirectory(const QDir &directory)
 
     //For each files in the directory
     foreach (QFileInfo entry, directory.entryInfoList(QDir::Files)) {
-        const DrugXmlDescriptor *drug;
+        const DrugXmlDescriptor *drug = nullptr;
 
         //Ignore non-XML files
         if (entry.suffix().toLower() != "xml") {
@@ -335,7 +335,7 @@ DrugXmlDescriptor *DrugLister::buildDescriptor(const QString &filePath)
     }
 
     //Create a new drug XML descriptor
-    DrugXmlDescriptor *drug = new DrugXmlDescriptor(drugId);
+    auto *drug = new DrugXmlDescriptor(drugId);
     drug->setFile(filePath);
     drug->setDrugModelId(drugModelId);
     drug->setPkModelId(pkModelId);

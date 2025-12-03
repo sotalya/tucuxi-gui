@@ -500,16 +500,16 @@ Response EphemeralDB::deleteDrug(DrugModel* _p) {
 
 Response EphemeralDB::setValidDoses(const int &_id, ValidDoses *_in) {
     Response r;
-    for (ValidDoses::iterator it = _in->begin(); it != _in->end(); ++it) {
-        r = validDoses.addEntity(*it);
+    for (auto &it : *_in) {
+        r = validDoses.addEntity(it);
     }
     return r;
 }
 
 Response EphemeralDB::setValidIntervals(const int &_id, ValidIntervals* _in) {
     Response r;
-    for (ValidIntervals::iterator it = _in->begin(); it != _in->end(); ++it) {
-        r = validIntervals.addEntity(*it);
+    for (auto &it : *_in) {
+        r = validIntervals.addEntity(it);
     }
     return r;
 }
@@ -548,7 +548,7 @@ Response EphemeralDB::setMeasure(Measure * _p) {
 
 Response EphemeralDB::setMeasure(const int &_pid, Measure * _p) {
 
-    SharedPatient patient;
+    SharedPatient patient = nullptr;
     Response r = getPatientFromId(_pid,patient);
     if (r.error != NoError)
         return r;

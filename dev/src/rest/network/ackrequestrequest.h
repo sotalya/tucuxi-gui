@@ -33,7 +33,7 @@ class AckRequestRequest : public MirthRequest
 
 public:
     AckRequestRequest();
-    virtual ~AckRequestRequest();
+    ~AckRequestRequest() override;
 
 private:
     static const char *const _PATH;

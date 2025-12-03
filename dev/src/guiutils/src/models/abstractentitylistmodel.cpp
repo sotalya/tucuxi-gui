@@ -38,10 +38,7 @@ AbstractEntityListModel::AbstractEntityListModel(QUndoStack *undoStack, QObject 
 
 }
 
-AbstractEntityListModel::~AbstractEntityListModel()
-{
-
-}
+AbstractEntityListModel::~AbstractEntityListModel() = default;
 
 void AbstractEntityListModel::updateRow(int row, const QVector<int> &roles)
 {
@@ -103,10 +100,7 @@ InsertRowsCommand::InsertRowsCommand(int row, int count, AbstractEntityListModel
     Q_ASSERT(count > 0);
 }
 
-InsertRowsCommand::~InsertRowsCommand()
-{
-
-}
+InsertRowsCommand::~InsertRowsCommand() = default;
 
 void InsertRowsCommand::redo()
 {
@@ -138,10 +132,8 @@ RemoveRowsCommand::RemoveRowsCommand(int row, int count, AbstractEntityListModel
     Q_ASSERT(count > 0);
 }
 
-RemoveRowsCommand::~RemoveRowsCommand()
-{
-    // ToDo: Delete the _removed entities from the DB ?
-}
+// ToDo: Delete the _removed entities from the DB ?
+RemoveRowsCommand::~RemoveRowsCommand() = default;
 
 void RemoveRowsCommand::redo()
 {

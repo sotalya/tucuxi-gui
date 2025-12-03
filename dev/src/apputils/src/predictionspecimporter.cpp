@@ -57,10 +57,7 @@
 #define WHILE_NOT_END_ELEM(elem)     while(isOk && !reader.hasError() && (!reader.isEndElement() || reader.name() != QString(elem)))
 
 
-PredictionSpecImporter::PredictionSpecImporter()
-{
-
-}
+PredictionSpecImporter::PredictionSpecImporter() = default;
 
 Tucuxi::Gui::Core::PredictionSpec *PredictionSpecImporter::load(const QByteArray &data)
 {
@@ -131,9 +128,8 @@ QDateTime PredictionSpecImporter::extractDate(bool essential)
 double PredictionSpecImporter::extractDouble()
 {
     QString value = extractor();
-    bool ok;
-    double result;
-    result = value.toDouble(&ok);
+    bool ok = true;
+    double result = value.toDouble(&ok);
     checkValidity(ok);
     return result;
 }
@@ -154,7 +150,7 @@ bool PredictionSpecImporter::extractBool()
 Tucuxi::Gui::Core::PredictionSpec *PredictionSpecImporter::loadPredictionSpec(const QString &tagName, QObject *parent)
 {
 
-    Tucuxi::Gui::Core::PredictionSpec *predictionSpec = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionSpec>(ABSTRACTREPO, parent);
+    auto *predictionSpec = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionSpec>(ABSTRACTREPO, parent);
 
     bool typeSet = false;
     WHILE_NOT_END_ELEM(tagName){
@@ -182,11 +178,10 @@ Tucuxi::Gui::Core::PredictionSpec *PredictionSpecImporter::loadPredictionSpec(co
                 predictionSpec->setParamsType(Tucuxi::Gui::Core::fromString(extractor()));
             }
             else if (name == "adjustmentDate") {
-                bool required;
+                bool required = false;
                 if (typeSet)
                     required = (predictionSpec->getCalculationType() == predictionSpec->CalculationType::RevPred);
                 else {
-                    required = false;
                     checkValidity(false);
                 }
                 predictionSpec->setAdjustmentDate(extractDate(required));
@@ -223,7 +218,7 @@ std::vector<double> PredictionSpecImporter::loadPercentiles(const QString &tagNa
 
 Tucuxi::Gui::Core::DrugResponseAnalysis * PredictionSpecImporter::loadDrugResponseAnalysis(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::DrugResponseAnalysis *analysis = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugResponseAnalysis>(ABSTRACTREPO, parent);
+    auto *analysis = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugResponseAnalysis>(ABSTRACTREPO, parent);
 
     WHILE_NOT_END_ELEM(tagName){
 
@@ -246,7 +241,7 @@ Tucuxi::Gui::Core::DrugResponseAnalysis * PredictionSpecImporter::loadDrugRespon
 Tucuxi::Gui::Core::DrugTreatment * PredictionSpecImporter::loadDrugTreatment(const QString &tagName, QObject *parent)
 {
 
-    Tucuxi::Gui::Core::DrugTreatment *treatment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugTreatment>(ABSTRACTREPO, parent);
+    auto *treatment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugTreatment>(ABSTRACTREPO, parent);
 
 
     WHILE_NOT_END_ELEM(tagName){
@@ -255,7 +250,7 @@ Tucuxi::Gui::Core::DrugTreatment * PredictionSpecImporter::loadDrugTreatment(con
             QString name = reader.name().toString();
 
             if (name == "measures") {
-                Tucuxi::Gui::Core::CoreMeasureList *list =  Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO, treatment);
+                auto *list =  Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO, treatment);
 
                 WHILE_NOT_END_ELEM("measures"){
 
@@ -263,7 +258,7 @@ Tucuxi::Gui::Core::DrugTreatment * PredictionSpecImporter::loadDrugTreatment(con
                         QString name = reader.name().toString();
 
                         if (name == "measure") {
-                            Tucuxi::Gui::Core::CoreMeasure *measure =  Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasure>(ABSTRACTREPO, list);
+                            auto *measure =  Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasure>(ABSTRACTREPO, list);
 
                             WHILE_NOT_END_ELEM("measure"){
 
@@ -305,7 +300,7 @@ Tucuxi::Gui::Core::DrugTreatment * PredictionSpecImporter::loadDrugTreatment(con
 
 Tucuxi::Gui::Core::PatientVariateList *PredictionSpecImporter::loadPatientVariates(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::PatientVariateList *patientVariateSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, parent);
+    auto *patientVariateSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, parent);
 
     WHILE_NOT_END_ELEM(tagName){
         /******************************************
@@ -322,7 +317,7 @@ Tucuxi::Gui::Core::PatientVariateList *PredictionSpecImporter::loadPatientVariat
 
 Tucuxi::Gui::Core::PatientVariate *PredictionSpecImporter::loadPatientVariate(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::PatientVariate *patientVariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, parent);
+    auto *patientVariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, parent);
 
     WHILE_NOT_END_ELEM(tagName){
 
@@ -354,7 +349,7 @@ Tucuxi::Gui::Core::PatientVariate *PredictionSpecImporter::loadPatientVariate(co
 
 Tucuxi::Gui::Core::DosageHistory *PredictionSpecImporter::loadDosageHistory(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::DosageHistory *history = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, parent);
+    auto *history = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, parent);
 
     WHILE_NOT_END_ELEM(tagName){
         /******************************************
@@ -372,7 +367,7 @@ Tucuxi::Gui::Core::DosageHistory *PredictionSpecImporter::loadDosageHistory(cons
 
 Tucuxi::Gui::Core::Dosage *PredictionSpecImporter::loadDosage(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::Dosage *dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, parent);
+    auto *dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, parent);
 
     WHILE_NOT_END_ELEM(tagName){
 
@@ -416,7 +411,7 @@ Tucuxi::Gui::Core::Dosage *PredictionSpecImporter::loadDosage(const QString &tag
 Tucuxi::Gui::Core::DrugModel *PredictionSpecImporter::loadDrugModel(const QString &tagName, QObject *parent)
 {
 
-    Tucuxi::Gui::Core::DrugModel *drugModel = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugModel>(ABSTRACTREPO, parent);
+    auto *drugModel = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugModel>(ABSTRACTREPO, parent);
 
     WHILE_NOT_END_ELEM(tagName){
 
@@ -472,7 +467,7 @@ Tucuxi::Gui::Core::StandardTreatment* PredictionSpecImporter::loadStandardTreatm
 {
 
     bool isConvertible = true;
-    Tucuxi::Gui::Core::StandardTreatment* treatment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::StandardTreatment>(ABSTRACTREPO,parent);
+    auto* treatment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::StandardTreatment>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(isConvertible && reader.readNextStartElement() ){
@@ -481,7 +476,7 @@ Tucuxi::Gui::Core::StandardTreatment* PredictionSpecImporter::loadStandardTreatm
                 treatment->setIsFixedDuration(extractor() == "true" ? true : false);
             } else if (name == "duration"){
                 QString unit;
-                double value;
+                double value = NAN;
                 //parses the doses
                 WHILE_NOT_END_ELEM("duration"){
                     if(isConvertible && reader.readNextStartElement() ){
@@ -520,25 +515,26 @@ Tucuxi::Gui::Core::StandardTreatment* PredictionSpecImporter::loadStandardTreatm
 
 Tucuxi::Gui::Core::ADME *PredictionSpecImporter::loadAdme(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::ADME* adme = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ADME>(ABSTRACTREPO,parent);
+    auto* adme = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ADME>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
             QString name = reader.name().toString();
             if (name == "defaultIntake") {
-                Tucuxi::Gui::Core::DMAdmin* def = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adme);
+                auto* def = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adme);
                 def->setLabel(extractor());
                 adme->setDefaultIntake(def);
             }
             else if (name == "intakes") {
-                Tucuxi::Gui::Core::DMAdminList* intakes = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdminList>(ABSTRACTREPO, adme);
+                auto* intakes = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdminList>(ABSTRACTREPO, adme);
 
 
                 WHILE_NOT_END_ELEM("intakes"){
                     if(reader.readNextStartElement() ){
                         QString name = reader.name().toString();
                         if(name == "intake"){
-                            Tucuxi::Gui::Core::DMAdmin* def = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adme);
+                            auto *def = Tucuxi::Gui::Core::CoreFactory::createEntity<
+                                Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adme);
                             def->setLabel(extractor());
                             intakes->append(def);
                         }
@@ -563,7 +559,7 @@ Tucuxi::Gui::Core::ADME *PredictionSpecImporter::loadAdme(const QString &tagName
 
 Tucuxi::Gui::Core::ValidDoses *PredictionSpecImporter::loadValidDoses(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::ValidDoses* doses = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDoses>(ABSTRACTREPO,parent);
+    auto* doses = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDoses>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
@@ -578,7 +574,7 @@ Tucuxi::Gui::Core::ValidDoses *PredictionSpecImporter::loadValidDoses(const QStr
                     if(reader.readNextStartElement() ){
                         QString name = reader.name().toString();
                         if(name == "dose"){
-                            Tucuxi::Gui::Core::ValidDose* dose = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDose>(ABSTRACTREPO,doses);
+                            auto* dose = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDose>(ABSTRACTREPO,doses);
                             WHILE_NOT_END_ELEM("dose") {
                                 if(reader.readNextStartElement() ){
                                     name = reader.name().toString();
@@ -609,7 +605,7 @@ Tucuxi::Gui::Core::ValidDoses *PredictionSpecImporter::loadValidDoses(const QStr
 
 Tucuxi::Gui::Core::ValidIntervals *PredictionSpecImporter::loadValidIntervals(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::ValidIntervals* intervals = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidIntervals>(ABSTRACTREPO,parent);
+    auto* intervals = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidIntervals>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
@@ -624,7 +620,7 @@ Tucuxi::Gui::Core::ValidIntervals *PredictionSpecImporter::loadValidIntervals(co
                     if(reader.readNextStartElement() ){
                         QString name = reader.name().toString();
                         if(name == "interval"){
-                            Tucuxi::Gui::Core::ValidInterval* interval = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInterval>(ABSTRACTREPO,intervals);
+                            auto* interval = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInterval>(ABSTRACTREPO,intervals);
                             WHILE_NOT_END_ELEM("interval") {
                                 if(reader.readNextStartElement() ){
                                     name = reader.name().toString();
@@ -649,7 +645,7 @@ Tucuxi::Gui::Core::ValidIntervals *PredictionSpecImporter::loadValidIntervals(co
 
 Tucuxi::Gui::Core::ValidInfusions *PredictionSpecImporter::loadValidInfusions(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::ValidInfusions* infusions = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInfusions>(ABSTRACTREPO,parent);
+    auto* infusions = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInfusions>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
@@ -664,7 +660,8 @@ Tucuxi::Gui::Core::ValidInfusions *PredictionSpecImporter::loadValidInfusions(co
                     if(reader.readNextStartElement() ){
                         QString name = reader.name().toString();
                         if(name == "infusion"){
-                            Tucuxi::Gui::Core::ValidInfusion* infusion = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInfusion>(ABSTRACTREPO,infusions);
+                            auto *infusion = Tucuxi::Gui::Core::CoreFactory::createEntity<
+                                Tucuxi::Gui::Core::ValidInfusion>(ABSTRACTREPO, infusions);
                             WHILE_NOT_END_ELEM("infusion") {
                                 if(reader.readNextStartElement() ){
                                     name = reader.name().toString();
@@ -689,7 +686,7 @@ Tucuxi::Gui::Core::ValidInfusions *PredictionSpecImporter::loadValidInfusions(co
 
 Tucuxi::Gui::Core::TargetList *PredictionSpecImporter::loadTargets(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::TargetList* targetSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetList>(ABSTRACTREPO, parent);
+    auto* targetSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetList>(ABSTRACTREPO, parent);
     WHILE_NOT_END_ELEM("targets"){
         if(reader.readNextStartElement() && isOk){
             QString name = reader.name().toString();
@@ -706,7 +703,7 @@ Tucuxi::Gui::Core::TargetList *PredictionSpecImporter::loadTargets(const QString
 
 Tucuxi::Gui::Core::Target *PredictionSpecImporter::loadTarget(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::Target* target = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Target>(ABSTRACTREPO, parent);
+    auto* target = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Target>(ABSTRACTREPO, parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
@@ -756,7 +753,7 @@ Tucuxi::Gui::Core::Target *PredictionSpecImporter::loadTarget(const QString &tag
 
 Tucuxi::Gui::Core::DrugVariateList *PredictionSpecImporter::loadCovariates(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::DrugVariateList *drugVariateSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariateList>(ABSTRACTREPO, parent);
+    auto *drugVariateSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariateList>(ABSTRACTREPO, parent);
 
     /*******************************
      * TODO: Totally wrong down there
@@ -776,12 +773,10 @@ Tucuxi::Gui::Core::DrugVariateList *PredictionSpecImporter::loadCovariates(const
 
 Tucuxi::Gui::Core::DrugVariate *PredictionSpecImporter::loadCovariate(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::DrugVariate* drugVariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariate>(ABSTRACTREPO, parent);
+    auto* drugVariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariate>(ABSTRACTREPO, parent);
 
-    Tucuxi::Gui::Core::TranslatableString *nameTranslation, *descriptionTranslation;
-
-    nameTranslation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO,drugVariate);
-    descriptionTranslation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO,drugVariate);
+    auto *nameTranslation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO,drugVariate);
+    auto *descriptionTranslation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO,drugVariate);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
@@ -803,7 +798,7 @@ Tucuxi::Gui::Core::DrugVariate *PredictionSpecImporter::loadCovariate(const QStr
 
 Tucuxi::Gui::Core::ErrorModel *PredictionSpecImporter::loadErrorModel(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::ErrorModel* errorModel = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ErrorModel>(ABSTRACTREPO,parent);
+    auto* errorModel = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ErrorModel>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
@@ -824,7 +819,7 @@ Tucuxi::Gui::Core::ErrorModel *PredictionSpecImporter::loadErrorModel(const QStr
 Tucuxi::Gui::Core::ParameterSet *PredictionSpecImporter::loadParameters(const QString &tagName, QObject *parent)
 {
 
-    Tucuxi::Gui::Core::ParameterSet* parameterSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ParameterSet>(ABSTRACTREPO,parent);
+    auto* parameterSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ParameterSet>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
@@ -844,7 +839,7 @@ Tucuxi::Gui::Core::ParameterSet *PredictionSpecImporter::loadParameters(const QS
             else if (name == "correlations") {
 
                 QString param1, param2;
-                double value;
+                double value = NAN;
                 WHILE_NOT_END_ELEM("correlations"){
                     if(isOk && reader.readNextStartElement()  && reader.name() == QString("correlation")){
                         WHILE_NOT_END_ELEM("correlation"){
@@ -884,7 +879,7 @@ Tucuxi::Gui::Core::ParameterSet *PredictionSpecImporter::loadParameters(const QS
 
 Tucuxi::Gui::Core::Parameter *PredictionSpecImporter::loadParameter(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::Parameter* parameter = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Parameter>(ABSTRACTREPO,parent);
+    auto* parameter = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Parameter>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
@@ -920,15 +915,14 @@ Tucuxi::Gui::Core::Parameter *PredictionSpecImporter::loadParameter(const QStrin
 
 Tucuxi::Gui::Core::OperationList *PredictionSpecImporter::loadOperations(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::OperationList *operations = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperationList>(ABSTRACTREPO,0);
-
-    QMap<QString,Tucuxi::Gui::Core::OperationList*> mapOperationLists;
+    auto *operations = Tucuxi::Gui::Core::CoreFactory::createEntity<
+        Tucuxi::Gui::Core::OperationList>(ABSTRACTREPO, nullptr);
 
     WHILE_NOT_END_ELEM(tagName){
         if(reader.readNextStartElement() ){
             QString name = reader.name().toString();
             if(name == "operation"){
-                Tucuxi::Gui::Core::Operation* operation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Operation>(ABSTRACTREPO);
+                auto* operation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Operation>(ABSTRACTREPO);
                 WHILE_NOT_END_ELEM("operation"){
                     if(reader.readNextStartElement() ){
                         QString name = reader.name().toString();
@@ -962,7 +956,7 @@ Tucuxi::Gui::Core::OperationList *PredictionSpecImporter::loadOperations(const Q
 
 Tucuxi::Gui::Core::Bsv *PredictionSpecImporter::loadBsv(const QString &tagName, QObject *parent)
 {
-    Tucuxi::Gui::Core::Bsv* bsv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Bsv>(ABSTRACTREPO,parent);
+    auto* bsv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Bsv>(ABSTRACTREPO,parent);
 
     WHILE_NOT_END_ELEM("bsv"){
         if(isOk && reader.readNextStartElement() ){
@@ -1005,7 +999,7 @@ QMetaType::Type PredictionSpecImporter::extractType()
 
 QMetaType::Type PredictionSpecImporter::qStringToType(QString stringType,bool &isConvertible)
 {//FIXME how many different types are there
-    QMetaType::Type type;
+    QMetaType::Type type = QMetaType::Type::UnknownType;
     if(stringType == "double"){
         type = QMetaType::Type::Double;
     } else if(stringType == "int"){
@@ -1037,8 +1031,7 @@ void PredictionSpecImporter::raiseConversionError()
 Tucuxi::Gui::Core::IdentifiableAmount * PredictionSpecImporter::loadIdentifiableAmount(const QString &tagName, QObject *parent)
 {
 
-    Tucuxi::Gui::Core::IdentifiableAmount* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, parent);
-    QString parameter;
+    auto* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, parent);
     WHILE_NOT_END_ELEM(tagName){
         if(isOk && reader.readNextStartElement() ){
             QString name = reader.name().toString();
@@ -1062,7 +1055,7 @@ Tucuxi::Gui::Core::IdentifiableAmount * PredictionSpecImporter::loadIdentifiable
 Tucuxi::Gui::Core::OperableAmount *PredictionSpecImporter::loadOperableAmount(const QString &tagName, QObject *parent)
 {
 
-    Tucuxi::Gui::Core::OperableAmount* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, parent);
+    auto* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, parent);
 
     WHILE_NOT_END_ELEM(tagName){
         if(isOk && reader.readNextStartElement() ){

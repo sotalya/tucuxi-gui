@@ -26,11 +26,9 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-CoreFactory* CoreFactory::_instance = 0;
+CoreFactory* CoreFactory::_instance = nullptr;
 
-CoreFactory::CoreFactory()
-{
-}
+CoreFactory::CoreFactory()= default;
 
 //SharedCorePatient CoreFactory::createPatient(AbstractRepository *repository, QObject *parent)
 //{

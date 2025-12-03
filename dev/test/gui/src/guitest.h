@@ -46,7 +46,7 @@ enum tabIndex{
 
 class SpixGTest : public spix::TestServer {
 public:
-    SpixGTest(Tucuxi::Gui::GuiUtils::MainWindowController *mainWindowController, QQuickWindow *window, int argc, char* argv[]);
+    SpixGTest(Tucuxi::Gui::GuiUtils::MainWindowController *mainWindowController, QQuickWindow *window, int argc, char* argv[]); // NOLINT
     int testResult();
 
     QQuickWindow* m_window;

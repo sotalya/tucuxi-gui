@@ -49,13 +49,13 @@ class RequestsController : public QObject
 
 public:
     explicit RequestsController(QObject *parent = nullptr);
-    virtual ~RequestsController() Q_DECL_OVERRIDE;
+    ~RequestsController() Q_DECL_OVERRIDE;
 
     Q_INVOKABLE virtual QAbstractItemModel *model();
 
     void setClient(Tucuxi::Gui::Admin::RequestsClient *client);
 
-    int nbRequests() const;
+    [[nodiscard]] int nbRequests() const;
     const Tucuxi::Gui::Admin::PartialRequest *getPartialRequest(int id);
 
 

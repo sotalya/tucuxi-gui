@@ -58,11 +58,16 @@ public:
     explicit PartialRequestListModel(QObject *parent = nullptr);
     ~PartialRequestListModel() Q_DECL_OVERRIDE;
 
-    Q_INVOKABLE QHash<int, QByteArray> roleNames() const Q_DECL_OVERRIDE;
-    Q_INVOKABLE QVariant data(const QModelIndex &index, int role) const Q_DECL_OVERRIDE;
-    Q_INVOKABLE int rowCount(const QModelIndex &parent = QModelIndex()) const Q_DECL_OVERRIDE;
-    Q_INVOKABLE int columnCount(const QModelIndex &parent = QModelIndex()) const Q_DECL_OVERRIDE;
-    Q_INVOKABLE QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE QHash<int, QByteArray> roleNames() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE QVariant data(const QModelIndex &index,
+                                            int role) const Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE int rowCount(const QModelIndex &parent = QModelIndex()) const
+        Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE int columnCount(const QModelIndex &parent = QModelIndex()) const
+        Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE QVariant headerData(int section,
+                                                  Qt::Orientation orientation,
+                                                  int role = Qt::DisplayRole) const Q_DECL_OVERRIDE;
 
     Q_INVOKABLE bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) Q_DECL_OVERRIDE;
     Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
@@ -70,7 +75,8 @@ public:
 
     Q_INVOKABLE virtual bool clearModel();
 
-    Q_INVOKABLE virtual QModelIndex index(int row, int column, const QModelIndex &parent = QModelIndex()) const Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE QModelIndex
+    index(int row, int column, const QModelIndex &parent = QModelIndex()) const Q_DECL_OVERRIDE;
 
     // For GUI tests
     const QList<SharedPartialRequest>& requests() {return _requests;}

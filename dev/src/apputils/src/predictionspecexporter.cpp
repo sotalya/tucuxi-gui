@@ -303,8 +303,7 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidDoses *doses)
     // Should be renamed "defaultDose"
     saveIdentifiableAmount("defaultDose", doses->getQuantity());
     writer->writeStartElement("doses");
-    for (int i=0; i< doses->size() ; i++) {
-        Tucuxi::Gui::Core::ValidDose *dose = doses->at(i);
+    for (auto dose : *doses) {
         writer->writeStartElement("dose");
         // writer->writeTextElement("route", dose->getRoute()->getLabel());
         saveIdentifiableAmount("quantity", dose->getQuantity());
@@ -321,9 +320,9 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidInfusions *infusions)
     writer->writeTextElement("any", infusions->getAny() ? "true" : "false");
     saveIdentifiableAmount("defaultInfusion", infusions->getQuantity());
     writer->writeStartElement("infusions");
-    for (int i=0; i< infusions->size() ; i++) {
+    for (auto infusion : *infusions) {
         writer->writeStartElement("infusion");
-        saveIdentifiableAmount("quantity", infusions->at(i)->getQuantity());
+        saveIdentifiableAmount("quantity", infusion->getQuantity());
         writer->writeEndElement();
     }
     writer->writeEndElement();
@@ -338,9 +337,9 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidIntervals *intervals)
     // Should be renamed "defaultInterval"
     saveIdentifiableAmount("defaultInterval", intervals->getQuantity());
     writer->writeStartElement("intervals");
-    for (int i=0; i< intervals->size() ; i++) {
+    for (auto interval : *intervals) {
         writer->writeStartElement("interval");
-        saveIdentifiableAmount("quantity", intervals->at(i)->getQuantity());
+        saveIdentifiableAmount("quantity", interval->getQuantity());
         writer->writeEndElement();
     }
     writer->writeEndElement();

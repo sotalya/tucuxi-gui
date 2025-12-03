@@ -28,11 +28,7 @@ namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
-
-InterpretationRequestToXmlRest::InterpretationRequestToXmlRest()
-{
-}
-
+InterpretationRequestToXmlRest::InterpretationRequestToXmlRest() = default;
 
 void InterpretationRequestToXmlRest::interpretationRequestToXmlRest(const InterpretationRequest &interpretation, QByteArray &data)
 {

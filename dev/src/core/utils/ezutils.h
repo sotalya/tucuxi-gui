@@ -57,11 +57,11 @@ public:
     //! Return a string representation of this object
     QString toString ();
 
-    QString getName () const;
-    QString getDescription () const;
+    [[nodiscard]] QString getName() const;
+    [[nodiscard]] QString getDescription() const;
 
     //! Returns true if the ID, name and descriptions are not empty.
-    bool isValid() const;
+    [[nodiscard]] bool isValid() const;
 
     /** Compare two descriptor.
      * Only the non-empty fields are compared.
@@ -77,7 +77,7 @@ public:
 class ModelDescriptor : public Descriptor
 {
 public:
-    ModelDescriptor() { }
+    ModelDescriptor() = default;
     ModelDescriptor (QString id, QString modelId, QString name, QString description, QString intake);
 
     //! The model Id. Different comeths can share the same model ID, for instance the

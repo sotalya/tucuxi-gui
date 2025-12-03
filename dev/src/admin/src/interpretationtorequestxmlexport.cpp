@@ -39,9 +39,7 @@
 
 using namespace Tucuxi::Gui::Admin;
 
-InterpretationToRequestXmlExport::InterpretationToRequestXmlExport()
-{
-}
+InterpretationToRequestXmlExport::InterpretationToRequestXmlExport() = default;
 
 QString InterpretationToRequestXmlExport::toXml(Interpretation *interpretation)
 {
@@ -155,7 +153,7 @@ bool InterpretationToRequestXmlExport::saveSamples(Tucuxi::Gui::Core::CoreMeasur
 {
     writer.writeStartElement("samples");
     for (int i = 0; i < samples->size(); i++) {
-        Measure *sample = dynamic_cast<Measure*>(samples->at(i));
+        auto *sample = dynamic_cast<Measure*>(samples->at(i));
         writer.writeStartElement("sample");
         writer.writeTextElement("id", sample->sampleID());
         writer.writeTextElement("sampleDate", sample->getMoment().toString(Qt::ISODate));
@@ -207,8 +205,7 @@ bool InterpretationToRequestXmlExport::saveClinicals(ClinicalSet *clinicals)
         return true;
     }
     writer.writeStartElement("clinicals");
-    for (int i = 0; i < clinicals->size(); i++) {
-        Clinical *clinical = clinicals->at(i);
+    for (auto clinical : *clinicals) {
         writer.writeStartElement("clinical");
         writer.writeTextElement("name", clinical->getName());
         writer.writeTextElement("date", clinical->getDate().toString(Qt::ISODate));

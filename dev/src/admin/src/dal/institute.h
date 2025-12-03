@@ -90,7 +90,7 @@ public :
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::InstituteSet*)
 
-typedef Tucuxi::Gui::Admin::Institute* SharedInstitute;
-typedef Tucuxi::Gui::Admin::InstituteSet* SharedInstituteSet;
+using SharedInstitute = Tucuxi::Gui::Admin::Institute *;
+using SharedInstituteSet = Tucuxi::Gui::Admin::InstituteSet *;
 
 #endif // INSTITUTE_H

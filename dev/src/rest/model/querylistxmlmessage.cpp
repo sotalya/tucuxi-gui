@@ -35,10 +35,7 @@ QueryListXmlMessage::QueryListXmlMessage(QObject *parent) :
 
 }
 
-QueryListXmlMessage::~QueryListXmlMessage()
-{
-
-}
+QueryListXmlMessage::~QueryListXmlMessage() = default;
 
 QString QueryListXmlMessage::schemaPath() const
 {

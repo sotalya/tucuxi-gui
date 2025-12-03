@@ -35,11 +35,11 @@ class QueryListXmlMessage : public OutgoingXmlMessage
 
 public:
     explicit QueryListXmlMessage(QObject *parent = nullptr);
-    virtual ~QueryListXmlMessage() Q_DECL_OVERRIDE;
+    ~QueryListXmlMessage() Q_DECL_OVERRIDE;
 
 protected:
-    virtual QString schemaPath() const Q_DECL_OVERRIDE;
-    virtual QString messageType() const Q_DECL_OVERRIDE;
+    [[nodiscard]] QString schemaPath() const Q_DECL_OVERRIDE;
+    [[nodiscard]] QString messageType() const Q_DECL_OVERRIDE;
 
 private:
     static const char *const _MESSAGE_TYPE;

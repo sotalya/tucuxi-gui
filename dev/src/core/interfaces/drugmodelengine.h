@@ -72,18 +72,17 @@ class DrugModelEngine : public Optionable
     Q_PROPERTY(QString name READ name WRITE setName)
 
 public:
-
-    int id() const {return _id;}
+    [[nodiscard]] int id() const { return _id; }
     void setId(const int &id) {_id = id;}
 
-    QString name() const {return _name;}
+    [[nodiscard]] QString name() const { return _name; }
     void setName(const QString &name) {_name = name;}
 
     QString version() {return _version.toString();}
     void setVersion(const QString &version) {_version.fromString(version);}
 
     //! Virtual destructor of the interface.
-    virtual ~DrugModelEngine() {}
+    ~DrugModelEngine() override = default;
 
     /** Clone this model.
      * All the options must be copied as well.

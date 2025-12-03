@@ -35,10 +35,7 @@ QueryRequestXmlMessage::QueryRequestXmlMessage(QObject *parent) :
 
 }
 
-QueryRequestXmlMessage::~QueryRequestXmlMessage()
-{
-
-}
+QueryRequestXmlMessage::~QueryRequestXmlMessage() = default;
 
 QString QueryRequestXmlMessage::schemaPath() const
 {

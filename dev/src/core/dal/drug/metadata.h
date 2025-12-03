@@ -49,9 +49,19 @@ class MetaData : public Entity
 
 
     protected :
-        Q_INVOKABLE MetaData(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent), _editors(0), _references(0) {}
-    Q_INVOKABLE MetaData(AbstractRepository *repository, QObject * parent, EditorList *editors, ReferenceList *references)
-        : Entity(repository, parent), _editors(editors), _references(references) {}
+        Q_INVOKABLE MetaData(AbstractRepository *repository, QObject *parent = nullptr)
+            : Entity(repository, parent)
+            , _editors(nullptr)
+            , _references(nullptr)
+        {}
+        Q_INVOKABLE MetaData(AbstractRepository *repository,
+                             QObject *parent,
+                             EditorList *editors,
+                             ReferenceList *references)
+            : Entity(repository, parent)
+            , _editors(editors)
+            , _references(references)
+        {}
 
 
 };

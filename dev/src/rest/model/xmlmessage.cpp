@@ -45,10 +45,7 @@ QByteArray XmlMessage::data() const
     return _data;
 }
 
-XmlMessage::~XmlMessage()
-{
-
-}
+XmlMessage::~XmlMessage() = default;
 
 bool XmlMessage::isValid()
 {

@@ -57,42 +57,42 @@ public:
     * @return The full Descriptor for the wanted choice, or an empty one if not found
     * \sa choice(uint)
     */
-   Descriptor choice (const QString &id) const;
+   [[nodiscard]] Descriptor choice(const QString &id) const;
 
    /** Fetch a choice from its place.
     * @param place The choice's place
     * @return The full Descriptor for the wanted choice, or an empty one if not found
     * \sa choice(QString)
     */
-   Descriptor choice (uint place) const;
+   [[nodiscard]] Descriptor choice(uint place) const;
 
    /** The list of choices.
     * @return The full list of choices
     */
-   QList<Descriptor> choices () const;
+   [[nodiscard]] QList<Descriptor> choices() const;
 
    /** The currently selected choice.
     * @return The selected Descriptor
     * \sa selectedAt selectedId selectAt select
     */
-   Descriptor selected () const;
+   [[nodiscard]] Descriptor selected() const;
 
    /** The currently selected choice's place.
     * @return The palce of the currently selected choice
     * \sa selected selectedId selectAt select
     */
-   uint selectedAt () const;
+   [[nodiscard]] uint selectedAt() const;
 
    /** The currently selected choice's ID.
     * @return The Descriptor ID of the currently selected choice
     * \sa selected selectedAt selectAt select
     */
-   QString selectedId () const;
+   [[nodiscard]] QString selectedId() const;
 
    //! Is this EzChoice empty?
-   bool isEmpty () const;
+   [[nodiscard]] bool isEmpty() const;
 
-public slots:
+   public slots:
 
    //---------------- SETTERS ------------------
 

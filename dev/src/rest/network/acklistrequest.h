@@ -34,7 +34,7 @@ class AckListRequest : public MirthRequest
 
 public:
     AckListRequest();
-    virtual ~AckListRequest();
+    ~AckListRequest() override;
 
 private:
     static const char *const _PATH;

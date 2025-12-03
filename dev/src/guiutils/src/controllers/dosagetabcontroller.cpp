@@ -187,11 +187,12 @@ void Tucuxi::Gui::GuiUtils::DosageTabController::forceRefresh()
 }
 
 void Tucuxi::Gui::GuiUtils::DosageTabController::addDosage()
-{ 
-    Tucuxi::Gui::Core::DrugModel *drugModel;
-    drugModel = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel();
+{
+    Tucuxi::Gui::Core::DrugModel *drugModel = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel();
 
-    Tucuxi::Gui::Core::Dosage* dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, _dosages);
+    auto *dosage
+        = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO,
+                                                                                  _dosages);
     //dosage->getRoute()->setRoute(drugModel->getAdme()->getDefaultIntake()->getRoute());
     dosage->getRoute()->setFormulationAndRoute(drugModel->getAdme()->getDefaultIntake()->getFormulationAndRoute().getTreatmentFormulationAndRoute());
     dosage->getRoute()->setDescription(drugModel->getAdme()->getDefaultIntake()->getDescription());
@@ -236,8 +237,7 @@ void Tucuxi::Gui::GuiUtils::DosageTabController::addDosage()
 
 QDateTime Tucuxi::Gui::GuiUtils::DosageTabController::getNewEndTime(QDateTime start)
 {
-    Tucuxi::Gui::Core::DrugModel *drugModel;
-    drugModel = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel();
+    Tucuxi::Gui::Core::DrugModel *drugModel = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel();
 
     if (drugModel->getStandardTreatment()->getIsFixedDuration()) {
         QDateTime date = start.addSecs(drugModel->getStandardTreatment()->getDuration().toSeconds());

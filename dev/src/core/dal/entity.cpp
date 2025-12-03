@@ -47,10 +47,7 @@ Entity::Entity(AbstractRepository *repository, const int &id, QObject *parent) :
 {
 }
 
-Entity::~Entity()
-{
-
-}
+Entity::~Entity() = default;
 
 bool Entity::save() {
     // YTA : Remove it for now. Could be restored later, but I would prefer not to have an access through setDBObject.
@@ -70,7 +67,7 @@ bool Entity::isModified() const
     if (_isModified)
         return true;
     foreach (QObject *obj,children()) {
-        Entity *ent = dynamic_cast<Entity*>(obj);
+        auto *ent = dynamic_cast<Entity *>(obj);
         if (ent)
             if (ent->isModified())
                 return true;
@@ -82,7 +79,7 @@ void Entity::setRecursiveModified(bool modified)
 {
     _isModified = modified;
     foreach (QObject *obj,children()) {
-        Entity *ent = dynamic_cast<Entity*>(obj);
+        auto *ent = dynamic_cast<Entity *>(obj);
         if (ent)
             ent->setRecursiveModified(modified);
     }
@@ -127,14 +124,13 @@ bool Entity::isValid()
         
         // Check if the property is something. A valid QVariant with data in it.
         // It implies that a pointer should not be null
-        if (!pval.isValid() || pval.isNull() || pval.data() == 0) {
+        if (!pval.isValid() || pval.isNull() || pval.data() == nullptr) {
             LOG(QtMsgType::QtInfoMsg, OBJECTISINVALID, QString("Invalid, null, or inaccessible property: '%1 %2::%3").arg(prp.typeName(), mobj->className(), pname))
             _isValids[i-entityOffset] = false;
         } else {
-
             // If the property is an Entity, then apply isValid recursively
             if (pval.canConvert<Entity*>()) {
-                Entity* ent = pval.value<Entity*>();
+                auto *ent = pval.value<Entity *>();
                 if (!ent) {
                     _isValids[i-entityOffset] = false;
                 } else {
@@ -175,7 +171,7 @@ void Entity::setModified(bool modified)
     if (modified) {
         emit hasBeenModified();
         if (parent()) {
-            Entity *parentEntity = dynamic_cast<Entity*>(parent());
+            auto *parentEntity = dynamic_cast<Entity *>(parent());
             if (parentEntity)
                 parentEntity->setModified(true);
         }

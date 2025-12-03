@@ -36,10 +36,7 @@ AckListXmlMessage::AckListXmlMessage(QObject *parent) :
 
 }
 
-AckListXmlMessage::~AckListXmlMessage()
-{
-
-}
+AckListXmlMessage::~AckListXmlMessage() = default;
 
 QString AckListXmlMessage::schemaPath() const
 {

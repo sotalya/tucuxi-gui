@@ -185,7 +185,7 @@ public:
      * files.
      * @return The list of the directories.
      */
-    QList<QDir> directories() const;
+    [[nodiscard]] QList<QDir> directories() const;
 
     //! Adds a directory.
     /** Adds a directory to the search path. The drug manager will reset the current drugs descriptions
@@ -206,7 +206,7 @@ public:
     /** \brief Returns the last error message.
      * @return The last error message.
      */
-    QString errorMessage() const;
+    [[nodiscard]] QString errorMessage() const;
 
     /**
      * @brief Analyzes the covariates to find near duplicates

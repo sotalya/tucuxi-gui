@@ -128,7 +128,7 @@ public:
 
 private:
     //Private constructor
-    Tag() {}
+    Tag() = default;
 };
 
 } // namespace Core

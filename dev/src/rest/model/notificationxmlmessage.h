@@ -35,11 +35,11 @@ class NotificationXmlMessage : public OutgoingXmlMessage
 
 public:
     explicit NotificationXmlMessage(QObject *parent = nullptr);
-    virtual ~NotificationXmlMessage() Q_DECL_OVERRIDE;
+    ~NotificationXmlMessage() Q_DECL_OVERRIDE;
 
 protected:
-    virtual QString schemaPath() const Q_DECL_OVERRIDE;
-    virtual QString messageType() const Q_DECL_OVERRIDE;
+    [[nodiscard]] QString schemaPath() const Q_DECL_OVERRIDE;
+    [[nodiscard]] QString messageType() const Q_DECL_OVERRIDE;
 
 private:
     static const char *const _MESSAGE_TYPE;

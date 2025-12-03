@@ -19,54 +19,34 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-
-#include <iostream>
-
 #include <QBuffer>
 #include <QSettings>
 
 #include "dataxmlexport.h"
 #include "dal/interpretation.h"
-#include "dal/interpretationanalysis.h"
 #include "dal/interpretationrequest.h"
 #include "dal/measure.h"
-#include "dal/clinical.h"
 #include "dal/patient.h"
-#include "dal/validationstatus.h"
-#include "dal/steptypes.h"
 
 #include "core/dal/covariate.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drug/drug.h"
 #include "core/dal/coremeasure.h"
-#include "core/dal/predictionspec.h"
-#include "core/dal/drug/parameters.h"
 #include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/drug/drug.h"
 #include "core/dal/coremeasure.h"
-#include "core/dal/drug/target.h"
 #include "core/dal/covariate.h"
 #include "core/dal/dosage.h"
-#include "core/dal/amount.h"
-#include "core/dal/uncastedvalue.h"
 #include "core/dal/drug/adme.h"
-#include "core/dal/drug/doses.h"
-#include "core/dal/drug/infusions.h"
-#include "core/dal/drug/intervals.h"
-#include "core/dal/drug/drugvariate.h"
-#include "core/dal/drug/bsv.h"
-#include "core/dal/drug/errormodel.h"
-#include "core/dal/drug/parameters.h"
 
 #include "admin/src/dal/practician.h"
 
 
 using namespace Tucuxi::Gui::Admin;
 
-DataXmlExport::DataXmlExport()
-{}
+DataXmlExport::DataXmlExport() = default;
 
 QString _toString(Tucuxi::Core::Formulation _formulation) {
     static std::map<Tucuxi::Core::Formulation, std::string> map = {
@@ -210,7 +190,7 @@ bool DataXmlExport::saveAdminData(Interpretation *interpretation)
 {
     writer.writeStartElement("admin");
     writer.writeStartElement("mandator");
-    Practician *practician = static_cast<Practician* >(interpretation->getAnalyst());
+    auto *practician = static_cast<Practician *>(interpretation->getAnalyst());
     if (practician != nullptr) {
         writer.writeStartElement("person");
         writer.writeTextElement("id", practician->externalId());
@@ -307,10 +287,11 @@ bool DataXmlExport::saveAdminData(Interpretation *interpretation)
     }
     writer.writeEndElement(); // End of mandator
 
-    Patient *patient = static_cast<Patient* >(interpretation->getDrugResponseAnalysis()->getTreatment()->getPatient());
+    auto *patient = static_cast<Patient *>(
+        interpretation->getDrugResponseAnalysis()->getTreatment()->getPatient());
     writer.writeStartElement("patient");
     if (interpretation->getDrugResponseAnalysis()->getTreatment()->getPatient() != nullptr) {
-        Person *person = static_cast<Person* >(patient->person());
+        auto *person = static_cast<Person *>(patient->person());
         if (person != nullptr) {
             writer.writeStartElement("person");
             writer.writeTextElement("id", patient->externalId());
@@ -446,7 +427,7 @@ bool DataXmlExport::save(Tucuxi::Gui::Core::CoreMeasureList *list)
 {
     writer.writeStartElement("samples");
     foreach (Tucuxi::Gui::Core::CoreMeasure *coreMeasure, list->getList()) {
-        Measure *measure = dynamic_cast<Measure *>(coreMeasure);
+        auto *measure = dynamic_cast<Measure *>(coreMeasure);
         writer.writeStartElement("sample");
         writer.writeTextElement("sampleId", measure->sampleID());
         writer.writeTextElement("sampleDate", writeDate(measure->getMoment()));

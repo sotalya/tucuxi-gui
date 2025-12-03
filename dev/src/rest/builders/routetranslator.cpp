@@ -27,15 +27,9 @@ namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
+RouteTranslator::RouteTranslator() = default;
 
-RouteTranslator::RouteTranslator()
-{
-}
-
-
-DummyRouteTranslator::DummyRouteTranslator()
-{
-}
+DummyRouteTranslator::DummyRouteTranslator() = default;
 
 Tucuxi::Gui::Core::DMAdmin::Route DummyRouteTranslator::restToInternalRoute(QString restRoute)
 {

@@ -44,11 +44,7 @@ ControlId::ControlId() :
 
 }
 
-ControlId::~ControlId()
-{
-
-}
-
+ControlId::~ControlId() = default;
 }
 }
 }

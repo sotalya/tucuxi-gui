@@ -106,8 +106,7 @@ public :
     //! Compare the two lists, item by item.
     [[nodiscard]] bool operator== (const ClinicalSet &) const;
 };
-typedef ClinicalSet* SharedClinicalSet;
-
+using SharedClinicalSet = ClinicalSet *;
 }
 }
 }

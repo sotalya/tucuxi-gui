@@ -88,7 +88,7 @@ public :
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::PartialRequestSet*)
 
-typedef Tucuxi::Gui::Admin::PartialRequest* SharedPartialRequest;
-typedef Tucuxi::Gui::Admin::PartialRequestSet* SharedPartialRequestSet;
+using SharedPartialRequest = Tucuxi::Gui::Admin::PartialRequest *;
+using SharedPartialRequestSet = Tucuxi::Gui::Admin::PartialRequestSet *;
 
 #endif // PARTIALREQUEST_H

@@ -31,10 +31,7 @@
 #include "processing/src/processingmath.h"
 #endif // COMPILE_WITH_TUCUCORE
 
-ProcessingFactory::ProcessingFactory()
-{
-
-}
+ProcessingFactory::ProcessingFactory() = default;
 
 Tucuxi::Gui::Core::ProcessingInterface *ProcessingFactory::createProcessing()
 {

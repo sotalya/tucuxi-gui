@@ -63,10 +63,7 @@ PluginManager::PluginManager(Core *core)
 }
 
 //Destructor
-PluginManager::~PluginManager()
-{
-
-}
+PluginManager::~PluginManager() = default;
 
 //Returns the directories list
 QList<QDir> PluginManager::directories() const
@@ -231,11 +228,10 @@ void PluginManager::scanPlugins()
 }
 
 AbstractRepository * PluginManager::loadDatabase(const DATABASEENGINE &engine) {
-    QPluginLoader *loader;
     //Plugins ID list
     QList<QString> pluginsId;
 
-    AbstractRepository* repo;
+    AbstractRepository* repo = nullptr;
     LOG(QtDebugMsg, NOEZERROR, FILEPATH(Core::Databases));
     foreach (QFileInfo file, (QDir(FILEPATH(Core::Databases))).entryInfoList(QDir::Files)) {
 //        //If the file is not readable, error & continue
@@ -246,9 +242,9 @@ AbstractRepository * PluginManager::loadDatabase(const DATABASEENGINE &engine) {
         //Load the plugin
 //        qDebug() << "Loading " + file.fileName();
 #ifdef Q_OS_ANDROID
-        loader = new QPluginLoader("libephemeraldb.so");
+        auto *loader = new QPluginLoader("libephemeraldb.so");
 #else
-        loader = new QPluginLoader(file.filePath(),this);
+        auto *loader = new QPluginLoader(file.filePath(),this);
 #endif
         if (!loader->load()){
             LOG(QtWarningMsg, NOEZERROR, tr("Unable to load the db %1 with error %2").arg(file.filePath()).arg(loader->errorString()));
@@ -271,9 +267,6 @@ void PluginManager::scanDirectory(const QDir &directory)
 {
 //    qDebug() << "Scanning " + directory.absolutePath();
 
-    //Base objects
-    QPluginLoader *loader;
-
     //Plugins ID list
     QList<QString> pluginsId;
 
@@ -288,7 +281,7 @@ void PluginManager::scanDirectory(const QDir &directory)
 
         //Load the plugin
 //        qDebug() << "Loading " + file.fileName();
-        loader = new QPluginLoader(file.filePath());
+        auto *loader = new QPluginLoader(file.filePath());
         if (!loader->load()){
             LOG(QtWarningMsg, NOEZERROR, tr("Unable to load the model") + " " + file.filePath());
             qDebug() << "Error : " + loader->errorString();
@@ -320,7 +313,7 @@ void PluginManager::scanDirectory(const QDir &directory)
 
         //If it exists, load the translation
         if (transFile.isReadable()) {
-            QTranslator *t = new QTranslator();
+            auto *t = new QTranslator();
             if (t->load(transFile.filePath())) {
                 CORE->application()->installTranslator(t);
                 LOG(QtDebugMsg, NOEZERROR, "Loaded a translation file for " + id + " (" + transFile.filePath() + ")");

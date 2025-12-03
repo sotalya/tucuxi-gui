@@ -85,7 +85,7 @@ public:
         _quantity->setValue(defaultinterval);
         _quantity->setUnit(unit);
         foreach( double _i, intervals) {
-            ValidInterval* _vi = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidInterval>(repository);
+            auto *_vi = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidInterval>(repository);
             _vi->getQuantity()->setDbvalue(_i);
             _vi->getQuantity()->setUnit(Unit(unit.toString()));
             this->append(_vi);
@@ -96,18 +96,18 @@ public:
     QList<Duration> durations() const {
         QList<Duration> _durations;
 
-         for (int i = 0; i < this->size(); i++)
-             _durations.append(Duration(this->at(i)->getQuantity()->value()));
+        for (auto interval : *this)
+            _durations.append(Duration(interval->getQuantity()->value()));
 
-         return _durations;
+        return _durations;
     }
 
     [[nodiscard]]
     QList<double> intervals() const {
         QList<double> _intervals;
 
-         for (int i = 0; i < this->size(); i++)
-             _intervals.append(this->at(i)->getQuantity()->value());
+         for (auto interval : *this)
+             _intervals.append(interval->getQuantity()->value());
 
          return _intervals;
     }

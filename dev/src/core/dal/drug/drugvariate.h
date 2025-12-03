@@ -155,7 +155,7 @@ public:
         return stringType;
     }
 
-    QString toString() const;
+    [[nodiscard]] QString toString() const;
     void operator= (double value);
     bool operator== (const DrugVariate &) const;
     bool operator!= (const DrugVariate &) const;

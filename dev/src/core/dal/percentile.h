@@ -50,7 +50,7 @@ private:
     int _high;
 };
 
-typedef Percentile* SharedPercentile;
+using SharedPercentile = Percentile *;
 /** A percentiles list of a given type.
  * \ingroup utils
  */

@@ -31,8 +31,8 @@ namespace Core {
 class AbstractRepository
 {
 public:
-    AbstractRepository() {}
-    virtual ~AbstractRepository() {}
+    AbstractRepository() = default;
+    virtual ~AbstractRepository() = default;
     virtual void sa() { return ;}
 
 };

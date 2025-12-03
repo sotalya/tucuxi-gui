@@ -28,16 +28,13 @@ namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
-
-XmlRestToInterpretationRequest::XmlRestToInterpretationRequest()
-{
-}
+XmlRestToInterpretationRequest::XmlRestToInterpretationRequest() = default;
 
 InterpretationRequest *XmlRestToInterpretationRequest::interpretationRequestFromXml(const QByteArray &data)
 {
 
     // To implement that use the reader and maybe some hint from repplyrequestxmlmessage.h
-    return 0;
+    return nullptr;
 }
 
 }

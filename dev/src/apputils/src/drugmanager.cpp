@@ -59,7 +59,7 @@ namespace Gui {
 namespace AppUtils {
 
 //Constructor
-DrugManager::DrugManager()
+DrugManager::DrugManager() // NOLINT
 {
 //#ifndef COMPILE_PURE_TUCUCORE
 //    scanDrugs();
@@ -106,8 +106,8 @@ bool DrugManager::tryToAddDrugModelToRepo(Tucuxi::Gui::Core::DrugModel *drugMode
     if (APPUTILSREPO == nullptr) {exit(5);}
     r = APPUTILSREPO->getDrugsList(existingList);
     if (r.error == NoError) {
-        for(int i=0; i < existingList.size(); i++) {
-            if (existingList.at(i)->getDrugModelId() == drugModel->getDrugModelId()) {
+        for (auto i : existingList) {
+            if (i->getDrugModelId() == drugModel->getDrugModelId()) {
                 LOG(QtWarningMsg, DRUGIDDUPLICATE, QString("The Id is : '%1'").arg(drugModel->getDrugModelId()));
                 canAdd = false;
             }
@@ -117,8 +117,9 @@ bool DrugManager::tryToAddDrugModelToRepo(Tucuxi::Gui::Core::DrugModel *drugMode
         Response r = APPUTILSREPO->setDrug(drugModel);
         if (r.error != NoError) {
             LOG(QtWarningMsg, NOEZERROR, "Couldnt set drug, this error should be db error not here.")
-                    return 0;
+                    return false;
         }
+        return true;
     }
     return false;
 }

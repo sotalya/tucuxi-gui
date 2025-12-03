@@ -37,7 +37,7 @@ class AbstractStdParamNameHandler : public QObject
     Q_OBJECT
 
 public:
-    AbstractStdParamNameHandler(){};
+    AbstractStdParamNameHandler() = default;
     virtual QString getName(const QString &id) = 0;
     virtual QString getDesc(const QString &id) = 0;
 };

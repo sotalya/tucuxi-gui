@@ -26,7 +26,7 @@
 
 #include "core/utils/connect.h"
 
-#define nbThreads 3
+static const int nbThreads = 3;
 
 using namespace Tucuxi;
 using namespace Gui::Core;
@@ -40,9 +40,9 @@ MultiThreadedCalculationController::MultiThreadedCalculationController(QObject *
         // First create the 3 objects
 
         // No parent, else moving to a thread don't work
-        LocalCalculationController *controller = new LocalCalculationController();
-        CalculationBuffer *buffer = new CalculationBuffer(this);
-        CalculationThread *workerThread = new CalculationThread(this);
+        auto *controller = new LocalCalculationController();
+        auto *buffer = new CalculationBuffer(this);
+        auto *workerThread = new CalculationThread(this);
 
         // Add them to the collections
         controllers.push_back(controller);
@@ -142,11 +142,7 @@ void MultiThreadedCalculationController::intDisengage()
     }
 }
 
-
-#define PREDICTION  0
-#define ADJUSTMENTS 1
-#define PERCENTILES 2
-
+enum { PREDICTION = 0, ADJUSTMENTS = 1, PERCENTILES = 2 };
 
 #define APRTIMEOUT 20000
 #define APOTIMEOUT 35000

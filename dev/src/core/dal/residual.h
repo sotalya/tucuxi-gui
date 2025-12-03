@@ -69,7 +69,7 @@ public:
     //! Provide acces to value at i, create new positions if needed.
     Residual &operator[](int i);
     //! Return the size of the vector
-    int size() const;
+    [[nodiscard]] int size() const;
     //! Clear all the values
     void clear();
 

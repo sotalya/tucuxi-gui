@@ -67,7 +67,7 @@ QMap<int, QString> flowViewMap = {std::pair{patientTab,"Patient"}, {drugsTab,"Dr
                                  {covariatesTab,"Covariates"}, {measuresTab,"Measures"}, {targetsTab,"Targets"},
                                  {adjustmentsTab,"Adjustments"}, {validationTab,"Validation"}, {reportsTab,"Reports"}};
 
-SpixGTest::SpixGTest(Tucuxi::Gui::GuiUtils::MainWindowController *mainWindowController, QQuickWindow *window, int argc, char* argv[])
+SpixGTest::SpixGTest(Tucuxi::Gui::GuiUtils::MainWindowController *mainWindowController, QQuickWindow *window, int argc, char* argv[]) //NOLINT
 {
     m_mainWindowController = mainWindowController;
     m_window = window;
@@ -187,7 +187,11 @@ void SpixGTest::loadInterpretation(QString loadName)
         loadName += ".tui";
 
     Tucuxi::Gui::GuiUtils::fromGuiTest obj;
-    if (QObject::connect(&obj, SIGNAL(loadInterpretation(QString)), srv->m_mainWindowController, SLOT(loadInterpretationFile(QString))) != 0) {
+    if (QObject::connect(&obj,
+                         SIGNAL(loadInterpretation(QString)),
+                         srv->m_mainWindowController,
+                         SLOT(loadInterpretationFile(QString)))
+        != nullptr) {
         std::cout << "Interpretation load : Ok" << std::endl;
     }
     obj.toMainWindowController(loadName);
@@ -197,9 +201,14 @@ void SpixGTest::loadInterpretation(QString loadName)
 void SpixGTest::extSetView(QDateTime startView, QDateTime endView)
 {
     Tucuxi::Gui::GuiUtils::fromGuiTest obj;
-    if (QObject::connect(&obj, SIGNAL(extSignalSetView(QDateTime, QDateTime)), srv->m_mainWindowController, SLOT(extSlotSetView(QDateTime, QDateTime)/*emptySlot()*/)) != 0) {
-//        std::cout << "setViewRange : Ok" << std::endl;
-    }else std::cout << "setViewRange : Nok" << std::endl;
+    if (QObject::connect(&obj,
+                         SIGNAL(extSignalSetView(QDateTime, QDateTime)),
+                         srv->m_mainWindowController,
+                         SLOT(extSlotSetView(QDateTime, QDateTime) /*emptySlot()*/))
+        != nullptr) {
+        //        std::cout << "setViewRange : Ok" << std::endl;
+    } else
+        std::cout << "setViewRange : Nok" << std::endl;
     obj.toIntController(startView, endView);
 
 }
@@ -1280,7 +1289,7 @@ int SpixGTest::getNbProposedAdjustments()
         std::cout << "Error with invoke" << std::endl;
     }
     QString s = v.toString();
-    bool ok;
+    bool ok = false;
     nbAdjs = v.toInt(&ok);
     return nbAdjs;
 }
@@ -1288,8 +1297,6 @@ int SpixGTest::getNbProposedAdjustments()
 
 QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *interpretation)
 {
-    InterpretationXmlExport *interpretationXmlExport;
-
     QMap<QString, QString> map;
     auto i = 0;
     auto j = 0;
@@ -1440,8 +1447,8 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
 //    //----------------------------------------
     auto coreMeasureList = interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures();
 
-    foreach(Tucuxi::Gui::Core::CoreMeasure *coreMeasure, coreMeasureList->getList()) {
-        Measure *measure = dynamic_cast<Measure*>(coreMeasure);
+    foreach(auto *coreMeasure, coreMeasureList->getList()) {
+        auto *measure = dynamic_cast<Measure *>(coreMeasure);
         map["measureSampleId_"     + QString::number(j)]   = measure->sampleID();
         map["measureArrivalDate_"  + QString::number(j)]   = measure->arrivalDate().toString(Qt::ISODate);
         map["measureMoment_"       + QString::number(j)]   = measure->getMoment().toString(Qt::ISODate);
@@ -1455,7 +1462,7 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
     //----------------------------------------
     auto targetList = interpretation->getDrugResponseAnalysis()->getTreatment()->getTargets();
 
-    foreach(Tucuxi::Gui::Core::Target *target, targetList->getList()) {
+    foreach(auto *target, targetList->getList()) {
         map["targetMethod_"             + QString::number(k)]   = target->getType()->getLabel();
         map["targetConcentrationsCmin_" + QString::number(k)]   = QString::number(target->getCmin()->getDbvalue());
         map["targetConcentrationsCmax_" + QString::number(k)]   = QString::number(target->getCmax()->getDbvalue());
@@ -1509,10 +1516,12 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
     //----------------------------------------
     //  Validation status
     //----------------------------------------
-    for(auto step = StepType::first; step <= StepType::last; step ++) {
-        QString status = interpretationXmlExport->toStringValidation(interpretation->getValidationStatus()->getValidationStatus(StepType::convert(step)));
+    InterpretationXmlExport interpretationXmlExport;
 
-        map["status " + interpretationXmlExport->stepToString(step)] = status;
+    for(auto step = StepType::first; step <= StepType::last; step ++) {
+        QString status = interpretationXmlExport.toStringValidation(interpretation->getValidationStatus()->getValidationStatus(StepType::convert(step)));
+
+        map["status " + interpretationXmlExport.stepToString(step)] = status;
     }
     //End of VValidation status
 

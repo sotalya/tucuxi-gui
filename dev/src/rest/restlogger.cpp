@@ -46,7 +46,7 @@ RestLogger::RestLogger()
 
 RestLogger *RestLogger::getInstance()
 {
-    static RestLogger *logger = new RestLogger();
+    static auto *logger = new RestLogger();
     return logger;
 }
 

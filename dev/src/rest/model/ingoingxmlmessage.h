@@ -35,7 +35,7 @@ class IngoingXmlMessage : public XmlMessage
 
 public:
     explicit IngoingXmlMessage(QObject *parent = nullptr);
-    virtual ~IngoingXmlMessage() Q_DECL_OVERRIDE;
+    ~IngoingXmlMessage() Q_DECL_OVERRIDE;
 };
 
 }

@@ -161,7 +161,7 @@ TEST(RandomTest, Test1)
     QObject *root = engine->rootObjects().at(0);
     std::cout << "Root : " << root->objectName().toStdString() << std::endl;
 
-    bool ok;
+    bool ok = false;
     int currentIndex = srv->m_mainWindowController->getInterpretationController()->flowView->property("currentIndex").toInt(&ok);
 
     return;

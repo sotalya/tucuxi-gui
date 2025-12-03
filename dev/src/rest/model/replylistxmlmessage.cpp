@@ -35,10 +35,7 @@ ReplyListXmlMessage::ReplyListXmlMessage(QObject *parent) :
 
 }
 
-ReplyListXmlMessage::~ReplyListXmlMessage()
-{
-
-}
+ReplyListXmlMessage::~ReplyListXmlMessage() = default;
 
 QString ReplyListXmlMessage::schemaPath() const
 {

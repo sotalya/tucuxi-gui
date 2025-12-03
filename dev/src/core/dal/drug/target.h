@@ -78,7 +78,8 @@ class TargetMethod : public Entity
         {
         }
 
-        QString getLabel () const {
+        [[nodiscard]] QString getLabel() const
+        {
             return QMetaEnum::fromType<TargetType>().key(_type);
         }
         void setLabel(QString label) {
@@ -88,7 +89,8 @@ class TargetMethod : public Entity
             emit labelChanged(menum.key(_type));
         }
 
-        int getValue () const {
+        [[nodiscard]] int getValue() const
+        {
             QMetaEnum menum = QMetaEnum::fromType<TargetType>();
             return menum.keyToValue(menum.key(_type));
         }
@@ -101,13 +103,13 @@ class TargetMethod : public Entity
         }
 
         void setTargetType(TargetType type) { _type = type; emit typeChanged(_type); }
-        TargetType getTargetType() const { return _type; }
-    Q_SIGNAL void labelChanged (QString value); \
-    Q_SIGNAL void valueChanged (int value); \
-    Q_SIGNAL void typeChanged (TargetType type); \
+        [[nodiscard]] TargetType getTargetType() const { return _type; }
+        Q_SIGNAL void labelChanged(QString value);
+        Q_SIGNAL void valueChanged(int value);
+        Q_SIGNAL void typeChanged(TargetType type);
 
-private:
-    TargetType _type;
+    private:
+        TargetType _type;
 };
 
 QML_POINTERLIST_CLASS_DECL(TargetMethodList, TargetMethod)

@@ -35,10 +35,10 @@ class QueryRequestMessageBuilder : public XmlMessageBuilder
 
 public:
     explicit QueryRequestMessageBuilder(QObject *parent = nullptr);
-    virtual ~QueryRequestMessageBuilder() Q_DECL_OVERRIDE;
+    ~QueryRequestMessageBuilder() Q_DECL_OVERRIDE;
 
-    virtual Message *message() const Q_DECL_OVERRIDE;
-    virtual MessageContent messageContent() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message *message() const Q_DECL_OVERRIDE;
+    [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
 };
 
 }

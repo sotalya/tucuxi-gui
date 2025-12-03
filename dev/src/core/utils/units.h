@@ -76,17 +76,17 @@ public:
     /** If the unit is empty (but valid), an empty string is returned.
      * @return The unit as a string surrounded with brackets.
      */
-    QString toString() const;
+    [[nodiscard]] QString toString() const;
 
     /** \brief Convert the unit to string.
      * @return The unit as a string.
      */
-    QString name() const;
+    [[nodiscard]] QString name() const;
 
     /** \brief Returns the unit validity state.
      * @return True if the unit is valid.
      */
-    bool isValid() const;
+    [[nodiscard]] bool isValid() const;
 
     //! Simple comparison.
     bool operator== (const Unit & other) const;
@@ -100,7 +100,7 @@ public:
      * for instante
      * @return The TucuUnit object representing the unit.
      */
-    Tucuxi::Common::TucuUnit tucuUnit() const;
+    [[nodiscard]] Tucuxi::Common::TucuUnit tucuUnit() const;
 
     //! Converts a value from a unit to another one
     /**

@@ -36,7 +36,7 @@ class WebSocketTransport : public QWebChannelAbstractTransport
     Q_OBJECT
 public:
     explicit WebSocketTransport(QWebSocket *socket);
-    virtual ~WebSocketTransport();
+    ~WebSocketTransport() override;
 
     void sendMessage(const QJsonObject &message) Q_DECL_OVERRIDE;
 

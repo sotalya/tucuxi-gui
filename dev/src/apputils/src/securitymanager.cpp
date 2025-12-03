@@ -40,7 +40,7 @@ namespace Core {
 
 
 //The unique instance
-SecurityManager *SecurityManager::_instance = 0;
+SecurityManager *SecurityManager::_instance = nullptr;
 
 //The information texts
 const char *const SecurityManager::_INFORMATION_ENCRYPTION = QT_TR_NOOP_UTF8(
@@ -83,7 +83,7 @@ const char *const SecurityManager::_USERNAME_REG_EXP = "[a-zA-Z][a-zA-Z0-9_]*";
 SecurityManager &SecurityManager::instance()
 {
     //Create the instance if necessary
-    if (_instance == 0)
+    if (_instance == nullptr)
         _instance = new SecurityManager();
 
     return *_instance;
@@ -414,7 +414,7 @@ QVariant SecurityManager::decrypt(const QVariant &data)
 //Checks if the database is encrypted
 bool SecurityManager::isEncrypted() const
 {
-    bool status;
+    bool status = false;
 
     //Get the encryption status
     Response response = APPUTILSREPO->isEncrypted(status);
@@ -436,7 +436,7 @@ bool SecurityManager::setEncrypted(bool status)
 void SecurityManager::cleanUp()
 {
     delete _instance;
-    _instance = 0;
+    _instance = nullptr;
 }
 
 //Check a user existence
@@ -464,10 +464,7 @@ SecurityManager::SecurityManager(const SecurityManager &other)
 }
 
 //Private destructor
-SecurityManager::~SecurityManager()
-{
-
-}
+SecurityManager::~SecurityManager() = default;
 
 //Private assignment operator
 SecurityManager &SecurityManager::operator =(const SecurityManager &other)

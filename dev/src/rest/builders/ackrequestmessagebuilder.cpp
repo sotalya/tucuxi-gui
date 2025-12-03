@@ -37,10 +37,7 @@ AckRequestMessageBuilder::AckRequestMessageBuilder(QObject *parent) :
 
 }
 
-AckRequestMessageBuilder::~AckRequestMessageBuilder()
-{
-
-}
+AckRequestMessageBuilder::~AckRequestMessageBuilder() = default;
 
 Message *AckRequestMessageBuilder::message() const
 {

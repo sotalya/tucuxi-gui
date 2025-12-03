@@ -36,10 +36,7 @@ QueryRequestMessageBuilder::QueryRequestMessageBuilder(QObject *parent) :
 
 }
 
-QueryRequestMessageBuilder::~QueryRequestMessageBuilder()
-{
-
-}
+QueryRequestMessageBuilder::~QueryRequestMessageBuilder() = default;
 
 Message *QueryRequestMessageBuilder::message() const
 {

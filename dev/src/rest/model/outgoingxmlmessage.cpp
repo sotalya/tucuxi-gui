@@ -33,11 +33,7 @@ OutgoingXmlMessage::OutgoingXmlMessage(QObject *parent) :
 
 }
 
-OutgoingXmlMessage::~OutgoingXmlMessage()
-{
-
-}
-
+OutgoingXmlMessage::~OutgoingXmlMessage() = default;
 }
 }
 }

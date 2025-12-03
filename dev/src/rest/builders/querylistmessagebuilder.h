@@ -36,10 +36,10 @@ class QueryListMessageBuilder : public XmlMessageBuilder
 
 public:
     explicit QueryListMessageBuilder(QObject *parent = nullptr);
-    virtual ~QueryListMessageBuilder() Q_DECL_OVERRIDE;
+    ~QueryListMessageBuilder() Q_DECL_OVERRIDE;
 
-    virtual Message *message() const Q_DECL_OVERRIDE;
-    virtual MessageContent messageContent() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message *message() const Q_DECL_OVERRIDE;
+    [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
 };
 
 }

@@ -34,10 +34,7 @@ MessageContent::MessageContent() :
 
 }
 
-MessageContent::~MessageContent()
-{
-
-}
+MessageContent::~MessageContent() = default;
 
 QString MessageContent::value(const QString &key, const QString &defaultValue) const
 {

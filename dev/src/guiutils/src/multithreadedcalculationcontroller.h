@@ -62,19 +62,19 @@ class MultiThreadedCalculationController : public CalculationController
     Q_OBJECT
 public:
     explicit MultiThreadedCalculationController(QObject *parent = nullptr);
-    virtual ~MultiThreadedCalculationController();
+    ~MultiThreadedCalculationController() override;
 
 public slots:
-    void computePopPred(Tucuxi::Gui::Core::PredictionSpec*);
-    void computePopPerc(Tucuxi::Gui::Core::PredictionSpec*);
-    void computeAprPred(Tucuxi::Gui::Core::PredictionSpec*);
-    void computeAprPerc(Tucuxi::Gui::Core::PredictionSpec*);
-    void computeApoPred(Tucuxi::Gui::Core::PredictionSpec*);
-    void computeApoPerc(Tucuxi::Gui::Core::PredictionSpec*);
-    void computeRevPred(Tucuxi::Gui::Core::PredictionSpec*);
-    void computeAdjPred(Tucuxi::Gui::Core::PredictionSpec*);
-    void computeAdjPerc(Tucuxi::Gui::Core::PredictionSpec*);
-    void abortAll();
+    void computePopPred(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computePopPerc(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computeAprPred(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computeAprPerc(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computeApoPred(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computeApoPerc(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computeRevPred(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computeAdjPred(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computeAdjPerc(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void abortAll() override;
 
     void intEngage();
     void intDisengage();

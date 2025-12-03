@@ -34,11 +34,7 @@ NotificationRequest::NotificationRequest() :
     updatePath(_PATH);
 }
 
-NotificationRequest::~NotificationRequest()
-{
-
-}
-
+NotificationRequest::~NotificationRequest() = default;
 }
 }
 }

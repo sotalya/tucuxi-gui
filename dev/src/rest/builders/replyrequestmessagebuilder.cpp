@@ -36,10 +36,7 @@ ReplyRequestMessageBuilder::ReplyRequestMessageBuilder(QObject *parent) :
 
 }
 
-ReplyRequestMessageBuilder::~ReplyRequestMessageBuilder()
-{
-
-}
+ReplyRequestMessageBuilder::~ReplyRequestMessageBuilder() = default;
 
 Message *ReplyRequestMessageBuilder::message() const
 {

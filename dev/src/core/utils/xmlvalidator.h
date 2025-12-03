@@ -66,12 +66,12 @@ public:
     bool validate(const QString &xmlFilename, const QString &xsdFilename);
     bool validate(const QByteArray &xmlData, const QString &xsdFilename);
 
-    QtMsgType errorType() const;
-    QString errorMessage() const;
-    QString errorHtmlMessage() const;
+    [[nodiscard]] QtMsgType errorType() const;
+    [[nodiscard]] QString errorMessage() const;
+    [[nodiscard]] QString errorHtmlMessage() const;
 
-    int errorLine() const;
-    int errorColumn() const;
+    [[nodiscard]] int errorLine() const;
+    [[nodiscard]] int errorColumn() const;
 
 private:
     class ValidatorMessageHandler : public ErrorHandler
@@ -80,16 +80,16 @@ private:
     public:
         ValidatorMessageHandler();
 
-        virtual void warning(const SAXParseException& exc) override;
-        virtual void error(const SAXParseException& exc) override;
-        virtual void fatalError(const SAXParseException& exc) override;
-        virtual void resetErrors() override;
+        void warning(const SAXParseException &exc) override;
+        void error(const SAXParseException &exc) override;
+        void fatalError(const SAXParseException &exc) override;
+        void resetErrors() override;
 
-        QString description() const;
-        QtMsgType type() const;
+        [[nodiscard]] QString description() const;
+        [[nodiscard]] QtMsgType type() const;
 
-        int line() const;
-        int column() const;
+        [[nodiscard]] int line() const;
+        [[nodiscard]] int column() const;
 
     protected:
         virtual void handleMessage(QtMsgType type, const QString &description, const QUrl &identifier, const SAXParseException &sourceExeption);

@@ -34,11 +34,7 @@ AckListRequest::AckListRequest() :
     updatePath(_PATH);
 }
 
-AckListRequest::~AckListRequest()
-{
-
-}
-
+AckListRequest::~AckListRequest() = default;
 }
 }
 }

@@ -37,10 +37,7 @@ ReplyListMessageBuilder::ReplyListMessageBuilder(QObject *parent) :
 
 }
 
-ReplyListMessageBuilder::~ReplyListMessageBuilder()
-{
-
-}
+ReplyListMessageBuilder::~ReplyListMessageBuilder() = default;
 
 Message *ReplyListMessageBuilder::message() const
 {

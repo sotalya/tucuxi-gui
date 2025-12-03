@@ -37,10 +37,7 @@ XmlMessageBuilder::XmlMessageBuilder(QObject *parent) :
 
 }
 
-XmlMessageBuilder::~XmlMessageBuilder()
-{
-
-}
+XmlMessageBuilder::~XmlMessageBuilder() = default;
 
 QDomElement XmlMessageBuilder::addDocumentElement(QDomDocument &doc, const QString &messageType, const QString &errorCondition) const
 {

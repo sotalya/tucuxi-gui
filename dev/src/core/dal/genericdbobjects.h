@@ -31,7 +31,6 @@
 #include <QMetaType>
 #include <QObject>
 #include <qdebug.h>
-#include <QScriptEngine>
 //#include "dbobjects/unit.h"
 //#include "dbobjects/dbobjects.h
 //#include "dbobjects/dbobjects.h

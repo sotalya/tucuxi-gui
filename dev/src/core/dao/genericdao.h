@@ -41,7 +41,7 @@ public:
     virtual bool save(T *object) = 0;
     virtual bool remove(const T *object) = 0;
 
-    QString error() const;
+    [[nodiscard]] QString error() const;
 
 protected:
     void setError(const QString &error);
@@ -57,11 +57,8 @@ GenericDAO<T>::GenericDAO() :
 
 }
 
-template <typename T>
-GenericDAO<T>::~GenericDAO()
-{
-
-}
+template<typename T>
+GenericDAO<T>::~GenericDAO() = default;
 
 template <typename T>
 QString GenericDAO<T>::error() const

@@ -34,16 +34,10 @@ namespace Core {
 //-------------------------- UNIT OBJECT -----------------------
 
 //Default constructor
-Unit::Unit()
-{
-
-}
+Unit::Unit() = default;
 
 //Copy constructor
-Unit::Unit(const Unit &other) : _unit(other._unit)
-{
-
-}
+Unit::Unit(const Unit &other) : _unit(other._unit) {} // NOLINT
 
 //Constructor from a string
 Unit::Unit(QString str)

@@ -95,7 +95,7 @@ public:
    PluginManager(Core *core);
 
    //! Destructor.
-   ~PluginManager();
+   ~PluginManager() override;
 
    AbstractRepository * loadDatabase(const DATABASEENGINE&);
 
@@ -104,14 +104,14 @@ public:
     * By default, the list consists of only the Plugins path defined in the core.
     * @return The list of directories
     */
-   QList<QDir> directories() const;
+   [[nodiscard]] QList<QDir> directories() const;
 
    //! Returns the current language.
    /** Returns the current language used by the plugins when available.
     * The default language is the one returned by the core at application startup.
     * @return The current language
     */
-   QString language() const;
+   [[nodiscard]] QString language() const;
 
    //! Filters the models passed to the function and returns the available models' IDs.
    /** This function takes a list of models IDs, and checks for each model ID if a corresponding model plugin is available.
@@ -122,7 +122,7 @@ public:
     * @return The list of the available models' IDs.
     * \sa DrugManager
     */
-   QList<QString> filter(const QList<QString> &models) const;
+   [[nodiscard]] QList<QString> filter(const QList<QString> &models) const;
 
    //! Returns the compatible intakes IDs for this models' list.
    /** This function takes a list of models IDs, and retrieves for each one the compatible intake.
@@ -131,17 +131,17 @@ public:
     * @return The list of the available intakes' IDs.
     * \sa DefinitionManager
     */
-   QList<QString> intakes(const QList<QString> &models) const;
+   [[nodiscard]] QList<QString> intakes(const QList<QString> &models) const;
 
    /** \brief Get a list of available models.
     * @return A list of model's name, description and id.
     */
-   QList<ModelDescriptor> models() const;
+   [[nodiscard]] QList<ModelDescriptor> models() const;
 
    /** \brief Get a list of available models IDs.
     * @return A list of model IDs.
     */
-   const QStringList modelIds() const;
+   [[nodiscard]] const QStringList modelIds() const;
 
    /** \brief Get the list of available models for a known model ID.
     * @param knownModelId A known model ID.
@@ -152,20 +152,19 @@ public:
    /** \brief Get a model descriptor given it's ID.
     * @return The model descriptor.
     */
-   ModelDescriptor model(const QString modelId) const;
+   [[nodiscard]] ModelDescriptor model(const QString modelId) const;
 
    /** \brief Check if a model exists.
     * @param modelId The model ID.
     * @return True if it exists.
     */
-   bool modelExists(const QString &modelId) const;
+   [[nodiscard]] bool modelExists(const QString &modelId) const;
 
    /** \brief Get the priority of a model.
     * @param modelId The model ID.
     * @return The model priority.
     */
-   int modelPriority(const QString &modelId) const;
-
+   [[nodiscard]] int modelPriority(const QString &modelId) const;
 
    //! Add a directory to the scan list.
    /** All the directories will be scan again, and the models/engines maps updated accordingly.

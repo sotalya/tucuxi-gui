@@ -456,7 +456,7 @@ bool DefinitionManager::loadDefinitions()
 bool DefinitionManager::registerIntakes(const EzTag *root)
 {
     //Temporary tag used for controls
-    EzTag *current;
+    EzTag *current = nullptr;
 
     //Temporary intake descriptor
     Descriptor desc;
@@ -490,7 +490,7 @@ bool DefinitionManager::registerIntakes(const EzTag *root)
 bool DefinitionManager::registerTargets(const EzTag *root)
 {
     //Temporary tag used for controls
-    EzTag *current;
+    EzTag *current = nullptr;
 
     //Temporary target descriptor
     Descriptor desc;
@@ -528,7 +528,7 @@ bool DefinitionManager::registerCovariates(const EzTag *root)
     ////////////////////////////////////////////
 
     //Temporary tag used for controls
-    EzTag *current;
+    EzTag *current = nullptr;
 
     //Temporary covariate data
     Descriptor desc;
@@ -582,7 +582,7 @@ bool DefinitionManager::registerCovariates(const EzTag *root)
 bool DefinitionManager::registerClinicals(const EzTag *root)
 {
     //Temporary tag used for controls
-    EzTag *current;
+    EzTag *current = nullptr;
 
     //Temporary clinical data
     Descriptor desc;

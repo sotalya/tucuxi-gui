@@ -41,12 +41,16 @@ class AbstractEntityListModel : public AbstractEntityModel
 public:
     explicit AbstractEntityListModel(QObject *parent = nullptr);
     explicit AbstractEntityListModel(QUndoStack *undoStack, QObject *parent = nullptr);
-    virtual ~AbstractEntityListModel() Q_DECL_OVERRIDE = 0;
+    ~AbstractEntityListModel() Q_DECL_OVERRIDE = 0;
 
     Q_INVOKABLE virtual void updateRow(int row, const QVector<int> &roles = QVector<int>());
 
-    Q_INVOKABLE virtual bool insertRows(int row, int count, const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
-    Q_INVOKABLE virtual bool removeRows(int row, int count, const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool insertRows(int row,
+                                int count,
+                                const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool removeRows(int row,
+                                int count,
+                                const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
 
 private:
     virtual void insertRowsImpl(int at, int count, const Tucuxi::Gui::Core::SharedEntitySet &entities = Tucuxi::Gui::Core::SharedEntitySet());
@@ -59,10 +63,10 @@ class InsertRowsCommand : public QUndoCommand
 
 public:
     InsertRowsCommand(int row, int count, AbstractEntityListModel *model);
-    virtual ~InsertRowsCommand();
+    ~InsertRowsCommand() override;
 
-    virtual void redo() Q_DECL_OVERRIDE;
-    virtual void undo() Q_DECL_OVERRIDE;
+    void redo() Q_DECL_OVERRIDE;
+    void undo() Q_DECL_OVERRIDE;
 
 private:
     AbstractEntityListModel *_model;
@@ -75,10 +79,10 @@ class RemoveRowsCommand : public QUndoCommand
 
 public:
     RemoveRowsCommand(int row, int count, AbstractEntityListModel *model);
-    virtual ~RemoveRowsCommand();
+    ~RemoveRowsCommand() override;
 
-    virtual void redo() Q_DECL_OVERRIDE;
-    virtual void undo() Q_DECL_OVERRIDE;
+    void redo() Q_DECL_OVERRIDE;
+    void undo() Q_DECL_OVERRIDE;
 
 private:
     AbstractEntityListModel *_model;

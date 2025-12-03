@@ -116,7 +116,8 @@ class LightActiveSubstance : public Entity
     AUTO_PROPERTY_DECL(QString, substanceId, SubstanceId)
     AUTO_PROPERTY_DECL(TranslatableString*, name, Name)
 
-    ~LightActiveSubstance() {
+    ~LightActiveSubstance() override
+    {
         int i = 0;
         i++;
     }
@@ -187,13 +188,11 @@ public: // YTA: To be checked and put protected
     }
 
 public:
-
-
-    bool withPna() const;
-    Descriptor descriptor() const;
+    [[nodiscard]] bool withPna() const;
+    [[nodiscard]] Descriptor descriptor() const;
     void setDescriptor(const Descriptor &descriptor);
 
-    QString description() const;
+    [[nodiscard]] QString description() const;
     void setDescription(const QString &description);
 
 //    QList<DrugVariate*> covariates() const;

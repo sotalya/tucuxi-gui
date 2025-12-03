@@ -175,18 +175,18 @@ public:
     Q_ENUM(PluginType)
 
     void setId(int id){ m_id = id; emit idChanged(id);}
-    int id() const{ return m_id; }
+    [[nodiscard]] int id() const { return m_id; }
 
     QString version() {return m_version.toString();}
     void setVersion(const QString &version) {m_version.fromString(version);}
 
     void setName(QString name){m_name = name; emit nameChanged(name);}
-    QString name() const{ return m_name; }
+    [[nodiscard]] QString name() const { return m_name; }
 
     void setPlugintype(PluginType plugintype){m_plugintype = plugintype; emit plugintypeChanged(plugintype);}
-    PluginType plugintype() const{ return m_plugintype; }
+    [[nodiscard]] PluginType plugintype() const { return m_plugintype; }
 
-//    virtual int priority (const QString&) const = 0;
+    //    virtual int priority (const QString&) const = 0;
 
     virtual void visit(class CurveManager&) = 0;
 //    virtual Version version () = 0;
@@ -239,10 +239,9 @@ class Plugin : public PluginBase//, public Optionable
 {    
 
 public:
+    ~Plugin() override = default;
 
-    virtual ~Plugin () {}
-
-//    virtual T* clone () = 0;
+    //    virtual T* clone () = 0;
 
     virtual Descriptor descriptor () = 0;
 

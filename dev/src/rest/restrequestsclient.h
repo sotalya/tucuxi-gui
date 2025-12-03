@@ -54,7 +54,7 @@ class RestRequestsClient : public RequestsClientProcessing
 
 public:
     explicit RestRequestsClient(QObject *parent = nullptr);
-    virtual ~RestRequestsClient() Q_DECL_OVERRIDE;
+    ~RestRequestsClient() Q_DECL_OVERRIDE;
 
 public slots:
     void queryList(QDateTime from = QDateTime::currentDateTime().addYears(-10),

@@ -36,9 +36,7 @@ QueryListMessageBuilder::QueryListMessageBuilder(QObject *parent) :
 {
 }
 
-QueryListMessageBuilder::~QueryListMessageBuilder()
-{
-}
+QueryListMessageBuilder::~QueryListMessageBuilder() = default;
 
 Message *QueryListMessageBuilder::message() const
 {

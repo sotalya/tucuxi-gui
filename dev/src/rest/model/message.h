@@ -37,14 +37,14 @@ class Message : public QObject
 
 public:
     explicit Message(QObject *parent = nullptr);
-    virtual ~Message();
+    ~Message() override;
 
     virtual void setData(QByteArray data) = 0;
-    virtual QByteArray data() const = 0;
+    [[nodiscard]] virtual QByteArray data() const = 0;
 
     virtual bool isValid() = 0;
 
-    QString errorString() const;
+    [[nodiscard]] QString errorString() const;
 
 protected:
     void setErrorString(const QString &errorString);

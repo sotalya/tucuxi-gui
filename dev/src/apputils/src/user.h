@@ -80,12 +80,12 @@ public:
     /** \brief Check if the user is valid.
      * @return True if the user is valid, otherwise false.
      */
-    bool isValid() const;
+    [[nodiscard]] bool isValid() const;
 
     /** \brief Returns the username.
      * @return The username.
      */
-    QString username() const;
+    [[nodiscard]] QString username() const;
 
     /** \brief Sets the username.
      * @param username The username.
@@ -97,7 +97,7 @@ public:
      * database in order to retrieve the key.
      * @return The private key, or an empty string if an error occures.
      */
-    QString privateKey() const;
+    [[nodiscard]] QString privateKey() const;
 
     //! Sets the private key.
     /** Sets the private key in the database. This function will make a call to the database in
@@ -113,7 +113,7 @@ public:
     /** \brief Returns the authorization level.
      * @return The authorization level.
      */
-    Level authorization() const;
+    [[nodiscard]] Level authorization() const;
 
     /** \brief Sets the authorization level.
      * @param state The authorization level.

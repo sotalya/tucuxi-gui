@@ -32,7 +32,7 @@
 #include <QProcess>
 #include <QString>
 
-#include <stdlib.h>
+#include <cstdlib>
 
 namespace Tucuxi {
 namespace Gui {
@@ -46,8 +46,8 @@ const char *const Distributor::_stgChannel = "channel";
 //Creates the network manager
 Distributor::Distributor(QObject *parent) :
    QObject(parent),
-   downloadReply(0),
-   manager(0),
+   downloadReply(nullptr),
+   manager(nullptr),
    _isFetched(false),
    _channel(Stable)
 {
@@ -176,7 +176,7 @@ bool Distributor::run(bool blocking)
    qDebug() << "Running "+ exec;
 
    //On blocking, use exec and return true if the process returns 0
-   bool ok;
+   bool ok = true;
    if (blocking)
       ok = (p.execute(exec) == 0);
    else { //Non-blocking, start in another thread

@@ -56,7 +56,7 @@ public slots:
      * implementation.
      * @return The dialog result code.
      */
-    virtual int exec();
+    int exec() override;
 
 protected slots:
     //Save the current directory

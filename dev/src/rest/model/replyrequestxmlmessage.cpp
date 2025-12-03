@@ -35,10 +35,7 @@ ReplyRequestXmlMessage::ReplyRequestXmlMessage(QObject *parent) :
 
 }
 
-ReplyRequestXmlMessage::~ReplyRequestXmlMessage()
-{
-
-}
+ReplyRequestXmlMessage::~ReplyRequestXmlMessage() = default;
 
 QString ReplyRequestXmlMessage::schemaPath() const
 {

@@ -37,10 +37,7 @@ MessageBuilder::MessageBuilder(QObject *parent) :
 
 }
 
-MessageBuilder::~MessageBuilder()
-{
-
-}
+MessageBuilder::~MessageBuilder() = default;
 
 void MessageBuilder::setMessage(Message *message)
 {

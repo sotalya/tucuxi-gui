@@ -35,10 +35,7 @@ AckRequestXmlMessage::AckRequestXmlMessage(QObject *parent) :
 
 }
 
-AckRequestXmlMessage::~AckRequestXmlMessage()
-{
-
-}
+AckRequestXmlMessage::~AckRequestXmlMessage() = default;
 
 QString AckRequestXmlMessage::schemaPath() const
 {

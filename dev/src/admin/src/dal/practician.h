@@ -80,7 +80,7 @@ public :
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::PracticianSet*)
 
-typedef Tucuxi::Gui::Admin::Practician* SharedPractician;
-typedef Tucuxi::Gui::Admin::PracticianSet* SharedPracticianSet;
+using SharedPractician = Tucuxi::Gui::Admin::Practician *;
+using SharedPracticianSet = Tucuxi::Gui::Admin::PracticianSet *;
 
 #endif // PRACTICIAN_H

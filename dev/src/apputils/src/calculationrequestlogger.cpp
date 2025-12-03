@@ -40,7 +40,7 @@ CalculationRequestLogger::CalculationRequestLogger()
 
 CalculationRequestLogger *CalculationRequestLogger::getInstance()
 {
-    static CalculationRequestLogger *logger = new CalculationRequestLogger();
+    static auto *logger = new CalculationRequestLogger();
     return logger;
 }
 
@@ -86,9 +86,8 @@ void CalculationRequestLogger::log(Tucuxi::Gui::Core::PredictionSpec *spec)
     // generate a second file identical to the first one.
     if (false)
     {
-        Tucuxi::Gui::Core::PredictionSpec *newSpec;
         PredictionSpecImporter importer;
-        newSpec = importer.load(data);
+        Tucuxi::Gui::Core::PredictionSpec *newSpec = importer.load(data);
 
         fileName += ".2.xml";
         QFile f(fileName);

@@ -57,21 +57,21 @@ public:
 
     Entity(AbstractRepository *repository, const int &id, QObject *parent = nullptr);
 
-    virtual ~Entity() = 0;
+    ~Entity() override = 0;
 
-    virtual int id() const {return _id;}
+    [[nodiscard]] virtual int id() const { return _id; }
     virtual void setId(const int &id) {_id = id; emit idChanged(id);}
 
     virtual bool isValid();
 
     virtual bool save();
-    bool isModified() const;
+    [[nodiscard]] bool isModified() const;
 
-//    Q_INVOKABLE QObject* raw(QString spropname) const {
-//        Entity* that = this->property(&spropname.toStdString()[0]).value<Entity*>();
-//        return that.data();
-//    }
-//    bool save() {DB->setDBObject(*this);}
+    //    Q_INVOKABLE QObject* raw(QString spropname) const {
+    //        Entity* that = this->property(&spropname.toStdString()[0]).value<Entity*>();
+    //        return that.data();
+    //    }
+    //    bool save() {DB->setDBObject(*this);}
 
     void setRecursiveModified(bool modified = false);
 

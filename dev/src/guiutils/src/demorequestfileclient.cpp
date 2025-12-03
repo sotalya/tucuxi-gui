@@ -40,10 +40,7 @@ DemoRequestFileClient::DemoRequestFileClient(QObject *parent) : RequestsClientPr
 {
 }
 
-DemoRequestFileClient::~DemoRequestFileClient()
-{
-
-}
+DemoRequestFileClient::~DemoRequestFileClient() = default;
 
 void DemoRequestFileClient::setListFile(const QString &fileName)
 {

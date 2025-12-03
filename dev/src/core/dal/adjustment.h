@@ -59,8 +59,7 @@ class TargetEvaluationResult : public Entity
     AUTO_PROPERTY_DECL(double, score, Score)
 
 public:
-
-    Q_INVOKABLE QString toHtml() const;
+    [[nodiscard]] Q_INVOKABLE QString toHtml() const;
 
 public:
     explicit TargetEvaluationResult(AbstractRepository *repository, QObject *parent = nullptr);
@@ -81,7 +80,8 @@ class Adjustment : public Predictive
 public:
     explicit Adjustment(AbstractRepository *repository, QObject *parent = nullptr);
 
-    bool isValid() {
+    bool isValid() override
+    {
         if (getDosageHistory()->isValid() && getPredictionData()->isValid()) {
             return true;
         } else {

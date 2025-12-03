@@ -54,8 +54,12 @@ class ErrorModel : public Entity
     }
 
 protected:
-
-    Q_INVOKABLE ErrorModel(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent), _additive(0.0), _proportional(0.0), _comments(0) {}
+    Q_INVOKABLE ErrorModel(AbstractRepository *repository, QObject *parent = nullptr)
+        : Entity(repository, parent)
+        , _additive(0.0)
+        , _proportional(0.0)
+        , _comments(nullptr)
+    {}
     Q_INVOKABLE ErrorModel(AbstractRepository *repository, QObject * parent, double additive, double proportional)
         : Entity(repository, parent), _additive(additive), _proportional(proportional) {}
 };

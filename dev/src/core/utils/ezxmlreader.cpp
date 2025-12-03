@@ -42,7 +42,11 @@ namespace Core {
 
 
 //Create the reader
-EzXMLReader::EzXMLReader() : _reader(new QXmlSimpleReader()), _file(0), _tree(0), _crtEzTag(0)
+EzXMLReader::EzXMLReader()
+    : _reader(new QXmlSimpleReader())
+    , _file(nullptr)
+    , _tree(nullptr)
+    , _crtEzTag(nullptr)
 {
    //Set the XML reader properties
    _reader->setContentHandler(this);
@@ -64,7 +68,7 @@ void EzXMLReader::setLanguage(QString lang)
 bool EzXMLReader::setFile(QString filename)
 {
    //Try to open the file
-   QFile *newFile = new QFile(filename);
+   auto *newFile = new QFile(filename);
    if (!newFile->exists()) {
       LOG(QtWarningMsg, NOEZERROR, tr("The XML file does not exists : ")+filename);
       return false;
@@ -147,7 +151,7 @@ bool EzXMLReader::readXML()
       return false;
    }
    //Bind the file to the source
-   QXmlInputSource *source = new QXmlInputSource(_file);
+   auto *source = new QXmlInputSource(_file);
    //Start the parsing, if an error has occured, return null (the message error has already been sent)
    //If the stop has been caused by _stopAt, ignore
    bool ok = _reader->parse(source) || _stopped;
@@ -209,10 +213,9 @@ QVariant EzXMLReader::fetchAttribute(EzTag *root, QString attribute, int type, Q
 //Recursive search for the tag
 QList<EzTag*> EzXMLReader::find(EzTag* root, QString tagName)
 {
-   EzTag *tag;
    QList<EzTag*> list;
    //For all the root childs
-   foreach(tag,root->childs) {
+   foreach(auto tag,root->childs) {
       //If this tag corresponds, add it
       if (tag->name == tagName)
          list << tag;
@@ -245,14 +248,13 @@ void EzXMLReader::deleteTree(EzTag *root)
 void EzXMLReader::deleteTree()
 {
     deleteTree(_tree);
-    _tree = 0;
+    _tree = nullptr;
 }
 
 /* Recursively print all the element in a QString with \n
   */
 QString EzXMLReader::print(EzTag *root, int level)
 {
-   EzTag *tag;
    QString xml, ind;
 
    //Indentation
@@ -271,7 +273,7 @@ QString EzXMLReader::print(EzTag *root, int level)
    //For all the root childs, launch recursivity
    if (!root->childs.isEmpty())
       xml += "\n";
-   foreach(tag,root->childs)
+   foreach(auto tag,root->childs)
       xml += print(tag,level+1);
    if (!root->childs.isEmpty())
       xml += ind;
@@ -364,34 +366,30 @@ bool EzXMLReader::startElement(const QString&, const QString&, const QString &qN
       if (li != -1) {
         EzTag *registeredChild = _crtEzTag->childs.value(qName, NULL);
 
-        if (registeredChild != NULL) {
-          QString currentLang = atts.value(li);
-          QString registeredLang = registeredChild->attributes.value("lang");
+        if (registeredChild != nullptr) {
+            QString currentLang = atts.value(li);
+            QString registeredLang = registeredChild->attributes.value("lang");
 
-          // Test ordering is important!
-          if (((registeredLang != _lang) && (registeredLang != "en")) &&
-              ((currentLang != _lang) && (currentLang != "en")))
-          {
-            _crtIgnore = _deepness;
-            return true;
-          }
+            // Test ordering is important!
+            if (((registeredLang != _lang) && (registeredLang != "en"))
+                && ((currentLang != _lang) && (currentLang != "en"))) {
+                _crtIgnore = _deepness;
+                return true;
+            }
 
-          if ((currentLang == _lang) && (registeredLang == _lang))
-          {
-            _crtIgnore = _deepness;
-            return true;
-          }
+            if ((currentLang == _lang) && (registeredLang == _lang)) {
+                _crtIgnore = _deepness;
+                return true;
+            }
 
-          if (((registeredLang == _lang) || (registeredLang == "en"))
-                     && (currentLang != _lang))
-          {
-            _crtIgnore = _deepness;
-            return true;
-          }
+            if (((registeredLang == _lang) || (registeredLang == "en")) && (currentLang != _lang)) {
+                _crtIgnore = _deepness;
+                return true;
+            }
 
-          //Remove the currently registered node, as we will replace
-          //it with the current one.
-          _crtEzTag->childs.remove(qName);
+            //Remove the currently registered node, as we will replace
+            //it with the current one.
+            _crtEzTag->childs.remove(qName);
         }
         //Else register as we have no currently registered node
       }

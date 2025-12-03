@@ -34,7 +34,7 @@ class QueryRequestRequest : public MirthRequest
 
 public:
     QueryRequestRequest();
-    virtual ~QueryRequestRequest();
+    ~QueryRequestRequest() override;
 
 private:
     static const char *const _PATH;

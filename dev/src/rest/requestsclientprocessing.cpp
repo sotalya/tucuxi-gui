@@ -69,7 +69,7 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
         return 0;
     }
 
-    ReplyListMessageBuilder* _replyListBuilder = new ReplyListMessageBuilder(this);
+    auto *_replyListBuilder = new ReplyListMessageBuilder(this);
     _replyListBuilder->setMessage(&replyListMessage);
     MessageContent content = _replyListBuilder->messageContent();
 
@@ -79,11 +79,10 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
     QList<SharedPartialRequest> requests;
 
 
-    for (int i = 0; i < requestsContent.size(); ++i) {
-        MessageContent content = requestsContent.at(i);
+    for (auto& content : requestsContent) {
         // Q_ASSERT(content.listCount("sample.concentrations") > 0);
 
-        SharedPartialRequest request = AdminFactory::createEntity<PartialRequest>(ABSTRACTREPO);
+        auto request = AdminFactory::createEntity<PartialRequest>(ABSTRACTREPO);
 
         //ToDo: complete the share request data
         //ToDo: uncomment the drug value below and remove imatinib
@@ -94,7 +93,7 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
         request->requestCpcl(content.value("state"));
 
         //The patient data
-        Patient* patient = static_cast<Patient*>(request->patient());
+        auto *patient = static_cast<Patient *>(request->patient());
         patient->externalId(content.value("patient.id"));
         patient->stayNumber(content.value("patient.stayNumber"));
         patient->person()->firstname(content.value("patient.name.first"));
@@ -108,7 +107,7 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
 
         //The sample data
         if (content.listCount("sample.concentrations") > 0) {
-            Measure* measure = static_cast<Measure*>(request->sample());
+            auto *measure = static_cast<Measure *>(request->sample());
             measure->sampleID(content.value("sample.id"));
             measure->setMoment(QDateTime::fromString(content.value("sample.date.sample"), Qt::ISODate));
             measure->arrivalDate(QDateTime::fromString(content.value("sample.date.arrival"), Qt::ISODate));
@@ -117,7 +116,7 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
             measure->getConcentration()->setUnit(content.list("sample.concentrations").first().value("unit"));
         }
         else {
-            Measure* measure = static_cast<Measure*>(request->sample());
+            auto *measure = static_cast<Measure *>(request->sample());
             measure->sampleID("nosample");
             measure->setMoment(QDateTime::currentDateTime());
             measure->arrivalDate(QDateTime::currentDateTime());
@@ -135,7 +134,7 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
 #ifdef CONFIG_DEMO
         DummyDrugIdTranslator *translator = new DummyDrugIdTranslator();
 #else
-        ExternalDrugIdTranslator *translator = new ExternalDrugIdTranslator();
+        auto *translator = new ExternalDrugIdTranslator();
         translator->setFileName(QCoreApplication::applicationDirPath() + "/drugidtranslations.ini");
 #endif
         QString restDrugId = content.value("drug.id");

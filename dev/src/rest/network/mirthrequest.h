@@ -48,7 +48,7 @@ public:
     MirthRequest();
     virtual ~MirthRequest() = 0;
 
-    virtual QByteArray postData() const;
+    [[nodiscard]] virtual QByteArray postData() const;
 
     virtual void setMessage(Message *message);
     virtual void clearMessage();

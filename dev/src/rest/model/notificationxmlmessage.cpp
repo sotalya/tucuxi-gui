@@ -35,10 +35,7 @@ NotificationXmlMessage::NotificationXmlMessage(QObject *parent) :
 
 }
 
-NotificationXmlMessage::~NotificationXmlMessage()
-{
-
-}
+NotificationXmlMessage::~NotificationXmlMessage() = default;
 
 QString NotificationXmlMessage::schemaPath() const
 {

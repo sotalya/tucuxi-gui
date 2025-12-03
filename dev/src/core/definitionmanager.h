@@ -126,30 +126,30 @@ public:
     /** \brief Returns the list of intakes.
      * @return The list of intakes descriptors.
      */
-    QList<Descriptor> intakes() const;
+    [[nodiscard]] QList<Descriptor> intakes() const;
 
     /** \brief Returns the descriptor of a specific intake.
      * @param id The intake ID.
      * @return The intake descriptor.
      */
-    Descriptor intake(const QString id) const;
+    [[nodiscard]] Descriptor intake(const QString id) const;
 
     /** \brief Returns true if the specified intake is valide.
      * @param id The intake ID.
      * @return True if the intake exists.
      */
-    bool validateIntake(const QString id) const;
+    [[nodiscard]] bool validateIntake(const QString id) const;
 
     /** \brief Returns true if the specified intake is of an infusion type.
      * @param id The intake ID.
      * @return True if the intake is of an infusion type.
      */
-    bool isInfusion(const QString id) const;
+    [[nodiscard]] bool isInfusion(const QString id) const;
 
     /** \brief Returns the list of targets.
      * @return The list of targets descriptors.
      */
-    QList<Descriptor> targets() const;
+    [[nodiscard]] QList<Descriptor> targets() const;
 
     // ToDo ///////////////////////////////////////////////////////////////////////////////////////
     // Two possible ways for the targets:
@@ -168,13 +168,13 @@ public:
      * @param id The target ID.
      * @return The target type, or UnkownTarget if the ID is invalid.
      */
-    int target(const QString &id) const;
+    [[nodiscard]] int target(const QString &id) const;
 
     /** \brief Returns true if the specified target type is valide.
      * @param id The target ID.
      * @return True is the target exists.
      */
-    bool validateTarget(const QString &id) const;
+    [[nodiscard]] bool validateTarget(const QString &id) const;
 
     /** \brief Returns the list of global covariates.
      * @return The list of global covariates.
@@ -221,34 +221,34 @@ public:
      * @return The list of covariates ID, name and description, translated.
      * \sa Covariate
      */
-    QList<Descriptor> covariatesDesc(QString drugId = QString()) const;
+    [[nodiscard]] QList<Descriptor> covariatesDesc(QString drugId = QString()) const;
 
     /** List of clinicals description.
      * @return The list of clinicals ID, name and description, translated.
      * \sa Clinicals
      */
-    QList<Descriptor> clinicals () const;
+    [[nodiscard]] QList<Descriptor> clinicals() const;
 
     /** Descriptor for a specific covariate.
      * @param id The covariate ID
      * @return The corresponding descriptor if found, and an empty one otherwise
      * \sa Covariate
      */
-    Descriptor covariateDesc(const QString &id) const;
+    [[nodiscard]] Descriptor covariateDesc(const QString &id) const;
 
-    Descriptor covariate (const QString &id) const;
+    [[nodiscard]] Descriptor covariate(const QString &id) const;
     /** Descriptor for a specific clinical.
      * @param id The covariate type
      * @return The corresponding descriptor if found, and an empty one otherwise
      * \sa Clinical
      */
-    Descriptor clinical (const QString &id) const;
+    [[nodiscard]] Descriptor clinical(const QString &id) const;
     /** Does this covariate exists?
      * @param id The covariate ID to check
      * @return True if it exists, false otherwise
      * \sa Covariate
      */
-    bool covariateExists (const QString &id) const;
+    [[nodiscard]] bool covariateExists(const QString &id) const;
     /** Is this covariate a duplicate of another covariate ?
      * @param id The covariate ID.
      * @param unit The covariate unit.
@@ -261,27 +261,27 @@ public:
      * @return True if it exists, false otherwise
      * \sa Covariate
      */
-    bool clinicalExists (const QString &id) const;
+    [[nodiscard]] bool clinicalExists(const QString &id) const;
     /** A covariate's unit.
      * @param id The covariate ID
      * @return The unit for the given covariate, or an invalid one otherwise
      * \sa Covariate
      */
-    Unit covariateUnit (const QString &id) const;
+    [[nodiscard]] Unit covariateUnit(const QString &id) const;
     /** A covariate's data type.
      * A covariate may contains different kind of data (boolean, double, integer) and this function returns the corresponding data type given a covariate ID.
      * @param id The covariate ID
      * @return The given covariate type, or 0 if not found
      * \sa Covariate
      */
-    QMetaType::Type covariateType(const QString &id) const;
+    [[nodiscard]] QMetaType::Type covariateType(const QString &id) const;
 
     /** A covariate's value.
      * @param id The covariate ID
      * @return The default value of the covariate, or -1.0 if not found
      * \sa Covariate
      */
-    double covariateValue(const QString &id) const;
+    [[nodiscard]] double covariateValue(const QString &id) const;
 
     //! Returns a covariate default value.
     /** Returns a covariate default value for display puprose. The default value is either one of the
@@ -289,7 +289,7 @@ public:
      * @param id The covariate ID.
      * @return The covariate default value.
      */
-    QString covariateDefaultValue(const QString &id) const;
+    [[nodiscard]] QString covariateDefaultValue(const QString &id) const;
 
     //! Returns a covariate list of possible values.
     /** Returns a covariate list of possible values. Those values are used to present the different
@@ -299,19 +299,19 @@ public:
      * @return The list of possible values, or an empty list if none are given.
      * \sa Covariate
      */
-    QStringList covariateValuesList(const QString &id) const;
+    [[nodiscard]] QStringList covariateValuesList(const QString &id) const;
 
     /////////////////////////////////////////////////////////////
 
     /** \brief Return the list of the default intervals durations.
      * @return The list of default intervals.
      */
-    QList<Tucuxi::Gui::Core::Duration> intervals() const;
+    [[nodiscard]] QList<Tucuxi::Gui::Core::Duration> intervals() const;
 
     /** \brief Returns the language of the definitions.
      * @return The current language.
      */
-    QString language() const;
+    [[nodiscard]] QString language() const;
 
     //! Sets a new language.
     /** When calling this function, the definition manager will reload the definitions using the appropriate language.

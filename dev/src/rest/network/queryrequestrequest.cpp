@@ -34,11 +34,7 @@ QueryRequestRequest::QueryRequestRequest() :
     updatePath(_PATH);
 }
 
-QueryRequestRequest::~QueryRequestRequest()
-{
-
-}
-
+QueryRequestRequest::~QueryRequestRequest() = default;
 }
 }
 }

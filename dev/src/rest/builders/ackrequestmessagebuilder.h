@@ -36,10 +36,10 @@ class AckRequestMessageBuilder : public XmlMessageBuilder
 
 public:
     explicit AckRequestMessageBuilder(QObject *parent = nullptr);
-    virtual ~AckRequestMessageBuilder() Q_DECL_OVERRIDE;
+    ~AckRequestMessageBuilder() Q_DECL_OVERRIDE;
 
-    virtual Message *message() const Q_DECL_OVERRIDE;
-    virtual MessageContent messageContent() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message *message() const Q_DECL_OVERRIDE;
+    [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
 };
 
 }

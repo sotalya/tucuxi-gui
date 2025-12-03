@@ -45,7 +45,7 @@ class XmlMessageBuilder : public MessageBuilder
 
 public:
     explicit XmlMessageBuilder(QObject *parent = nullptr);
-    virtual ~XmlMessageBuilder() Q_DECL_OVERRIDE;
+    ~XmlMessageBuilder() Q_DECL_OVERRIDE;
 
 protected:
     virtual QDomElement addDocumentElement(QDomDocument &doc, const QString &messageType, const QString &errorCondition = QString()) const;

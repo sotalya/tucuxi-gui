@@ -40,10 +40,7 @@ Residual::Residual() : value(0.0){
 
 //----------------------- RESIDUALS --------------------------
 
-Residuals::Residuals()
-{
-
-}
+Residuals::Residuals() = default;
 
 Residuals::Residuals(int size) : residuals(size)
 {

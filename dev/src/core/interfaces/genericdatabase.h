@@ -72,16 +72,15 @@ typedef QList<int> SelectClauseMap;
 class IDatabase : public Plugin<IDatabase>
 {
 public:
+    ~IDatabase() override = 0;
 
-    virtual ~IDatabase() = 0;
+    //    virtual Database* clone () = 0;
 
-//    virtual Database* clone () = 0;
+    Descriptor descriptor() override = 0;
 
-    virtual Descriptor descriptor () = 0;
+    //    int priority (const QString&);
 
-//    int priority (const QString&);
-
-//    QString errorString () = 0;
+    //    QString errorString () = 0;
 
     /*
     virtual QList<QString> getOperatorString(const ComparisonOperator&) = 0;

@@ -36,10 +36,10 @@ namespace Core {
 
 class ParamTraits {
 public:
-    ParamTraits() {}
+    ParamTraits() = default;
     ParamTraits(const QDateTime& adjDate) : _adjDate(adjDate) {}
-    virtual ~ParamTraits() {}
-    virtual ParameterType ptype() const = 0;
+    virtual ~ParamTraits() = default;
+    [[nodiscard]] virtual ParameterType ptype() const = 0;
     virtual bool getAdjustmentDate(QDateTime &adjDate) { adjDate = _adjDate; return _adjDate.isValid(); }
     ParameterSet *pset;
 
@@ -50,35 +50,37 @@ private:
 class PopulationTraits : public ParamTraits
 {
 public:
-    ParameterType ptype() const { return POPULATION;}
+    [[nodiscard]] ParameterType ptype() const override { return POPULATION; }
 };
 
 class AprioriTraits : public ParamTraits
 {
 public:
-    AprioriTraits() {}
+    AprioriTraits() = default;
     AprioriTraits(const QDateTime& adjDate) : ParamTraits(adjDate) {}
-    ParameterType ptype() const { return APRIORI;}
+    [[nodiscard]] ParameterType ptype() const override { return APRIORI; }
 };
 
 class AposterioriTraits : public ParamTraits
 {
 public:
-    AposterioriTraits() {}
+    AposterioriTraits() = default;
     AposterioriTraits(const QDateTime& adjDate) : ParamTraits(adjDate) {}
-    ParameterType ptype() const { return APOSTERIORI;}
+    [[nodiscard]] ParameterType ptype() const override { return APOSTERIORI; }
 };
 
 class CalcTraits {
 public:
-    CalcTraits() : traits(0) {}
+    CalcTraits()
+        : traits(nullptr)
+    {}
     CalcTraits(ParamTraits* ptraits,
                const QDateTime& _start,
                const QDateTime& _end,
                const int _nbPoints) : traits(ptraits), nbPoints(_nbPoints), start(_start), end(_end){}
 
     virtual bool check() {
-        if (traits == 0)
+        if (traits == nullptr)
             return false;
         return true;
     }
@@ -93,7 +95,7 @@ public:
 class PercentilesTraits : public CalcTraits
 {
 public:
-    PercentilesTraits(){}
+    PercentilesTraits() = default;
 
     PercentilesTraits(const int _nbPoints,
                       const std::vector<double> _percs,
@@ -110,7 +112,7 @@ public:
 class PointsTraits : public CalcTraits
 {
 public:
-    PointsTraits(){}
+    PointsTraits() = default;
 
     PointsTraits(const QDateTime& _start,
                  const QDateTime& _end,
@@ -126,7 +128,7 @@ public:
 class PointTraits : public CalcTraits
 {
 public:
-    PointTraits(){}
+    PointTraits() = default;
 
     PointTraits(const QDateTime& _start,
                 const QDateTime& _end,
@@ -143,7 +145,7 @@ public:
 class PeakTraits : public CalcTraits
 {
 public:
-    PeakTraits(){}
+    PeakTraits() = default;
 
     PeakTraits(const QDateTime& _start,
                const QDateTime& _end,

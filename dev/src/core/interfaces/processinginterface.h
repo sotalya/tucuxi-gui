@@ -88,10 +88,11 @@ public:
      * @param pred prediction to hold the state of the point(s)
      * @param aborter responsible for aborting long running calculations
      */
-    virtual ProcessingResult percentiles(const Tucuxi::Gui::Core::DrugResponseAnalysis* prediction,
-                            const Tucuxi::Gui::Core::PercentilesTraits traits,
-                            Tucuxi::Gui::Core::PredictionResult &pred,
-                            Tucuxi::math::ProcessingAborter *aborter = 0) = 0;
+    virtual ProcessingResult percentiles(const Tucuxi::Gui::Core::DrugResponseAnalysis *prediction,
+                                         const Tucuxi::Gui::Core::PercentilesTraits traits,
+                                         Tucuxi::Gui::Core::PredictionResult &pred,
+                                         Tucuxi::math::ProcessingAborter *aborter = nullptr)
+        = 0;
 
     /**
      * Percentiles are calculated here for aposteriori
@@ -100,10 +101,12 @@ public:
      * @param pred prediction to hold the state of the point(s)
      * @param aborter responsible for aborting long running calculations
      */
-    virtual ProcessingResult calculateAposterioriPercentiles(const Tucuxi::Gui::Core::DrugResponseAnalysis* prediction,
-                               const Tucuxi::Gui::Core::PercentilesTraits traits,
-                               Tucuxi::Gui::Core::PredictionResult &pred,
-                               Tucuxi::math::ProcessingAborter *aborter = 0) = 0;
+    virtual ProcessingResult calculateAposterioriPercentiles(
+        const Tucuxi::Gui::Core::DrugResponseAnalysis *prediction,
+        const Tucuxi::Gui::Core::PercentilesTraits traits,
+        Tucuxi::Gui::Core::PredictionResult &pred,
+        Tucuxi::math::ProcessingAborter *aborter = nullptr)
+        = 0;
 
     /**
      * Percentiles are calculated here for aposteriori

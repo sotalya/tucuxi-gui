@@ -29,7 +29,4 @@ RequestsClient::RequestsClient(QObject *parent) :
 {
 }
 
-RequestsClient::~RequestsClient()
-{
-
-}
+RequestsClient::~RequestsClient() = default;

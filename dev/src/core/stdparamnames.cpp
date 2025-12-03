@@ -27,10 +27,7 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-StdParamNames::StdParamNames()
-{
-
-}
+StdParamNames::StdParamNames() = default;
 
 QList<AbstractStdParamNameHandler*> StdParamNames::handlersList;
 
@@ -88,9 +85,9 @@ QString StdParamNames::getName(const QString &id)
         return getDescGB2();
     if (id.compare("R")==0)
         return getDescR();
-    for(int i=0;i<handlersList.size();i++)
+    for(auto &handler : handlersList)
     {
-        QString name = handlersList[i]->getName(id);
+        QString name = handler->getName(id);
         if (!name.isEmpty())
             return name;
     }
@@ -145,9 +142,9 @@ QString StdParamNames::getDesc(const QString &id)
         return getDescGB2();
     if (id.compare("R")==0)
         return getDescR();
-    for(int i=0;i<handlersList.size();i++)
+    for(auto &handler : handlersList)
     {
-        QString dest = handlersList[i]->getDesc(id);
+        QString dest = handler->getDesc(id);
         if (!dest.isEmpty())
             return dest;
     }

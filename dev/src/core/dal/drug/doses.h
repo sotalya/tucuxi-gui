@@ -70,7 +70,7 @@ public:
         return true;
     }
 
-    ~ValidDose() {}
+    ~ValidDose() override = default;
 };
 
 
@@ -123,7 +123,7 @@ public:
         _stepDose->setValue(step);
         _stepDose->setUnit(unit);
         foreach( double _d, doses) {
-            ValidDose* _vd = CoreFactory::createEntity<ValidDose>(repository);
+            auto* _vd = CoreFactory::createEntity<ValidDose>(repository);
             _vd->getQuantity()->setDbvalue(_d);
             _vd->getQuantity()->setUnit(Unit(unit.toString()));
             this->append(_vd);
@@ -138,7 +138,7 @@ public:
     /** \brief Construct and returns the drug's supported doses amounts.
      * @return The doses amounts.
      */
-    QList<Amount*> amounts() const {
+    [[nodiscard]] QList<Amount*> amounts() const {
         QList<Amount*> amounts;
 
         //Check the doses unit
@@ -146,18 +146,18 @@ public:
             return amounts;
 
         //Constructs the amounts
-        for (int i = 0; i < this->size(); i++)
-            amounts.append(this->at(i)->getQuantity());
+        for (auto amount : *this)
+            amounts.append(amount->getQuantity());
 
         //Return the amounts
         return amounts;
     }
 
-  Q_INVOKABLE  QList<double> doses() const {
+  [[nodiscard]] Q_INVOKABLE  QList<double> doses() const {
         QList<double> _doses;
 
-         for (int i = 0; i < this->size(); i++)
-             _doses.append(this->at(i)->getQuantity()->value());
+         for (auto dose : *this)
+             _doses.append(dose->getQuantity()->value());
 
          return _doses;
     }

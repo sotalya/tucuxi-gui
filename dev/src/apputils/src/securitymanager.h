@@ -154,18 +154,18 @@ public:
     /** \brief Check if the current user is valid and authenticated.
      * @return True if a user is currently authenticated, otherwise false.
      */
-    bool isAuthenticated() const;
+    [[nodiscard]] bool isAuthenticated() const;
 
     /** \brief Check if the current user is an administrator.
      * @return True if the current user is an administrator, otherwise false.
      */
-    bool isAdministrator() const;
+    [[nodiscard]] bool isAdministrator() const;
 
     /** \brief Check if a user is an administrator.
      * @param user The user to check.
      * @return True if the user is an administrator, otherwise false.
      */
-    bool isAdministrator(const User &user) const;
+    [[nodiscard]] bool isAdministrator(const User &user) const;
 
     //! Change the current user password.
     /** Change the current user password given its current password. The current
@@ -190,17 +190,17 @@ public:
     /** \brief Return the current user, if any.
      * @return The current user if authenticated, or an invalid user otherwise.
      */
-    User user() const;
+    [[nodiscard]] User user() const;
 
     /** \brief Returns the list of all the users.
      * @return The list of all the users.
      */
-    QList<User> users() const;
+    [[nodiscard]] QList<User> users() const;
 
     /** \brief Returns true if the database has one or more users registered.
      * @return True if the database has one or more users.
      */
-    bool hasUsers() const;
+    [[nodiscard]] bool hasUsers() const;
 
     //! Add a new user.
     /** Add a new user with the given password. The username must be unique, and the
@@ -254,7 +254,7 @@ public:
     /** \brief Returns true if the database is encrypted.
      * @return True if the database is encrypted.
      */
-    bool isEncrypted() const;
+    [[nodiscard]] bool isEncrypted() const;
 
     //! Set the encryption status of the database.
     /** Set the encryption status of the database. This function will NOT encrypt or decrypt the

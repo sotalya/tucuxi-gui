@@ -166,7 +166,7 @@ public:
 
     // This mode can be used to act differently depending on the mode.
     // To be set in cli/main.cpp and gui/main.cpp
-    RunningMode runningMode() const;
+    [[nodiscard]] RunningMode runningMode() const;
     void setRunningMode(RunningMode mode);
 
     RunningMode _runningMode;
@@ -235,7 +235,7 @@ public:
     XmlValidator* xmlValidator();
 
     //! Get the settings.
-    Settings &settings() const;
+    [[nodiscard]] Settings &settings() const;
 
     //-------------- INFOS -------------------
 
@@ -267,7 +267,7 @@ public:
     /** Get the current language from the application settings.
      * @return The current language.
      */
-    QString language() const;
+    [[nodiscard]] QString language() const;
 
     //! Set the language.
     /** Set the language and store it in the application settings.
@@ -327,7 +327,7 @@ private:
     ProcessingInterface *_processingInterface;
 
     //The application paths
-    QString _paths[LAST];
+    std::array<QString, LAST> _paths;
 };
 
 
@@ -338,7 +338,7 @@ public:
 
     Core *core;
 
-    void run();
+    void run() override;
 };
 
 } // namespace Core

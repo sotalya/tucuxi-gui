@@ -37,13 +37,7 @@ struct GraphInfo
     bool visible;
 };
 
-typedef enum{
-    Perc5_95 = 0,
-    Perc10_90,
-    Perc25_75,
-    Perc50
-}PercentileRangeEnum;
-
+typedef enum { Perc5_95 = 0, Perc10_90, Perc25_75, Perc50 } PercentileRangeEnum;
 }
 }
 }
@@ -96,7 +90,7 @@ class GraphInformationSelection : public Tucuxi::Gui::Core::Entity
         Q_INVOKABLE void setAvailable(Tucuxi::Gui::Admin::StepType::Enum stepType, CurveType::Enum curveType, bool isAvailable);
         Q_INVOKABLE void saveSettings();
         Q_INVOKABLE void setPercentile(Tucuxi::Gui::Admin::PercentileRangeEnum percentileRange, bool isAvailable);
-        Q_INVOKABLE QString getCurrentTab() const;
+        [[nodiscard]] Q_INVOKABLE QString getCurrentTab() const;
 
     protected:
         Q_INVOKABLE GraphInformationSelection(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);

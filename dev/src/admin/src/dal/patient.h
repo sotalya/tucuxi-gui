@@ -64,6 +64,6 @@ Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Patient*>)
 
 //QML_POINTERLIST_CLASS_DECL(PatientList, Patient)
 
-typedef Tucuxi::Gui::Core::CorePatient* SharedPatient;
+using SharedPatient = Tucuxi::Gui::Core::CorePatient *;
 
 #endif // PATIENT_H

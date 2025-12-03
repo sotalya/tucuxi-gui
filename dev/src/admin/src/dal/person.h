@@ -100,7 +100,7 @@ private:
 }
 }
 
-typedef Tucuxi::Gui::Admin::Person* SharedPerson;
+using SharedPerson = Tucuxi::Gui::Admin::Person *;
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Person*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Person*>)
 

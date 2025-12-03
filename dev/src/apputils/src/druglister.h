@@ -107,12 +107,12 @@ public:
      * @param drugModelId The drug ID.
      * @return The drug XML descriptor.
      */
-    const Tucuxi::Gui::Core::DrugXmlDescriptor *drug(const QString &drugModelId) const;
+    [[nodiscard]] const Tucuxi::Gui::Core::DrugXmlDescriptor *drug(const QString &drugModelId) const;
 
     /** \brief Return the list of the drugs' XML descriptors.
      * @return The list of the drugs' XML descriptors.
      */
-    QList<const Tucuxi::Gui::Core::DrugXmlDescriptor *> drugs() const;
+    [[nodiscard]] QList<const Tucuxi::Gui::Core::DrugXmlDescriptor *> drugs() const;
 
     /** \brief Remove a drug from the lister.
      * @param drugModelId The drug ID.
@@ -125,7 +125,7 @@ public:
      * as well as the one saved in the user's config, if any.
      * @return The list of directories
      */
-    QList<QDir> directories() const;
+    [[nodiscard]] QList<QDir> directories() const;
 
     //! Clear the directories list.
     void clearDirectories();
@@ -145,7 +145,7 @@ public:
     /** \brief Returns the last error message.
      * @return The last error message.
      */
-    QString errorMessage() const;
+    [[nodiscard]] QString errorMessage() const;
 
 private:
     //The error messages

@@ -52,7 +52,7 @@ public:
     Q_INVOKABLE Phone(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent = nullptr);
 
     void setTypeFromString(const QString &type);
-    QString typeToString() const;
+    [[nodiscard]] QString typeToString() const;
 
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
@@ -67,7 +67,7 @@ QML_POINTERLIST_CLASS_DECL(PhoneList, Phone)
 }
 }
 
-typedef Tucuxi::Gui::Admin::Phone* SharedPhone;
+using SharedPhone = Tucuxi::Gui::Admin::Phone *;
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::PhoneType)
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Phone*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Phone*>)

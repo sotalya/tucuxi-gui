@@ -121,10 +121,10 @@ public:
     }
 
     //! To print.
-    QString toString () const;
+    [[nodiscard]] QString toString() const;
 
     //! Indicates if the parameter is variable or not
-    bool isVariable() const;
+    [[nodiscard]] bool isVariable() const;
 
     /** Returns the variance of the parameter
      * @return the variance of the parameter
@@ -133,7 +133,7 @@ public:
      * standard. If not, then the proportional variability is
      * computed and returned.
      */
-    double variance() const;
+    [[nodiscard]] double variance() const;
 
     /** Returns the deviation of the parameter
      * @return the deviation of the parameter
@@ -142,8 +142,7 @@ public:
      * standard, and the standard deviation is returned. If not,
      * then the proportional deviation is returned.
      */
-    double deviation() const;
-
+    [[nodiscard]] double deviation() const;
 };
 
 typedef Parameter* SharedParameter;
@@ -178,19 +177,19 @@ public:
     }
 
     //! Parameter type of this set.
-    ParameterType type () const;
+    [[nodiscard]] ParameterType type() const;
 
     //! Set the parameter type of this set.
     void setType (ParameterType type);
 
     //! List of contained parameters ID.
-    QStringList pids () const;
+    [[nodiscard]] QStringList pids() const;
 
     //! Indicate if the parameter that corresponds to this ID exists in the set.
-    bool contains(const QString &pid) const;
+    [[nodiscard]] bool contains(const QString &pid) const;
 
     //! Get the parameter that corresponds to this ID.
-    SharedParameter get(const QString &pid) const;
+    [[nodiscard]] SharedParameter get(const QString &pid) const;
 
     //! Set this parameter if it exists, add it otherwise
     void set(const SharedParameter &parameter);
@@ -201,11 +200,11 @@ public:
     //! Remove all the parameters in this set, but keep the parameter type.
     void clear ();
 
-    Duration duration() const {return _duration;}
+    [[nodiscard]] Duration duration() const { return _duration; }
     void setDuration(Duration duration) {_duration = duration;}
 
     //! Number of parameters contained within.
-    int size () const;
+    [[nodiscard]] int size() const;
 
     /** Set this correlation if it exists, add it otherwise
      * @param param1 The first parameter ID.
@@ -220,17 +219,17 @@ public:
      * @param param2 The second parameter ID.
      * @return The corresponding correlation value, or 0 if it doesn't exist.
      */
-    double correlation(QString param1, QString param2) const;
+    [[nodiscard]] double correlation(QString param1, QString param2) const;
 
     bool setCorrelationComments(QString param1, QString param2, TranslatableString *comments);
 
-    TranslatableString* correlationComments(QString param1, QString param2) const;
+    [[nodiscard]] TranslatableString *correlationComments(QString param1, QString param2) const;
 
     /**
      * @brief ParameterSet::correlationsKeys returns the correlations' keys AKA the concatenation of `param1 "__" param2`
      * @return every correlations' keys
      */
-    QStringList correlationsKeys() const;
+    [[nodiscard]] QStringList correlationsKeys() const;
 
     void copyCorrelationsFrom(ParameterSet &source);
 
@@ -246,7 +245,7 @@ public:
     double globalProportional () const;
 */
     //! Get this parameter set model ID
-    QString model() const;
+    [[nodiscard]] QString model() const;
 
     //! Set this parameter set model ID
     void setModel (const QString &model);

@@ -28,10 +28,7 @@
 
 using namespace Tucuxi::Gui::Core;
 
-ChartDataExporter::ChartDataExporter()
-{
-
-}
+ChartDataExporter::ChartDataExporter() = default;
 
 QString ChartDataExporter::exportPrediction(PredictionResult *pred)
 {
@@ -93,10 +90,7 @@ QString ChartDataExporter::exportData(const Tucuxi::Gui::Core::ChartData *chartD
 }
 
 
-ChartDataHtmlExporter::ChartDataHtmlExporter()
-{
-
-}
+ChartDataHtmlExporter::ChartDataHtmlExporter() = default;
 
 QString ChartDataHtmlExporter::exportPrediction(PredictionResult *pred)
 {

@@ -28,11 +28,11 @@
 #include <QObject>
 #include <QDebug>
 
-#include <math.h>
+#include <cmath>
 
 //#include "core_errors.h"
 //#include "coremessagehandler.h"
-#include "core/core.h"
+//#include "core/core.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -74,7 +74,7 @@ bool Duration::fromString(QString str)
    //Remove spaces
    QString s = str.simplified();
    //Create the regex
-   QRegularExpression reg("^([0-9]+)h?([0-9]*)$");
+   static QRegularExpression reg("^([0-9]+)h?([0-9]*)$");
    //Check the string
    if ( !reg.match(s).hasMatch()) {
       qDebug() << "Matched="+QString::number(reg.match(s).capturedLength())+" in "+str.toLatin1();

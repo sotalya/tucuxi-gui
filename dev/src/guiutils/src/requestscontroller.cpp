@@ -33,22 +33,20 @@
 using namespace Tucuxi::Gui::Admin;
 using namespace Tucuxi::Gui::GuiUtils;
 
-RequestsController::RequestsController(QObject *parent) :
-    QObject(parent),
-    client(0),
+RequestsController::RequestsController(QObject *parent)
+    : QObject(parent)
+    , client(nullptr)
+    ,
     //_requestModel(new PartialRequestListModel(this)),
-    _requestModel(nullptr),
-    _proxyModel(new SortFilterEntityListProxyModel(this))
+    _requestModel(nullptr)
+    , _proxyModel(new SortFilterEntityListProxyModel(this))
 {
     _requestModel = PartialRequestListModel::currentModel();
     _proxyModel->setSourceModel(_requestModel);
     CONNECT(this, &RequestsController::queryRequestByIdSignal, this, &RequestsController::queryRequestById);
 }
 
-RequestsController::~RequestsController()
-{
-
-}
+RequestsController::~RequestsController() = default;
 
 void RequestsController::setClient(RequestsClient *client)
 {

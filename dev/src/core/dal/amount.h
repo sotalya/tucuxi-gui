@@ -41,15 +41,15 @@ public:
     Amount(double value, Unit unit);
     Amount(const QString &str);
 
-    int id() const {return _id;}
+    [[nodiscard]] int id() const { return _id; }
     void setId(int id) {_id = id;}
 
     //! Amount, following the unit.
-    double value() const {return _value;}
+    [[nodiscard]] double value() const { return _value; }
     void setValue(double value) {_value = value;}
 
     //! Amount unit, this ID must correspond to the list in the database.
-    const Unit unit() const {return _unit;}
+    [[nodiscard]] const Unit unit() const { return _unit; }
     void setUnit(Unit unit) {_unit = unit;}
 
     //! Convert the amount unit.
@@ -58,10 +58,10 @@ public:
     bool isValid();
 
     //! Convert using the unit multiplier in another unit and return the resulting value (do not change the internal value).
-    double valueIn (const Unit &unit) const;
+    [[nodiscard]] double valueIn(const Unit &unit) const;
 
     //! Return the value with its amount.
-    QString toString () const;
+    [[nodiscard]] QString toString() const;
 
     //! Return the value with its amount, using the given precision
     QString toString(int precision);

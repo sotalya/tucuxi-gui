@@ -110,7 +110,7 @@ public:
 }
 }
 
-typedef Tucuxi::Gui::Admin::Interpretation* SharedInterpretation;
+using SharedInterpretation = Tucuxi::Gui::Admin::Interpretation *;
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Interpretation*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Interpretation*>)
 

@@ -85,10 +85,7 @@ MirthRequest::MirthRequest() :
     updateUrl();
 }
 
-MirthRequest::~MirthRequest()
-{
-
-}
+MirthRequest::~MirthRequest() = default;
 
 QByteArray MirthRequest::postData() const
 {

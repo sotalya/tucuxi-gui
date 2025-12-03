@@ -456,9 +456,10 @@ Tucuxi::ProcessingResult ProcessingTucucore::generalCalculatePercentiles(
                     percpair->setPredictionData(pdata);
                     percpair->setPercentile(pPercentiles->getRank(percIndex));
                     const std::vector<Tucuxi::Core::CycleData>& cycleDatas = pPercentiles->getPercentileData(percIndex);
-                    for (size_t cycleIndex=0; cycleIndex < cycleDatas.size(); cycleIndex++) {
-                        const Tucuxi::Core::CycleData& cycleData = cycleDatas.at(cycleIndex);
-                        for (size_t pointIndex=0; pointIndex<cycleData.m_concentrations[0].size(); pointIndex++) {
+                    for (const auto &cycleData : cycleDatas) {
+                        for (size_t pointIndex = 0;
+                             pointIndex < cycleData.m_concentrations[0].size();
+                             pointIndex++) {
                             auto *fpt = Tucuxi::Gui::Core::CoreFactory::createEntity<
                                 Tucuxi::Gui::Core::FancyPoint>(ABSTRACTREPO, fpts);
                             fpt->setTime(tuToEzTranslator.buildDateTime(cycleData.m_start+Tucuxi::Common::Duration(
@@ -584,9 +585,8 @@ Tucuxi::ProcessingResult ProcessingTucucore::computeSuggestedAdjustments(
 
     std::unique_ptr<Tucuxi::Core::ComputingResponse> response = std::make_unique<Tucuxi::Core::ComputingResponse>(requestResponseId);
 
-    Tucuxi::Core::ComputingStatus result;
     TqfLogger::getInstance()->log(request);
-    result = iCore->compute(request, response);
+    Tucuxi::Core::ComputingStatus result = iCore->compute(request, response);
 
     checkCovariate(start, *drugTreatment, *drugModel, prediction, end);
 

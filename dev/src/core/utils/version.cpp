@@ -37,10 +37,7 @@ Version::Version()
    this->reset();
 }
 
-Version::~Version ()
-{
-
-}
+Version::~Version() = default;
 
 //Use the fromString() function
 Version::Version (QString str) {

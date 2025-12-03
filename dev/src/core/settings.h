@@ -232,7 +232,7 @@ private:
     Settings(QObject *parent = nullptr);
 
     //Destructor
-    ~Settings();
+    ~Settings() override;
 
     //Copy Constructor
     Settings(const Settings &);

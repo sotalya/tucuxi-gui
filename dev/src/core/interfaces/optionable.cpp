@@ -32,10 +32,7 @@ namespace Core {
 
 
 //Destructor
-Optionable::~Optionable()
-{
-
-}
+Optionable::~Optionable() = default;
 
 //Get the list of options
 QList<Option> Optionable::getOptions() const

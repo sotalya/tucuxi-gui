@@ -52,7 +52,7 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     srv->waitPeriod(waitTimeLong);
 
-    Tucuxi::Gui::FlatRequest::FlatRequestFileClient *client = new Tucuxi::Gui::FlatRequest::FlatRequestFileClient(srv->m_mainWindowController);
+    auto *client = new Tucuxi::Gui::FlatRequest::FlatRequestFileClient(srv->m_mainWindowController);
     client->setListFile(flatFile);
     srv->m_mainWindowController->getRequestController()->setClient(client);
 

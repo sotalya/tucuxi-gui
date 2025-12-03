@@ -74,7 +74,7 @@ public:
      * @param element The element to translate.
      * @return The translated text of the element.
      */
-    QString translate(QDomElement element, const QString &langAttribute) const;
+    [[nodiscard]] QString translate(QDomElement element, const QString &langAttribute) const;
 
     //! Translates the current element of a XML stream reader.
     /** Translates the current element of a XML stream reader. The language is searched in the

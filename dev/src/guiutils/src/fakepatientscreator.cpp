@@ -29,11 +29,7 @@
 using namespace Tucuxi::Gui::Admin;
 using namespace Tucuxi::Gui::GuiUtils;
 
-FakePatientsCreator::FakePatientsCreator()
-{
-
-}
-
+FakePatientsCreator::FakePatientsCreator() = default;
 
 void FakePatientsCreator::createFakePatients(Tucuxi::Gui::Core::CorePatientList* patientsList)
 {
@@ -45,9 +41,8 @@ void FakePatientsCreator::createFakePatients(Tucuxi::Gui::Core::CorePatientList*
     names.append("Demo Patient Jane");
 
     // Patients ///////////////////////////////////////////////////////////////
-    SharedPatient patient;
     for (int i = 0; i < nbFakePatients; ++i) {
-        patient = AdminFactory::createEntity<Patient>(ABSTRACTREPO, patientsList);
+        SharedPatient patient = AdminFactory::createEntity<Patient>(ABSTRACTREPO, patientsList);
         static_cast<Patient*>(patient)->externalId(QString("P%1").arg(i + 1, 3, 10, QChar('0')));
         static_cast<Patient*>(patient)->stayNumber(QString("S%1").arg(i + 1, 3, 10, QChar('0')));
         static_cast<Patient*>(patient)->statOk(i % 2);

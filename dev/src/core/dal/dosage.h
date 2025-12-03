@@ -44,7 +44,7 @@ class AbstractDosage
 {
 
 public:
-    ~AbstractDosage() {}
+    ~AbstractDosage() = default;
 };
 
 
@@ -87,14 +87,13 @@ public:
     Q_INVOKABLE Dosage(AbstractRepository *repository, QObject * parent, Dosage*& other);
 
 public:
-
-    Admin* getRoute() const;
+    [[nodiscard]] Admin *getRoute() const;
     void setRoute(Admin* route);
 
-    double getDbinterval() const;
+    [[nodiscard]] double getDbinterval() const;
     void setDbinterval(double dbinterval);
 
-    double getDbtinf() const;
+    [[nodiscard]] double getDbtinf() const;
     void setDbtinf(double dbtinf);
 
     //! Convert the dosage unit
@@ -133,28 +132,28 @@ class DosageHistory : public Entity
 {
     Q_OBJECT
     ENTITY_UTILS(DosageHistory)
-    typedef bool (*comparator_t)(const Dosage* , const Dosage*);
+    using comparator_t = bool (*)(const Dosage *, const Dosage *);
     Q_PROPERTY(QList<QObject*> objlist READ getObjList NOTIFY objListChanged)
 public :
     DosageHistory(AbstractRepository *repository = nullptr, QObject* parent = nullptr);
     DosageHistory(AbstractRepository *repository, QObject* parent, const DosageHistory* &other);
     Q_INVOKABLE QList<Dosage*>& getList();
     void setList(QList<Dosage*>);
-    Q_INVOKABLE Dosage* at(int i) const;
+    [[nodiscard]] Q_INVOKABLE Dosage *at(int i) const;
     Q_INVOKABLE void add();
     Q_INVOKABLE void update();
     Q_INVOKABLE void remove(const int);
     Q_INVOKABLE void clear();
-    Q_INVOKABLE QObject* objat(int i) const;
-    Q_INVOKABLE Dosage* first() const;
+    [[nodiscard]] Q_INVOKABLE QObject *objat(int i) const;
+    [[nodiscard]] Q_INVOKABLE Dosage *first() const;
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE;
-    Q_INVOKABLE Dosage* last() const;
+    [[nodiscard]] Q_INVOKABLE Dosage *last() const;
     Q_INVOKABLE void append(Dosage* target);
     Q_INVOKABLE void sort(comparator_t cmpFunc) {
         std::sort(_list.begin(), _list.end(), cmpFunc);
         emit objListChanged(&getObjList());
     }
-    Q_INVOKABLE int size() const;
+    [[nodiscard]] Q_INVOKABLE int size() const;
     Q_INVOKABLE QList<QObject*>& getObjList() { return *reinterpret_cast<QList<QObject*>*>(&_list); }
     QDateTime firsttake() {
         if (!getList().empty()) {
@@ -164,7 +163,7 @@ public :
         }
     }
 
-    Q_INVOKABLE bool isEmpty() const;
+    [[nodiscard]] Q_INVOKABLE bool isEmpty() const;
     void setFirsttake(QDateTime firsttake) {_firsttake = firsttake;}
 
     QDateTime endTime();
@@ -190,7 +189,7 @@ public :
     /** Returns the last dosage, or an invalid dosage if there is none.
      * @return The last dosage.
      */
-    Dosage* lastDosage() const;
+    [[nodiscard]] Dosage *lastDosage() const;
 
     //! Returns the next intake time after the given time
     bool getNextIntake(const QDateTime& fromTime, QDateTime &nextTime);

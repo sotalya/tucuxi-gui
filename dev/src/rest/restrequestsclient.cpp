@@ -95,11 +95,7 @@ RestRequestsClient::RestRequestsClient(QObject *parent) :
     _restLogger = RestLogger::getInstance();
 }
 
-RestRequestsClient::~RestRequestsClient()
-{
-
-}
-
+RestRequestsClient::~RestRequestsClient() = default;
 
 void RestRequestsClient::queryList(QDateTime from,
                                        QDateTime to,

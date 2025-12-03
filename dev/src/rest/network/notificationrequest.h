@@ -34,7 +34,7 @@ class NotificationRequest : public MirthRequest
 
 public:
     NotificationRequest();
-    virtual ~NotificationRequest();
+    ~NotificationRequest() override;
 
 private:
     static const char *const _PATH;

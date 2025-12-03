@@ -38,7 +38,7 @@ namespace Core {
 class Point {
 public:
     Point(double _t, double _v) {time = _t; value = _v;}
-    Point() {}
+    Point() = default;
     bool operator==(const Point& pt) {
        if (time == pt.time && value == pt.value) {
            return true;
@@ -122,8 +122,7 @@ struct MeasureValues
     double m_predictedValue;
 };
 
-
-typedef QList<int> IntList;
+using IntList = QList<int>;
 
 class PredictionData : public Entity
 {
@@ -137,7 +136,14 @@ public:
 
     void addStats(double _cycleStart, double _duration, double _mean, double _auc, double _cumulativeAuc, double _trough, double _peak)
     {
-        m_stats.push_back(CycleStatistics(_cycleStart, _duration, _mean, _auc, _auc / _duration * 24.0, _cumulativeAuc, _trough, _peak));
+        m_stats.emplace_back(_cycleStart,
+                             _duration,
+                             _mean,
+                             _auc,
+                             _auc / _duration * 24.0,
+                             _cumulativeAuc,
+                             _trough,
+                             _peak);
     }
 
     Q_INVOKABLE double meanAt(const int index) {
@@ -240,9 +246,7 @@ public:
         return _points->at(index)->getValue();
     }
 
-    Q_INVOKABLE int nbPoints() const {
-        return _points->size();
-    }
+    [[nodiscard]] Q_INVOKABLE int nbPoints() const { return _points->size(); }
 
     Q_INVOKABLE QList<double> times () {
         QList<double> _t;
@@ -260,25 +264,29 @@ public:
         return _v;
     }
 
-    bool isValid() {
-        return !_points->isEmpty();
-    }
+    bool isValid() override { return !_points->isEmpty(); }
 
     void addMeasureValue(QDateTime _time, double _measureValue, double _predictedValue)
     {
         m_measureValues.push_back({_time, _measureValue, _predictedValue});
     }
 
-    const std::vector<MeasureValues> getMeasureValues() const { return m_measureValues;}
+    [[nodiscard]] const std::vector<MeasureValues> getMeasureValues() const
+    {
+        return m_measureValues;
+    }
 
-    int getNbCycles() const { return m_stats.size();}
+    [[nodiscard]] int getNbCycles() const { return m_stats.size(); }
 
-    const CycleStatistics& getCycleStatistics(int index) const { return m_stats[index];}
+    [[nodiscard]] const CycleStatistics &getCycleStatistics(int index) const
+    {
+        return m_stats[index];
+    }
 
 private:
     const CycleStatistics* getStats(const int index) {
-        std::vector<CycleStatistics>::iterator it = m_stats.begin();
-        std::vector<CycleStatistics>::iterator prev = m_stats.end();
+        auto it = m_stats.begin();
+        auto prev = m_stats.end();
         double time = timeAt(index);
         if (time > 0) {
             while (it != m_stats.end()) {

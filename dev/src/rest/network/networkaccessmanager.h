@@ -51,7 +51,7 @@ public:
 
 private:
     explicit NetworkAccessManager(QObject *parent = nullptr);
-    virtual ~NetworkAccessManager();
+    ~NetworkAccessManager() override;
 
     void addDefaultCaCertificate(const QString &fileName);
 

@@ -36,10 +36,7 @@ AckListMessageBuilder::AckListMessageBuilder(QObject *parent) :
 
 }
 
-AckListMessageBuilder::~AckListMessageBuilder()
-{
-
-}
+AckListMessageBuilder::~AckListMessageBuilder() = default;
 
 Message *AckListMessageBuilder::message() const
 {

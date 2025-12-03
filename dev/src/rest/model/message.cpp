@@ -34,10 +34,7 @@ Message::Message(QObject *parent) :
 
 }
 
-Message::~Message()
-{
-
-}
+Message::~Message() = default;
 
 QString Message::errorString() const
 {

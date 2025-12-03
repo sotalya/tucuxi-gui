@@ -39,11 +39,11 @@ class RestConfigDialog : public QDialog
 
 public:
     explicit RestConfigDialog(QWidget *parent = nullptr);
-    virtual ~RestConfigDialog() Q_DECL_OVERRIDE;
+    ~RestConfigDialog() Q_DECL_OVERRIDE;
 
-    QString getIp() const;
-    QString getPort() const;
-    QString getScheme() const;
+    [[nodiscard]] QString getIp() const;
+    [[nodiscard]] QString getPort() const;
+    [[nodiscard]] QString getScheme() const;
 
 private:
     Ui::RestConfigDialog *ui;

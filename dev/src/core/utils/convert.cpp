@@ -45,11 +45,7 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-
-
-Convert::Convert()
-{
-}
+Convert::Convert() = default;
 
 /* If the type is a QVariant::Type, just call .toString()
    Else, handle each custom types
@@ -89,19 +85,19 @@ QString Convert::toString(int type, QVariant value)
       return value.value<Duration>().toString();
    //Parameter
    } else if (type == QMetaType::type("SharedParameter")) {
-      SharedParameter p = value.value<SharedParameter>();
-      // PID=value:standard:proportional:distribution
-      return QString("%1=%2:%3:%4:%5:%6:%7:%8:%9")
-            .arg(p->getName())
-            .arg(p->getQuantity()->value())
-            .arg(p->getBsv()->getStandard())
-            .arg(p->getBsv()->getProportional())
-//            .arg(distribution::toString(p->getDistribution()))
-            .arg(p->getMin())
-            .arg(p->getMax())
-            .arg(p->getStep())
-            .arg(p->getQuantity()->unit().name());
-   //DescriptorList
+       auto p = value.value<SharedParameter>();
+       // PID=value:standard:proportional:distribution
+       return QString("%1=%2:%3:%4:%5:%6:%7:%8:%9")
+           .arg(p->getName())
+           .arg(p->getQuantity()->value())
+           .arg(p->getBsv()->getStandard())
+           .arg(p->getBsv()->getProportional())
+           //            .arg(distribution::toString(p->getDistribution()))
+           .arg(p->getMin())
+           .arg(p->getMax())
+           .arg(p->getStep())
+           .arg(p->getQuantity()->unit().name());
+       //DescriptorList
    } else if (type == QMetaType::type("EzChoice")) {
       //Return the first value (selected)
       return value.value<EzChoice>().selectedId();
@@ -224,7 +220,7 @@ QVariant Convert::fromString(int type, QString str)
    //ParameterType
    } else if (type == QMetaType::type("ParameterType")) {
       //Simple switch like statement
-      ParameterType pt;
+      ParameterType pt = ParameterType::TMP;
       if (str == "POPULATION" || str == "population")
          pt = POPULATION;
       else if (str == "APRIORI" || str == "a-priori")

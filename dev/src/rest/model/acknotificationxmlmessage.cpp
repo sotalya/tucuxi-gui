@@ -35,10 +35,7 @@ AckNotificationXmlMessage::AckNotificationXmlMessage(QObject *parent) :
 
 }
 
-AckNotificationXmlMessage::~AckNotificationXmlMessage()
-{
-
-}
+AckNotificationXmlMessage::~AckNotificationXmlMessage() = default;
 
 QString AckNotificationXmlMessage::schemaPath() const
 {

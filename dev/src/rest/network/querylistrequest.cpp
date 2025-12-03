@@ -34,11 +34,7 @@ QueryListRequest::QueryListRequest() :
     updatePath(_PATH);
 }
 
-QueryListRequest::~QueryListRequest()
-{
-
-}
-
+QueryListRequest::~QueryListRequest() = default;
 }
 }
 }

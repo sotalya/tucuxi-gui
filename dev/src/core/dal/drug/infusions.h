@@ -86,7 +86,7 @@ public:
         _quantity->setUnit(Unit(""));
     }
 
-    ~ValidInfusions()
+    ~ValidInfusions() override
     {
         for (int i = 0; i < _list->size(); i++) {
             ValidInfusion *infusion = _list->at(i);
@@ -113,12 +113,13 @@ public:
     }
 */
     // The 4 following functions are just facilitators
-    int size() const { return _list->size();}
-    ValidInfusion *at(int i) const { return _list->at(i);}
-    bool isEmpty() const { return _list->isEmpty();}
+    [[nodiscard]] int size() const { return _list->size(); }
+    [[nodiscard]] ValidInfusion *at(int i) const { return _list->at(i); }
+    [[nodiscard]] bool isEmpty() const { return _list->isEmpty(); }
     void append(ValidInfusion *infusion) { _list->append(infusion);}
 
-    QList<Duration> durations() const {
+    [[nodiscard]] QList<Duration> durations() const
+    {
         QList<Duration> infusions;
 
         //Construct the durations

@@ -40,10 +40,7 @@ AbstractEntityModel::AbstractEntityModel(QUndoStack *undoStack, QObject *parent)
     Q_ASSERT(undoStack);
 }
 
-AbstractEntityModel::~AbstractEntityModel()
-{
-
-}
+AbstractEntityModel::~AbstractEntityModel() = default;
 
 bool AbstractEntityModel::clearModel()
 {
@@ -116,10 +113,7 @@ SetDataCommand::SetDataCommand(const QModelIndex &index, const QVariant &value, 
     _col = index.column();
 }
 
-SetDataCommand::~SetDataCommand()
-{
-
-}
+SetDataCommand::~SetDataCommand() = default;
 
 void SetDataCommand::redo()
 {

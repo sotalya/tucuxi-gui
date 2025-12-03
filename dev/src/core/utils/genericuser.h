@@ -67,17 +67,17 @@ public:
     }
 
     void setId(int id){ m_id = id; emit userPKNotify(id, this);}
-    int id() const{ return m_id; }
+    [[nodiscard]] int id() const { return m_id; }
 
     void setUsername(QString name){m_name = name; emit usernameChanged(name);}
-    QString username() const{ return m_name; }
+    [[nodiscard]] QString username() const { return m_name; }
 
     void setKey(const QString& key) {
         m_key = key; }
-    QString key() const{ return m_key; }
+    [[nodiscard]] QString key() const { return m_key; }
 
     void setAuthorization(int auth){ m_auth = auth; emit authorizationChanged(auth);}
-    int authorization() const{ return m_auth; }
+    [[nodiscard]] int authorization() const { return m_auth; }
 
     static QString levelName(Level level);
 
@@ -86,19 +86,19 @@ public:
 //    User(const QString &username, Level level = UserLevel);
 
     void setIsValid(bool valid) { m_valid = valid; }
-    bool isValid() const{ return m_valid; }
+    [[nodiscard]] bool isValid() const { return m_valid; }
 
-//    QString username() const;
+    //    QString username() const;
 
-//    void setUsername(const QString &username);
+    //    void setUsername(const QString &username);
 
-//    QString privateKey() const;
+    //    QString privateKey() const;
 
-//    bool setPrivateKey(const QString &key);
+    //    bool setPrivateKey(const QString &key);
 
-//    Level authorization() const;
+    //    Level authorization() const;
 
-//    void setAuthorization(Level level);
+    //    void setAuthorization(Level level);
 
 signals:
     void userPKNotify(int, GenericUser*);

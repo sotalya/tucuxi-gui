@@ -58,7 +58,7 @@ public:
     /**
      * @brief ~RequestsClient Empty destructor
      */
-    virtual ~RequestsClient() Q_DECL_OVERRIDE;
+    ~RequestsClient() Q_DECL_OVERRIDE;
 
 public slots:
 

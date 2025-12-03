@@ -51,18 +51,18 @@ class Optionable : public QObject
 public:
 
     //! Destructor.
-    virtual ~Optionable();
+    ~Optionable() override;
 
     /** \brief Get the object's options list.
     * @return The list of options.
     */
-    virtual QList<Option> getOptions () const;
+    [[nodiscard]] virtual QList<Option> getOptions() const;
 
     /** \brief Get the option corresponding to the given option ID.
     * @param oid The option ID.
     * @return The option.
     */
-    virtual Option option(const QString &oid) const;
+    [[nodiscard]] virtual Option option(const QString &oid) const;
 
     /** \brief Set an option's value.
     * @param oid The option ID.
@@ -88,7 +88,7 @@ public:
      * @param oid The option ID.
      * @return True if the optionable object contains an option with the given ID.
      */
-    virtual bool optionExists (const QString &oid) const;
+    [[nodiscard]] virtual bool optionExists(const QString &oid) const;
 
 protected:
 

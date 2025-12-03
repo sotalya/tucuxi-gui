@@ -114,7 +114,7 @@ public:
 
    Distributor(QObject *parent = nullptr);
 
-   ~Distributor();
+   ~Distributor() override;
 
    //------------------ ACTIONS ---------------------
 

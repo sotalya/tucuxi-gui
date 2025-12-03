@@ -73,10 +73,10 @@ public:
      @param showDev Show the development version if true, ommit it if false
      @return The version in the format : major.minor[.development]
      */
-   QString toString (bool showDev = true) const;
+   [[nodiscard]] QString toString(bool showDev = true) const;
 
    //! Is the version valid?
-   bool isValid () const;
+   [[nodiscard]] bool isValid() const;
 
    //------------ SETTERS --------------
 
@@ -117,7 +117,7 @@ public:
 
 private:
    //Versions (one for each level)
-   int _versions[LEVELS];
+    std::array<int, LEVELS> _versions;
 };
 
 } // namespace Core

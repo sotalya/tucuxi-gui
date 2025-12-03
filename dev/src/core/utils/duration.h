@@ -81,7 +81,7 @@ public:
       @return The string representing the duration
       \sa fromString
     */
-   QString toString () const;
+   [[nodiscard]] QString toString() const;
 
    //! \brief Create a string from a duration
    /**
@@ -90,18 +90,18 @@ public:
       @return The string representing the duration
       \sa fromString
     */
-   QString toLongString () const;
+   [[nodiscard]] QString toLongString() const;
 
    //! \brief Is the duration empty?
    /** If the duration has not been set or if the duration equals to 0, returns true.
       @return True if the duration is empty
      */
-   bool isEmpty () const;
+   [[nodiscard]] bool isEmpty() const;
 
    /** \brief Checks if the duration is negative.
     * @return Returns true if the duration is negative, otherwise returns false.
     */
-   bool isNegative() const;
+   [[nodiscard]] bool isNegative() const;
 
    //! \brief Add this number of hours
    /** @param h The hours to add
@@ -131,49 +131,49 @@ public:
    /** Return the total amount of hours, anything under the hours being in the decimal.
      @return The hours in this duration
     */
-   double toHours () const;
+   [[nodiscard]] double toHours() const;
 
    //! \brief Return the total number of minutes in a double
    /** Return the total amount of hours, anything under the hours being in the decimal.
      @return The minutes for this duration
     */
-   Q_INVOKABLE double toMinutes () const;
+   [[nodiscard]] Q_INVOKABLE double toMinutes() const;
 
    //! \brief Return the total number of seconds in a double
    /** Return the total amount of hours, anything under the hours being in the decimal.
      @return The seconds for this duration
     */
-   double toSeconds () const;
+   [[nodiscard]] double toSeconds() const;
 
    //! \brief Return the number of days
    /** Truncate any time under the day
      @return The number of days in this duration
     */
-   qint64 days () const;
+   [[nodiscard]] qint64 days() const;
 
    //! \brief Return the number of hours
    /** Truncate any time under the hour
      @return The number of hours in this duration
     */
-   qint64 hours () const;
+   [[nodiscard]] qint64 hours() const;
 
    //! \brief Return the number of minutes
    /** Return the number of minutes in this duration, including the hours.
      @return The total number of minutes for this duration
     */
-   qint64 minutes () const;
+   [[nodiscard]] qint64 minutes() const;
 
    //! \brief Return the number of seconds
    /** Return the number of seconds in this duration, including the hours and the minutes.
      @return The total number of seconds for this duration
     */
-   qint64 seconds () const;
+   [[nodiscard]] qint64 seconds() const;
 
    //! \brief Return the number of milliseconds
    /** Return the number of milliseconds in this duration, including the hours, the minutes and the seconds.
      @return The total number of minutes for this duration
     */
-   qint64 mSecs () const;
+   [[nodiscard]] qint64 mSecs() const;
 
    //! \brief Reset the duration to 0h00
    void clear ();

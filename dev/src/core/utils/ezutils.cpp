@@ -33,10 +33,7 @@ namespace Core {
 
 //----------------------- DESCRIPTOR --------------------------
 
-Descriptor::Descriptor()
-{
-
-}
+Descriptor::Descriptor() = default;
 
 QString Descriptor::getName () const
 {
@@ -119,9 +116,7 @@ Option::Option(Descriptor infos, int type, QVariant value, QString oid, QString 
 
 //----------------------- FILENAME-------------------------
 
-FileName::FileName()
-{
-}
+FileName::FileName() = default;
 
 FileName::FileName(const QString &name):QString(name)
 {
@@ -135,9 +130,7 @@ FileName::FileName(const QString &name,const QString &ext):QString(name)
 
 //----------------------- DIRNAME-------------------------
 
-DirName::DirName()
-{
-}
+DirName::DirName() = default;
 
 DirName::DirName(const QString &name):QString(name)
 {

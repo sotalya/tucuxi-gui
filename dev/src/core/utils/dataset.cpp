@@ -55,9 +55,7 @@ DataSet::DataSet (uint size, Unit unit) : _unit(unit), _size(0), data(0), stride
 {
 }
 
-DataSet::~DataSet()
-{
-}
+DataSet::~DataSet() = default;
 
 //---------------------------- GETTERS ----------------------------
 
@@ -134,7 +132,7 @@ void DataSet::append(CycleData& cycle)
             data.push_back(cycle.data()[i]);
         }
     } else {
-        double * _data = new double[cycle.size()];
+        auto *_data = new double[cycle.size()];
         for (int i = 0; i < cycle.size(); ++i) {
             data.insert(data.end(), _data[i]);
         }
@@ -153,10 +151,9 @@ void DataSet::append(CycleData& cycle)
 
 void DataSet::append(QVector<CycleData>& cycles)
 {
-    for (int i = 0; i < cycles.size(); ++i) {
-        append(cycles[i]);
+    for (auto & cycle : cycles) {
+        append(cycle);
     }
-
 }
 
 DataSet& DataSet::operator =(const DataSet& dset)
@@ -173,25 +170,25 @@ DataSet& DataSet::operator =(const DataSet& dset)
 
 //---------------------------- PRIVATE --------------------------
 
-CycleData::CycleData () :
-    _data(0),
-    _size(0),
-    _startTime(QDateTime()),
-    _endTime(QDateTime()),
-    _peak(0.0),
-    _peakTime(QDateTime()),
-    _type(COMPLETE)
+CycleData::CycleData()
+    : _data(nullptr)
+    , _size(0)
+    , _startTime(QDateTime())
+    , _endTime(QDateTime())
+    , _peak(0.0)
+    , _peakTime(QDateTime())
+    , _type(COMPLETE)
 {
 }
 
 // Use the = operator
-CycleData::CycleData (const CycleData& other) :
-    _data(0),
-    _startTime(QDateTime()),
-    _endTime(QDateTime()),
-    _peak(0.0),
-    _peakTime(QDateTime()),
-    _type(COMPLETE)
+CycleData::CycleData(const CycleData &other)
+    : _data(nullptr)
+    , _startTime(QDateTime())
+    , _endTime(QDateTime())
+    , _peak(0.0)
+    , _peakTime(QDateTime())
+    , _type(COMPLETE)
 {
     *this = other;
 }
@@ -210,9 +207,7 @@ CycleData::CycleData (uint size, Unit unit) :
 }
 
 //If not shared, delete the data
-CycleData::~CycleData()
-{
-}
+CycleData::~CycleData() = default;
 
 //---------------------------- GETTERS ----------------------------
 double * CycleData::data() const
@@ -326,7 +321,7 @@ bool CycleData::read(const QString &file)
 
     //Read each line as a number
     while (!f.atEnd()) {
-        bool ok;
+        bool ok = true;
         //Read and convert to double
         QByteArray line = f.readLine();
         data.append(line.remove(line.size()-1,1).toDouble(&ok));

@@ -51,10 +51,7 @@ public:
         info[key] = value;
     }
 
-    Q_INVOKABLE QString getInfo(QString key) const {
-        return info[key];
-    }
-
+    [[nodiscard]] Q_INVOKABLE QString getInfo(QString key) const { return info[key]; }
 
 public:
     explicit ChartData(AbstractRepository *repository,QObject *parent = nullptr);

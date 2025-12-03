@@ -48,7 +48,7 @@ class DummyRouteTranslator : public RouteTranslator
 public:
     DummyRouteTranslator();
 
-    virtual Tucuxi::Gui::Core::DMAdmin::Route restToInternalRoute(QString restRoute) ;
+    Tucuxi::Gui::Core::DMAdmin::Route restToInternalRoute(QString restRoute) override;
 };
 
 class ChuvRouteTranslator : public RouteTranslator
@@ -56,7 +56,7 @@ class ChuvRouteTranslator : public RouteTranslator
 public:
     ChuvRouteTranslator();
 
-    virtual Tucuxi::Gui::Core::DMAdmin::Route restToInternalRoute(QString restRoute) ;
+    Tucuxi::Gui::Core::DMAdmin::Route restToInternalRoute(QString restRoute) override;
 
 private:
     QMap<QString,Tucuxi::Gui::Core::DMAdmin::Route> map;

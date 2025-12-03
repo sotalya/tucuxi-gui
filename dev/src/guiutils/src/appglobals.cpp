@@ -208,9 +208,9 @@ QString AppGlobals::loadCDSSReportPath(){
 }
 
 QString AppGlobals::getDefaultPath(){
-    char buff[FILENAME_MAX];
-    GetCurrentDir( buff, FILENAME_MAX );
-    std::string current_working_dir(buff);
+    std::array<char, FILENAME_MAX> buff;
+    GetCurrentDir( buff.data(), FILENAME_MAX );
+    std::string current_working_dir(buff.data());
     return QString::fromStdString(current_working_dir);
 }
 

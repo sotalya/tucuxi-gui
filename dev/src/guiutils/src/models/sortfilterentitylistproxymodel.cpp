@@ -47,10 +47,7 @@ ProxyModelFilter::ProxyModelFilter(int role, QVariant value, ProxyModelFilter::O
 
 }
 
-ProxyModelFilter::~ProxyModelFilter()
-{
-
-}
+ProxyModelFilter::~ProxyModelFilter() = default;
 
 int ProxyModelFilter::role() const
 {
@@ -137,10 +134,7 @@ SortFilterEntityListProxyModel::SortFilterEntityListProxyModel(QObject *parent) 
 {
 }
 
-SortFilterEntityListProxyModel::~SortFilterEntityListProxyModel()
-{
-
-}
+SortFilterEntityListProxyModel::~SortFilterEntityListProxyModel() = default;
 
 void SortFilterEntityListProxyModel::setSourceModel(QAbstractItemModel *sourceModel)
 {

@@ -66,12 +66,12 @@ struct EzTag {
    //! Tag's attributes
    QMap<QString,QString> attributes;
    //! Tag's parent
-   EzTag *parent;
+   EzTag *parent{nullptr};
    //! Tag's childs <child tag name, child complete tag>
    QMultiMap<QString,EzTag*> childs;
 
    //The default creator initalise the pointers
-   EzTag () : parent(0) { }
+   EzTag () = default;
 };
 
 //! Tucuxi simple XML reader
@@ -169,7 +169,11 @@ public:
       @param value The default value for the data
       @param errors The error strings is returned in this parameter if anything goes wrong
      */
-   QVariant fetchAttribute (EzTag* root, QString attribute, int type, QVariant value = QVariant(), QStringList *error = 0);
+   QVariant fetchAttribute(EzTag *root,
+                           QString attribute,
+                           int type,
+                           QVariant value = QVariant(),
+                           QStringList *error = nullptr);
 
    //! \brief Print the XML tree in a string
    /** The tree will be printed as a valid XML in a string.
@@ -231,12 +235,16 @@ private:
 
 
    //XML handlers stuff
-   bool fatalError (const QXmlParseException & exception);
-   bool startDocument ();
-   bool startElement ( const QString & namespaceURI, const QString & localName, const QString & qName, const QXmlAttributes & atts );
-   bool characters ( const QString & ch );
-   bool endElement ( const QString & namespaceURI, const QString & localName, const QString & qName );
-
+   bool fatalError(const QXmlParseException &exception) override;
+   bool startDocument() override;
+   bool startElement(const QString &namespaceURI,
+                     const QString &localName,
+                     const QString &qName,
+                     const QXmlAttributes &atts) override;
+   bool characters(const QString &ch) override;
+   bool endElement(const QString &namespaceURI,
+                   const QString &localName,
+                   const QString &qName) override;
 };
 
 } // namespace Core

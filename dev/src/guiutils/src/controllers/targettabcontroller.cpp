@@ -21,18 +21,16 @@
 
 
 #include "targettabcontroller.h"
+
+#include <cmath>
 #include "interpretationcontroller.h"
 #include "core/dal/drug/target.h"
-#include "core/utils/duration.h"
 #include "core/corefactory.h"
 #include "admin/src/dal/interpretation.h"
 #include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/drug/drug.h"
-#include "core/dal/drug/doses.h"
 #include "core/utils/units.h"
-#include "core/dal/drug/intervals.h"
-#include "core/dal/drug/infusions.h"
 #include "core/dal/drug/target.h"
 
 using namespace Tucuxi::Gui::GuiUtils;
@@ -70,7 +68,7 @@ void TargetTabController::setCminDbValue(int index, double value)
     if (!isIndexValid(index)) return;
     if (_targets->at(index)->getCmin()->getDbvalue() == value) return;
 
-    double min, best, max, dMinBest, dMaxBest;
+    double min = NAN, best = NAN, max = NAN, dMinBest = NAN, dMaxBest = NAN;
     prepareCupdate(index, min, best, max, dMinBest, dMaxBest);
     min = value;
     adaptMin(min, best, max, dMinBest, dMaxBest);
@@ -82,7 +80,7 @@ void TargetTabController::setCmaxDbValue(int index, double value)
     if (!isIndexValid(index)) return;
     if ( _targets->at(index)->getCmax()->getDbvalue() == value) return;
 
-    double min, best, max, dMinBest, dMaxBest;
+    double min = NAN, best = NAN, max = NAN, dMinBest = NAN, dMaxBest = NAN;
     prepareCupdate(index, min, best, max, dMinBest, dMaxBest);
     max = value;
     adaptMax(min, best, max, dMinBest, dMaxBest);
@@ -94,7 +92,7 @@ void TargetTabController::setCbestDbValue(int index, double value)
     if (!isIndexValid(index)) return;
     if ( _targets->at(index)->getCbest()->getDbvalue() == value) return;
 
-    double min, best, max, dMinBest, dMaxBest;
+    double min = NAN, best = NAN, max = NAN, dMinBest = NAN, dMaxBest = NAN;
     prepareCupdate(index, min, best, max, dMinBest, dMaxBest);
     best = value;
     adaptBest(min, best, max, dMinBest, dMaxBest);
@@ -106,7 +104,7 @@ void TargetTabController::setTminDbValue(int index, double value)
     if (!isIndexValid(index)) return;
     if ( _targets->at(index)->getTmin()->getDbvalue() == value) return;
 
-    double min, best, max, dMinBest, dMaxBest;
+    double min = NAN, best = NAN, max = NAN, dMinBest = NAN, dMaxBest = NAN;
     prepareTupdate(index, min, best, max, dMinBest, dMaxBest);
     min = value;
     adaptMin(min, best, max, dMinBest, dMaxBest);
@@ -118,7 +116,7 @@ void TargetTabController::setTmaxDbValue(int index, double value)
     if (!isIndexValid(index)) return;
     if ( _targets->at(index)->getTmax()->getDbvalue() == value) return;
 
-    double min, best, max, dMinBest, dMaxBest;
+    double min = NAN, best = NAN, max = NAN, dMinBest = NAN, dMaxBest = NAN;
     prepareTupdate(index, min, best, max, dMinBest, dMaxBest);
     max = value;
     adaptMax(min, best, max, dMinBest, dMaxBest);
@@ -130,7 +128,7 @@ void TargetTabController::setTbestDbValue(int index, double value)
     if (!isIndexValid(index)) return;
     if (_targets->at(index)->getTbest()->getDbvalue() == value) return;
 
-    double min, best, max, dMinBest, dMaxBest;
+    double min = NAN, best = NAN, max = NAN, dMinBest = NAN, dMaxBest = NAN;
     prepareTupdate(index, min, best, max, dMinBest, dMaxBest);
     best = value;
     adaptBest(min, best, max, dMinBest, dMaxBest);

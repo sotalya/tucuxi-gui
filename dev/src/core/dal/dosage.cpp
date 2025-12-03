@@ -266,7 +266,7 @@ bool DosageHistory::isValid()
 Dosage* DosageHistory::dosage(const QDateTime &date)
 {
     if (getList().empty()) {
-        return 0;
+        return nullptr;
     }
 
     //Get the duration from the first take
@@ -278,9 +278,9 @@ Dosage* DosageHistory::dosage(const QDateTime &date)
 
 DosageHistory* DosageHistory::clone()
 {
-    DosageHistory* ret = CoreFactory::createEntity<DosageHistory>(ABSTRACTREPO);
-    for (QList<Dosage*>::iterator it = getList().begin(); it != getList().end(); ++it) {
-        Dosage* ndosage = CoreFactory::cloneEntity<Dosage>(ABSTRACTREPO, ret, *it);
+    auto *ret = CoreFactory::createEntity<DosageHistory>(ABSTRACTREPO);
+    for (auto &dosage : getList()) {
+        auto *ndosage = CoreFactory::cloneEntity<Dosage>(ABSTRACTREPO, ret, dosage);
         ret->getList().append(ndosage);
     }
     return ret;
@@ -292,9 +292,9 @@ QDateTime DosageHistory::endTime()
         return QDateTime();
     }
     QDateTime end = getList().at(0)->getEndTime();
-    for (QList<Dosage*>::iterator it = getList().begin(); it != getList().end(); ++it) {
-        if ((*it)->getEndTime() >= end) {
-            end = (*it)->getEndTime();
+    for (auto &dosage : getList()) {
+        if (dosage->getEndTime() >= end) {
+            end = dosage->getEndTime();
         }
     }
     return end;
@@ -329,9 +329,8 @@ bool DosageHistory::getNextIntake(const QDateTime& fromTime, QDateTime &nextTime
         else
         {
             // Find the first dosage after "fromTime"
-            if (dosage->getApplied() > fromTime &&
-                (nextDosage == NULL || dosage->getApplied() < nextDosage->getApplied()))
-            {
+            if (dosage->getApplied() > fromTime
+                && (nextDosage == nullptr || dosage->getApplied() < nextDosage->getApplied())) {
                 nextDosage = dosage;
             }
         }
@@ -340,7 +339,8 @@ bool DosageHistory::getNextIntake(const QDateTime& fromTime, QDateTime &nextTime
     // Use the next dosage if there's no active at the given "fromTime"
     if (!found)
     {
-        if (nextDosage == NULL) return false;
+        if (nextDosage == nullptr)
+            return false;
         nextTime = nextDosage->getApplied();
     }
 

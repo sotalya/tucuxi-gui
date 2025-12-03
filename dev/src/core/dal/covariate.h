@@ -92,13 +92,13 @@ public:
         return stringType;
     }
 
-    QString getCovariateId() const {return _covariateId;}
+    [[nodiscard]] QString getCovariateId() const { return _covariateId; }
     bool setCovariateId(const QString covariateId);
-    QString getName() const {return _name;}
+    [[nodiscard]] QString getName() const { return _name; }
     bool setName(const QString name);
 
-    QString toString() const;
-    bool isValid () const;
+    [[nodiscard]] QString toString() const;
+    [[nodiscard]] bool isValid() const;
     void operator= (double value);
     bool operator== (const PatientVariate &) const;
     bool operator!= (const PatientVariate &) const;

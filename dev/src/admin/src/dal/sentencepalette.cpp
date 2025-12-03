@@ -347,9 +347,9 @@ QString SentencesPalettes::loadXMLPath(){
 }
 
 QString SentencesPalettes::getDefaultPath(){
-    char buff[FILENAME_MAX];
-    GetCurrentDir( buff, FILENAME_MAX ); // dist folder
-    std::string current_working_dir(buff);
+    std::array<char, FILENAME_MAX> buff;
+    GetCurrentDir( buff.data(), FILENAME_MAX ); // dist folder
+    std::string current_working_dir(buff.data());
     return QString::fromStdString(current_working_dir + "/sentences.xml");
 }
 
@@ -445,7 +445,7 @@ void SentencesPalettes::SentencesPalettesImporter::importXml(SentencesPalettes *
                             xmlSentence->setKey(stringToKey(key));
                             xmlSentence->setModifier(stringToModifier(modifier));
                             xmlSentence->setText(text);
-                            if (isXMLSentenceExisting(sentences->getSentences(), xmlSentence)){
+                            if (!isXMLSentenceExisting(sentences->getSentences(), xmlSentence)){
                                 sentences->addSentence(xmlSentence);
                             }
                             sentenceIterator++;
@@ -459,7 +459,7 @@ void SentencesPalettes::SentencesPalettesImporter::importXml(SentencesPalettes *
                         QString key = QString::fromStdString(getChildString(sentenceIterator, KEY_NODE));
                         QString text = QString::fromStdString(getChildString(sentenceIterator, TEXT_NODE));
                         Sentence xmlSentence(stringToKey(key), stringToModifier(modifier), text);
-                        if (isXMLSentenceExisting(section->getGlobalSentences(), &xmlSentence)){
+                        if (!isXMLSentenceExisting(section->getGlobalSentences(), &xmlSentence)){
                             section->addSentenceToGlobal(stringToKey(key), stringToModifier(modifier), text);
                         }
                         sentenceIterator++;
@@ -489,10 +489,10 @@ void SentencesPalettes::SentencesPalettesImporter::importXml(SentencesPalettes *
 bool SentencesPalettes::SentencesPalettesImporter::isXMLSentenceExisting(QList<Sentence*> _sentence, Sentence* _xmlSentence){
     for (auto const &sentence : std::list(_sentence.begin(), _sentence.end())){
         if(sentence == _xmlSentence){
-            return 0;
+            return true;
         }
     }
-    return 1;
+    return false;
 }
 
 int SentencesPalettes::SentencesPalettesImporter::stringToModifier(QString modifierString){

@@ -770,7 +770,7 @@ Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(c
 
             //Concentration value
             {
-                bool ok;
+                bool ok = true;
                 QString valueString = concentrationNode.firstChildElement("value").firstChild().toText().data();
                 double value = valueString.toDouble(&ok);
                 if (ok)

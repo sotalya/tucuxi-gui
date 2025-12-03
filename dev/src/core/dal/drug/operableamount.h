@@ -54,7 +54,7 @@ public:
             emit dbvalueChanged(value());
         }
     }
-    double getDbvalue() const { return this->value(); }
+    [[nodiscard]] double getDbvalue() const { return this->value(); }
     void setDbvalue(double val) {
         if (this->value()!= val) {
             this->setValue(val);

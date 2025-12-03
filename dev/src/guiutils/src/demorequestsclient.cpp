@@ -57,10 +57,7 @@ DemoRequestsClient::DemoRequestsClient(QObject *parent) : RequestsClient(parent)
 {
 }
 
-DemoRequestsClient::~DemoRequestsClient()
-{
-
-}
+DemoRequestsClient::~DemoRequestsClient() = default;
 
 void DemoRequestsClient::queryList(QDateTime from,
                                       QDateTime to,
@@ -76,8 +73,7 @@ void DemoRequestsClient::queryList(QDateTime from,
 
 
     for (int i = 0; i < 10; ++i) {
-
-        SharedPartialRequest request = AdminFactory::createEntity<PartialRequest>(ABSTRACTREPO, this);
+        auto request = AdminFactory::createEntity<PartialRequest>(ABSTRACTREPO, this);
 
         //ToDo: complete the share request data
         //ToDo: uncomment the drug value below and remove imatinib
@@ -87,7 +83,7 @@ void DemoRequestsClient::queryList(QDateTime from,
         request->requestCpcl("open");
 
         //The patient data
-        Patient* patient = static_cast<Patient*>(request->patient());
+        auto *patient = static_cast<Patient *>(request->patient());
         patient->externalId(QString("pid %1").arg(i));
         patient->stayNumber(QString("stay %1").arg(i));
         patient->person()->firstname(QString("firstname %1").arg(i));
@@ -103,14 +99,15 @@ void DemoRequestsClient::queryList(QDateTime from,
         request->institute()->name("patient.institute.name");
 
         //The sample data
-        Measure* measure = static_cast<Measure*>(request->sample());
+        auto *measure = static_cast<Measure *>(request->sample());
         measure->sampleID("sample.id");
         measure->setMoment(QDateTime::currentDateTime());
         measure->arrivalDate(QDateTime::currentDateTime());
         measure->setConcentration(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, measure));
 
         if ((i % 2) == 1) {
-            UncastedValue *uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, measure->getUncastedValues());
+            auto *uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO,
+                                                                      measure->getUncastedValues());
             uncasted->setField("value");
             uncasted->setText(QString("100-0-200"));
             measure->getUncastedValues()->append(uncasted);
@@ -119,7 +116,8 @@ void DemoRequestsClient::queryList(QDateTime from,
             measure->getConcentration()->setValue(100*i);
 
         if ((i % 4) == 1) {
-            UncastedValue *uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, measure->getUncastedValues());
+            auto *uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO,
+                                                                      measure->getUncastedValues());
             uncasted->setField("unit");
             uncasted->setText(QString("uugml"));
             measure->getUncastedValues()->append(uncasted);
@@ -130,7 +128,7 @@ void DemoRequestsClient::queryList(QDateTime from,
 
         //The drug data
 
-        Tucuxi::Gui::Core::ActiveSubstance *substance;
+        Tucuxi::Gui::Core::ActiveSubstance *substance = nullptr;
         APPUTILSREPO->getActiveSubstanceOfId("imatinib", substance);
         request->drug(substance);
 //        request->drug(APPCORE->drugManager()->drug(content.value("drug.id")));
@@ -158,10 +156,7 @@ DemoInterpretationRequestBuilder::DemoInterpretationRequestBuilder(const QString
 
 }
 
-DemoInterpretationRequestBuilder::~DemoInterpretationRequestBuilder()
-{
-
-}
+DemoInterpretationRequestBuilder::~DemoInterpretationRequestBuilder() = default;
 
 InterpretationRequest* DemoInterpretationRequestBuilder::buildInterpretationRequest(const QString &patientId, const QString &drugId)
 {
@@ -170,11 +165,9 @@ InterpretationRequest* DemoInterpretationRequestBuilder::buildInterpretationRequ
     //ToDo: set the practician when added to DAL object
     //ToDo: set the clinicals when added to DAL object
 
-    InterpretationRequest* interpretationRequest = CoreFactory::createEntity<InterpretationRequest>(ABSTRACTREPO);
+    auto *interpretationRequest = CoreFactory::createEntity<InterpretationRequest>(ABSTRACTREPO);
 
-    Tucuxi::Gui::Core::DrugTreatment *treatment;
-
-    treatment = interpretationRequest->getTreatment();
+    Tucuxi::Gui::Core::DrugTreatment *treatment = interpretationRequest->getTreatment();
     treatment->setParent(interpretationRequest);
 
     //Prediction patient
@@ -220,10 +213,10 @@ Tucuxi::Gui::Core::DosageHistory* DemoInterpretationRequestBuilder::buildDosages
     //ToDo: check critical info and build, or store incomplete data
     //ToDo: check how to deal with dosage end date
 
-    Tucuxi::Gui::Core::DosageHistory* dosages = CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO);
+    auto *dosages = CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO);
 
     for (int i = 0; i < 1; ++i) {
-        Tucuxi::Gui::Core::Dosage* dosage = CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
+        auto *dosage = CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
 
         //Dosage data
         //dosage->getRoute()->setRoute(toDosageRoute("extra"));
@@ -255,10 +248,12 @@ Tucuxi::Gui::Core::PatientVariateList * DemoInterpretationRequestBuilder::buildC
     //ToDo: set the covariate type based on the drug data
     //ToDo: set the covariate nature when added to DAL object
 
-    Tucuxi::Gui::Core::PatientVariateList * covariates = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, patient);
+    auto *covariates = Tucuxi::Gui::Core::CoreFactory::createEntity<
+        Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, patient);
 
     for (int i = 0; i < 2; ++i) {
-        Tucuxi::Gui::Core::PatientVariate* covariate = CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, patient);
+        auto *covariate = CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO,
+                                                                                       patient);
 
         //Covariate data
         if (i == 0) {
@@ -290,7 +285,7 @@ QList<Clinical*> DemoInterpretationRequestBuilder::buildClinical(const QString &
     QList<Clinical*> clinicals;
 
     for (int i = 0; i < 1; ++i) {
-        Clinical* clinical = AdminFactory::createEntity<Clinical>(ABSTRACTREPO, patient);
+        auto *clinical = AdminFactory::createEntity<Clinical>(ABSTRACTREPO, patient);
 
         //Covariate data
         clinical->setPatient_id(patient->id());
@@ -315,7 +310,7 @@ SharedPatient DemoInterpretationRequestBuilder::buildPatient(const QString &root
     int i = 0;
 
     //Patient data
-    Patient* patient = static_cast<Patient*>(shpatient);
+    auto *patient = static_cast<Patient *>(shpatient);
     patient->externalId(QString("id %1").arg(i));
     patient->stayNumber(QString("id %1").arg(i));
     patient->person()->firstname(QString("id %1").arg(i));
@@ -346,7 +341,7 @@ SharedPractician DemoInterpretationRequestBuilder::buildPractician(const QString
 {
     //ToDo: check critical info and build, or store incomplete data
 
-    SharedPractician practician = AdminFactory::createEntity<Practician>(ABSTRACTREPO);
+    auto practician = AdminFactory::createEntity<Practician>(ABSTRACTREPO);
 
     int i = 3;
 
@@ -384,7 +379,7 @@ SharedInstitute DemoInterpretationRequestBuilder::buildInstitute(const QString &
 {
     //ToDo: check critical info and build, or store incomplete data
 
-    SharedInstitute institute = AdminFactory::createEntity<Institute>(ABSTRACTREPO);
+    auto institute = AdminFactory::createEntity<Institute>(ABSTRACTREPO);
 
     //Institute data
     institute->externalId("instituteId");
@@ -411,10 +406,10 @@ CoreMeasureList * DemoInterpretationRequestBuilder::buildSamples(const QString &
     //ToDo: check critical info and build, or store incomplete data
     //ToDo: add multiple concentrations when DAL object supports it
 
-    CoreMeasureList * samples = CoreFactory::createEntity<CoreMeasureList>(ABSTRACTREPO, patient);
+    auto *samples = CoreFactory::createEntity<CoreMeasureList>(ABSTRACTREPO, patient);
 
     for (int i = 0; i < 1; ++i) {
-        Measure * sample = AdminFactory::createEntity<Measure>(ABSTRACTREPO, samples);
+        auto *sample = AdminFactory::createEntity<Measure>(ABSTRACTREPO, samples);
 
         //Measure data
         sample->sampleID(QString("sample id %1").arg(i));
@@ -432,7 +427,8 @@ CoreMeasureList * DemoInterpretationRequestBuilder::buildSamples(const QString &
         sample->getConcentration()->setValue(value);
 
         if (true) {
-            UncastedValue *uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, sample->getUncastedValues());
+            auto *uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO,
+                                                                      sample->getUncastedValues());
             uncasted->setField("value");
             uncasted->setText(QString("100-0-200"));
             sample->getUncastedValues()->append(uncasted);
@@ -457,7 +453,7 @@ QList<SharedPhone> DemoInterpretationRequestBuilder::buildPhones(const QString &
     QList<SharedPhone> phones;
 
     for (int i = 0; i < 2; ++i) {
-        SharedPhone phone = AdminFactory::createEntity<Phone>(ABSTRACTREPO);
+        auto phone = AdminFactory::createEntity<Phone>(ABSTRACTREPO);
         phone->setNumber("021 210 10 10");
         phone->setType(PhoneType::Professional);
         phones.append(phone);
@@ -468,10 +464,10 @@ QList<SharedPhone> DemoInterpretationRequestBuilder::buildPhones(const QString &
 
 PhoneList* DemoInterpretationRequestBuilder::buildPhoneList(const QString &rootKey)
 {
-    PhoneList *phones = AdminFactory::createEntity<PhoneList>(ABSTRACTREPO);
+    auto *phones = AdminFactory::createEntity<PhoneList>(ABSTRACTREPO);
 
     for (int i = 0; i < 2; ++i) {
-        SharedPhone phone = AdminFactory::createEntity<Phone>(ABSTRACTREPO);
+        auto phone = AdminFactory::createEntity<Phone>(ABSTRACTREPO);
         phone->setNumber("021 210 10 10");
         phone->setType(PhoneType::Professional);
         phones->append(phone);
@@ -485,7 +481,7 @@ QList<Email*> DemoInterpretationRequestBuilder::buildEmails(const QString &rootK
     QList<Email*> emails;
 
     for (int i = 0; i < 2; ++i) {
-        Email* email = AdminFactory::createEntity<Email>(ABSTRACTREPO);
+        auto *email = AdminFactory::createEntity<Email>(ABSTRACTREPO);
         email->setEmail("email@mail.com");
         email->setType(EmailType::Professional);
         emails.append(email);

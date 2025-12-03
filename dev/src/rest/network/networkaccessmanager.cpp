@@ -59,10 +59,7 @@ NetworkAccessManager::NetworkAccessManager(QObject *parent) :
 //    connect(&NetworkAccessManager::getInstance(), SIGNAL(sslErrors(QNetworkReply*,QList<QSslError>)), this, SLOT(sslErrors(QNetworkReply*,QList<QSslError>)));
 }
 
-NetworkAccessManager::~NetworkAccessManager()
-{
-
-}
+NetworkAccessManager::~NetworkAccessManager() = default;
 
 //void NetworkAccessManager::sslErrors(QNetworkReply *reply, const QList<QSslError> &errors) {
 //   reply->ignoreSslErrors();

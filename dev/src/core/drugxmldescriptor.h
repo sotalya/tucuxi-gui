@@ -59,17 +59,17 @@ public:
      * must be non-empty.
      * @return True is valid, otherwise false.
      */
-    bool isValid() const;
+    [[nodiscard]] bool isValid() const;
 
     /** \brief Returns the drug ID.
      * @return The drug ID.
      */
-    QString drugId() const;
+    [[nodiscard]] QString drugId() const;
 
     /** \brief Returns the drug's file path.
      * @return The drug's file path.
      */
-    QString file() const;
+    [[nodiscard]] QString file() const;
 
     /** \brief Sets the drug's file path.
      * @param filePath The file path.
@@ -79,7 +79,7 @@ public:
     /** \brief Returns the pk model ID.
      * @return The model ID.
      */
-    QString pkModelId() const;
+    [[nodiscard]] QString pkModelId() const;
 
     /** \brief Sets the pk model ID.
      * @param modelId The model ID.
@@ -89,7 +89,7 @@ public:
     /** \brief Returns the drug's model ID.
      * @return The model ID.
      */
-    QString drugModelId() const;
+    [[nodiscard]] QString drugModelId() const;
 
     /** \brief Sets the drug's model ID.
      * @param modelId The model ID.
@@ -99,7 +99,7 @@ public:
     /** \brief Returns the drug ATC.
      * @return The drug ATC.
      */
-    QString atc() const;
+    [[nodiscard]] QString atc() const;
 
     /** \brief Sets the drug ATC.
      * @param atc The drug ATC.
@@ -109,7 +109,7 @@ public:
     /** \brief Returns the drug name.
      * @return The drug name.
      */
-    QString name() const;
+    [[nodiscard]] QString name() const;
 
     /** \brief Sets the drug name.
      * @param name The drug name.
@@ -119,7 +119,7 @@ public:
     /** \brief Returns the domain name.
      * @return The domain name.
      */
-    QString domainName() const;
+    [[nodiscard]] QString domainName() const;
 
     /** \brief Sets the domain name.
      * @param domainName The domain name.
@@ -129,7 +129,7 @@ public:
     /** \brief Returns the study name.
      * @return The study name.
      */
-    QString studyName() const;
+    [[nodiscard]] QString studyName() const;
 
     /** \brief Sets the study name.
      * @param studyName The study name.
@@ -139,7 +139,7 @@ public:
     /** \brief Returns the drug description.
      * @return The drug description.
      */
-    QString description() const;
+    [[nodiscard]] QString description() const;
 
     /** \brief Sets the drug description.
      * @param description The drug description.

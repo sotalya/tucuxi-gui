@@ -36,10 +36,10 @@ class ReplyRequestMessageBuilder : public XmlMessageBuilder
 
 public:
     explicit ReplyRequestMessageBuilder(QObject *parent = nullptr);
-    virtual ~ReplyRequestMessageBuilder() Q_DECL_OVERRIDE;
+    ~ReplyRequestMessageBuilder() Q_DECL_OVERRIDE;
 
-    virtual Message *message() const Q_DECL_OVERRIDE;
-    virtual MessageContent messageContent() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message *message() const Q_DECL_OVERRIDE;
+    [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
 };
 
 }

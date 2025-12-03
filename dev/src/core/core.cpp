@@ -208,7 +208,7 @@ bool Core::setTranslators(const QStringList &components, const QString &given)
 
     //Translate each component
     foreach(QString component, components) {
-        QTranslator *translator = new QTranslator();
+        auto *translator = new QTranslator();
 
         //The current component translation file
         QString translationFile = CORE->path(Core::Translations) + "/" + component + "_" + language;

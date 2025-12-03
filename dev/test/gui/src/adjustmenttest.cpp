@@ -22,19 +22,17 @@
 
 #include <QQuickWindow>
 
+#include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
 #include <gtest/gtest.h>
 
-#include <Spix/QtQmlBot.h>
-#include <Spix/Events/Identifiers.h>
-
-#include "guitest.h"
-
-#include "guiutils/src/controllers/interpretationcontroller.h"
-#include "guiutils/src/controllers/targettabcontroller.h"
 #include "admin/src/dal/interpretation.h"
+#include "core/dal/drug/target.h"
 #include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drugtreatment.h"
-#include "core/dal/drug/target.h"
+#include "guitest.h"
+#include "guiutils/src/controllers/interpretationcontroller.h"
+#include "guiutils/src/controllers/targettabcontroller.h"
 
 
 extern SpixGTest* srv;
@@ -128,30 +126,48 @@ TEST(AdjustmentTest, Test1)
     srv->waitPeriod();
 
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"));
-    for(int i = 0; i < 10; i++) {
-        srv->enterKey(spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"), spix::KeyCodes::Backspace, 0);
+    for (int i = 0; i < 10; i++) {
+        srv->enterKey(
+                spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"),
+                spix::KeyCodes::Backspace,
+                0);
     }
     srv->inputText(spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"), "01/10/2020");
     srv->waitPeriod();
-    srv->enterKey(spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"), spix::KeyCodes::Enter, 0); // Enter
+    srv->enterKey(
+            spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"),
+            spix::KeyCodes::Enter,
+            0); // Enter
     srv->waitPeriod(5);
 
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"));
-    for(int i = 0; i < 10; i++) {
-        srv->enterKey(spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"), spix::KeyCodes::Backspace, 0);
+    for (int i = 0; i < 10; i++) {
+        srv->enterKey(
+                spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"),
+                spix::KeyCodes::Backspace,
+                0);
     }
     srv->inputText(spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"), "02/10/2020");
     srv->waitPeriod();
-    srv->enterKey(spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"), spix::KeyCodes::Enter, 0); // Enter
+    srv->enterKey(
+            spix::ItemPath("mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate"),
+            spix::KeyCodes::Enter,
+            0); // Enter
     srv->waitPeriod();
 
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/adjustmentsView/atMinutesSettingInput"));
-    for(int i = 0; i < 10; i++) {
-        srv->enterKey(spix::ItemPath("mainWindow/flowView/adjustmentsView/atMinutesSettingInput"), spix::KeyCodes::Backspace, 0);
+    for (int i = 0; i < 10; i++) {
+        srv->enterKey(
+                spix::ItemPath("mainWindow/flowView/adjustmentsView/atMinutesSettingInput"),
+                spix::KeyCodes::Backspace,
+                0);
     }
     srv->inputText(spix::ItemPath("mainWindow/flowView/adjustmentsView/atMinutesSettingInput"), "09:09");
     srv->waitPeriod();
-    srv->enterKey(spix::ItemPath("mainWindow/flowView/adjustmentsView/atMinutesSettingInput"), spix::KeyCodes::Enter, 0); // Enter
+    srv->enterKey(
+            spix::ItemPath("mainWindow/flowView/adjustmentsView/atMinutesSettingInput"),
+            spix::KeyCodes::Enter,
+            0); // Enter
 
     srv->waitPeriod(10);
     srv->synchronize();

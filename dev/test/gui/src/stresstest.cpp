@@ -21,13 +21,11 @@
 
 
 #include <QQuickWindow>
-
 #include <QTest>
 
-#include <gtest/gtest.h>
-
-#include <Spix/QtQmlBot.h>
 #include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
+#include <gtest/gtest.h>
 
 #include "guitest.h"
 
@@ -35,7 +33,7 @@ extern SpixGTest* srv;
 
 TEST(StressTest, Test1)
 {
-    for (int testIndex = 0; testIndex < 10; testIndex ++) {
+    for (int testIndex = 0; testIndex < 10; testIndex++) {
 
         srv->startNewPatient();
 
@@ -61,7 +59,7 @@ TEST(StressTest, Test1)
 
 TEST(StressTest, TestPercentiles)
 {
-    for (int testIndex = 0; testIndex < 10; testIndex ++) {
+    for (int testIndex = 0; testIndex < 10; testIndex++) {
 
         srv->startNewPatient();
 

@@ -27,19 +27,16 @@
 // Purpose          :
 // ...              :   ...
 
-#include <QQuickWindow>
-
-#include <QTest>
-
-#include <gtest/gtest.h>
-
-#include <Spix/QtQmlBot.h>
-#include <Spix/Events/Identifiers.h>
-
-#include "guitest.h"
-
 #include <QDebug>
 #include <QMessageBox>
+#include <QQuickWindow>
+#include <QTest>
+
+#include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
+#include <gtest/gtest.h>
+
+#include "guitest.h"
 
 extern SpixGTest* srv;
 
@@ -98,7 +95,4 @@ TEST(MinimalDataTest, Test1)
     srv->waitPeriod(waitTimeLong);
 
     std::cout << "End of test..." << std::endl;
-
-
-
 }

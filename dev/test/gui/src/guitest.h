@@ -27,12 +27,13 @@
 
 #include <Spix/QtQmlBot.h>
 
-#include "guiutils/src/mainwindowcontroller.h"
 #include "defaultdrugconfig.h"
+#include "guiutils/src/mainwindowcontroller.h"
 
 class QQuickWindow;
 
-enum tabIndex{
+enum tabIndex
+{
     patientTab = 0,
     drugsTab = 1,
     dosagesTab = 2,
@@ -44,15 +45,20 @@ enum tabIndex{
     reportsTab = 8
 };
 
-class SpixGTest : public spix::TestServer {
+class SpixGTest : public spix::TestServer
+{
 public:
-    SpixGTest(Tucuxi::Gui::GuiUtils::MainWindowController *mainWindowController, QQuickWindow *window, int argc, char* argv[]); // NOLINT
+    SpixGTest(
+            Tucuxi::Gui::GuiUtils::MainWindowController* mainWindowController,
+            QQuickWindow* window,
+            int argc,
+            char* argv[]); // NOLINT
     int testResult();
 
     QQuickWindow* m_window;
-    Tucuxi::Gui::GuiUtils::MainWindowController *m_mainWindowController;
+    Tucuxi::Gui::GuiUtils::MainWindowController* m_mainWindowController;
 
-    QObject *getObjectByName(QObject *root, std::string name);
+    QObject* getObjectByName(QObject* root, std::string name);
 
     bool synchronize();
 
@@ -126,7 +132,7 @@ public:
 
     int getNbProposedAdjustments();
 
-    QMap<QString, QString> fillMapWithInterpretation(Tucuxi::Gui::Admin::Interpretation *interpretation);
+    QMap<QString, QString> fillMapWithInterpretation(Tucuxi::Gui::Admin::Interpretation* interpretation);
 
     void fillInAnalystData(struct AnalystData);
 
@@ -137,7 +143,7 @@ signals:
 protected:
     int m_argc;
     char** m_argv;
-    std::atomic<int> m_result {0};
+    std::atomic<int> m_result{0};
 
     std::chrono::milliseconds m_period{std::chrono::milliseconds(500)};
 
@@ -147,11 +153,13 @@ protected:
 };
 
 
-#define CHECKSPIXERRORS \
-{auto spixErrors = srv->getErrors(); \
-EXPECT_EQ(spixErrors.size(), 0); \
-for (const auto &spixError : spixErrors) { \
-    EXPECT_EQ(spixError, ""); \
-}} \
+#define CHECKSPIXERRORS                            \
+    {                                              \
+        auto spixErrors = srv->getErrors();        \
+        EXPECT_EQ(spixErrors.size(), 0);           \
+        for (const auto& spixError : spixErrors) { \
+            EXPECT_EQ(spixError, "");              \
+        }                                          \
+    }
 
 #endif //GUITEST_H

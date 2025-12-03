@@ -21,13 +21,11 @@
 
 
 #include <QQuickWindow>
-
 #include <QTest>
 
-#include <gtest/gtest.h>
-
-#include <Spix/QtQmlBot.h>
 #include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
+#include <gtest/gtest.h>
 
 #include "guitest.h"
 
@@ -35,7 +33,7 @@ extern SpixGTest* srv;
 
 TEST(CacheTest, Test1)
 {
-    for (int testIndex = 0; testIndex < 10; testIndex ++) {
+    for (int testIndex = 0; testIndex < 10; testIndex++) {
 
         srv->startNewPatient();
 
@@ -87,7 +85,7 @@ TEST(CacheTest, TestFarAway)
 
     srv->waitPeriod(20);
 
-    for(int iteration = 0; iteration < 10; iteration++) {
+    for (int iteration = 0; iteration < 10; iteration++) {
         srv->enterKey(spix::ItemPath("mainWindow/flowView/chartArea"), spix::KeyCodes::Right, 0);
         srv->waitPeriod();
     }

@@ -27,19 +27,16 @@
 // Purpose          :
 // ...              :   ...
 
-#include <QQuickWindow>
-
-#include <QTest>
-
-#include <gtest/gtest.h>
-
-#include <Spix/QtQmlBot.h>
-#include <Spix/Events/Identifiers.h>
-
-#include "guitest.h"
-
 #include <QDebug>
 #include <QMessageBox>
+#include <QQuickWindow>
+#include <QTest>
+
+#include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
+#include <gtest/gtest.h>
+
+#include "guitest.h"
 
 
 using namespace Tucuxi::Gui::Admin;
@@ -48,7 +45,7 @@ extern SpixGTest* srv;
 
 TEST(SignatureTest, Test1)
 {
-/*
+    /*
     //    srv->startNewPatient();
     //    std::string fileName = "/home/julien/Documents/tucuxi-drugs/drugfiles/ch.tucuxi.imatinib.gotta2012.tdd";
     //    std::string fileName = "/home/julien/Documents/tucuxi-drugs/drugfiles/ch.tucuxi.vancomycin.colin2019.tdd";

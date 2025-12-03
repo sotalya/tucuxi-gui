@@ -21,21 +21,18 @@
 
 
 
-#include <QQuickWindow>
-#include <QQuickItem>
+#include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQmlEngine>
-#include <QQmlApplicationEngine>
-
+#include <QQuickItem>
+#include <QQuickWindow>
 #include <QTest>
 
+#include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
 #include <gtest/gtest.h>
 
-#include <Spix/QtQmlBot.h>
-#include <Spix/Events/Identifiers.h>
-
 #include "guitest.h"
-
 #include "guiutils/src/controllers/interpretationcontroller.h"
 
 
@@ -61,108 +58,108 @@ QObject *getObjectByName(QObject *root, std::string name)
 TEST(RandomTest, Test1)
 {
     static std::vector<std::string> paths = {
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugList_Cefepime",
-        "mainWindow/flowView/dosageButton",
-        "mainWindow/flowView/addDosage",
-        "dosageDialog/okDosage",
-        "mainWindow/flowView/adjustmentButton",
-        "mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate",
-        "mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate",
-        "mainWindow/flowView/adjustmentsView/atMinutesSettingInput",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugList_Cefepime",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugList_Cefepime",
-        "mainWindow/flowView/dosageButton",
-        "mainWindow/flowView/addDosage",
-        "dosageDialog/okDosage",
-        "mainWindow/flowView/adjustmentButton",
-        "mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate",
-        "mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate",
-        "mainWindow/flowView/adjustmentsView/atMinutesSettingInput",
-        "mainWindow/applicationBarView/newAction",
-        "mainWindow/launchView/newPatient/mouseArea",
-        "mainWindow/launchView/newPatient/mouseArea",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugListItem_3",
-        "mainWindow/flowView/dosageButton",
-        "mainWindow/flowView/addDosage",
-        "dosageDialog/okDosage",
-        "mainWindow/flowView/adjustmentButton",
-        "mainWindow/flowView/selectAdjustment_0",
-        "mainWindow/flowView/validationButton",
-        "mainWindow/flowView/validateInterpretation",
-        //"mainWindow/flowView/reportButton",
-        //"mainWindow/flowView/printButton",
-        //"mainWindow/applicationBarView/shutDownAction",
-        "mainWindow/launchView/newPatient/mouseArea",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugListItem_3",
-        "mainWindow/flowView/dosageButton",
-        "mainWindow/flowView/addDosage",
-        "dosageDialog/okDosage",
-        "mainWindow/flowView/adjustmentButton",
-        "mainWindow/flowView/selectAdjustment_0",
-        "mainWindow/flowView/validationButton",
-        "mainWindow/flowView/validateInterpretation",
-        //    "mainWindow/flowView/reportButton",
-        //    "mainWindow/flowView/printButton",
-        //    "mainWindow/applicationBarView/shutDownAction",
-        "mainWindow/launchView/newPatient/mouseArea",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugListItem_3",
-        "mainWindow/flowView/dosageButton",
-        "mainWindow/flowView/addDosage",
-        "dosageDialog/okDosage",
-        "mainWindow/flowView/adjustmentButton",
-        "mainWindow/flowView/selectAdjustment_0",
-        "mainWindow/flowView/validationButton",
-        "mainWindow/flowView/validateInterpretation",
-        "mainWindow/flowView/reportButton",
-        "mainWindow/flowView/printButton",
-        "mainWindow/applicationBarView/shutDownAction",
-        "mainWindow/launchView/newPatient/mouseArea",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugList_Cefepime",
-        "mainWindow/flowView/dosageButton",
-        "mainWindow/flowView/addDosage",
-        "dosageDialog/okDosage",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugList_Cefepime",
-        "mainWindow/flowView/dosageButton",
-        "mainWindow/flowView/addDosage",
-        "dosageDialog/okDosage",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugList_Cefepime",
-        "mainWindow/flowView/dosageButton",
-        "mainWindow/flowView/addDosage",
-        "dosageDialog/okDosage",
-        "mainWindow/applicationBarView/newAction",
-        "mainWindow/flowView/drugButton",
-        "mainWindow/flowView/drugList_Cefepime",
-        "mainWindow/flowView/targetButton",
-        "mainWindow/flowView/removeTarget_0",
-        "mainWindow/flowView/addTarget",
-        "targetDialog/cancelTarget",
-        "mainWindow/flowView/addTarget",
-        "targetDialog/okTarget",
-        "mainWindow/flowView/addTarget",
-        "targetDialog/typeInput",
-        "targetDialog/okTarget",
-        "mainWindow/flowView/removeTarget_0",
-        "mainWindow/flowView/addTarget",
-        "targetDialog/typeInput",
-        "targetDialog/okTarget"
-    };
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugList_Cefepime",
+            "mainWindow/flowView/dosageButton",
+            "mainWindow/flowView/addDosage",
+            "dosageDialog/okDosage",
+            "mainWindow/flowView/adjustmentButton",
+            "mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate",
+            "mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate",
+            "mainWindow/flowView/adjustmentsView/atMinutesSettingInput",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugList_Cefepime",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugList_Cefepime",
+            "mainWindow/flowView/dosageButton",
+            "mainWindow/flowView/addDosage",
+            "dosageDialog/okDosage",
+            "mainWindow/flowView/adjustmentButton",
+            "mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate",
+            "mainWindow/flowView/adjustmentsView/atDateSettingInput/wholeDate",
+            "mainWindow/flowView/adjustmentsView/atMinutesSettingInput",
+            "mainWindow/applicationBarView/newAction",
+            "mainWindow/launchView/newPatient/mouseArea",
+            "mainWindow/launchView/newPatient/mouseArea",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugListItem_3",
+            "mainWindow/flowView/dosageButton",
+            "mainWindow/flowView/addDosage",
+            "dosageDialog/okDosage",
+            "mainWindow/flowView/adjustmentButton",
+            "mainWindow/flowView/selectAdjustment_0",
+            "mainWindow/flowView/validationButton",
+            "mainWindow/flowView/validateInterpretation",
+            //"mainWindow/flowView/reportButton",
+            //"mainWindow/flowView/printButton",
+            //"mainWindow/applicationBarView/shutDownAction",
+            "mainWindow/launchView/newPatient/mouseArea",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugListItem_3",
+            "mainWindow/flowView/dosageButton",
+            "mainWindow/flowView/addDosage",
+            "dosageDialog/okDosage",
+            "mainWindow/flowView/adjustmentButton",
+            "mainWindow/flowView/selectAdjustment_0",
+            "mainWindow/flowView/validationButton",
+            "mainWindow/flowView/validateInterpretation",
+            //    "mainWindow/flowView/reportButton",
+            //    "mainWindow/flowView/printButton",
+            //    "mainWindow/applicationBarView/shutDownAction",
+            "mainWindow/launchView/newPatient/mouseArea",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugListItem_3",
+            "mainWindow/flowView/dosageButton",
+            "mainWindow/flowView/addDosage",
+            "dosageDialog/okDosage",
+            "mainWindow/flowView/adjustmentButton",
+            "mainWindow/flowView/selectAdjustment_0",
+            "mainWindow/flowView/validationButton",
+            "mainWindow/flowView/validateInterpretation",
+            "mainWindow/flowView/reportButton",
+            "mainWindow/flowView/printButton",
+            "mainWindow/applicationBarView/shutDownAction",
+            "mainWindow/launchView/newPatient/mouseArea",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugList_Cefepime",
+            "mainWindow/flowView/dosageButton",
+            "mainWindow/flowView/addDosage",
+            "dosageDialog/okDosage",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugList_Cefepime",
+            "mainWindow/flowView/dosageButton",
+            "mainWindow/flowView/addDosage",
+            "dosageDialog/okDosage",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugList_Cefepime",
+            "mainWindow/flowView/dosageButton",
+            "mainWindow/flowView/addDosage",
+            "dosageDialog/okDosage",
+            "mainWindow/applicationBarView/newAction",
+            "mainWindow/flowView/drugButton",
+            "mainWindow/flowView/drugList_Cefepime",
+            "mainWindow/flowView/targetButton",
+            "mainWindow/flowView/removeTarget_0",
+            "mainWindow/flowView/addTarget",
+            "targetDialog/cancelTarget",
+            "mainWindow/flowView/addTarget",
+            "targetDialog/okTarget",
+            "mainWindow/flowView/addTarget",
+            "targetDialog/typeInput",
+            "targetDialog/okTarget",
+            "mainWindow/flowView/removeTarget_0",
+            "mainWindow/flowView/addTarget",
+            "targetDialog/typeInput",
+            "targetDialog/okTarget"};
 
     auto rootContext = srv->m_mainWindowController->getRootContext();
     auto engine = srv->m_mainWindowController->engine;
-    QObject *root = engine->rootObjects().at(0);
+    QObject* root = engine->rootObjects().at(0);
     std::cout << "Root : " << root->objectName().toStdString() << std::endl;
 
     bool ok = false;
-    int currentIndex = srv->m_mainWindowController->getInterpretationController()->flowView->property("currentIndex").toInt(&ok);
+    int currentIndex =
+            srv->m_mainWindowController->getInterpretationController()->flowView->property("currentIndex").toInt(&ok);
 
     return;
 
@@ -186,4 +183,3 @@ TEST(RandomTest, Test1)
 
     CHECKSPIXERRORS;
 }
-

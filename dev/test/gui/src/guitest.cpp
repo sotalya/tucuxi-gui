@@ -20,39 +20,36 @@
  */
 
 
-#include <QQuickWindow>
-
-#include <QTest>
+#include <QMessageBox>
 #include <QQmlApplicationEngine>
+#include <QQuickWindow>
+#include <QTest>
 
+#include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
 #include <gtest/gtest.h>
 
-#include <Spix/QtQmlBot.h>
-#include <Spix/Events/Identifiers.h>
-
 #include "guitest.h"
-#include "guiutils/src/controllers/interpretationcontroller.h"
-#include "guiutils/src/controllers/targettabcontroller.h"
-#include "guiutils/src/controllers/adjustmenttabcontroller.h"
-#include "admin/src/dal/interpretation.h"
 
+#include "admin/src/dal/interpretation.h"
 #include "admin/src/dal/interpretationanalysis.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/dal/drugtreatment.h"
-#include "admin/src/dal/patient.h"
-#include "admin/src/dal/practician.h"
-#include "admin/src/dal/person.h"
 #include "admin/src/dal/interpretationrequest.h"
+#include "admin/src/dal/measure.h"
+#include "admin/src/dal/patient.h"
+#include "admin/src/dal/person.h"
+#include "admin/src/dal/phone.h"
+#include "admin/src/dal/practician.h"
+#include "admin/src/interpretationxmlexport.h"
+#include "core/dal/coremeasure.h"
+#include "core/dal/covariate.h"
 #include "core/dal/dosage.h"
 #include "core/dal/drug/drug.h"
-#include "core/dal/covariate.h"
-#include "core/dal/coremeasure.h"
-#include "admin/src/dal/measure.h"
 #include "core/dal/drug/target.h"
-#include "admin/src/dal/phone.h"
-#include "admin/src/interpretationxmlexport.h"
-
-#include <QMessageBox>
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/drugtreatment.h"
+#include "guiutils/src/controllers/adjustmenttabcontroller.h"
+#include "guiutils/src/controllers/interpretationcontroller.h"
+#include "guiutils/src/controllers/targettabcontroller.h"
 
 using namespace Tucuxi::Gui::Admin;
 
@@ -63,11 +60,22 @@ SpixGTest* srv;
 int waitTime1 = 1;
 int waitTimeLong = 10;
 
-QMap<int, QString> flowViewMap = {std::pair{patientTab,"Patient"}, {drugsTab,"Drugs"}, {dosagesTab,"Dosages"},
-                                 {covariatesTab,"Covariates"}, {measuresTab,"Measures"}, {targetsTab,"Targets"},
-                                 {adjustmentsTab,"Adjustments"}, {validationTab,"Validation"}, {reportsTab,"Reports"}};
+QMap<int, QString> flowViewMap = {
+        std::pair{patientTab, "Patient"},
+        {drugsTab, "Drugs"},
+        {dosagesTab, "Dosages"},
+        {covariatesTab, "Covariates"},
+        {measuresTab, "Measures"},
+        {targetsTab, "Targets"},
+        {adjustmentsTab, "Adjustments"},
+        {validationTab, "Validation"},
+        {reportsTab, "Reports"}};
 
-SpixGTest::SpixGTest(Tucuxi::Gui::GuiUtils::MainWindowController *mainWindowController, QQuickWindow *window, int argc, char* argv[]) //NOLINT
+SpixGTest::SpixGTest(
+        Tucuxi::Gui::GuiUtils::MainWindowController* mainWindowController,
+        QQuickWindow* window,
+        int argc,
+        char* argv[]) //NOLINT
 {
     m_mainWindowController = mainWindowController;
     m_window = window;
@@ -75,7 +83,10 @@ SpixGTest::SpixGTest(Tucuxi::Gui::GuiUtils::MainWindowController *mainWindowCont
     m_argv = argv;
 }
 
-int SpixGTest::testResult() { return m_result.load(); }
+int SpixGTest::testResult()
+{
+    return m_result.load();
+}
 
 void SpixGTest::executeTest()
 {
@@ -99,27 +110,22 @@ void SpixGTest::waitForSync()
 
     int tabIndex = getCurrentTabIndex();
 
-    if (tabIndex != 0 && tabIndex != 1)
-    {
+    if (tabIndex != 0 && tabIndex != 1) {
         auto item = srv->m_mainWindowController->getRootObject()->findChild<QObject*>("chartOverlayView");
 
         srv->waitPeriod(waitTime1);
         srv->synchronize();
 
-        QMetaObject::invokeMethod(item,
-                                  "getWaitStatus",
-                                  Qt::BlockingQueuedConnection,
-                                  Q_RETURN_ARG(QVariant, waitStatus));
+        QMetaObject::invokeMethod(
+                item, "getWaitStatus", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariant, waitStatus));
         isRunning = waitStatus.toBool();
 
-        while(isRunning == true){
+        while (isRunning == true) {
             std::cout << "Sync : Is still running ..." << std::endl;
-            srv->waitPeriod(waitTimeLong*2);
+            srv->waitPeriod(waitTimeLong * 2);
             srv->synchronize();
-            QMetaObject::invokeMethod(item,
-                                      "getWaitStatus",
-                                      Qt::SingleShotConnection,
-                                      Q_RETURN_ARG(QVariant, waitStatus));
+            QMetaObject::invokeMethod(
+                    item, "getWaitStatus", Qt::SingleShotConnection, Q_RETURN_ARG(QVariant, waitStatus));
             isRunning = waitStatus.toBool();
         }
     }
@@ -131,10 +137,11 @@ int SpixGTest::getCurrentTabIndex()
 {
     QVariant currentTabIndex = QVariant(666);
 
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->flowView,
-                              "getCurrentIndex",
-                              Qt::BlockingQueuedConnection,
-                              Q_RETURN_ARG(QVariant, currentTabIndex));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->flowView,
+            "getCurrentIndex",
+            Qt::BlockingQueuedConnection,
+            Q_RETURN_ARG(QVariant, currentTabIndex));
 
     std::cout << "Current tab : " << flowViewMap[currentTabIndex.toInt()].toStdString() << std::endl;
 
@@ -143,15 +150,15 @@ int SpixGTest::getCurrentTabIndex()
     return currentTabIndex.toInt();
 }
 
-QObject *SpixGTest::getObjectByName(QObject *root, std::string name)
+QObject* SpixGTest::getObjectByName(QObject* root, std::string name)
 {
-    for(auto child : root->children()) {
+    for (auto child : root->children()) {
         if (child->objectName().toStdString() == name) {
             return child;
         }
     }
 
-    for(auto child : root->children()) {
+    for (auto child : root->children()) {
         auto result = getObjectByName(child, name);
         if (result != nullptr) {
             return result;
@@ -187,10 +194,11 @@ void SpixGTest::loadInterpretation(QString loadName)
         loadName += ".tui";
 
     Tucuxi::Gui::GuiUtils::fromGuiTest obj;
-    if (QObject::connect(&obj,
-                         SIGNAL(loadInterpretation(QString)),
-                         srv->m_mainWindowController,
-                         SLOT(loadInterpretationFile(QString)))
+    if (QObject::connect(
+                &obj,
+                SIGNAL(loadInterpretation(QString)),
+                srv->m_mainWindowController,
+                SLOT(loadInterpretationFile(QString)))
         != nullptr) {
         std::cout << "Interpretation load : Ok" << std::endl;
     }
@@ -201,28 +209,29 @@ void SpixGTest::loadInterpretation(QString loadName)
 void SpixGTest::extSetView(QDateTime startView, QDateTime endView)
 {
     Tucuxi::Gui::GuiUtils::fromGuiTest obj;
-    if (QObject::connect(&obj,
-                         SIGNAL(extSignalSetView(QDateTime, QDateTime)),
-                         srv->m_mainWindowController,
-                         SLOT(extSlotSetView(QDateTime, QDateTime) /*emptySlot()*/))
+    if (QObject::connect(
+                &obj,
+                SIGNAL(extSignalSetView(QDateTime, QDateTime)),
+                srv->m_mainWindowController,
+                SLOT(extSlotSetView(QDateTime, QDateTime) /*emptySlot()*/))
         != nullptr) {
         //        std::cout << "setViewRange : Ok" << std::endl;
-    } else
+    }
+    else
         std::cout << "setViewRange : Nok" << std::endl;
     obj.toIntController(startView, endView);
-
 }
 
 void SpixGTest::mouseClickIfPathOk(std::string clickPath)
 {
-    if (srv->existsAndVisible(spix::ItemPath(clickPath)))
-    {
+    if (srv->existsAndVisible(spix::ItemPath(clickPath))) {
         std::cout << "Path exists : " << clickPath << std::endl;
 
         srv->mouseClickCheck(spix::ItemPath(clickPath));
         srv->synchronize();
     }
-    else std::cout << "Path does not exists : " << clickPath << std::endl;
+    else
+        std::cout << "Path does not exists : " << clickPath << std::endl;
 }
 
 /*
@@ -236,8 +245,7 @@ void SpixGTest::mouseClickCheck(const spix::ItemPath& clickPath)
 {
     bool exist = srv->existsAndVisible(clickPath);
     ASSERT_TRUE(exist) << "Unexisting path : " << clickPath.string();
-    if (exist)
-    {
+    if (exist) {
         srv->mouseClick(clickPath);
     }
 }
@@ -248,44 +256,53 @@ void SpixGTest::findObjectAndSetValue(QString objectName, int propertyInput)
 {
     // retrieves object by name and puts it into an item to set or get its properties (value)
     srv->synchronize();
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getRootObject()->findChild<QObject*>(objectName),
-                              "setRealValue",
-                              Q_ARG(QVariant, QVariant::fromValue(propertyInput)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>(objectName),
+            "setRealValue",
+            Q_ARG(QVariant, QVariant::fromValue(propertyInput)));
 
     srv->waitPeriod(waitTime1);
 }
 
-void SpixGTest::findDateObjectAndSetValue(QString dateObjectName, QString timeObjectName, QDateTime date){
+void SpixGTest::findDateObjectAndSetValue(QString dateObjectName, QString timeObjectName, QDateTime date)
+{
     srv->synchronize();
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getRootObject()->findChild<QObject*>(dateObjectName),
-                              "setDate",
-                              Q_ARG(QVariant, QVariant::fromValue(date)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>(dateObjectName),
+            "setDate",
+            Q_ARG(QVariant, QVariant::fromValue(date)));
     srv->waitPeriod(waitTime1);
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getRootObject()->findChild<QObject*>(timeObjectName),
-                              "setDate",
-                              Q_ARG(QVariant, QVariant::fromValue(date)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>(timeObjectName),
+            "setDate",
+            Q_ARG(QVariant, QVariant::fromValue(date)));
     srv->waitPeriod(waitTime1);
 }
 
-void SpixGTest::findEntityTextFieldAndSetValue(QString objectName, QString textString){
+void SpixGTest::findEntityTextFieldAndSetValue(QString objectName, QString textString)
+{
     srv->synchronize();
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getRootObject()->findChild<QObject*>(objectName),
-                              "setEntityText",
-                              Q_ARG(QVariant, QVariant::fromValue(textString)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>(objectName),
+            "setEntityText",
+            Q_ARG(QVariant, QVariant::fromValue(textString)));
     srv->waitPeriod(waitTime1);
 }
 
-void SpixGTest::findEntityTextValueFieldAndSetValue(QString objectName, double value){
+void SpixGTest::findEntityTextValueFieldAndSetValue(QString objectName, double value)
+{
     srv->synchronize();
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getRootObject()->findChild<QObject*>(objectName),
-                              "setEntityValueText",
-                              Q_ARG(QVariant, QVariant::fromValue(value)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>(objectName),
+            "setEntityValueText",
+            Q_ARG(QVariant, QVariant::fromValue(value)));
     srv->waitPeriod(waitTime1);
 }
 
 
 
-void SpixGTest::removeFromList(std::string removeFrom, int removeIndex = 0)      // default index = 0, will remove any existing inputs
+void SpixGTest::removeFromList(
+        std::string removeFrom, int removeIndex = 0) // default index = 0, will remove any existing inputs
 {
     // if removeIndex > 0, only chosen input will be removed
     // if removeIndex <= 0, all above inputs will also be removed
@@ -298,22 +315,20 @@ void SpixGTest::removeFromList(std::string removeFrom, int removeIndex = 0)     
     srv->mouseClickCheck(spix::ItemPath(buttonPath));
     srv->waitPeriod(waitTime1);
 
-    removeFrom[0] = toupper(removeFrom[0]);             // caps 1st letter
+    removeFrom[0] = toupper(removeFrom[0]); // caps 1st letter
 
-    if (removeIndex > 0)
-{
+    if (removeIndex > 0) {
         removePath = removePath + removeFrom + "_" + std::to_string(removeIndex);
 
         if (srv->existsAndVisible(spix::ItemPath(removePath)))
             srv->mouseClickCheck(spix::ItemPath(removePath));
     }
-    else
-    {
-        removePath = removePath + removeFrom + "_" + std::to_string(removeIndex*(-1));
+    else {
+        removePath = removePath + removeFrom + "_" + std::to_string(removeIndex * (-1));
 
         while (srv->existsAndVisible(spix::ItemPath(removePath))) {
             srv->mouseClickCheck(spix::ItemPath(removePath));
-            srv->waitPeriod(waitTime1*2);
+            srv->waitPeriod(waitTime1 * 2);
         }
     }
     // Runs ok
@@ -330,10 +345,8 @@ void SpixGTest::selectDrugInList(QString drugName, int modelIndex)
     srv->synchronize();
     auto drugListView = srv->m_mainWindowController->getRootObject()->findChild<QObject*>("drugListView");
     QVariant returnValue;
-    QMetaObject::invokeMethod(drugListView,
-                              "getItemsCount",
-                              Qt::BlockingQueuedConnection,
-                              Q_RETURN_ARG(QVariant, returnValue));
+    QMetaObject::invokeMethod(
+            drugListView, "getItemsCount", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariant, returnValue));
     auto totalItems = returnValue.toInt();
 
     // Parse the drug list until the wanted one is found
@@ -341,22 +354,17 @@ void SpixGTest::selectDrugInList(QString drugName, int modelIndex)
     QVariant currentItem;
     srv->mouseClickCheck("mainWindow/flowView/" + drugItemName.toStdString());
     srv->waitPeriod(waitTime1);
-    QMetaObject::invokeMethod(drugListView,
-                              "getCurrentItemName",
-                              Qt::BlockingQueuedConnection,
-                              Q_RETURN_ARG(QVariant, currentItem));
+    QMetaObject::invokeMethod(
+            drugListView, "getCurrentItemName", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariant, currentItem));
     int listViewIndex = 5;
-    while(currentItem.toString() != drugItemName && !(listViewIndex > totalItems)){
-        QMetaObject::invokeMethod(drugListView,
-                                  "setPositionAtIndex",
-                                  Q_ARG(QVariant, QVariant::fromValue(listViewIndex)));
+    while (currentItem.toString() != drugItemName && !(listViewIndex > totalItems)) {
+        QMetaObject::invokeMethod(
+                drugListView, "setPositionAtIndex", Q_ARG(QVariant, QVariant::fromValue(listViewIndex)));
         srv->waitPeriod(waitTime1);
         srv->mouseClickCheck("mainWindow/flowView/" + drugItemName.toStdString());
         srv->waitPeriod(waitTime1);
-        QMetaObject::invokeMethod(drugListView,
-                                  "getCurrentItemName",
-                                  Qt::BlockingQueuedConnection,
-                                  Q_RETURN_ARG(QVariant, currentItem));
+        QMetaObject::invokeMethod(
+                drugListView, "getCurrentItemName", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariant, currentItem));
         listViewIndex += 5;
     }
 
@@ -368,9 +376,10 @@ void SpixGTest::selectDrugInList(QString drugName, int modelIndex)
 
     // model = DOMAIN & STUDY
     srv->synchronize();
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->drugsView,
-                              "setExtCurrentDrugModel",
-                              Q_ARG(QVariant, QVariant::fromValue(modelIndex)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->drugsView,
+            "setExtCurrentDrugModel",
+            Q_ARG(QVariant, QVariant::fromValue(modelIndex)));
     srv->waitPeriod(waitTime1);
     // Runs ok
 }
@@ -379,13 +388,13 @@ void SpixGTest::selectDrugInList(QString drugName, int modelIndex)
 void SpixGTest::fillInPatientData(PatientData patientData1)
 {
 
-    QString yearPat    = patientData1.birthDate.toString("yyyy");
-    QString monthPat   = QString::number(patientData1.birthDate.toString("MM").toInt() - 1);
-    QString dayPat     = patientData1.birthDate.toString("dd");
+    QString yearPat = patientData1.birthDate.toString("yyyy");
+    QString monthPat = QString::number(patientData1.birthDate.toString("MM").toInt() - 1);
+    QString dayPat = patientData1.birthDate.toString("dd");
 
     srv->synchronize();
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/patientButton"));
-    srv->waitPeriod(waitTime1*2);
+    srv->waitPeriod(waitTime1 * 2);
 
     if (patientData1.gender == 0)
         srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/femaleRadioInput"));
@@ -395,36 +404,39 @@ void SpixGTest::fillInPatientData(PatientData patientData1)
     srv->synchronize();
 
     // invoke method to expand Patient and Physician tabs and then fill in data
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->patientsView,
-                              "extPatientData",
-                              Q_ARG(QVariant, QVariant::fromValue(yearPat)),
-                              Q_ARG(QVariant, QVariant::fromValue(monthPat)),
-                              Q_ARG(QVariant, QVariant::fromValue(dayPat)),
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->patientsView,
+            "extPatientData",
+            Q_ARG(QVariant, QVariant::fromValue(yearPat)),
+            Q_ARG(QVariant, QVariant::fromValue(monthPat)),
+            Q_ARG(QVariant, QVariant::fromValue(dayPat)),
 
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.firstName)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.lastName)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.identifier)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.stayNumber)));
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.firstName)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.lastName)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.identifier)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.stayNumber)));
 
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->patientsView,
-                              "extPatientContactData",
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.address)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.city)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.state)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.postcode)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.country)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->patientsView,
+            "extPatientContactData",
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.address)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.city)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.state)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.postcode)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.country)));
 
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->patientsView,
-                              "extPhysicianData",
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.titlePhy)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.firstNamePhy)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.lastNamePhy)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.affiliationPhy)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.addressPhy)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.cityPhy)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.statePhy)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.postcodePhy)),
-                              Q_ARG(QVariant, QVariant::fromValue(patientData1.countryPhy)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->patientsView,
+            "extPhysicianData",
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.titlePhy)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.firstNamePhy)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.lastNamePhy)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.affiliationPhy)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.addressPhy)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.cityPhy)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.statePhy)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.postcodePhy)),
+            Q_ARG(QVariant, QVariant::fromValue(patientData1.countryPhy)));
 
     srv->waitPeriod(waitTime1);
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/patientButton"));
@@ -457,8 +469,7 @@ void SpixGTest::editDosage(DosageData dosageData1, int editIndex)
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/dosageButton"));
     srv->waitPeriod(waitTime1);
 
-    if (srv->existsAndVisible(spix::ItemPath(editPath)))
-    {
+    if (srv->existsAndVisible(spix::ItemPath(editPath))) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(editPath));
         srv->waitPeriod(waitTime1);
@@ -473,9 +484,10 @@ void SpixGTest::editDosage(DosageData dosageData1, int editIndex)
 void SpixGTest::setSteadyStateDosage(bool value)
 {
     srv->synchronize();
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getRootObject()->findChild<QObject*>("atSteadyState"),
-                              "setSteadyState",
-                              Q_ARG(QVariant, QVariant::fromValue(value)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>("atSteadyState"),
+            "setSteadyState",
+            Q_ARG(QVariant, QVariant::fromValue(value)));
     srv->waitPeriod(waitTime1);
 }
 
@@ -484,11 +496,12 @@ QVariant SpixGTest::getSteadyStateDosage()
     // QVariant type can be tested as a bool type (in if loop for example)
     srv->synchronize();
     QVariant steadyStateDosage;
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getRootObject()->findChild<QObject*>("atSteadyState"),
-                              "getSteadyState",
-                              Qt::BlockingQueuedConnection,
-                              Q_RETURN_ARG(QVariant, steadyStateDosage));
-//    qInfo() << "SteadyStateDosage value : " << steadyStateDosage;
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>("atSteadyState"),
+            "getSteadyState",
+            Qt::BlockingQueuedConnection,
+            Q_RETURN_ARG(QVariant, steadyStateDosage));
+    //    qInfo() << "SteadyStateDosage value : " << steadyStateDosage;
     srv->waitPeriod(waitTime1);
     return steadyStateDosage.toBool();
 }
@@ -510,23 +523,21 @@ void SpixGTest::fillInDosageData(DosageData dosageData1, bool checkData)
 
     //srv->synchronize();
     QVariant routeText;
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getRootObject()->findChild<QObject*>("routeText"),
-                              "getEntityText",
-                              Qt::BlockingQueuedConnection,
-                              Q_RETURN_ARG(QVariant, routeText));
-//    qInfo() << "Route : " << routeText;
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>("routeText"),
+            "getEntityText",
+            Qt::BlockingQueuedConnection,
+            Q_RETURN_ARG(QVariant, routeText));
+    //    qInfo() << "Route : " << routeText;
 
-    if (routeText.toString() == "Intravenous drip")
-    {
+    if (routeText.toString() == "Intravenous drip") {
         // Infusion parameter only to be filled if Route = Intravenous drip != Oral
-//        qInfo() << "Infusion value to be filled in";
+        //        qInfo() << "Infusion value to be filled in";
         findObjectAndSetValue("infusionSpinBox", dosageData1.infusionTimeInMinutes);
-
     }
-    else if (routeText.toString() == "Oral")
-    {
+    else if (routeText.toString() == "Oral") {
         // do nothing ..?
-//        qInfo() << "No infusion to be done";
+        //        qInfo() << "No infusion to be done";
     }
 
     QVariant steadyStateValue = getSteadyStateDosage();
@@ -534,13 +545,12 @@ void SpixGTest::fillInDosageData(DosageData dosageData1, bool checkData)
 
     findDateObjectAndSetValue("LastDoseOrFromDateInput", "LastDoseOrFromTimeInput", dosageData1.dateTimeDos1);
 
-    if (steadyStateValue == false)
-    {
-//        qInfo() << "At steady state? NO";
+    if (steadyStateValue == false) {
+        //        qInfo() << "At steady state? NO";
         findDateObjectAndSetValue("stoppedDateInput", "stoppedTimeInput", dosageData1.dateTimeDos2);
     }
 
-//    else qInfo() << "At steady state? YES";
+    //    else qInfo() << "At steady state? YES";
 
     srv->synchronize();
     srv->mouseClickCheck(spix::ItemPath("dosageDialog/applyDosage"));
@@ -563,12 +573,13 @@ void SpixGTest::addCovariates(CovariatesData covariatesData1, int covariateType)
     srv->synchronize();
 
     // selects covariate (index) to edit {Sex, Weight, ...}
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->covariatesView,
-                              "setCovariateType",
-                              Q_ARG(QVariant, QVariant::fromValue(covariateType)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->covariatesView,
+            "setCovariateType",
+            Q_ARG(QVariant, QVariant::fromValue(covariateType)));
 
-    srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/addCovariate"));      // will open Covariate dialog
-    srv->waitPeriod(waitTime1*4);
+    srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/addCovariate")); // will open Covariate dialog
+    srv->waitPeriod(waitTime1 * 4);
 
     fillInCovariatesData(covariatesData1, covariateType);
 
@@ -585,14 +596,14 @@ void SpixGTest::editCovariates(CovariatesData covariatesData1, int covariateType
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/covariateButton"));
 
     // selects covariate (index) to edit {Sex, Weight, ...}
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->covariatesView,
-                              "setCovariateType",
-                              Q_ARG(QVariant, QVariant::fromValue(covariateType)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->covariatesView,
+            "setCovariateType",
+            Q_ARG(QVariant, QVariant::fromValue(covariateType)));
 
     srv->synchronize();
 
-    if (srv->existsAndVisible(spix::ItemPath(editPath)))
-    {
+    if (srv->existsAndVisible(spix::ItemPath(editPath))) {
         srv->mouseClickCheck(spix::ItemPath(editPath));
         srv->waitPeriod(waitTime1);
         fillInCovariatesData(covariatesData1, covariateType);
@@ -609,8 +620,7 @@ void SpixGTest::fillInCovariatesData(CovariatesData covariatesData1, int covaria
     {
         findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.weight);
     }
-    else if (covariateType == 2)
-    {
+    else if (covariateType == 2) {
         findEntityTextValueFieldAndSetValue("covarValueEntry", (covariatesData1.scc + QTime::currentTime().second()));
     }
     srv->waitPeriod(waitTime1);
@@ -634,12 +644,13 @@ void SpixGTest::addCovariatesByDrug(CovariatesData covariatesData1, int covariat
     srv->synchronize();
 
     // selects covariate (index) to edit {Sex, Weight, ...}
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->covariatesView,
-                              "setCovariateType",
-                              Q_ARG(QVariant, QVariant::fromValue(covariateType)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->covariatesView,
+            "setCovariateType",
+            Q_ARG(QVariant, QVariant::fromValue(covariateType)));
 
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/addCovariate"));
-    srv->waitPeriod(waitTime1*4);
+    srv->waitPeriod(waitTime1 * 4);
 
     fillInCovariatesDataByDrug(covariatesData1, covariateType, drugName);
 }
@@ -648,22 +659,19 @@ void SpixGTest::fillInCovariatesDataByDrug(CovariatesData covariatesData1, int c
 {
     srv->synchronize();
 
-    if (drugName == "Cefepime")
-    {
+    if (drugName == "Cefepime") {
         if (covariateType == 0)
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.weight);
         else if (covariateType == 3)
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.scc);
     }
 
-    else if (drugName == "Imanitib")
-    {
+    else if (drugName == "Imanitib") {
         if (covariateType == 0)
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.weight);
     }
 
-    else if (drugName == "Vancomycin")
-    {
+    else if (drugName == "Vancomycin") {
         if (covariateType == 0)
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.weight);
         else if (covariateType == 3)
@@ -674,8 +682,7 @@ void SpixGTest::fillInCovariatesDataByDrug(CovariatesData covariatesData1, int c
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.heamatologicalMalignacy);
     }
 
-    else if(drugName == "Apixaban")
-    {
+    else if (drugName == "Apixaban") {
         if (covariateType == 2)
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.dayNightDosing);
         else if (covariateType == 3)
@@ -694,14 +701,12 @@ void SpixGTest::fillInCovariatesDataByDrug(CovariatesData covariatesData1, int c
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.glomerularFiltrationRate);
     }
 
-    else if(drugName == "Busulfan")
-    {
+    else if (drugName == "Busulfan") {
         if (covariateType == 1)
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.weight);
     }
 
-    else if(drugName == "Dolutegravir")
-    {
+    else if (drugName == "Dolutegravir") {
         if (covariateType == 2)
             findEntityTextValueFieldAndSetValue("covarValueEntry", covariatesData1.atazanavirWithWithoutBooster);
         else if (covariateType == 3)
@@ -726,7 +731,7 @@ void SpixGTest::fillInCovariatesDataByDrug(CovariatesData covariatesData1, int c
 
 
 void SpixGTest::addMeasure(MeasureData measureData1)
-{    
+{
     srv->synchronize();
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/measureButton"));
     srv->waitPeriod(waitTime1);
@@ -744,14 +749,12 @@ void SpixGTest::editMeasure(MeasureData measureData1, int editIndex)
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/measureButton"));
     srv->waitPeriod(waitTime1);
 
-    if (srv->existsAndVisible(spix::ItemPath(editPath)))
-    {
+    if (srv->existsAndVisible(spix::ItemPath(editPath))) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(editPath));
         srv->waitPeriod(waitTime1);
         fillInMeasureData(measureData1);
     }
-
 }
 
 void SpixGTest::fillInMeasureData(MeasureData measureData1)
@@ -767,7 +770,6 @@ void SpixGTest::fillInMeasureData(MeasureData measureData1)
     srv->mouseClickCheck(spix::ItemPath("measureDialog/okMeasure"));
 
     srv->waitPeriod(waitTime1);
-
 }
 
 
@@ -784,7 +786,6 @@ void SpixGTest::addTarget(TargetData targetData1)
     srv->waitPeriod(waitTime1);
 
     fillInTargetData(targetData1);
-
 }
 
 void SpixGTest::editTarget(TargetData targetData1, int editIndex)
@@ -796,8 +797,7 @@ void SpixGTest::editTarget(TargetData targetData1, int editIndex)
     srv->waitPeriod(waitTime1);
 
     // edits Dose (will open Dosage dialog window)
-    if(srv->existsAndVisible(spix::ItemPath(editPath)))
-    {
+    if (srv->existsAndVisible(spix::ItemPath(editPath))) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(editPath));
         srv->waitPeriod(waitTime1);
@@ -810,30 +810,31 @@ void SpixGTest::fillInTargetData(TargetData targetData1)
     srv->synchronize();
     srv->waitPeriod(waitTime1);
 
-//    srv->mouseClickCheck(spix::ItemPath("targetDialog/typeInput"));        // to click on combobox, not used anymore
-//    srv->waitPeriod(waitTime1);
+    //    srv->mouseClickCheck(spix::ItemPath("targetDialog/typeInput"));        // to click on combobox, not used anymore
+    //    srv->waitPeriod(waitTime1);
 
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->targetDialog,
-                              "setActiveType",
-                              Q_ARG(QVariant, QVariant::fromValue(targetData1.targetType)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->targetDialog,
+            "setActiveType",
+            Q_ARG(QVariant, QVariant::fromValue(targetData1.targetType)));
     srv->waitPeriod(waitTime1);
 
     // cMax & tMax values are filled in first to avoir red font color warning due to value inconsistency : cMin > cMax (which = 0 before edition)
 
-    findObjectAndSetValue("cMaxInput",  targetData1.cMaxInput);
+    findObjectAndSetValue("cMaxInput", targetData1.cMaxInput);
     findObjectAndSetValue("cBestInput", targetData1.cBestInput);
-    findObjectAndSetValue("cMinInput",  targetData1.cMinInput);
+    findObjectAndSetValue("cMinInput", targetData1.cMinInput);
 
-    if (targetData1.targetType == 1)        // target type 1 = Peak
+    if (targetData1.targetType == 1) // target type 1 = Peak
     {
-        findObjectAndSetValue("tMaxInput",  targetData1.tMaxInput);
+        findObjectAndSetValue("tMaxInput", targetData1.tMaxInput);
         findObjectAndSetValue("tBestInput", targetData1.tBestInput);
-        findObjectAndSetValue("tMinInput",  targetData1.tMinInput);
+        findObjectAndSetValue("tMinInput", targetData1.tMinInput);
     }
 
-    if (targetData1.targetType > 5)         // target types over 5 include MIC
+    if (targetData1.targetType > 5) // target types over 5 include MIC
     {
-         findObjectAndSetValue("micInput",   targetData1.micInput);
+        findObjectAndSetValue("micInput", targetData1.micInput);
     }
 
     srv->synchronize();
@@ -841,7 +842,7 @@ void SpixGTest::fillInTargetData(TargetData targetData1)
 
     srv->waitPeriod(waitTime1);
 
-//    qInfo() << "Target type : " << targetData1.targetType;
+    //    qInfo() << "Target type : " << targetData1.targetType;
 }
 
 
@@ -859,26 +860,26 @@ void SpixGTest::addAdjustments(AdjustmentsData adjustmentsData1)
     srv->waitPeriod(waitTime1);
 
     // can't pass arg type QDate to QML function, string type also allows to segregate years, months, ...
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->adjustmentsView,
-                              "extAdjDate",
-                              Q_ARG(QVariant, QVariant::fromValue(yearAdj)),
-                              Q_ARG(QVariant, QVariant::fromValue(monthAdj)),
-                              Q_ARG(QVariant, QVariant::fromValue(dayAdj)),
-                              Q_ARG(QVariant, QVariant::fromValue(hourAdj)),
-                              Q_ARG(QVariant, QVariant::fromValue(minuteAdj)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->adjustmentsView,
+            "extAdjDate",
+            Q_ARG(QVariant, QVariant::fromValue(yearAdj)),
+            Q_ARG(QVariant, QVariant::fromValue(monthAdj)),
+            Q_ARG(QVariant, QVariant::fromValue(dayAdj)),
+            Q_ARG(QVariant, QVariant::fromValue(hourAdj)),
+            Q_ARG(QVariant, QVariant::fromValue(minuteAdj)));
 
     srv->waitPeriod(waitTime1);
 
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/addAdjustment"));
     srv->waitPeriod(waitTime1);
 
-//    srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/editAdjustments_0"));
-//    srv->waitPeriod(waitTime1);
+    //    srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/editAdjustments_0"));
+    //    srv->waitPeriod(waitTime1);
 
-//    srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/selectAdjustment_3"));    // Runs ok
+    //    srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/selectAdjustment_3"));    // Runs ok
     srv->waitPeriod(waitTime1);
     srv->synchronize();
-
 }
 
 void SpixGTest::selectAdjustments(int selectIndex)
@@ -889,8 +890,7 @@ void SpixGTest::selectAdjustments(int selectIndex)
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/adjustmentButton"));
     srv->waitPeriod(waitTime1);
 
-    if (srv->existsAndVisible(spix::ItemPath(selectPath)))
-    {
+    if (srv->existsAndVisible(spix::ItemPath(selectPath))) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(selectPath));
         srv->waitPeriod(waitTime1);
@@ -905,13 +905,12 @@ void SpixGTest::editAdjustments(AdjustmentsData adjustmentsData1, int editIndex)
     srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/adjustmentButton"));
     srv->waitPeriod(waitTime1);
 
-    if (srv->existsAndVisible(spix::ItemPath(editPath)))
-    {
+    if (srv->existsAndVisible(spix::ItemPath(editPath))) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(editPath));
         srv->waitPeriod(waitTime1);
 
-//        QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->adjustmentsView, "extInputData",
+        //        QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->adjustmentsView, "extInputData",
 
         srv->synchronize();
         srv->findObjectAndSetValue("doseSpinBoxAdj", adjustmentsData1.dose);
@@ -922,14 +921,14 @@ void SpixGTest::editAdjustments(AdjustmentsData adjustmentsData1, int editIndex)
         srv->mouseClickCheck(spix::ItemPath("adjustmentDialog/applyAdj"));
         srv->mouseClickCheck(spix::ItemPath("adjustmentDialog/okAdj"));
         srv->synchronize();
-
     }
-
 }
 
-bool SpixGTest::addGlobalSentencePalette(QString sentence, QString shortcutModifier, QString shortcutKey, QString section)
+bool SpixGTest::addGlobalSentencePalette(
+        QString sentence, QString shortcutModifier, QString shortcutKey, QString section)
 {
-    auto sentenceShortcutDialogItem = srv->m_mainWindowController->getRootObject()->findChild<QObject*>(section + "SentenceShortcutDialog");
+    auto sentenceShortcutDialogItem =
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>(section + "SentenceShortcutDialog");
 
     srv->synchronize();
     std::string PaletteButton = "mainWindow/flowView/" + section.toStdString() + "PaletteButton";
@@ -944,53 +943,44 @@ bool SpixGTest::addGlobalSentencePalette(QString sentence, QString shortcutModif
     // Insert sentence
     srv->synchronize();
 
-    QMetaObject::invokeMethod(sentenceShortcutDialogItem,
-                              "setText",
-                              Q_ARG(QVariant, QVariant::fromValue(sentence)));
+    QMetaObject::invokeMethod(sentenceShortcutDialogItem, "setText", Q_ARG(QVariant, QVariant::fromValue(sentence)));
     srv->waitPeriod(waitTime1);
 
     // Select shortcut modifiers
-    if(shortcutModifier.contains("CTRL", Qt::CaseInsensitive)){
+    if (shortcutModifier.contains("CTRL", Qt::CaseInsensitive)) {
         srv->synchronize();
-        QMetaObject::invokeMethod(sentenceShortcutDialogItem,
-                                  "setModifier",
-                                  Q_ARG(QVariant, QVariant("CTRL")));
+        QMetaObject::invokeMethod(sentenceShortcutDialogItem, "setModifier", Q_ARG(QVariant, QVariant("CTRL")));
         srv->waitPeriod(waitTime1);
     }
-    if(shortcutModifier.contains("SHIFT", Qt::CaseInsensitive)){
+    if (shortcutModifier.contains("SHIFT", Qt::CaseInsensitive)) {
         srv->synchronize();
-        QMetaObject::invokeMethod(sentenceShortcutDialogItem,
-                                  "setModifier",
-                                  Q_ARG(QVariant, QVariant("SHIFT")));
+        QMetaObject::invokeMethod(sentenceShortcutDialogItem, "setModifier", Q_ARG(QVariant, QVariant("SHIFT")));
         srv->waitPeriod(waitTime1);
     }
-    if(shortcutModifier.contains("ALT", Qt::CaseInsensitive)){
+    if (shortcutModifier.contains("ALT", Qt::CaseInsensitive)) {
         srv->synchronize();
-        QMetaObject::invokeMethod(sentenceShortcutDialogItem,
-                                  "setModifier",
-                                  Q_ARG(QVariant, QVariant("ALT")));
+        QMetaObject::invokeMethod(sentenceShortcutDialogItem, "setModifier", Q_ARG(QVariant, QVariant("ALT")));
         srv->waitPeriod(waitTime1);
     }
 
     // Input shortcut key
     srv->synchronize();
     // Insert sentence
-    QMetaObject::invokeMethod(sentenceShortcutDialogItem,
-                              "setKey",
-                              Q_ARG(QVariant, QVariant::fromValue(shortcutKey)));
+    QMetaObject::invokeMethod(sentenceShortcutDialogItem, "setKey", Q_ARG(QVariant, QVariant::fromValue(shortcutKey)));
     srv->waitPeriod(waitTime1);
 
     // Get save button status
     srv->synchronize();
     QVariant saveBtnStatus;
-    QMetaObject::invokeMethod(sentenceShortcutDialogItem,
-                              "getSaveButtonStatus",
-                              Qt::BlockingQueuedConnection,
-                              Q_RETURN_ARG(QVariant, saveBtnStatus));
+    QMetaObject::invokeMethod(
+            sentenceShortcutDialogItem,
+            "getSaveButtonStatus",
+            Qt::BlockingQueuedConnection,
+            Q_RETURN_ARG(QVariant, saveBtnStatus));
     srv->waitPeriod(waitTime1);
 
     std::string closeButton = section.toStdString() + "Palette/validationCloseButton";
-    if(saveBtnStatus.toBool()){
+    if (saveBtnStatus.toBool()) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(section.toStdString() + "SentenceShortcutDialog/sentencesSaveButton"));
         srv->waitPeriod(waitTime1);
@@ -999,7 +989,7 @@ bool SpixGTest::addGlobalSentencePalette(QString sentence, QString shortcutModif
         srv->waitPeriod(waitTime1);
         return true;
     }
-    else{
+    else {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(section.toStdString() + "SentenceShortcutDialog/sentencesCancelButton"));
         srv->waitPeriod(waitTime1);
@@ -1010,7 +1000,8 @@ bool SpixGTest::addGlobalSentencePalette(QString sentence, QString shortcutModif
     }
 }
 
-bool SpixGTest::addSpecificSentencePalette(QString sentence, QString shortcutModifier, QString shortcutKey, QString section)
+bool SpixGTest::addSpecificSentencePalette(
+        QString sentence, QString shortcutModifier, QString shortcutKey, QString section)
 {
     srv->synchronize();
     std::string PaletteButton = "mainWindow/flowView/" + section.toStdString() + "PaletteButton";
@@ -1024,25 +1015,25 @@ bool SpixGTest::addSpecificSentencePalette(QString sentence, QString shortcutMod
 
     srv->synchronize();
     std::string sentenceInput = section.toStdString() + "Palette/sentenceShortcutDialog/sentenceInput";
-        // Insert sentence
-    for(auto const &_char : sentence){
+    // Insert sentence
+    for (auto const& _char : sentence) {
         srv->enterKey(spix::ItemPath(sentenceInput), QKeySequence(_char)[0], Qt::NoModifier);
         srv->waitPeriod(waitTime1);
     }
     srv->waitPeriod(waitTime1);
 
     // Select shortcut modifiers
-    if(shortcutModifier.contains("CTRL", Qt::CaseInsensitive)){
+    if (shortcutModifier.contains("CTRL", Qt::CaseInsensitive)) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/controlCheckBox"));
         srv->waitPeriod(waitTime1);
     }
-    if(shortcutModifier.contains("SHIFT", Qt::CaseInsensitive)){
+    if (shortcutModifier.contains("SHIFT", Qt::CaseInsensitive)) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/shiftCheckBox"));
         srv->waitPeriod(waitTime1);
     }
-    if(shortcutModifier.contains("ALT", Qt::CaseInsensitive)){
+    if (shortcutModifier.contains("ALT", Qt::CaseInsensitive)) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/altCheckBox"));
         srv->waitPeriod(waitTime1);
@@ -1050,28 +1041,31 @@ bool SpixGTest::addSpecificSentencePalette(QString sentence, QString shortcutMod
 
     // Input shortcut key
     srv->synchronize();
-    srv->enterKey(spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/keyShortcut"), QKeySequence(shortcutKey)[0], Qt::NoModifier);
+    srv->enterKey(
+            spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/keyShortcut"),
+            QKeySequence(shortcutKey)[0],
+            Qt::NoModifier);
     srv->waitPeriod(waitTime1);
 
     // Get save button status
     auto item = srv->m_mainWindowController->getRootObject()->findChild<QObject*>("sentenceShortcutDialog");
     QVariant saveBtnStatus;
-    QMetaObject::invokeMethod(item,
-                              "getSaveButtonStatus",
-                              Qt::BlockingQueuedConnection,
-                              Q_RETURN_ARG(QVariant, saveBtnStatus));
+    QMetaObject::invokeMethod(
+            item, "getSaveButtonStatus", Qt::BlockingQueuedConnection, Q_RETURN_ARG(QVariant, saveBtnStatus));
 
 
-    if(saveBtnStatus.toBool()){
-        srv->mouseClickCheck(spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/sentencesSaveButton"));
+    if (saveBtnStatus.toBool()) {
+        srv->mouseClickCheck(
+                spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/sentencesSaveButton"));
         srv->synchronize();
         std::string closeButton = section.toStdString() + "Palette/validationCloseButton";
         srv->mouseClickCheck(spix::ItemPath(closeButton));
         srv->waitPeriod(waitTime1);
         return true;
     }
-    else{
-        srv->mouseClickCheck(spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/sentencesCancelButton"));
+    else {
+        srv->mouseClickCheck(
+                spix::ItemPath(section.toStdString() + "Palette/sentenceShortcutDialog/sentencesCancelButton"));
         srv->synchronize();
         std::string closeButton = section.toStdString() + "Palette/validationCloseButton";
         srv->mouseClickCheck(spix::ItemPath(closeButton));
@@ -1080,34 +1074,32 @@ bool SpixGTest::addSpecificSentencePalette(QString sentence, QString shortcutMod
     }
 }
 
-void SpixGTest::removeAllSentences(){
+void SpixGTest::removeAllSentences()
+{
     static const std::vector<QString> sectionObjectsNames = {
-        "expectednessPalette",
-        "suitabilityPalette",
-        "predictionPalette",
-        "remonitoringPalette",
-        "warningPalette"
-    };
+            "expectednessPalette", "suitabilityPalette", "predictionPalette", "remonitoringPalette", "warningPalette"};
 
-    for(auto const &_sectionObjectName : sectionObjectsNames){
+    for (auto const& _sectionObjectName : sectionObjectsNames) {
         srv->synchronize();
         srv->mouseClickCheck(spix::ItemPath("mainWindow/flowView/" + _sectionObjectName.toStdString()));
         srv->waitPeriod(waitTime1);
         // Get global list element count
         auto item = srv->m_mainWindowController->getRootObject()->findChild<QObject*>(_sectionObjectName);
         QVariant globalSentenceCount;
-        QMetaObject::invokeMethod(item,
-                                  "getGlobalSentencesCount",
-                                  Qt::BlockingQueuedConnection,
-                                  Q_RETURN_ARG(QVariant, globalSentenceCount));
+        QMetaObject::invokeMethod(
+                item,
+                "getGlobalSentencesCount",
+                Qt::BlockingQueuedConnection,
+                Q_RETURN_ARG(QVariant, globalSentenceCount));
         QVariant specificSentenceCount;
-        QMetaObject::invokeMethod(item,
-                                  "getSpecificSentencesCount",
-                                  Qt::BlockingQueuedConnection,
-                                  Q_RETURN_ARG(QVariant, specificSentenceCount));
+        QMetaObject::invokeMethod(
+                item,
+                "getSpecificSentencesCount",
+                Qt::BlockingQueuedConnection,
+                Q_RETURN_ARG(QVariant, specificSentenceCount));
 
         // Remove global sentences
-        for(int i=0; i<globalSentenceCount.toInt(); i++){
+        for (int i = 0; i < globalSentenceCount.toInt(); i++) {
             srv->synchronize();
             std::string removeSentenceButton = _sectionObjectName.toStdString() + "/globalDeleteButton_0";
             srv->mouseClickCheck(spix::ItemPath(removeSentenceButton));
@@ -1115,7 +1107,7 @@ void SpixGTest::removeAllSentences(){
         }
 
         // Remove specific sentences
-        for(int i=0; i<specificSentenceCount.toInt(); i++){
+        for (int i = 0; i < specificSentenceCount.toInt(); i++) {
             srv->synchronize();
             std::string removeSentenceButton = _sectionObjectName.toStdString() + "/specificDeleteButton_0";
             srv->mouseClickCheck(spix::ItemPath(removeSentenceButton));
@@ -1133,13 +1125,14 @@ void SpixGTest::fillInValidationData(ValidationData validationData1)
     findDateObjectAndSetValue("nextControlDate", "nextControlTime", validationData1.dateTimeVal);
 
     srv->synchronize();
-    QMetaObject::invokeMethod(srv->m_mainWindowController->getInterpretationController()->validationView,
-                              "extTextInputs",
-                              Q_ARG(QVariant, QVariant::fromValue(validationData1.expectedness)),
-                              Q_ARG(QVariant, QVariant::fromValue(validationData1.suitability)),
-                              Q_ARG(QVariant, QVariant::fromValue(validationData1.prediction)),
-                              Q_ARG(QVariant, QVariant::fromValue(validationData1.remonitoring)),
-                              Q_ARG(QVariant, QVariant::fromValue(validationData1.warning)));
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getInterpretationController()->validationView,
+            "extTextInputs",
+            Q_ARG(QVariant, QVariant::fromValue(validationData1.expectedness)),
+            Q_ARG(QVariant, QVariant::fromValue(validationData1.suitability)),
+            Q_ARG(QVariant, QVariant::fromValue(validationData1.prediction)),
+            Q_ARG(QVariant, QVariant::fromValue(validationData1.remonitoring)),
+            Q_ARG(QVariant, QVariant::fromValue(validationData1.warning)));
     // Runs ok
 
     srv->waitPeriod(waitTime1);
@@ -1204,36 +1197,41 @@ void SpixGTest::deleteValidationComment(QString commentType, int globalSpecificI
     if (commentIndex == 0) {
 
         if (globalSpecificIndex == (0) || globalSpecificIndex == (2)) {
-            while (srv->existsAndVisible(spix::ItemPath(deleteCommentPath + "globalDeleteButton_" + std::to_string(0)))) {
+            while (srv->existsAndVisible(
+                    spix::ItemPath(deleteCommentPath + "globalDeleteButton_" + std::to_string(0)))) {
                 srv->mouseClickCheck(spix::ItemPath(deleteCommentPath + "globalDeleteButton_" + std::to_string(0)));
                 srv->waitPeriod();
             }
         }
         if (globalSpecificIndex == (1) || globalSpecificIndex == (2)) {
-            while (srv->existsAndVisible(spix::ItemPath(deleteCommentPath + "specificDeleteButton_" + std::to_string(0)))) {
+            while (srv->existsAndVisible(
+                    spix::ItemPath(deleteCommentPath + "specificDeleteButton_" + std::to_string(0)))) {
                 srv->mouseClickCheck(spix::ItemPath(deleteCommentPath + "specificDeleteButton_" + std::to_string(0)));
                 srv->waitPeriod();
             }
         }
-
     }
-    else  {
+    else {
         switch (globalSpecificIndex) {
 
         case 0:
-            srv->mouseClickCheck(spix::ItemPath(deleteCommentPath + "globalDeleteButton_" + std::to_string(commentIndex)));
+            srv->mouseClickCheck(
+                    spix::ItemPath(deleteCommentPath + "globalDeleteButton_" + std::to_string(commentIndex)));
             break;
         case 1:
-            srv->mouseClickCheck(spix::ItemPath(deleteCommentPath + "specificDeleteButton_" + std::to_string(commentIndex)));
+            srv->mouseClickCheck(
+                    spix::ItemPath(deleteCommentPath + "specificDeleteButton_" + std::to_string(commentIndex)));
             break;
         case 2:
-            srv->mouseClickCheck(spix::ItemPath(deleteCommentPath + "globalDeleteButton_" + std::to_string(commentIndex)));
-            srv->mouseClickCheck(spix::ItemPath(deleteCommentPath + "specificDeleteButton_" + std::to_string(commentIndex)));
+            srv->mouseClickCheck(
+                    spix::ItemPath(deleteCommentPath + "globalDeleteButton_" + std::to_string(commentIndex)));
+            srv->mouseClickCheck(
+                    spix::ItemPath(deleteCommentPath + "specificDeleteButton_" + std::to_string(commentIndex)));
             break;
         default:
             break;
         }
-        }
+    }
 
     srv->waitPeriod(waitTime1);
     srv->synchronize();
@@ -1252,12 +1250,12 @@ void SpixGTest::validateInterpretation()
     srv->waitPeriod(waitTime1);
     srv->synchronize();
 
-//    srv->enterKey(spix::ItemPath("mainWindow"), spix::KeyCodes::Enter, 0);
-//    srv->synchronize();
+    //    srv->enterKey(spix::ItemPath("mainWindow"), spix::KeyCodes::Enter, 0);
+    //    srv->synchronize();
 }
 
 
-    //QTest::keyClick(qApp->activeWindow(), Qt::Key_Enter);     // keeping it for later :)
+//QTest::keyClick(qApp->activeWindow(), Qt::Key_Enter);     // keeping it for later :)
 
 //_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
 
@@ -1278,7 +1276,7 @@ void SpixGTest::printReport(QString reportFileName)
 int SpixGTest::getNbProposedAdjustments()
 {
     auto engine = srv->m_mainWindowController->engine;
-    QObject *root = engine->rootObjects().at(0);
+    QObject* root = engine->rootObjects().at(0);
 
     auto adjList = getObjectByName(root, "adjustmentListView");
 
@@ -1295,7 +1293,7 @@ int SpixGTest::getNbProposedAdjustments()
 }
 
 
-QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *interpretation)
+QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation* interpretation)
 {
     QMap<QString, QString> map;
     auto i = 0;
@@ -1305,91 +1303,92 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
     //----------------------------------------
     //  Interpretation informations
     //----------------------------------------
-    map["interpretationStartInterpretationTime"]    = interpretation->getStartInterpretationTime().toString(Qt::ISODate);
-    map["interpretationValidateInterpretationTime"] = interpretation->getValidateInterpretationTime().toString(Qt::ISODate);
+    map["interpretationStartInterpretationTime"] = interpretation->getStartInterpretationTime().toString(Qt::ISODate);
+    map["interpretationValidateInterpretationTime"] =
+            interpretation->getValidateInterpretationTime().toString(Qt::ISODate);
 
     //----------------------------------------
     //  Patient information
     //----------------------------------------
-    auto corePatient        = interpretation->getDrugResponseAnalysis()->getTreatment()->getPatient();
-    auto patient            = dynamic_cast<Patient*>(corePatient);
-    auto patientPerson      = patient->person();
-    auto patientLocation    = patientPerson->location();
+    auto corePatient = interpretation->getDrugResponseAnalysis()->getTreatment()->getPatient();
+    auto patient = dynamic_cast<Patient*>(corePatient);
+    auto patientPerson = patient->person();
+    auto patientLocation = patientPerson->location();
 
-    map["patientPersonId"]      = QString::number(patient->person_id());
-    map["patientExternalId"]    = patient->externalId();
-    map["patientStayNumber"]    = patient->stayNumber();
+    map["patientPersonId"] = QString::number(patient->person_id());
+    map["patientExternalId"] = patient->externalId();
+    map["patientStayNumber"] = patient->stayNumber();
 
-    map["patientName"]              = patientPerson->name();
-    map["patientFirstName"]         = patientPerson->firstname();
-    map["patientBirthday"]          = QVariant(patientPerson->birthday()).toString();
-    map["patientGender"]            = QVariant(patientPerson->gender()).toString();
-//    map["physicianLocation_id"]    = patientPerson->location_id(); //voir si doit laisser MCI
+    map["patientName"] = patientPerson->name();
+    map["patientFirstName"] = patientPerson->firstname();
+    map["patientBirthday"] = QVariant(patientPerson->birthday()).toString();
+    map["patientGender"] = QVariant(patientPerson->gender()).toString();
+    //    map["physicianLocation_id"]    = patientPerson->location_id(); //voir si doit laisser MCI
 
 
-    map["patientAddress"]       = patientLocation->address();
-    map["patientPostcode"]      = patientLocation->postcode();
-    map["patientCity"]          = patientLocation->city();
-    map["patientState"]         = patientLocation->state();
-    map["patientCountry"]       = patientLocation->country();
-//    map["patientLocation_id"]   = patientPerson->location_id(); //voir si doit laisser MCI
+    map["patientAddress"] = patientLocation->address();
+    map["patientPostcode"] = patientLocation->postcode();
+    map["patientCity"] = patientLocation->city();
+    map["patientState"] = patientLocation->state();
+    map["patientCountry"] = patientLocation->country();
+    //    map["patientLocation_id"]   = patientPerson->location_id(); //voir si doit laisser MCI
     //End of Patient information
 
     //----------------------------------------
     //  Physician information
     //----------------------------------------
-    auto physician                    = interpretation->getRequest()->getPractician();
-    auto physicianPerson              = physician->person();
-    auto physicianPersonLocation      = physicianPerson->location();
-    auto physicianInstitute           = physician->institute();
-    auto physicianInstituteLocation   = physicianInstitute->location();
+    auto physician = interpretation->getRequest()->getPractician();
+    auto physicianPerson = physician->person();
+    auto physicianPersonLocation = physicianPerson->location();
+    auto physicianInstitute = physician->institute();
+    auto physicianInstituteLocation = physicianInstitute->location();
 
-//    map["physicianExternalId"]     = physician->externalId(); //voir si doit laisser MCI
-    map["physicianTitle"]          = physician->title();
-//    map["physicianPersonId"]       = QString::number(physician->person_id()); //voir si doit laisser MCI
-//    map["physicianInstituteId"]    = QString::number(physician->institute_id()); //voir si doit laisser MCI
+    //    map["physicianExternalId"]     = physician->externalId(); //voir si doit laisser MCI
+    map["physicianTitle"] = physician->title();
+    //    map["physicianPersonId"]       = QString::number(physician->person_id()); //voir si doit laisser MCI
+    //    map["physicianInstituteId"]    = QString::number(physician->institute_id()); //voir si doit laisser MCI
 
-    map["physicianName"]           = physicianPerson->name();
-    map["physicianFirstName"]      = physicianPerson->firstname();
-//    map["physicianLocation_id"]    = QString::number(physicianPerson->location_id()); //voir si doit laisser MCI
+    map["physicianName"] = physicianPerson->name();
+    map["physicianFirstName"] = physicianPerson->firstname();
+    //    map["physicianLocation_id"]    = QString::number(physicianPerson->location_id()); //voir si doit laisser MCI
 
-    map["physicianAddress"]     = physicianInstituteLocation->address();
-    map["physicianPostcode"]    = physicianPersonLocation->postcode();
-    map["physicianCity"]        = physicianPersonLocation->city();
-    map["physicianState"]       = physicianPersonLocation->state();
-    map["physicianCountry"]     = physicianPersonLocation->country();
+    map["physicianAddress"] = physicianInstituteLocation->address();
+    map["physicianPostcode"] = physicianPersonLocation->postcode();
+    map["physicianCity"] = physicianPersonLocation->city();
+    map["physicianState"] = physicianPersonLocation->state();
+    map["physicianCountry"] = physicianPersonLocation->country();
     map["physicianAffiliation"] = physicianInstitute->name();
     //End of physician information
 
     //----------------------------------------
     //  Analyst information
     //----------------------------------------
-    auto analyst                    = interpretation->getAnalyst();
-    auto analystPerson              = analyst->person();
-    auto analystPersonLocation      = analystPerson->location();
-    auto analystInstitute           = analyst->institute();
-    auto analystInstituteLocation   = analystInstitute->location();
-    auto analystPhoneList           = analystPerson->getPhones();
+    auto analyst = interpretation->getAnalyst();
+    auto analystPerson = analyst->person();
+    auto analystPersonLocation = analystPerson->location();
+    auto analystInstitute = analyst->institute();
+    auto analystInstituteLocation = analystInstitute->location();
+    auto analystPhoneList = analystPerson->getPhones();
 
 
-//    map["analystExternalId"]    = analyst->externalId();  //voir si doit laisser MCI
-    map["analystTitle"]         = analyst->title();
-    map["analystRole"]          = analyst->role();
-//    map["analystPersonId"]       = QString::number(analyst->person_id()); //voir si doit laisser MCI
-//    map["analystInstituteId"]    = QString::number(analyst->institute_id()); //voir si doit laisser MCI
+    //    map["analystExternalId"]    = analyst->externalId();  //voir si doit laisser MCI
+    map["analystTitle"] = analyst->title();
+    map["analystRole"] = analyst->role();
+    //    map["analystPersonId"]       = QString::number(analyst->person_id()); //voir si doit laisser MCI
+    //    map["analystInstituteId"]    = QString::number(analyst->institute_id()); //voir si doit laisser MCI
 
-    map["analystName"]           = analystPerson->name();
-    map["analystFirstName"]      = analystPerson->firstname();
-//    map["analystLocation_id"]    = QString::number(analystPerson->location_id()); //voir si doit laisser MCI
+    map["analystName"] = analystPerson->name();
+    map["analystFirstName"] = analystPerson->firstname();
+    //    map["analystLocation_id"]    = QString::number(analystPerson->location_id()); //voir si doit laisser MCI
 
-    map["analystAddress"]       = analystInstituteLocation->address();
-    map["analystPostcode"]      = analystPersonLocation->postcode();
-    map["analystCity"]          = analystPersonLocation->city();
-    map["analystState"]         = analystPersonLocation->state();
-    map["analystCountry"]       = analystPersonLocation->country();
-    map["analystAffiliation"]   = analystInstitute->name();
+    map["analystAddress"] = analystInstituteLocation->address();
+    map["analystPostcode"] = analystPersonLocation->postcode();
+    map["analystCity"] = analystPersonLocation->city();
+    map["analystState"] = analystPersonLocation->state();
+    map["analystCountry"] = analystPersonLocation->country();
+    map["analystAffiliation"] = analystInstitute->name();
 
-    foreach(Phone *phone, analystPhoneList->getList()) {
+    foreach (Phone* phone, analystPhoneList->getList()) {
         map["analystPhoneNumber"] = phone->getNumber();
     }
     //End of analyst information
@@ -1398,30 +1397,30 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
     //  Drugs informations
     //----------------------------------------
     map["drugsActiveSubstanceId"] = interpretation->getDrugResponseAnalysis()->getTreatment()->getActiveSubstanceId();
-    map["drugsStudyName"]         = interpretation->getDrugResponseAnalysis()->getDrugModel()->getStudyName();
-    map["drugsDomainName"]        = interpretation->getDrugResponseAnalysis()->getDrugModel()->getDomainName();
+    map["drugsStudyName"] = interpretation->getDrugResponseAnalysis()->getDrugModel()->getStudyName();
+    map["drugsDomainName"] = interpretation->getDrugResponseAnalysis()->getDrugModel()->getDomainName();
     // End of Drugs information
 
     //----------------------------------------
     //  Dosages informations
     //----------------------------------------
     auto dosageFirstTake = interpretation->getRequest()->getTreatment()->getDosages()->firsttake();
-    auto dosage          = interpretation->getRequest()->getTreatment()->getDosages()->dosage(dosageFirstTake);
-    auto dosageRoute     = dosage->getRoute();
+    auto dosage = interpretation->getRequest()->getTreatment()->getDosages()->dosage(dosageFirstTake);
+    auto dosageRoute = dosage->getRoute();
 
-    map["dosageDbInterval"]               = QString::number(dosage->getDbinterval());
-    map["dosageDbTInf"]                   = QString::number(dosage->getDbtinf());
-    map["dosageQuantity"]                 = QString::number(dosage->getQuantity()->getDbvalue());
-    map["dosageApplied"]                  = dosage->getApplied().toString(Qt::ISODate);
-    map["dosageEndTime"]                  = dosage->getEndTime().toString(Qt::ISODate);
-    map["dosageIsAtSteadyState"]          = QVariant(dosage->getIsAtSteadyState()).toString();
-    map["dosageSteadyStateLastDoseDate"]  = dosage->getSteadyStateLastDoseDate().toString(Qt::ISODate);
-    map["dosageTinf"]                     = QString::number(dosage->getTinf().toMinutes());
-    map["dosageInterval"]                 = QString::number(dosage->getInterval().toMinutes());
+    map["dosageDbInterval"] = QString::number(dosage->getDbinterval());
+    map["dosageDbTInf"] = QString::number(dosage->getDbtinf());
+    map["dosageQuantity"] = QString::number(dosage->getQuantity()->getDbvalue());
+    map["dosageApplied"] = dosage->getApplied().toString(Qt::ISODate);
+    map["dosageEndTime"] = dosage->getEndTime().toString(Qt::ISODate);
+    map["dosageIsAtSteadyState"] = QVariant(dosage->getIsAtSteadyState()).toString();
+    map["dosageSteadyStateLastDoseDate"] = dosage->getSteadyStateLastDoseDate().toString(Qt::ISODate);
+    map["dosageTinf"] = QString::number(dosage->getTinf().toMinutes());
+    map["dosageInterval"] = QString::number(dosage->getInterval().toMinutes());
 
-    map["dosageAdministrationRoute"]  = dosageRoute->getAdministrationRoute();
-    map["dosageAdministrationName"]   = dosageRoute->getAdministrationName();
-    map["dosageFormulation"]          = dosageRoute->getFormulationString();
+    map["dosageAdministrationRoute"] = dosageRoute->getAdministrationRoute();
+    map["dosageAdministrationName"] = dosageRoute->getAdministrationName();
+    map["dosageFormulation"] = dosageRoute->getFormulationString();
     // map["dosageLabel"]                = dosageRoute->getLabelString();
 
     //End of Dosages informations
@@ -1431,28 +1430,29 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
     //----------------------------------------
     auto patientVariateList = interpretation->getDrugResponseAnalysis()->getTreatment()->getCovariates();
 
-    foreach(Tucuxi::Gui::Core::PatientVariate *variate, patientVariateList->getList()) {
-        map["covariateCovariateId_"     + QString::number(i)]    = variate->getCovariateId();
-        map["covariateDateCovariate_"   + QString::number(i)]  = variate->getDate().toString(Qt::ISODate);
-        if(map["covariateCovariateId_"  + QString::number(i)] == "birthdate")
-            map["covariateValueCovariate_"  + QString::number(i)] = variate->getValueAsString();
+    foreach (Tucuxi::Gui::Core::PatientVariate* variate, patientVariateList->getList()) {
+        map["covariateCovariateId_" + QString::number(i)] = variate->getCovariateId();
+        map["covariateDateCovariate_" + QString::number(i)] = variate->getDate().toString(Qt::ISODate);
+        if (map["covariateCovariateId_" + QString::number(i)] == "birthdate")
+            map["covariateValueCovariate_" + QString::number(i)] = variate->getValueAsString();
         else
-            map["covariateValueCovariate_"  + QString::number(i)] = QString::number(variate->getQuantity()->getDbvalue());
+            map["covariateValueCovariate_" + QString::number(i)] =
+                    QString::number(variate->getQuantity()->getDbvalue());
         i++;
     }
     //End of Covariates informations
 
-//    //----------------------------------------
-//    //  Measures informations
-//    //----------------------------------------
+    //    //----------------------------------------
+    //    //  Measures informations
+    //    //----------------------------------------
     auto coreMeasureList = interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures();
 
-    foreach(auto *coreMeasure, coreMeasureList->getList()) {
-        auto *measure = dynamic_cast<Measure *>(coreMeasure);
-        map["measureSampleId_"     + QString::number(j)]   = measure->sampleID();
-        map["measureArrivalDate_"  + QString::number(j)]   = measure->arrivalDate().toString(Qt::ISODate);
-        map["measureMoment_"       + QString::number(j)]   = measure->getMoment().toString(Qt::ISODate);
-        map["measureConcentration_"+ QString::number(j)]   = QString::number(measure->getConcentration()->getDbvalue());
+    foreach (auto* coreMeasure, coreMeasureList->getList()) {
+        auto* measure = dynamic_cast<Measure*>(coreMeasure);
+        map["measureSampleId_" + QString::number(j)] = measure->sampleID();
+        map["measureArrivalDate_" + QString::number(j)] = measure->arrivalDate().toString(Qt::ISODate);
+        map["measureMoment_" + QString::number(j)] = measure->getMoment().toString(Qt::ISODate);
+        map["measureConcentration_" + QString::number(j)] = QString::number(measure->getConcentration()->getDbvalue());
         j++;
     }
     //End of Measure informations
@@ -1462,15 +1462,15 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
     //----------------------------------------
     auto targetList = interpretation->getDrugResponseAnalysis()->getTreatment()->getTargets();
 
-    foreach(auto *target, targetList->getList()) {
-        map["targetMethod_"             + QString::number(k)]   = target->getType()->getLabel();
-        map["targetConcentrationsCmin_" + QString::number(k)]   = QString::number(target->getCmin()->getDbvalue());
-        map["targetConcentrationsCmax_" + QString::number(k)]   = QString::number(target->getCmax()->getDbvalue());
-        map["targetConcentrationsCbest_"+ QString::number(k)]   = QString::number(target->getCbest()->getDbvalue());
-        map["targetConcentrationsTmin_" + QString::number(k)]   = QString::number(target->getTmin()->getDbvalue());
-        map["targetConcentrationsTmax_" + QString::number(k)]   = QString::number(target->getTmax()->getDbvalue());
-        map["targetConcentrationsTbest_"+ QString::number(k)]   = QString::number(target->getTbest()->getDbvalue());
-        map["targetConcentrationsMic_"  + QString::number(k)]   = QString::number(target->getMic()->getDbvalue());
+    foreach (auto* target, targetList->getList()) {
+        map["targetMethod_" + QString::number(k)] = target->getType()->getLabel();
+        map["targetConcentrationsCmin_" + QString::number(k)] = QString::number(target->getCmin()->getDbvalue());
+        map["targetConcentrationsCmax_" + QString::number(k)] = QString::number(target->getCmax()->getDbvalue());
+        map["targetConcentrationsCbest_" + QString::number(k)] = QString::number(target->getCbest()->getDbvalue());
+        map["targetConcentrationsTmin_" + QString::number(k)] = QString::number(target->getTmin()->getDbvalue());
+        map["targetConcentrationsTmax_" + QString::number(k)] = QString::number(target->getTmax()->getDbvalue());
+        map["targetConcentrationsTbest_" + QString::number(k)] = QString::number(target->getTbest()->getDbvalue());
+        map["targetConcentrationsMic_" + QString::number(k)] = QString::number(target->getMic()->getDbvalue());
         k++;
     }
     //End of Targets informations
@@ -1482,35 +1482,35 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
     auto adjustments = interpretation->getRequest()->getTreatment()->getAdjustments()->dosage(adjustmentsFirstTake);
     auto adjustmentsRoute = adjustments->getRoute();
 
-    map["adjustmentDateIsSet"]       = QVariant(interpretation->getAdjustmentDateIsSet()).toString();
+    map["adjustmentDateIsSet"] = QVariant(interpretation->getAdjustmentDateIsSet()).toString();
     map["adjustmentWithLoadingDose"] = QVariant(interpretation->getAdjustmentWithLoadingDose()).toString();
-    map["adjustmentWithRestPeriod"]  = QVariant(interpretation->getAdjustmentWithRestPeriod()).toString();
-    map["adjustmentDate"]            = interpretation->getAdjustmentDate().toString(Qt::ISODate);
+    map["adjustmentWithRestPeriod"] = QVariant(interpretation->getAdjustmentWithRestPeriod()).toString();
+    map["adjustmentDate"] = interpretation->getAdjustmentDate().toString(Qt::ISODate);
 
-    map["adjustmentsDbInterval"]               = QString::number(adjustments->getDbinterval());
-    map["adjustmentsDbTInf"]                   = QString::number(adjustments->getDbtinf());
-    map["adjustmentsQuantity"]                 = QString::number(adjustments->getQuantity()->getDbvalue());
-    map["adjustmentsApplied"]                  = adjustments->getApplied().toString(Qt::ISODate);
-    map["adjustmentsEndTime"]                  = adjustments->getEndTime().toString(Qt::ISODate);
-    map["adjustmentsTinf"]                     = QString::number(adjustments->getTinf().toMinutes());
-    map["adjustmentsInterval"]                 = QString::number(adjustments->getInterval().toMinutes());
+    map["adjustmentsDbInterval"] = QString::number(adjustments->getDbinterval());
+    map["adjustmentsDbTInf"] = QString::number(adjustments->getDbtinf());
+    map["adjustmentsQuantity"] = QString::number(adjustments->getQuantity()->getDbvalue());
+    map["adjustmentsApplied"] = adjustments->getApplied().toString(Qt::ISODate);
+    map["adjustmentsEndTime"] = adjustments->getEndTime().toString(Qt::ISODate);
+    map["adjustmentsTinf"] = QString::number(adjustments->getTinf().toMinutes());
+    map["adjustmentsInterval"] = QString::number(adjustments->getInterval().toMinutes());
 
-    map["adjustmentsAdministrationRoute"]  = adjustmentsRoute->getAdministrationRoute();
-    map["adjustmentsAdministrationName"]   = adjustmentsRoute->getAdministrationName();
-    map["adjustmentsFormulation"]          = adjustmentsRoute->getFormulationString();
+    map["adjustmentsAdministrationRoute"] = adjustmentsRoute->getAdministrationRoute();
+    map["adjustmentsAdministrationName"] = adjustmentsRoute->getAdministrationName();
+    map["adjustmentsFormulation"] = adjustmentsRoute->getFormulationString();
     // map["adjustmentsLabel"]                = adjustmentsRoute->getLabelString();
 
     //----------------------------------------
     //  Validation informations
     //----------------------------------------
     auto analysis = interpretation->getAnalysis();
-    map["analysNextControl"]          = QVariant(analysis->getNextControl()).toString();
-    map["analysDosageDescription"]    = analysis->getDosageDescription();
-    map["analysExpectedness"]         = analysis->getExpectedness();
-    map["analysSuitability"]          = analysis->getSuitability();
-    map["analysPrediction"]           = analysis->getPrediction();
-    map["analysRemonitoring"]         = analysis->getRemonitoring();
-    map["analysWarning"]              = analysis->getWarning();
+    map["analysNextControl"] = QVariant(analysis->getNextControl()).toString();
+    map["analysDosageDescription"] = analysis->getDosageDescription();
+    map["analysExpectedness"] = analysis->getExpectedness();
+    map["analysSuitability"] = analysis->getSuitability();
+    map["analysPrediction"] = analysis->getPrediction();
+    map["analysRemonitoring"] = analysis->getRemonitoring();
+    map["analysWarning"] = analysis->getWarning();
     //End of Validation informations
 
     //----------------------------------------
@@ -1518,8 +1518,9 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation *inte
     //----------------------------------------
     InterpretationXmlExport interpretationXmlExport;
 
-    for(auto step = StepType::first; step <= StepType::last; step ++) {
-        QString status = interpretationXmlExport.toStringValidation(interpretation->getValidationStatus()->getValidationStatus(StepType::convert(step)));
+    for (auto step = StepType::first; step <= StepType::last; step++) {
+        QString status = interpretationXmlExport.toStringValidation(
+                interpretation->getValidationStatus()->getValidationStatus(StepType::convert(step)));
 
         map["status " + interpretationXmlExport.stepToString(step)] = status;
     }

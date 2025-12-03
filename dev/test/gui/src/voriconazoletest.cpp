@@ -27,18 +27,15 @@
 // Purpose          :
 // ...              :   ...
 
+#include <QDebug> // allows to print text in console : qInfo() << "text", or qDebug()"
 #include <QQuickWindow>
-
 #include <QTest>
 
+#include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
 #include <gtest/gtest.h>
 
-#include <Spix/QtQmlBot.h>
-#include <Spix/Events/Identifiers.h>
-
 #include "guitest.h"
-
-#include <QDebug>                       // allows to print text in console : qInfo() << "text", or qDebug()"
 
 extern SpixGTest* srv;
 
@@ -52,8 +49,8 @@ extern SpixGTest* srv;
 TEST(VoriconazoleTest, DISABLED_Test1)
 {
 
-    int waitTime1       = 1;                                                  // wait time in [s/2]
-    int waitTimeLong    = 1;//25;
+    int waitTime1 = 1;    // wait time in [s/2]
+    int waitTimeLong = 1; //25;
 
     std::cout << "Test name : VoriconazoleTest" << std::endl;
 
@@ -74,7 +71,7 @@ TEST(VoriconazoleTest, DISABLED_Test1)
 
     // Assume a single model: Voriconazole
     QString drugName = "Voriconazole";
-    int modelIndex  = 0;
+    int modelIndex = 0;
     srv->getCurrentTabIndex();
     srv->selectDrugInList(drugName, modelIndex);
     srv->getCurrentTabIndex();
@@ -91,10 +88,10 @@ TEST(VoriconazoleTest, DISABLED_Test1)
 
     //_____Add dosage_______________________________________________
 
-    dosageData1.dose      = 20000;
-    dosageData1.infusionTimeInMinutes    = 60;
-    dosageData1.intervalInHours    = 12;
-    dosageData1.steadyState = true;                                // if steadyState = false -> start date & end date needed
+    dosageData1.dose = 20000;
+    dosageData1.infusionTimeInMinutes = 60;
+    dosageData1.intervalInHours = 12;
+    dosageData1.steadyState = true; // if steadyState = false -> start date & end date needed
     // Use default date and time
     // dosageData1.dateTimeDos1.setDate(QDate(2022, 12, 16));            // start date(n)
     // dosageData1.dateTimeDos1.setTime(QTime(8, 0));                  // start time(n)
@@ -117,10 +114,10 @@ TEST(VoriconazoleTest, DISABLED_Test1)
     srv->mouseClickIfPathOk("mainWindow/flowView/dosageButton");
     srv->waitForSync();
 
-    dosageData1.dose      = 20000;
-    dosageData1.infusionTimeInMinutes    = 60;
-    dosageData1.intervalInHours    = 12;
-    dosageData1.steadyState = false;                                // if steadyState = false -> start date & end date needed
+    dosageData1.dose = 20000;
+    dosageData1.infusionTimeInMinutes = 60;
+    dosageData1.intervalInHours = 12;
+    dosageData1.steadyState = false; // if steadyState = false -> start date & end date needed
     // Use default date and time
     dosageData1.dateTimeDos2 = dosageData1.dateTimeDos1.addDays(3);
 
@@ -141,10 +138,10 @@ TEST(VoriconazoleTest, DISABLED_Test1)
     srv->mouseClickIfPathOk("mainWindow/flowView/dosageButton");
 
 
-    dosageData1.dose      = 20000;
-    dosageData1.infusionTimeInMinutes    = 60;
-    dosageData1.intervalInHours    = 12;
-    dosageData1.steadyState = true;                                // if steadyState = false -> start date & end date needed
+    dosageData1.dose = 20000;
+    dosageData1.infusionTimeInMinutes = 60;
+    dosageData1.intervalInHours = 12;
+    dosageData1.steadyState = true; // if steadyState = false -> start date & end date needed
 
 
     srv->waitForSync();
@@ -172,5 +169,4 @@ TEST(VoriconazoleTest, DISABLED_Test1)
     //    srv->synchronize();
 
     std::cout << "End of test VoriconazoleTest..." << std::endl;
-
 }

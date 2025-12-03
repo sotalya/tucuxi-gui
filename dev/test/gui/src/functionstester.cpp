@@ -28,26 +28,20 @@
 // ...              :   ...
 
 
+#include <QDebug>
+#include <QMessageBox>
 #include <QQuickWindow>
-
 #include <QTest>
 
-#include <gtest/gtest.h>
-
-#include <Spix/QtQmlBot.h>
 #include <Spix/Events/Identifiers.h>
-
-#include "guitest.h"
-
-#include "guiutils/src/controllers/interpretationcontroller.h"
-#include "guiutils/src/chartdatacontroller.h"
+#include <Spix/QtQmlBot.h>
+#include <gtest/gtest.h>
 
 #include "core/dal/chartdata.h"
 #include "core/dal/predictionresult.h"
-
-
-#include <QDebug>
-#include <QMessageBox>
+#include "guitest.h"
+#include "guiutils/src/chartdatacontroller.h"
+#include "guiutils/src/controllers/interpretationcontroller.h"
 
 extern SpixGTest* srv;
 
@@ -55,14 +49,14 @@ extern SpixGTest* srv;
 TEST(FunctionsTester, Test1)
 {
 
-    int waitTime1       = 1;
-    int waitTimeLong    = 5;
+    int waitTime1 = 1;
+    int waitTimeLong = 5;
 
-    srv->waitPeriod(waitTime1);                 // default (when no arg.) value : 1/2 [s]
+    srv->waitPeriod(waitTime1); // default (when no arg.) value : 1/2 [s]
 
     //_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
 
-    srv->startNewPatient();                     // call function which clicks on "New patient" icon
+    srv->startNewPatient(); // call function which clicks on "New patient" icon
     srv->waitPeriod(waitTime1);
 
     PatientData patientData1;
@@ -84,7 +78,11 @@ TEST(FunctionsTester, Test1)
     srv->addDosage(dosageData1);
     srv->waitForSync();
 
-    Tucuxi::Gui::Core::FancyPoints* fPoints = srv->m_mainWindowController->getInterpretationController()->chartData->getPopPred()->getPredictive()->getPredictionData()->getPoints();
+    Tucuxi::Gui::Core::FancyPoints* fPoints = srv->m_mainWindowController->getInterpretationController()
+                                                      ->chartData->getPopPred()
+                                                      ->getPredictive()
+                                                      ->getPredictionData()
+                                                      ->getPoints();
     //    ezechiel::core::FancyPoint* fPoint1 = fPoints->at(3);
     //    std::cout << "fPoint1 value : " << fPoint1->getValue() << std::endl;
     //    std::cout << "fPoint1 time : " << fPoint1->getTime() << std::endl;
@@ -93,25 +91,25 @@ TEST(FunctionsTester, Test1)
 
     int index = 1;
 
-    for (int minimumIndex = 0; minimumIndex <= 5; minimumIndex++)
-    {
-        while (index < 10000 && !(fPoints->at(index)->getValue() <= fPoints->at(index-1)->getValue() && fPoints->at(index)->getValue() < fPoints->at(index+1)->getValue()))
-        {
+    for (int minimumIndex = 0; minimumIndex <= 5; minimumIndex++) {
+        while (index < 10000
+               && !(fPoints->at(index)->getValue() <= fPoints->at(index - 1)->getValue()
+                    && fPoints->at(index)->getValue() < fPoints->at(index + 1)->getValue())) {
             //        std::cout << "index : " << index << " || value : " << fPoints->at(index)->getValue() << std::endl;
             index++;
         }
 
         double fPointMin = fPoints->at(index)->getValue();
-        QDateTime fDateMin = QDateTime::fromMSecsSinceEpoch((fPoints->at(index)->getTime()*1000));
+        QDateTime fDateMin = QDateTime::fromMSecsSinceEpoch((fPoints->at(index)->getTime() * 1000));
 
         std::cout << "Minimum nbr" << minimumIndex;
         std::cout << "  || value : " << fPointMin;
         std::cout << "  || date : " << fDateMin.toString("dd/MM/yyyy hh:mm:ss").toStdString() << std::endl;
 
-        index++;    // skip a point because the last 2 points before new take have the same value
+        index++; // skip a point because the last 2 points before new take have the same value
     }
 
-//    double fPointMin = fPoints->at(index)->getValue();
+    //    double fPointMin = fPoints->at(index)->getValue();
 
     srv->waitPeriod(1);
 

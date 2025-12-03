@@ -20,22 +20,19 @@
  */
 
 
+#include <QDebug>
 #include <QQuickWindow>
-
 #include <QTest>
 
-#include <gtest/gtest.h>
-
-#include <Spix/QtQmlBot.h>
 #include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
+#include <gtest/gtest.h>
 
 #include "admin/src/dal/partialrequest.h"
 #include "core/dal/drug/drug.h"
+#include "flatrequests/flatrequestfileclient.h"
 #include "guitest.h"
 #include "guiutils/src/requestscontroller.h"
-#include "flatrequests/flatrequestfileclient.h"
-
-#include <QDebug>
 
 extern SpixGTest* srv;
 
@@ -43,16 +40,18 @@ using namespace Tucuxi::Gui::Admin;
 
 TEST(FlatRequestsTest, DISABLED_Test1)
 {
-    int waitTime1       = 2;
-    int waitTimeLong    = 6;
+    int waitTime1 = 2;
+    int waitTimeLong = 6;
 
     QString flatFile = "test1_cefepime.xml"; //"test2_cefepime.xml";
 
-    std::cout << "\033[1;36m" << "Test name : FlatRequestsTest.Test1" << "\033[0m" << std::endl;
+    std::cout << "\033[1;36m"
+              << "Test name : FlatRequestsTest.Test1"
+              << "\033[0m" << std::endl;
 
     srv->waitPeriod(waitTimeLong);
 
-    auto *client = new Tucuxi::Gui::FlatRequest::FlatRequestFileClient(srv->m_mainWindowController);
+    auto* client = new Tucuxi::Gui::FlatRequest::FlatRequestFileClient(srv->m_mainWindowController);
     client->setListFile(flatFile);
     srv->m_mainWindowController->getRequestController()->setClient(client);
 
@@ -67,17 +66,18 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     auto request = srv->m_mainWindowController->getRequestController()->getPartialRequest(requestIndex);
 
-    std::cout << "Starting request " << request->requestId().toStdString() << " . Patient " << request->patient()->externalId().toStdString()
-              << " . Drug " << request->drug()->getSubstanceId().toStdString() << std::endl;
+    std::cout << "Starting request " << request->requestId().toStdString() << " . Patient "
+              << request->patient()->externalId().toStdString() << " . Drug "
+              << request->drug()->getSubstanceId().toStdString() << std::endl;
 
     srv->m_mainWindowController->getRequestController()->queryRequestByIdSignal(requestIndex);
-    srv->waitPeriod(waitTimeLong*3);
+    srv->waitPeriod(waitTimeLong * 3);
 
     //--------------------------------------------------------------------------------------------------------------------
 
     // Patient tab :
 
-    srv->mouseClickIfPathOk("mainWindow/flowView/patientButton");   // click on patient tab button to validate tab
+    srv->mouseClickIfPathOk("mainWindow/flowView/patientButton"); // click on patient tab button to validate tab
     srv->synchronize();
     srv->waitPeriod(waitTimeLong);
 
@@ -93,7 +93,7 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     ASSERT_EQ(srv->getCurrentTabIndex(), drugsTab);
 
-    srv->mouseClickIfPathOk("mainWindow/flowView/drugButton");   // click on drug tab button again to validate tab
+    srv->mouseClickIfPathOk("mainWindow/flowView/drugButton"); // click on drug tab button again to validate tab
     srv->synchronize();
     srv->waitPeriod(waitTime1);
 
@@ -107,10 +107,9 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     ASSERT_EQ(srv->getCurrentTabIndex(), dosagesTab);
 
-    int uncastedIndex = 0;      // Acknowledge all existing uncasted items
+    int uncastedIndex = 0; // Acknowledge all existing uncasted items
 
-    while (srv->existsAndVisible(spix::ItemPath("mainWindow/flowView/UncastedItem_" + std::to_string(uncastedIndex))))
-    {
+    while (srv->existsAndVisible(spix::ItemPath("mainWindow/flowView/UncastedItem_" + std::to_string(uncastedIndex)))) {
         srv->mouseClickIfPathOk("mainWindow/flowView/UncastedItem_" + std::to_string(uncastedIndex));
         uncastedIndex++;
         srv->waitPeriod(waitTimeLong);
@@ -130,7 +129,8 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     ASSERT_EQ(srv->getCurrentTabIndex(), covariatesTab);
 
-    srv->mouseClickIfPathOk("mainWindow/flowView/covariateButton");     // clicking once more to validate tab (no change made)
+    srv->mouseClickIfPathOk(
+            "mainWindow/flowView/covariateButton"); // clicking once more to validate tab (no change made)
     srv->synchronize();
     srv->waitPeriod(waitTime1);
 
@@ -205,7 +205,9 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     //--------------------------------------------------------------------------------------------------------------------
 
-    #define PRINT_SUCCESS(x) (std::cout << "\033[1;32m" << x << "\033[0m" << std::endl)
-    std::cout << "\033[1;36m" << "End of program ..." << "\033[0m" << std::endl;
-    srv->waitPeriod(waitTimeLong*3);
+#define PRINT_SUCCESS(x) (std::cout << "\033[1;32m" << x << "\033[0m" << std::endl)
+    std::cout << "\033[1;36m"
+              << "End of program ..."
+              << "\033[0m" << std::endl;
+    srv->waitPeriod(waitTimeLong * 3);
 }

@@ -28,33 +28,28 @@
 // ...              :   ...
 
 
-#include <QQuickWindow>
-
-#include <QTest>
-
-#include <gtest/gtest.h>
-
-#include <Spix/QtQmlBot.h>
-#include <Spix/Events/Identifiers.h>
-
-#include "guitest.h"
-
-#include "guiutils/src/controllers/interpretationcontroller.h"
-#include "guiutils/src/chartdatacontroller.h"
-#include <QQmlApplicationEngine>
-
-#include "core/dal/chartdata.h"
-
 #include <QDebug>
 #include <QMessageBox>
+#include <QQmlApplicationEngine>
+#include <QQuickWindow>
+#include <QTest>
+
+#include <Spix/Events/Identifiers.h>
+#include <Spix/QtQmlBot.h>
+#include <gtest/gtest.h>
+
+#include "core/dal/chartdata.h"
+#include "guitest.h"
+#include "guiutils/src/chartdatacontroller.h"
+#include "guiutils/src/controllers/interpretationcontroller.h"
 
 extern SpixGTest* srv;
 
 
 TEST(DaylightSavingTest, Test1)
 {
-    int waitTime1       = 1;
-    int waitTimeLong    = 5;
+    int waitTime1 = 1;
+    int waitTimeLong = 5;
 
     srv->waitPeriod(waitTime1);
 
@@ -81,23 +76,23 @@ TEST(DaylightSavingTest, Test1)
 
     //_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
 
-    int pIndex = 1;             // point index
-    double fValueMin = 0;       // c value [g/L]
+    int pIndex = 1;       // point index
+    double fValueMin = 0; // c value [g/L]
     QDateTime fDateMin;
-    int daysToGo = dosageData1.dateTimeDos1.daysTo(dosageData1.dateTimeDos2);   // number of days between two chosen dates
+    int daysToGo = dosageData1.dateTimeDos1.daysTo(dosageData1.dateTimeDos2); // number of days between two chosen dates
 
     std::cout << "Days to go : " << daysToGo << std::endl;
 
     //_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
 
-    if (dosageData1.steadyState)    // steady state
+    if (dosageData1.steadyState) // steady state
     {
         // set a constant number of days to show on screen at steady state (6 days is enough)
         daysToGo = 6;
     }
-    else                            // non steady state
+    else // non steady state
     {
-        (daysToGo > 10) ? (daysToGo = 10) : (daysToGo);     // allow up to 10 days to show on screen
+        (daysToGo > 10) ? (daysToGo = 10) : (daysToGo); // allow up to 10 days to show on screen
         // work fine in non-steady state. Had to create extSetView & signal-slot to set view range at steady state
         //        srv->m_mainWindowController->getInterpretationController()->InterpretationController::setViewRange(dosageData1.dateTimeDos1, dosageData1.dateTimeDos2);
     }
@@ -106,31 +101,35 @@ TEST(DaylightSavingTest, Test1)
     srv->waitForSync();
 
     // Fancy points are only visible points on screen !
-    Tucuxi::Gui::Core::FancyPoints* fPoints = srv->m_mainWindowController->getInterpretationController()->chartData->getPopPred()->getPredictive()->getPredictionData()->getPoints();
+    Tucuxi::Gui::Core::FancyPoints* fPoints = srv->m_mainWindowController->getInterpretationController()
+                                                      ->chartData->getPopPred()
+                                                      ->getPredictive()
+                                                      ->getPredictionData()
+                                                      ->getPoints();
 
     //_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
 
-    for (int minimumIndex = 1; minimumIndex <= daysToGo; minimumIndex++)
-    {
-        while (pIndex < 100000 && !(fPoints->at(pIndex)->getValue() <= fPoints->at(pIndex-1)->getValue() && fPoints->at(pIndex)->getValue() < fPoints->at(pIndex+1)->getValue()))
-        {   // uncomment to print full point data
-//                        std::cout << "Point index : " << pIndex << "\t value : " << fPoints->at(pIndex)->getValue();
-//                        fDateMin = QDateTime::fromMSecsSinceEpoch((fPoints->at(pIndex)->getTime()*1000));
-//                        std::cout << "\t||\t date : " << fDateMin.toString("yyyy/MM/dd hh:mm.ss").toStdString() << std::endl;
+    for (int minimumIndex = 1; minimumIndex <= daysToGo; minimumIndex++) {
+        while (pIndex < 100000
+               && !(fPoints->at(pIndex)->getValue() <= fPoints->at(pIndex - 1)->getValue()
+                    && fPoints->at(pIndex)->getValue()
+                               < fPoints->at(pIndex + 1)->getValue())) { // uncomment to print full point data
+            //                        std::cout << "Point index : " << pIndex << "\t value : " << fPoints->at(pIndex)->getValue();
+            //                        fDateMin = QDateTime::fromMSecsSinceEpoch((fPoints->at(pIndex)->getTime()*1000));
+            //                        std::cout << "\t||\t date : " << fDateMin.toString("yyyy/MM/dd hh:mm.ss").toStdString() << std::endl;
             pIndex++;
         }
         fValueMin = fPoints->at(pIndex)->getValue();
-        fDateMin = QDateTime::fromMSecsSinceEpoch((fPoints->at(pIndex)->getTime()*1000));
+        fDateMin = QDateTime::fromMSecsSinceEpoch((fPoints->at(pIndex)->getTime() * 1000));
 
         std::cout << "\nMinimum nbr " << minimumIndex;
         std::cout << " :\t value : " << fValueMin;
         std::cout << "\t||\t date : " << fDateMin.toString("dd/MM/yyyy hh:mm.ss").toStdString() << "\n" << std::endl;
 
-        pIndex++;       // skip a point because the last 2 points before new take have the same value
+        pIndex++; // skip a point because the last 2 points before new take have the same value
     }
 
     //_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
 
     std::cout << "End of test..." << std::endl;
-
 }

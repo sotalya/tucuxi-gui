@@ -5,23 +5,23 @@
 #include "targetparser.h"
 
 namespace Ui {
-    class TargetItemWidget;
+class TargetItemWidget;
 }
 
 class TargetItemWidget : public DomItemWidget
 {
     Q_OBJECT
-    
+
 public:
-    explicit TargetItemWidget(QWidget *parent = 0);
+    explicit TargetItemWidget(QWidget* parent = 0);
     ~TargetItemWidget();
-    
+
 private:
     bool setNodeImpl(QDomElement node);
     void setData();
     void clearData();
 
-    Ui::TargetItemWidget *ui;
+    Ui::TargetItemWidget* ui;
     TargetParser _parser;
 
 private slots:

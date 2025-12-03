@@ -23,10 +23,10 @@
 #ifndef SECURITYMANAGER_H
 #define SECURITYMANAGER_H
 
+#include <QCoreApplication>
+
 #include "apputils/src/user.h"
 #include "datacrypter.h"
-
-#include <QCoreApplication>
 
 class QRegularExpressionValidator;
 namespace Tucuxi {
@@ -72,16 +72,16 @@ class SecurityManager
     Q_DECLARE_TR_FUNCTIONS(SecurityManager)
 
 public:
-
     //! The information list.
-    enum class Information {
-        Encryption      //! An informative text about the encryption feature, its advantages and disadvantages.
+    enum class Information
+    {
+        Encryption //! An informative text about the encryption feature, its advantages and disadvantages.
     };
 
     /** \brief Returns the security manager's unique instance.
      * @return A reference to the unique instance.
      */
-    static SecurityManager &instance();
+    static SecurityManager& instance();
 
     /** \brief Returns a translated information.
      * @param info The information to be returned.
@@ -94,7 +94,7 @@ public:
      * @param key The key to validate.
      * @return True if the file is valid, otherwise false.
      */
-    static bool validateDrug(const QString &key);
+    static bool validateDrug(const QString& key);
 
     //! Validate a username.
     /** Validate a username. The usernames must respect a certain number of criteria
@@ -104,7 +104,7 @@ public:
      * @param error An error string.
      * @return True if the username is valid, otherwise false.
      */
-    static bool validateUsername(const QString &username, QString &error);
+    static bool validateUsername(const QString& username, QString& error);
 
     //! Validate a password.
     /** Validate a password. The passwords must respect a certain number of criteria
@@ -116,31 +116,31 @@ public:
      * @param error An error string.
      * @return True if the password is valid, otherwise false.
      */
-    static bool validatePassword(const QString &username, const QString &password, QString &error);
+    static bool validatePassword(const QString& username, const QString& password, QString& error);
 
     /** \brief Check if a user's username is unique.
      * @param user The user to check.
      * @return True if unique amongst the existing usernames, otherwise false.
      */
-    static bool isUnique(const User &user);
+    static bool isUnique(const User& user);
 
     /** \brief Check if a username is unique.
      * @param username The username to check.
      * @return True if unique amongst the existing usernames, otherwise false.
      */
-    static bool isUnique(const QString &username);
+    static bool isUnique(const QString& username);
 
     /** \brief Returns a regular expression validator for usernames.
      * @return The regular expression validator.
      */
-    static QRegularExpressionValidator *usernameValidator();
+    static QRegularExpressionValidator* usernameValidator();
 
     /** \brief Authenticate a user.
      * @param username The user name.
      * @param password The user password.
      * @return True if authenticated, otherwise false.
      */
-    bool authenticate(const QString &username, const QString &password);
+    bool authenticate(const QString& username, const QString& password);
 
     //! Try to authenticate a user.
     /** Try to authenticate a user, but without login in. The current user,
@@ -149,7 +149,7 @@ public:
      * @param password The user password.
      * @return True if authenticated, otherwise false.
      */
-    bool tryAuthenticate(const QString &username, const QString &password);
+    bool tryAuthenticate(const QString& username, const QString& password);
 
     /** \brief Check if the current user is valid and authenticated.
      * @return True if a user is currently authenticated, otherwise false.
@@ -165,7 +165,7 @@ public:
      * @param user The user to check.
      * @return True if the user is an administrator, otherwise false.
      */
-    [[nodiscard]] bool isAdministrator(const User &user) const;
+    [[nodiscard]] bool isAdministrator(const User& user) const;
 
     //! Change the current user password.
     /** Change the current user password given its current password. The current
@@ -175,7 +175,7 @@ public:
      * @param oldPassword The current password.
      * @return True if successfully changed, otherwise false.
      */
-    bool changePassword(const QString &newPassword, const QString &oldPassword);
+    bool changePassword(const QString& newPassword, const QString& oldPassword);
 
     //! Change an existing user's password.
     /** Change an existing user's password. The current user must be valid, authenticated
@@ -185,7 +185,7 @@ public:
      * @param user The user.
      * @return True if successfully changed, otherwise false.
      */
-    bool changePassword(const QString &newPassword, const User &user);
+    bool changePassword(const QString& newPassword, const User& user);
 
     /** \brief Return the current user, if any.
      * @return The current user if authenticated, or an invalid user otherwise.
@@ -215,7 +215,7 @@ public:
      * @param password The user password.
      * @return True if successfully added, otherwise false.
      */
-    bool addUser(const User &user, const QString &password);
+    bool addUser(const User& user, const QString& password);
 
     //! Edit an existing user.
     /** Edit an existing user. The username cannot be changed. The current user must
@@ -225,7 +225,7 @@ public:
      * @param modified The edited user.
      * @return True if successfully added, otherwise false.
      */
-    bool editUser(const User &user, const User &modified);
+    bool editUser(const User& user, const User& modified);
 
     //! Remove an existing user.
     /** Remove an existing user from the users list. The current user must be valid,
@@ -233,7 +233,7 @@ public:
      * @param user The user to remove.
      * @return True if successfully removed, otherwise false.
      */
-    bool removeUser(const User &user);
+    bool removeUser(const User& user);
 
     //! Encrypt the given piece of information.
     /** Encrypt the given piece of information. The current user must be valid and
@@ -241,7 +241,7 @@ public:
      * @param data The data to encrypt.
      * @return The encrypted data, or an invalid QVariant if it failed.
      */
-    QVariant encrypt(const QVariant &data);
+    QVariant encrypt(const QVariant& data);
 
     //! Decrypt the given piece of information.
     /** Decrypt the given piece of information. The current user must be valid and
@@ -249,7 +249,7 @@ public:
      * @param data The data to decrypt.
      * @return The decrypted data, or an invalid QVariant if it failed.
      */
-    QVariant decrypt(const QVariant &data);
+    QVariant decrypt(const QVariant& data);
 
     /** \brief Returns true if the database is encrypted.
      * @return True if the database is encrypted.
@@ -270,24 +270,24 @@ private:
     static void cleanUp();
 
     //Check a user existence
-    static bool userExists(const QString &username);
+    static bool userExists(const QString& username);
 
     //The unique instance
-    static SecurityManager *_instance;
+    static SecurityManager* _instance;
 
     //The information texts
-    static const char *const _INFORMATION_ENCRYPTION;
+    static const char* const _INFORMATION_ENCRYPTION;
 
     //The username error strings
-    static const char *const _USERNAME_TOO_SHORT;
-    static const char *const _USERNAME_DUPLICATED;
+    static const char* const _USERNAME_TOO_SHORT;
+    static const char* const _USERNAME_DUPLICATED;
 
     //The password error strings
-    static const char *const _PASSWORD_TOO_SHORT;
-    static const char *const _PASSWORD_UPPERCASE;
-    static const char *const _PASSWORD_LOWERCASE;
-    static const char *const _PASSWORD_NUMERIC;
-    static const char *const _PASSWORD_USERNAME;
+    static const char* const _PASSWORD_TOO_SHORT;
+    static const char* const _PASSWORD_UPPERCASE;
+    static const char* const _PASSWORD_LOWERCASE;
+    static const char* const _PASSWORD_NUMERIC;
+    static const char* const _PASSWORD_USERNAME;
 
     //The username constraints
     static const int _USERNAME_MIN_SIZE;
@@ -299,25 +299,25 @@ private:
     static const int _PASSWORD_MIN_NUM;
 
     //The username regular expression
-    static const char *const _USERNAME_REG_EXP;
+    static const char* const _USERNAME_REG_EXP;
 
     //Private constructor
     SecurityManager();
 
     //Private copy constructor
-    SecurityManager(const SecurityManager &other);
+    SecurityManager(const SecurityManager& other);
 
     //Private destructor
     ~SecurityManager();
 
     //Private assignment operator
-    SecurityManager &operator =(const SecurityManager &other);
+    SecurityManager& operator=(const SecurityManager& other);
 
     //Create a new user
-    bool createUser(const User &user, const QString &password);
+    bool createUser(const User& user, const QString& password);
 
     //Create a new private key
-    bool createUserKey(const User &user, const QString &password);
+    bool createUserKey(const User& user, const QString& password);
 
     //The master key
     QString _masterKey;
@@ -329,9 +329,9 @@ private:
     Tucuxi::Gui::AppUtils::DataCrypter _crypter;
 };
 
-}//namespace Core
-}//namespace Gui
-}//namespace Tucuxi
+} //namespace Core
+} //namespace Gui
+} //namespace Tucuxi
 Q_DECLARE_METATYPE(std::string)
 
 #endif // SECURITYMANAGER_H

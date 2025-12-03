@@ -20,13 +20,13 @@
  */
 
 
-#include "restlogger.h"
-
 #include <QDateTime>
-#include <QFile>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QMessageBox>
+
+#include "restlogger.h"
 
 #include "core/core.h"
 #include "core/utils/logging.h"
@@ -41,16 +41,15 @@ RestLogger::RestLogger()
 {
     path = ".";
     currentPath = path;
-
 }
 
-RestLogger *RestLogger::getInstance()
+RestLogger* RestLogger::getInstance()
 {
-    static auto *logger = new RestLogger();
+    static auto* logger = new RestLogger();
     return logger;
 }
 
-void RestLogger::setPath(const QString &path)
+void RestLogger::setPath(const QString& path)
 {
     this->path = path;
     currentPath = path + "/";
@@ -64,13 +63,15 @@ void RestLogger::logList(const QString& text)
     if (!currentDir.exists()) {
         if (!currentDir.mkpath(currentPath)) {
 
-            EXLOG(QtWarningMsg, Tucuxi::rest::LOGERROR, QObject::tr("Can not create the LOG directory: %1.").arg(currentPath));
+            EXLOG(QtWarningMsg,
+                  Tucuxi::rest::LOGERROR,
+                  QObject::tr("Can not create the LOG directory: %1.").arg(currentPath));
             return;
         }
     }
     QString baseFileName = QString("%1List_%2").arg(currentPath).arg(currentTime.toString("yyyy_MM_dd_hh_mm_ss"));
     QString fileName = baseFileName + ".xml";
-    int i=0;
+    int i = 0;
     while (QFileInfo::exists(fileName)) {
         fileName = QString("%1_%2.xml").arg(baseFileName).arg(i);
     }
@@ -90,7 +91,7 @@ void RestLogger::logRequest(const QString& text)
     QDateTime currentTime = QDateTime::currentDateTime();
     QString baseFileName = QString("%1Req_%2").arg(currentPath).arg(currentTime.toString("yyyy_MM_dd_hh_mm_ss"));
     QString fileName = baseFileName + ".xml";
-    int i=0;
+    int i = 0;
     while (QFileInfo::exists(fileName)) {
         fileName = QString("%1_%2.xml").arg(baseFileName).arg(i);
         i++;
@@ -106,6 +107,6 @@ void RestLogger::logRequest(const QString& text)
     f.close();
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

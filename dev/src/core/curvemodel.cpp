@@ -20,26 +20,25 @@
  */
 
 
+#include <QDebug>
+#include <cmath>
+
 #include "curvemodel.h"
 
-#include "drugmodelengine.h"
-#include "percentileengine.h"
-#include "postengine.h"
-#include "reverseengine.h"
-#include "database.h"
+#include "amount.h"
 #include "core.h"
 #include "core_errors.h"
 #include "coremessagehandler.h"
-#include "pluginmanager.h"
-#include "drugmanager.h"
-#include "drug.h"
-#include "settings.h"
+#include "database.h"
 #include "definitionmanager.h"
-#include "amount.h"
-
-#include <QDebug>
-
-#include <cmath>
+#include "drug.h"
+#include "drugmanager.h"
+#include "drugmodelengine.h"
+#include "percentileengine.h"
+#include "pluginmanager.h"
+#include "postengine.h"
+#include "reverseengine.h"
+#include "settings.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -49,8 +48,8 @@ namespace Core {
 #define PNA_MAX 100
 
 //The settings names
-const char *const CurveModel::_stgSteadyStateTolerance = "steadyStateTolerance";
-const char *const CurveModel::_stgSteadyStateDuration  = "steadyStateDuration";
+const char* const CurveModel::_stgSteadyStateTolerance = "steadyStateTolerance";
+const char* const CurveModel::_stgSteadyStateDuration = "steadyStateDuration";
 
 //Returns a translated curve type
 QString CurveModel::translatedCurveType(CurveModel::CurveType type)
@@ -66,17 +65,9 @@ QString CurveModel::translatedCurveType(CurveModel::CurveType type)
 }
 
 //Reset the cache validity to 0
-CurveModel::CurveModel(QObject *parent) :
-    QObject(parent),
-    _model(0),
-    _po(0),
-    _pe(0),
-    _re(0),
-    _id(invalid_ident),
-    _type(Continous),
-    _pType(APOSTERIORI),
-    _modified(true),
-    _poInvalidated(true)
+CurveModel::CurveModel(QObject* parent)
+    : QObject(parent), _model(0), _po(0), _pe(0), _re(0), _id(invalid_ident), _type(Continous), _pType(APOSTERIORI),
+      _modified(true), _poInvalidated(true)
 {
     //Reset the cache validity (Theorically useless, as a Duration starts at 0, but I like it here)
     resetCache();
@@ -89,8 +80,13 @@ CurveModel::CurveModel(QObject *parent) :
     // ////////////////////////////////////////////////////////////////////////////////////
 
     //Load the steady state tolerance and duration
-    _tolerance   = SETTINGS.get(Module::Core, metaObject()->className(), _stgSteadyStateTolerance, QVariant(0.01)).toDouble();
-    _maxDuration = SETTINGS.get(Module::Core, metaObject()->className(), _stgSteadyStateDuration, QVariant::fromValue(Duration(365 * 24))).value<Duration>();
+    _tolerance =
+            SETTINGS.get(Module::Core, metaObject()->className(), _stgSteadyStateTolerance, QVariant(0.01)).toDouble();
+    _maxDuration = SETTINGS.get(Module::Core,
+                                metaObject()->className(),
+                                _stgSteadyStateDuration,
+                                QVariant::fromValue(Duration(365 * 24)))
+                           .value<Duration>();
 
     //Connection managing the error
     connect(this, SIGNAL(error(QString)), this, SLOT(setError(QString)));
@@ -109,10 +105,10 @@ QString CurveModel::errorString() const
 }
 
 //Create a new one and copy its data, except the cache
-CurveModel *CurveModel::clone() const
+CurveModel* CurveModel::clone() const
 {
     //Create a new curve model
-    CurveModel *other = new CurveModel();
+    CurveModel* other = new CurveModel();
 
     //Copy the general information
     other->_name = _name;
@@ -144,7 +140,7 @@ CurveModel *CurveModel::clone() const
 
     //Copy the dosages and the parameters
     other->_dosages = _dosages;
-    for (int i=0; i < LAST_PT; i++)
+    for (int i = 0; i < LAST_PT; i++)
         other->_parameters[i] = _parameters[i];
 
     //Return the clone
@@ -160,10 +156,10 @@ bool CurveModel::load(ident id)
     SharedCurve curve;
 
     //Get the curve
-//    if (!DATABASE->tryRequest(DB->getCurve(id, curve), tr("Error while trying to fetch the curve %1").arg(id), _errors)) {
-//        emit error(_errors);
-//        return false;
-//    }
+    //    if (!DATABASE->tryRequest(DB->getCurve(id, curve), tr("Error while trying to fetch the curve %1").arg(id), _errors)) {
+    //        emit error(_errors);
+    //        return false;
+    //    }
     if (NEWDB->getCurveFromId(id, curve).error != NoError) {
         return false;
     }
@@ -173,52 +169,54 @@ bool CurveModel::load(ident id)
 
     //Check the drug
     if (!CORE->drugManager()->exists(curve->drugname())) {
-        emit error( tr("The drug used by the saved curve cannot be found : %1").arg(curve->drugname()) );
+        emit error(tr("The drug used by the saved curve cannot be found : %1").arg(curve->drugname()));
         return false;
     }
 
     if (!CORE->pluginManager()->filter(CORE->drugManager()->models(curve->drugname())).contains(curve->modelname())) {
-        emit error( tr("The drug used in the database (%1) is not compatible with the given model (%2)").arg(curve->drugname(), curve->modelname()));
+        emit error(tr("The drug used in the database (%1) is not compatible with the given model (%2)")
+                           .arg(curve->drugname(), curve->modelname()));
         return false;
     }
 
     //Check the model and engines
-    PluginManager *pl = CORE->pluginManager();
+    PluginManager* pl = CORE->pluginManager();
 
     //Model
     ModelDescriptor md;
     md.id = curve->modelname();
     if (!pl->models().contains(md)) {
-        emit error( tr("The model used in the database (%1) cannot be found").arg(curve->modelname()));
+        emit error(tr("The model used in the database (%1) cannot be found").arg(curve->modelname()));
         return false;
     }
 
     //PE
     descriptor.id = curve->percentileEnginename();
     if (!pl->percentileEngines().contains(descriptor)) {
-        emit error( tr("The percentile engine used by the curve (%1) cannot be found").arg(curve->percentileEnginename()));
+        emit error(
+                tr("The percentile engine used by the curve (%1) cannot be found").arg(curve->percentileEnginename()));
         return false;
     }
 
     //PO
     descriptor.id = curve->postEnginename();
     if (!pl->postEngines().contains(descriptor)) {
-        emit error( tr("The post engine used by the curve (%1) cannot be found").arg(curve->postEnginename()));
+        emit error(tr("The post engine used by the curve (%1) cannot be found").arg(curve->postEnginename()));
         return false;
     }
 
     //RE
     descriptor.id = curve->reverseEnginename();
     if (!pl->reverseEngines().contains(descriptor)) {
-        emit error( tr("The reverse engine used by the curve (%1) cannot be found").arg(curve->reverseEnginename()));
+        emit error(tr("The reverse engine used by the curve (%1) cannot be found").arg(curve->reverseEnginename()));
         return false;
     }
 
     //Set the general information
     _firstTake = curve->firsttake();
-    _name      = curve->name();
-    _pType     = ParameterType(curve->pType());
-    _type      = CurveType(curve->cType());
+    _name = curve->name();
+    _pType = ParameterType(curve->pType());
+    _type = CurveType(curve->cType());
 
     //Set the model
     if (!setModel(curve->modelname()) || !getModelOptions())
@@ -246,11 +244,11 @@ bool CurveModel::load(ident id)
 
     //Fetch the dosages list
     QList<SharedDosage> dosages;
-//    if (!DATABASE->tryRequest(DB->getDosagesByDate(_id, dosages), tr("Error while trying to fetch the curve dosages"), _errors)) {
-//        emit error(_errors);
-//        return false;
-//    }
-    Tucuxi::Response r = NEWDB->getDosagesByDate(_id,dosages);
+    //    if (!DATABASE->tryRequest(DB->getDosagesByDate(_id, dosages), tr("Error while trying to fetch the curve dosages"), _errors)) {
+    //        emit error(_errors);
+    //        return false;
+    //    }
+    Tucuxi::Response r = NEWDB->getDosagesByDate(_id, dosages);
     if (r.error != NoError && r.error != NotFound) {
         return false;
     }
@@ -329,22 +327,22 @@ bool CurveModel::save()
 
         //Fetch the dosage list
         QList<SharedDosage> dosages;
-//        if (!DATABASE->tryRequest(DB->getDosagesByDate(_id, dosages), tr("Error while trying to fetch the curve dosages"), _errors)) {
-//            emit error(_errors);
-//            return false;
-//        }
-        Tucuxi::Response r = NEWDB->getDosagesByDate(_id,dosages);
+        //        if (!DATABASE->tryRequest(DB->getDosagesByDate(_id, dosages), tr("Error while trying to fetch the curve dosages"), _errors)) {
+        //            emit error(_errors);
+        //            return false;
+        //        }
+        Tucuxi::Response r = NEWDB->getDosagesByDate(_id, dosages);
         if (r.error != NoError && r.error != NotFound) {
             return false;
         }
 
         //Remove previous dosages
         foreach (SharedDosage d, dosages) {
-//            if (!DATABASE->tryRequest(DB->deleteDosage(d->id()), tr("Error while trying to delete the dosage %1").arg(d->id()), _errors)) {
-//                emit error(_errors);
-//                return false;
-//            }
-            r = NEWDB->getDosagesByDate(_id,dosages);
+            //            if (!DATABASE->tryRequest(DB->deleteDosage(d->id()), tr("Error while trying to delete the dosage %1").arg(d->id()), _errors)) {
+            //                emit error(_errors);
+            //                return false;
+            //            }
+            r = NEWDB->getDosagesByDate(_id, dosages);
             if (r.error != NoError && r.error != NotFound) {
                 return false;
             }
@@ -378,12 +376,12 @@ bool CurveModel::save()
     //Save the curve
     Tucuxi::Response r = NEWDB->setCurve(curve);
     if (r.error != NoError) {
-            return false;
+        return false;
     }
-//    if (!DATABASE->tryRequest(DB->setCurve(curve), tr("Error while trying to save the curve"), _errors )) {
-//        emit error(_errors);
-//        return false;
-//    }
+    //    if (!DATABASE->tryRequest(DB->setCurve(curve), tr("Error while trying to save the curve"), _errors )) {
+    //        emit error(_errors);
+    //        return false;
+    //    }
 
     //Update the ID
     if (_id == invalid_ident)
@@ -393,12 +391,12 @@ bool CurveModel::save()
     foreach (SharedDosage d, _dosages.values()) {
         d->setId(-1);
         if (NEWDB->setDosage(d).error != NoError) {
-                return false;
+            return false;
         }
-//        if (!DATABASE->tryRequest(DB->setDosage(_id,d), tr("Error while trying to set the curve dosages"), _errors)) {
-//            emit error(_errors);
-//            return false;
-//        }
+        //        if (!DATABASE->tryRequest(DB->setDosage(_id,d), tr("Error while trying to set the curve dosages"), _errors)) {
+        //            emit error(_errors);
+        //            return false;
+        //        }
     }
 
     //Save the model options
@@ -448,7 +446,12 @@ bool CurveModel::isSaved() const
     return _id != invalid_ident;
 }
 
-QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const Duration &to, const Duration &interval, const PercentileList &percentiles, bool time)
+QVector<QVector<double> > CurveModel::exportPoints(
+        const Duration& from,
+        const Duration& to,
+        const Duration& interval,
+        const PercentileList& percentiles,
+        bool time)
 {
     // ToDo ///////////////////////////////////////////////////////////////////////////////////////
     // This function needs to be optimized. Currently, the time is always calculated, and the re-
@@ -457,11 +460,11 @@ QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const 
 
     //Check if the durations and the interval are valid
     if (from.isNegative() || to.isNegative() || from >= to || interval.isEmpty() || interval.isNegative())
-        return QVector< QVector<double> >();
+        return QVector<QVector<double> >();
 
     //Get the from and to durations in order to have complete cycles
     Duration totalFrom = prevCycle(from);
-    Duration totalTo   = nextCycle(to);
+    Duration totalTo = nextCycle(to);
 
     //Get the posology changes occuring during the specified interval
     QList<Duration> changes;
@@ -473,8 +476,8 @@ QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const 
     changes.append(totalTo);
 
     //Use QVectors to store the sub-datasets values and time
-    QVector< QVector<double> > data(percentiles.size() ? percentiles.size() * 2 + 1 : 1);
-    QVector<double>            date;
+    QVector<QVector<double> > data(percentiles.size() ? percentiles.size() * 2 + 1 : 1);
+    QVector<double> date;
 
     while (changes.size() > 1) {
         QVector<double> partialData;
@@ -482,7 +485,7 @@ QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const 
 
         //Get the current computation interval
         Duration cFrom = changes.at(0);
-        Duration cTo   = changes.at(1);
+        Duration cTo = changes.at(1);
 
         changes.removeFirst();
 
@@ -493,11 +496,12 @@ QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const 
         cPoints = uniformPoints(cPoints, cFrom, cTo);
 
         //Compute the current interval dataset
-        points(cFrom, cTo, cPoints, parameterType(), SharedDosage(new Dosage()), true).getDataTimes(partialData, partialDate);
+        points(cFrom, cTo, cPoints, parameterType(), SharedDosage(new Dosage()), true)
+                .getDataTimes(partialData, partialDate);
 
         //Add it to the complete dataset
         data[0] += partialData;
-        date    += partialDate;
+        date += partialDate;
 
         //If required, compute the percentiles
         if (percentiles.size()) {
@@ -534,13 +538,13 @@ QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const 
 
     //The from and to time_t
     uint fromDate = firstTake().addMSecs(from.mSecs()).toTime_t();
-    uint toDate   = firstTake().addMSecs(to.mSecs()).toTime_t();
+    uint toDate = firstTake().addMSecs(to.mSecs()).toTime_t();
 
     //The previous point time
     double previousDate = -1.0;
 
     //The result
-    QVector< QVector<double> > result(time ? data.size() + 1 : data.size());
+    QVector<QVector<double> > result(time ? data.size() + 1 : data.size());
 
     //For each points
     for (int i = 0; i < date.size(); i++) {
@@ -568,20 +572,31 @@ QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const 
     return result;
 }
 
-QVector< QVector<double> > CurveModel::exportPoints(const QDateTime &from, const QDateTime &to, const Duration &interval, const PercentileList &percentiles, bool time)
+QVector<QVector<double> > CurveModel::exportPoints(
+        const QDateTime& from,
+        const QDateTime& to,
+        const Duration& interval,
+        const PercentileList& percentiles,
+        bool time)
 {
     //Check the dates
     if (!from.isValid() || !to.isValid())
-        return QVector< QVector<double> >();
+        return QVector<QVector<double> >();
 
-    return exportPoints(Duration(0, 0, firstTake().secsTo(from)), Duration(0, 0, firstTake().secsTo(to)), interval, percentiles, time);
+    return exportPoints(
+            Duration(0, 0, firstTake().secsTo(from)),
+            Duration(0, 0, firstTake().secsTo(to)),
+            interval,
+            percentiles,
+            time);
 }
 
-QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const Duration &to, int nbPoints, const PercentileList &percentiles, bool time)
+QVector<QVector<double> > CurveModel::exportPoints(
+        const Duration& from, const Duration& to, int nbPoints, const PercentileList& percentiles, bool time)
 {
     //Check the points
     if (nbPoints < 1)
-        return QVector< QVector<double> >();
+        return QVector<QVector<double> >();
 
     //Get the interval
     Duration interval(0, 0, 0, (to - from).mSecs() / (nbPoints > 1 ? nbPoints - 1 : 1));
@@ -589,15 +604,16 @@ QVector< QVector<double> > CurveModel::exportPoints(const Duration &from, const 
     return exportPoints(from, to, interval, percentiles, time);
 }
 
-QVector< QVector<double> > CurveModel::exportPoints(const QDateTime &from, const QDateTime &to, int nbPoints, const PercentileList &percentiles, bool time)
+QVector<QVector<double> > CurveModel::exportPoints(
+        const QDateTime& from, const QDateTime& to, int nbPoints, const PercentileList& percentiles, bool time)
 {
     //Check the points
     if (nbPoints < 1)
-        return QVector< QVector<double> >();
+        return QVector<QVector<double> >();
 
     //Check the dates
     if (!from.isValid() || !to.isValid())
-        return QVector< QVector<double> >();
+        return QVector<QVector<double> >();
 
     //Convert the dates
     Duration dFrom(0, 0, firstTake().secsTo(from));
@@ -609,22 +625,22 @@ QVector< QVector<double> > CurveModel::exportPoints(const QDateTime &from, const
     return exportPoints(dFrom, dTo, interval, percentiles, time);
 }
 
-DrugModel *CurveModel::model() const
+DrugModel* CurveModel::model() const
 {
     return _model;
 }
 
-PostEngine *CurveModel::postEngine() const
+PostEngine* CurveModel::postEngine() const
 {
     return _po;
 }
 
-PercentileEngine *CurveModel::percentileEngine() const
+PercentileEngine* CurveModel::percentileEngine() const
 {
     return _pe;
 }
 
-ReverseEngine *CurveModel::reverseEngine() const
+ReverseEngine* CurveModel::reverseEngine() const
 {
     return _re;
 }
@@ -657,7 +673,7 @@ SharedPatient CurveModel::patient() const
 }
 
 //Go through the measures and see which one fits the from and to value
-QList<SharedMeasure> CurveModel::measures(const Duration &from, const Duration &to) const
+QList<SharedMeasure> CurveModel::measures(const Duration& from, const Duration& to) const
 {
     //Check if the range is valid
     if (from > to)
@@ -685,7 +701,7 @@ QList<SharedMeasure> CurveModel::measures() const
 }
 
 //Returns the previous measure
-SharedMeasure CurveModel::previousMeasure(const Duration &duration) const
+SharedMeasure CurveModel::previousMeasure(const Duration& duration) const
 {
     //Check if the duration is null or negative
     if (duration.isEmpty() || duration.isNegative())
@@ -699,7 +715,7 @@ SharedMeasure CurveModel::previousMeasure(const Duration &duration) const
 }
 
 //Returns the previous measure
-SharedMeasure CurveModel::previousMeasure(const QDateTime &date) const
+SharedMeasure CurveModel::previousMeasure(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -709,7 +725,7 @@ SharedMeasure CurveModel::previousMeasure(const QDateTime &date) const
 }
 
 //Returns the previous measure time
-Duration CurveModel::previousMeasureTime(const Duration &duration) const
+Duration CurveModel::previousMeasureTime(const Duration& duration) const
 {
     //Get the measure that comes at or before the given time
     QMap<Duration, SharedMeasure>::const_iterator i = _measures.lowerBound(duration);
@@ -722,7 +738,7 @@ Duration CurveModel::previousMeasureTime(const Duration &duration) const
 }
 
 //Returns the previous measure time
-Duration CurveModel::previousMeasureTime(const QDateTime &date) const
+Duration CurveModel::previousMeasureTime(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -738,18 +754,18 @@ QList<PatientVariateSet*> CurveModel::covariates() const
 }
 
 //Returns the current covariates
-PatientVariateSet* CurveModel::currentCovariates(const Duration &duration) const
+PatientVariateSet* CurveModel::currentCovariates(const Duration& duration) const
 {
     //Check if the duration is not negative
     if (duration.isNegative())
-        return PatientVariateSet*(new PatientVariateSet());
+        return PatientVariateSet * (new PatientVariateSet());
 
     //Return the dosage currently in use
     return _covariates.value(currentCovariatesTime(duration));
 }
 
 //Returns the current covariates
-PatientVariateSet* CurveModel::currentCovariates(const QDateTime &date) const
+PatientVariateSet* CurveModel::currentCovariates(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -759,7 +775,7 @@ PatientVariateSet* CurveModel::currentCovariates(const QDateTime &date) const
 }
 
 //Returns the application time of the covariates set currently used
-Duration CurveModel::currentCovariatesTime(const Duration &duration) const
+Duration CurveModel::currentCovariatesTime(const Duration& duration) const
 {
     //Get the covariates set that comes right after the given duration
     QMap<Duration, PatientVariateSet*>::const_iterator i = _covariates.upperBound(duration);
@@ -772,7 +788,7 @@ Duration CurveModel::currentCovariatesTime(const Duration &duration) const
 }
 
 //Returns the set coming at or right before the given time
-ClinicalSet CurveModel::clinicals(const Duration &time) const
+ClinicalSet CurveModel::clinicals(const Duration& time) const
 {
     Q_UNUSED(time);
 
@@ -781,22 +797,17 @@ ClinicalSet CurveModel::clinicals(const Duration &time) const
     QMap<Duration, ClinicalSet>::const_iterator j = _clinicals.begin();
     ClinicalSet cs;
 
-    while(j.key() < i.key())
-    {
-        foreach(SharedClinical cj, j.value())
-        {
+    while (j.key() < i.key()) {
+        foreach (SharedClinical cj, j.value()) {
             bool NotInSet = true;
-            foreach(SharedClinical c, cs)
-            {
-                if(c->id() == cj->id())
-                {
+            foreach (SharedClinical c, cs) {
+                if (c->id() == cj->id()) {
                     cs.replace(cs.indexOf(c), cj);
                     NotInSet = false;
                     continue;
                 }
             }
-            if(NotInSet)
-            {
+            if (NotInSet) {
                 cs.append(cj);
             }
         }
@@ -807,7 +818,7 @@ ClinicalSet CurveModel::clinicals(const Duration &time) const
 }
 
 //Returns the current parameters set
-ParameterSet* CurveModel::parameters(const Duration &time, ParameterType type)
+ParameterSet* CurveModel::parameters(const Duration& time, ParameterType type)
 {
     //If the type is LAST_PT, use the curve's default
     if (type == LAST_PT)
@@ -815,13 +826,13 @@ ParameterSet* CurveModel::parameters(const Duration &time, ParameterType type)
 
     //If the set map is empty, return a default set
     if (_parameters[type].isEmpty())
-        return ParameterSet*(new ParameterSet());
+        return ParameterSet * (new ParameterSet());
 
     //Update the cache to this point
     calculateParameters(type, time);
 
     //Fetch the last one corresponding
-    QMap<Duration,ParameterSet*>::const_iterator i = _parameters[type].upperBound(time);
+    QMap<Duration, ParameterSet*>::const_iterator i = _parameters[type].upperBound(time);
 
     //If it's not the first, take the previous
     if (i != _parameters[type].constBegin())
@@ -831,7 +842,7 @@ ParameterSet* CurveModel::parameters(const Duration &time, ParameterType type)
 }
 
 //Returns the current parameters set
-ParameterSet* CurveModel::parameters(const QDateTime &date, ParameterType type)
+ParameterSet* CurveModel::parameters(const QDateTime& date, ParameterType type)
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -841,7 +852,7 @@ ParameterSet* CurveModel::parameters(const QDateTime &date, ParameterType type)
 }
 
 //Returns a subset of parameters sets
-QMap<Duration, ParameterSet*> CurveModel::parameters(const Duration &start, const Duration &end, ParameterType type)
+QMap<Duration, ParameterSet*> CurveModel::parameters(const Duration& start, const Duration& end, ParameterType type)
 {
     //Check if the range is valid
     if (start > end)
@@ -945,7 +956,7 @@ QList<Target*> CurveModel::targets() const
 }
 
 //Return the next covariate, measure or dosage change
-Duration CurveModel::nextChange(const Duration &time) const
+Duration CurveModel::nextChange(const Duration& time) const
 {
     //Get the next change time of dosage, covariate and measure
     Duration nd = nextDosageTime(time);
@@ -985,7 +996,7 @@ Duration CurveModel::nextChange(const Duration &time) const
 }
 
 //UpperBound on the covariates
-Duration CurveModel::nextCovariateChange(const Duration &time, bool current) const
+Duration CurveModel::nextCovariateChange(const Duration& time, bool current) const
 {
     if (current && _covariates.contains(time))
         return time;
@@ -997,7 +1008,7 @@ Duration CurveModel::nextCovariateChange(const Duration &time, bool current) con
         return i.key();
 }
 
-Duration CurveModel::nextMeasureChange(const Duration &time, bool current) const
+Duration CurveModel::nextMeasureChange(const Duration& time, bool current) const
 {
     if (current && _measures.contains(time))
         return time;
@@ -1010,21 +1021,21 @@ Duration CurveModel::nextMeasureChange(const Duration &time, bool current) const
 }
 
 //Returns the time of the next day
-Duration CurveModel::nextDayTime(const Duration &time) const
+Duration CurveModel::nextDayTime(const Duration& time) const
 {
     int days = time.toHours() / 24;
     return Duration((++days) * 24);
 }
 
 //Returns the time of the current day
-Duration CurveModel::currentDayTime(const Duration &time) const
+Duration CurveModel::currentDayTime(const Duration& time) const
 {
     int days = time.toHours() / 24;
     return Duration(days * 24);
 }
 
 //Find the previous change, in both the covariates and the dosages
-Duration CurveModel::previousChange(const Duration &time) const
+Duration CurveModel::previousChange(const Duration& time) const
 {
     //Fetch the corresponding duration
     Duration dos = currentDosageTime(time);
@@ -1041,7 +1052,7 @@ Duration CurveModel::previousChange(const Duration &time) const
 }
 
 //Find the previous covariate change
-Duration CurveModel::prevCovariateChange(const Duration &time) const
+Duration CurveModel::prevCovariateChange(const Duration& time) const
 {
     //Find the covariate that comes right after or at the given time
     QMap<Duration, PatientVariateSet*>::const_iterator previous = _covariates.upperBound(time);
@@ -1083,7 +1094,7 @@ Duration CurveModel::lastMeasureTime() const
 }
 
 //Returns the time of the next cycle begining
-Duration CurveModel::nextCycle(const Duration &time) const
+Duration CurveModel::nextCycle(const Duration& time) const
 {
     //Temporary set the result to the provided time
     Duration result = time;
@@ -1113,7 +1124,7 @@ Duration CurveModel::nextCycle(const Duration &time) const
     return result;
 }
 
-Duration CurveModel::nextCycle(const QDateTime &date) const
+Duration CurveModel::nextCycle(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -1123,7 +1134,7 @@ Duration CurveModel::nextCycle(const QDateTime &date) const
 }
 
 //Returns the time of the previous cycle begining
-Duration CurveModel::prevCycle(const Duration &time, const SharedDosage &dosage) const
+Duration CurveModel::prevCycle(const Duration& time, const SharedDosage& dosage) const
 {
     //Temporary set the result to the provided time
     Duration result = time;
@@ -1158,7 +1169,7 @@ Duration CurveModel::prevCycle(const Duration &time, const SharedDosage &dosage)
     return result;
 }
 
-Duration CurveModel::prevCycle(const QDateTime &date, const SharedDosage &dosage) const
+Duration CurveModel::prevCycle(const QDateTime& date, const SharedDosage& dosage) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -1222,7 +1233,7 @@ bool CurveModel::removeDosage(const SharedDosage &dosage)
 }*/
 
 //Checks if the two dosages are identical
-bool CurveModel::isIdentical(const SharedDosage &first, const SharedDosage &second)
+bool CurveModel::isIdentical(const SharedDosage& first, const SharedDosage& second)
 {
     //Return false if one the dosages is invalid
     if (!first->isValid() || !second->isValid())
@@ -1233,17 +1244,18 @@ bool CurveModel::isIdentical(const SharedDosage &first, const SharedDosage &seco
         return false;
 
     //Return false if the first dosage occures in the middle of a cycle
-    int tDiff = (int) second->applied().toTime_t() - (int) first->applied().toTime_t();
+    int tDiff = ( int )second->applied().toTime_t() - ( int )first->applied().toTime_t();
 
-    if (tDiff % (int) first->interval().toSeconds())
+    if (tDiff % ( int )first->interval().toSeconds())
         return false;
 
     //Return true if the next dosage is similar to the given dosage
-    return (first->dose() == second->dose()) && (first->interval() == second->interval()) && (first->tinf() == second->tinf());
+    return (first->dose() == second->dose()) && (first->interval() == second->interval())
+           && (first->tinf() == second->tinf());
 }
 
 //Add a new dosage
-bool CurveModel::addDosage(const SharedDosage &dosage)
+bool CurveModel::addDosage(const SharedDosage& dosage)
 {
     //Check if the dosage is valid
     if (!dosage->isValid())
@@ -1286,7 +1298,7 @@ bool CurveModel::addDosage(const SharedDosage &dosage)
 }
 
 //Removes a dosage
-bool CurveModel::removeDosage(const SharedDosage &dosage)
+bool CurveModel::removeDosage(const SharedDosage& dosage)
 {
     //Check if the dosage is valid
     if (!dosage->isValid())
@@ -1333,7 +1345,7 @@ bool CurveModel::removeDosage(const SharedDosage &dosage)
 }
 
 //Modifies a dosage
-bool CurveModel::modifyDosage(const SharedDosage &initial, const SharedDosage &modified)
+bool CurveModel::modifyDosage(const SharedDosage& initial, const SharedDosage& modified)
 {
     //Check if the dosages are valid
     if (!initial->isValid() || !modified->isValid())
@@ -1362,7 +1374,7 @@ bool CurveModel::modifyDosage(const SharedDosage &initial, const SharedDosage &m
 }
 
 //Sets the dosages of this curve
-bool CurveModel::setDosages(const QList<SharedDosage> &dosages)
+bool CurveModel::setDosages(const QList<SharedDosage>& dosages)
 {
     QMap<QDateTime, SharedDosage> ordered;
 
@@ -1432,13 +1444,13 @@ QList<SharedDosage> CurveModel::dosages() const
 }
 
 //Returns the dosage at the given time
-SharedDosage CurveModel::dosage(const Duration &duration) const
+SharedDosage CurveModel::dosage(const Duration& duration) const
 {
     return _dosages.value(duration);
 }
 
 //Returns the dosage at the given date
-SharedDosage CurveModel::dosage(const QDateTime &date) const
+SharedDosage CurveModel::dosage(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -1448,7 +1460,7 @@ SharedDosage CurveModel::dosage(const QDateTime &date) const
 }
 
 //Returns the dosage currently used at the given duration
-SharedDosage CurveModel::currentDosage(const Duration &duration) const
+SharedDosage CurveModel::currentDosage(const Duration& duration) const
 {
     //Check if the duration is not negative
     if (duration.isNegative())
@@ -1459,7 +1471,7 @@ SharedDosage CurveModel::currentDosage(const Duration &duration) const
 }
 
 //Returns the dosage currently used at the given date
-SharedDosage CurveModel::currentDosage(const QDateTime &date) const
+SharedDosage CurveModel::currentDosage(const QDateTime& date) const
 {
     //Check if the date isn't before the first take
     if (date < firstTake())
@@ -1473,10 +1485,10 @@ SharedDosage CurveModel::currentDosage(const QDateTime &date) const
 }
 
 //Returns the time of the dosage currently used at the given date
-Duration CurveModel::currentDosageTime(const Duration &duration) const
+Duration CurveModel::currentDosageTime(const Duration& duration) const
 {
     //Get the dosage that comes right after the given duration
-    QMap<Duration,SharedDosage>::const_iterator i = _dosages.upperBound(duration);
+    QMap<Duration, SharedDosage>::const_iterator i = _dosages.upperBound(duration);
 
     //Take the previous one if the current one is not the first
     if (i != _dosages.constBegin())
@@ -1486,7 +1498,7 @@ Duration CurveModel::currentDosageTime(const Duration &duration) const
 }
 
 //Returns the time of the dosage currently used at the given date
-Duration CurveModel::currentDosageTime(const QDateTime &date) const
+Duration CurveModel::currentDosageTime(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -1496,7 +1508,7 @@ Duration CurveModel::currentDosageTime(const QDateTime &date) const
 }
 
 //Returns the next dosage
-SharedDosage CurveModel::nextDosage(const Duration &duration) const
+SharedDosage CurveModel::nextDosage(const Duration& duration) const
 {
     //Get the duration of the next dosage
     Duration next = nextDosageTime(duration);
@@ -1509,7 +1521,7 @@ SharedDosage CurveModel::nextDosage(const Duration &duration) const
 }
 
 //Returns the next dosage
-SharedDosage CurveModel::nextDosage(const QDateTime &date) const
+SharedDosage CurveModel::nextDosage(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -1519,7 +1531,7 @@ SharedDosage CurveModel::nextDosage(const QDateTime &date) const
 }
 
 //Returns the next dosage change time
-Duration CurveModel::nextDosageTime(const Duration &duration) const
+Duration CurveModel::nextDosageTime(const Duration& duration) const
 {
     //Get the dosage that comes after the given time
     QMap<Duration, SharedDosage>::const_iterator i = _dosages.upperBound(duration);
@@ -1532,7 +1544,7 @@ Duration CurveModel::nextDosageTime(const Duration &duration) const
 }
 
 //Returns the next dosage change time
-Duration CurveModel::nextDosageTime(const QDateTime &date) const
+Duration CurveModel::nextDosageTime(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -1542,7 +1554,7 @@ Duration CurveModel::nextDosageTime(const QDateTime &date) const
 }
 
 //Returns the previous dosage
-SharedDosage CurveModel::previousDosage(const Duration &duration) const
+SharedDosage CurveModel::previousDosage(const Duration& duration) const
 {
     //Check if the duration is null or negative
     if (duration.isEmpty() || duration.isNegative())
@@ -1556,7 +1568,7 @@ SharedDosage CurveModel::previousDosage(const Duration &duration) const
 }
 
 //Returns the previous dosage
-SharedDosage CurveModel::previousDosage(const QDateTime &date) const
+SharedDosage CurveModel::previousDosage(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -1566,7 +1578,7 @@ SharedDosage CurveModel::previousDosage(const QDateTime &date) const
 }
 
 //Returns the previous dosage change time
-Duration CurveModel::previousDosageTime(const Duration &duration) const
+Duration CurveModel::previousDosageTime(const Duration& duration) const
 {
     //Get the dosage that comes at or before the given time
     QMap<Duration, SharedDosage>::const_iterator i = _dosages.lowerBound(duration);
@@ -1579,7 +1591,7 @@ Duration CurveModel::previousDosageTime(const Duration &duration) const
 }
 
 //Returns the previous dosage change time
-Duration CurveModel::previousDosageTime(const QDateTime &date) const
+Duration CurveModel::previousDosageTime(const QDateTime& date) const
 {
     //Get the duration from the first take
     Duration duration(0, 0, 0, firstTake().msecsTo(date));
@@ -1605,7 +1617,7 @@ Duration CurveModel::lastDosageTime() const
 }
 
 //Checks if the dosage is a duplicate
-bool CurveModel::isDuplicate(const SharedDosage &dosage) const
+bool CurveModel::isDuplicate(const SharedDosage& dosage) const
 {
     //Check if there is a dosage at the same date
     SharedDosage current = this->dosage(dosage->applied());
@@ -1615,13 +1627,13 @@ bool CurveModel::isDuplicate(const SharedDosage &dosage) const
 }
 
 //Checks if the dosage is a duplicate of the next dosage
-bool CurveModel::isNextIdentical(const SharedDosage &dosage) const
+bool CurveModel::isNextIdentical(const SharedDosage& dosage) const
 {
     return isIdentical(dosage, nextDosage(dosage->applied()));
 }
 
 //Checks if the dosage is a duplicate of the previous dosage
-bool CurveModel::isPreviousIdentical(const SharedDosage &dosage) const
+bool CurveModel::isPreviousIdentical(const SharedDosage& dosage) const
 {
     return isIdentical(previousDosage(dosage->applied()), dosage);
 }
@@ -1629,7 +1641,13 @@ bool CurveModel::isPreviousIdentical(const SharedDosage &dosage) const
 //--------------------------------- CALCULATIONS -------------------------------
 
 //Calculate a serie of points using the model and the cache
-DataSet CurveModel::points(const Duration &start, const Duration &stop, uint points, ParameterType type, const SharedDosage &dosage, bool uniform)
+DataSet CurveModel::points(
+        const Duration& start,
+        const Duration& stop,
+        uint points,
+        ParameterType type,
+        const SharedDosage& dosage,
+        bool uniform)
 {
     //Check if at least one point is asked
     if (points == 0) {
@@ -1666,7 +1684,7 @@ DataSet CurveModel::points(const Duration &start, const Duration &stop, uint poi
         tmpDosage = _dosages.value(applied);
 
         //Add it (temporary)
-        _dosages.insert(applied,dosage);
+        _dosages.insert(applied, dosage);
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         //ToDo: A better solution would be to reset all the caches when calling the resetCache(time) function, but:
@@ -1702,7 +1720,7 @@ DataSet CurveModel::points(const Duration &start, const Duration &stop, uint poi
     if (dosage->isValid()) {
         //If another one was there, replace it
         if (tmpDosage->isValid())
-            _dosages.insert(applied,tmpDosage);
+            _dosages.insert(applied, tmpDosage);
         //Else, remove it
         else
             _dosages.remove(applied);
@@ -1722,7 +1740,7 @@ DataSet CurveModel::points(const Duration &start, const Duration &stop, uint poi
 }
 
 //Helper function using the points() function with only one value
-Amount CurveModel::point(const Duration &moment, ParameterType type, const SharedDosage &dosage)
+Amount CurveModel::point(const Duration& moment, ParameterType type, const SharedDosage& dosage)
 {
     //Define a start point just before the stop point
     Duration start;
@@ -1738,14 +1756,15 @@ Amount CurveModel::point(const Duration &moment, ParameterType type, const Share
         start = prevCycle(moment - Duration(0, 0, 0, 1), dosage);
 
     //Predict for 1 point
-    DataSet result = points(start,moment,1,type,dosage);
+    DataSet result = points(start, moment, 1, type, dosage);
 
     //Create an amount from the dataset
-    return Amount(result.at(0),result.unit());
+    return Amount(result.at(0), result.unit());
 }
 
 //Returns the peak amount for the
-Amount CurveModel::peak(Duration &peakTime, const Duration &start, const Duration &stop, uint points, ParameterType type)
+Amount CurveModel::peak(
+        Duration& peakTime, const Duration& start, const Duration& stop, uint points, ParameterType type)
 {
     //Check if the interval is valid
     if (start >= stop)
@@ -1789,7 +1808,13 @@ Amount CurveModel::peak(Duration &peakTime, const Duration &start, const Duratio
 }
 
 //Call the percentile engine's function
-QMap<int, DataSet> CurveModel::percentiles(const QList<int> &values, const Duration &start, const Duration &stop, uint points, ParameterType type, bool uniform)
+QMap<int, DataSet> CurveModel::percentiles(
+        const QList<int>& values,
+        const Duration& start,
+        const Duration& stop,
+        uint points,
+        ParameterType type,
+        bool uniform)
 {
     if (!checkObjects(PE))
         return QMap<int, DataSet>();
@@ -1798,7 +1823,8 @@ QMap<int, DataSet> CurveModel::percentiles(const QList<int> &values, const Durat
 }
 
 //Call the reverse engine's function
-QMap<int, SharedDosage> CurveModel::reverseDosages(const Duration &start, ParameterType type, int nbIntakes, const QList<Target*> targets)
+QMap<int, SharedDosage> CurveModel::reverseDosages(
+        const Duration& start, ParameterType type, int nbIntakes, const QList<Target*> targets)
 {
     //Check the engine presence
     if (!checkObjects(REVERSE))
@@ -1813,39 +1839,41 @@ QMap<int, SharedDosage> CurveModel::reverseDosages(const Duration &start, Parame
     QList<Duration> infusions = CORE->drugManager()->drug(_drugId)->infusions()->durations();
 
     //Do the reverse calculation
-    return _re->reverseDosages(dosageAtTime(start),
-                               start,
-                               targets,
-                               intervals.isEmpty() ? CORE->definitionManager()->intervals() : intervals,
-                               CORE->definitionManager()->isInfusion(intake().id) ? infusions : QList<Duration>(),
-                               CORE->drugManager()->drug(_drugId)->doses()->amounts(),
-                               type,
-                               nbIntakes);
+    return _re->reverseDosages(
+            dosageAtTime(start),
+            start,
+            targets,
+            intervals.isEmpty() ? CORE->definitionManager()->intervals() : intervals,
+            CORE->definitionManager()->isInfusion(intake().id) ? infusions : QList<Duration>(),
+            CORE->drugManager()->drug(_drugId)->doses()->amounts(),
+            type,
+            nbIntakes);
 }
 
 //Ask the model using our parameters & dosage for this time
-Duration CurveModel::halfLife(const Duration &start, ParameterType type, const SharedDosage &dosage)
+Duration CurveModel::halfLife(const Duration& start, ParameterType type, const SharedDosage& dosage)
 {
     //Check on the model
     if (!checkObjects(MODEL))
         return Duration();
 
     //We need the cache until this point
-    calculateParameters(type,start);
-    calculateCache(type,start);
+    calculateParameters(type, start);
+    calculateCache(type, start);
 
     //Fetch the last residual time
-    Duration lastResidualTime = lastResidual(start,type);
+    Duration lastResidualTime = lastResidual(start, type);
 
     //Determine the interval local start time from the given start and the preceding residual
-    return _model->halflife( start-lastResidualTime, //Local start time
-                             parametersAtTime(start,type), //Parameter set
-                             dosageAtTime(start,dosage), //Dosage
-                             _residuals[type].value(lastResidualTime)); //Residual for the cycle start
+    return _model->halflife(
+            start - lastResidualTime,                  //Local start time
+            parametersAtTime(start, type),             //Parameter set
+            dosageAtTime(start, dosage),               //Dosage
+            _residuals[type].value(lastResidualTime)); //Residual for the cycle start
 }
 
 //Ask the model using our parameters & dosage for this time
-Duration CurveModel::steadyState(const Duration &givenStart, ParameterType type, const SharedDosage &dosage)
+Duration CurveModel::steadyState(const Duration& givenStart, ParameterType type, const SharedDosage& dosage)
 {
     //Check if the model is valid
     if (!checkObjects(MODEL))
@@ -1898,7 +1926,7 @@ Duration CurveModel::steadyState(const Duration &givenStart, ParameterType type,
         calculateCache(type, currentTime);
 
         //Update the current time
-        currentTime += dosageAtTime(currentTime,dosage)->interval();
+        currentTime += dosageAtTime(currentTime, dosage)->interval();
 
         //Cancel the search after maxDuration is reached
         if (currentTime > start + _maxDuration)
@@ -1916,7 +1944,7 @@ Duration CurveModel::steadyState(const Duration &givenStart, ParameterType type,
 //--------------------------------- SETTERS -----------------------------------
 
 //Save it, load the drug model and reset the cache validity
-bool CurveModel::setDrug(const QString &drug)
+bool CurveModel::setDrug(const QString& drug)
 {
     //Check if the model is available
     if (!_model) {
@@ -1947,7 +1975,7 @@ bool CurveModel::setDrug(const QString &drug)
     _poInvalidated = true;
 
     //Set the default population params
-    ParameterSet* defaultParams = ParameterSet*(CORE->drugManager()->drug(_drugId)->parameters());
+    ParameterSet* defaultParams = ParameterSet * (CORE->drugManager()->drug(_drugId)->parameters());
     _parameters[POPULATION].clear();
     _parameters[POPULATION].insert(Duration(0), defaultParams);
 
@@ -1980,11 +2008,11 @@ bool CurveModel::setPatient(ident patient)
             return true;
 
     SharedPatient p;
-//    Response r = DB->getPatient(patient,p);
+    //    Response r = DB->getPatient(patient,p);
     Tucuxi::Response r = NEWDB->getPatientFromId(patient, p);
     if (r.error != NoError) {
-//        emit error(tr("Failed to fetch the patient %1 from the database %2.\nError :\n%3")
-//                   .arg(patient).arg(r.responder).arg(CORE->database()->errorString(r.error)));
+        //        emit error(tr("Failed to fetch the patient %1 from the database %2.\nError :\n%3")
+        //                   .arg(patient).arg(r.responder).arg(CORE->database()->errorString(r.error)));
         return false;
     }
 
@@ -2027,13 +2055,13 @@ bool CurveModel::setPatient(ident patient)
 
 //Save it and emit its signal
 //The covariates and measures needs to be reloaded
-void CurveModel::setFirstTake(const QDateTime &firstTake)
+void CurveModel::setFirstTake(const QDateTime& firstTake)
 {
     //Ignore if identical
     if (!firstTake.isValid() || _firstTake == firstTake)
         return;
 
-	//Update the dosages map
+    //Update the dosages map
     if (_firstTake.isValid() && !_dosages.isEmpty())
         updateDosages(firstTake);
 
@@ -2051,7 +2079,7 @@ void CurveModel::setFirstTake(const QDateTime &firstTake)
 }
 
 //Load the model and reset the cache
-bool CurveModel::setModel(const QString &model)
+bool CurveModel::setModel(const QString& model)
 {
     //Check if the current model is different
     if (_model && _model->descriptor().id == model) {
@@ -2060,7 +2088,7 @@ bool CurveModel::setModel(const QString &model)
     }
 
     //Create an instance of the new model
-    DrugModel *m = CORE->pluginManager()->newDrugModelEngine(model);
+    DrugModel* m = CORE->pluginManager()->newDrugModelEngine(model);
     if (!m) {
         emit error(tr("Unable to load the model %1").arg(model));
         return false;
@@ -2085,7 +2113,7 @@ bool CurveModel::setModel(const QString &model)
 }
 
 //Reset the cache only if the models are not the same
-void CurveModel::setModel(DrugModel *model)
+void CurveModel::setModel(DrugModel* model)
 {
     // ToDo //////////////////////////////////////////////////////////////////////
     // Possible memory leak below, check and delete the model if already existing.
@@ -2112,7 +2140,7 @@ void CurveModel::setModel(DrugModel *model)
 }
 
 //Simply load it
-bool CurveModel::setPercentileEngine(const QString &pe)
+bool CurveModel::setPercentileEngine(const QString& pe)
 {
     //Check if the current percentile engine is different
     if (_pe && _pe->descriptor().id == pe) {
@@ -2121,7 +2149,7 @@ bool CurveModel::setPercentileEngine(const QString &pe)
     }
 
     //Create an instance of the new percentile engine
-    PercentileEngine *p = CORE->pluginManager()->newPercentileEngine(pe);
+    PercentileEngine* p = CORE->pluginManager()->newPercentileEngine(pe);
     if (!p) {
         emit error(tr("Unable to load the percentile engine %1").arg(pe));
         return false;
@@ -2142,7 +2170,7 @@ bool CurveModel::setPercentileEngine(const QString &pe)
     return true;
 }
 
-void CurveModel::setPercentileEngine(PercentileEngine *engine)
+void CurveModel::setPercentileEngine(PercentileEngine* engine)
 {
     // ToDo///////////////////////////////////////////////////////////////////////
     // Possible memory leak below, check and delete the pe if already existing
@@ -2162,7 +2190,7 @@ void CurveModel::setPercentileEngine(PercentileEngine *engine)
 }
 
 //Load it and reset the a posteriori parameters validity
-bool CurveModel::setPostEngine(const QString &po)
+bool CurveModel::setPostEngine(const QString& po)
 {
     //Check if the current post engine is different
     if (_po && _po->descriptor().id == po) {
@@ -2171,7 +2199,7 @@ bool CurveModel::setPostEngine(const QString &po)
     }
 
     //Create an instance of the new post engine
-    PostEngine *p = CORE->pluginManager()->newPostEngine(po);
+    PostEngine* p = CORE->pluginManager()->newPostEngine(po);
     if (!p) {
         emit error(tr("Unable to load the post engine %1").arg(po));
         return false;
@@ -2195,7 +2223,7 @@ bool CurveModel::setPostEngine(const QString &po)
     return true;
 }
 
-void CurveModel::setPostEngine(PostEngine *engine)
+void CurveModel::setPostEngine(PostEngine* engine)
 {
     // ToDo///////////////////////////////////////////////////////////////////////
     // Possible memory leak below, check and delete the pe if already existing
@@ -2218,7 +2246,7 @@ void CurveModel::setPostEngine(PostEngine *engine)
 }
 
 //Load it
-bool CurveModel::setReverseEngine(const QString &re)
+bool CurveModel::setReverseEngine(const QString& re)
 {
     //Check if the current reverse engine is different
     if (_re && _re->descriptor().id == re) {
@@ -2227,7 +2255,7 @@ bool CurveModel::setReverseEngine(const QString &re)
     }
 
     //Create an instance of the new reverse engine
-    ReverseEngine *r = CORE->pluginManager()->newReverseEngine(re);
+    ReverseEngine* r = CORE->pluginManager()->newReverseEngine(re);
     if (!r) {
         emit error(tr("Unable to load the reverse engine %1").arg(re));
         return false;
@@ -2248,7 +2276,7 @@ bool CurveModel::setReverseEngine(const QString &re)
     return true;
 }
 
-void CurveModel::setReverseEngine(ReverseEngine *engine)
+void CurveModel::setReverseEngine(ReverseEngine* engine)
 {
     // ToDo///////////////////////////////////////////////////////////////////////
     // Possible memory leak below, check and delete the pe if already existing
@@ -2268,11 +2296,14 @@ void CurveModel::setReverseEngine(ReverseEngine *engine)
 }
 
 //Save them and clear the wanted parameters cache
-void CurveModel::setParameters(const QMap<Duration, ParameterSet*> &parameters, ParameterType type)
+void CurveModel::setParameters(const QMap<Duration, ParameterSet*>& parameters, ParameterType type)
 {
     //Only accept manual and tmp parameters
     if (type != TMP && type != MANUAL) {
-        WARNING(tr("Trying to set parameters of type %1, only accepting types %2 and %3, ignoring").arg(type).arg(MANUAL).arg(TMP));
+        WARNING(tr("Trying to set parameters of type %1, only accepting types %2 and %3, ignoring")
+                        .arg(type)
+                        .arg(MANUAL)
+                        .arg(TMP));
         return;
     }
 
@@ -2288,7 +2319,10 @@ void CurveModel::setParameters(ParameterSet* parameters, ParameterType type, Dur
 {
     //Only accept manual and tmp parameters
     if (type != TMP && type != MANUAL) {
-        WARNING(tr("Trying to set parameters of type %1, only accepting types %2 and %3, ignoring").arg(type).arg(MANUAL).arg(TMP));
+        WARNING(tr("Trying to set parameters of type %1, only accepting types %2 and %3, ignoring")
+                        .arg(type)
+                        .arg(MANUAL)
+                        .arg(TMP));
         return;
     }
 
@@ -2296,10 +2330,10 @@ void CurveModel::setParameters(ParameterSet* parameters, ParameterType type, Dur
     resetCache(type, start);
 
     //Save
-    _parameters[type].insert(Duration(0),parameters);
+    _parameters[type].insert(Duration(0), parameters);
 }
 
-void CurveModel::setName(const QString &name)
+void CurveModel::setName(const QString& name)
 {
     //Ignore if identical
     if (_name == name)
@@ -2340,30 +2374,31 @@ void CurveModel::covariatesChanged()
 
     //Get the covariates from the database
     QList<SharedPatientVariate> list;
-//    Response r = CORE->db()->getCovariatesByDate(_patient->id(),list);
-    Tucuxi::Response r = NEWDB->getPatientVariatesByDate(_patient->id(),list);
+    //    Response r = CORE->db()->getCovariatesByDate(_patient->id(),list);
+    Tucuxi::Response r = NEWDB->getPatientVariatesByDate(_patient->id(), list);
     if (r.error != NotFound && r.error != NoError) {
         emit error(tr("Failed to fetch the patient's covariate"));
-//        emit error(tr("Failed to fetch the patient's covariate (%1) from the database %2.\nError :\n%3")
-//                   .arg(_patient->id()).arg(r.responder).arg(CORE->database()->errorString(r.error)));
+        //        emit error(tr("Failed to fetch the patient's covariate (%1) from the database %2.\nError :\n%3")
+        //                   .arg(_patient->id()).arg(r.responder).arg(CORE->database()->errorString(r.error)));
         return;
     }
 
     //Will hold all the updated covariates sets and their associated durations
-    QMap<Duration,PatientVariateSet*> map;
+    QMap<Duration, PatientVariateSet*> map;
 
     //Fetch the drug's default covariates set from the drug model
-    PatientVariateSet* covs = SharedPatientVariateSet(new PatientVariateSet(CORE->drugManager()->drug(_drugId)->covariates()));
-//    CovariateSet* oldCovs = SharedPatientVariateSet(new CovariateSet());
+    PatientVariateSet* covs =
+            SharedPatientVariateSet(new PatientVariateSet(CORE->drugManager()->drug(_drugId)->covariates()));
+    //    CovariateSet* oldCovs = SharedPatientVariateSet(new CovariateSet());
 
     /* Build the covariates sets' map. The map will always have at least one covariates set, which is the one
      * containing the drug's default covariates and/or the patient's covariates with a date equal or lesser
      * than the first take. The map will hold a covariates set for each covariate after this date (unless there
      * is two or more covariates at the same date, in which case they will all be contained into the same set). */
-    foreach (SharedPatientVariate c,list) {
+    foreach (SharedPatientVariate c, list) {
 
         //A covariate must be corresponding to one of the drug's default covariate to be taken into account
-        int place = covs->find(c->name());        
+        int place = covs->find(c->name());
 
         //If it does correspond to this drug's covariate
         if (place == -1) {
@@ -2371,7 +2406,7 @@ void CurveModel::covariatesChanged()
         }
         if (place != -1) {
 
-            //Store the current covariates set            
+            //Store the current covariates set
             SharedPatientVariateSet oldCovs = SharedPatientVariateSet(new PatientVariateSet(covs));
 
             covs->at(place)->setValue(c->value());
@@ -2379,7 +2414,7 @@ void CurveModel::covariatesChanged()
 
             PatientVariateSet* covs2 = SharedPatientVariateSet(new PatientVariateSet(covs));
             //Replace the old covariate by the new one
-//            covs->replace(place, c);
+            //            covs->replace(place, c);
 
             //Calculate the time after the first drug take
             qint64 t = _firstTake.secsTo(c->date());
@@ -2388,8 +2423,8 @@ void CurveModel::covariatesChanged()
             if (t >= 0) {
 
                 //If the map was empty, insert the previous set at the first position in the map
-                if (map.isEmpty())                    
-                     map.insert(Duration(0), oldCovs);
+                if (map.isEmpty())
+                    map.insert(Duration(0), oldCovs);
 
                 //Insert the new set in the map at the corresponding duration
                 map.insert(Duration(0, 0, t), covs2);
@@ -2399,7 +2434,7 @@ void CurveModel::covariatesChanged()
 
     //If at the end, the map is empty (no covariates or corrsponding covariates), add the last ones
     if (map.isEmpty())
-         map.insert(Duration(0),covs);
+        map.insert(Duration(0), covs);
 
     // ToDo //////////////////////////////////////////////////////////////////////////////////////////////
     // The cache reset could be optimized with the following modification to the loop below:
@@ -2463,37 +2498,34 @@ void CurveModel::clinicalsChanged()
 
     //Get the covariates from the database
     QList<SharedClinical> list;
-//    Response r = CORE->db()->getClinicalsByDate(_patient->id(),list);
-    Tucuxi::Response r = NEWDB->getClinicalsByDate(_patient->id(),list);
+    //    Response r = CORE->db()->getClinicalsByDate(_patient->id(),list);
+    Tucuxi::Response r = NEWDB->getClinicalsByDate(_patient->id(), list);
     if (r.error != NoError && r.error != NotFound) {
         emit error(tr("Failed to fetch the patient's clinical"));
-//        emit error(tr("Failed to fetch the patient's clinical (%1) from the database %2.\nError :\n%3")
-//                   .arg(_patient->id()).arg(r.responder).arg(CORE->database()->errorString(r.error)));
+        //        emit error(tr("Failed to fetch the patient's clinical (%1) from the database %2.\nError :\n%3")
+        //                   .arg(_patient->id()).arg(r.responder).arg(CORE->database()->errorString(r.error)));
         return;
     }
 
     ClinicalSet s;
     //Will hold all the updated clinicals sets and their associated durations
-    QMap<Duration,ClinicalSet> map;
+    QMap<Duration, ClinicalSet> map;
 
     //qDebug() << "list length : " << QString::number(list.length());
 
-    foreach(SharedClinical c, list)
-    {
+    foreach (SharedClinical c, list) {
         qint64 t = _firstTake.secsTo(c->date());
 
         QMap<Duration, ClinicalSet>::iterator place = map.find(t);
-        if(place != map.end())
-        {
+        if (place != map.end()) {
             ClinicalSet cs = map.value(t);
             cs.append(c);
-            map.insert(Duration(0,0,t), cs);
+            map.insert(Duration(0, 0, t), cs);
         }
-        else
-        {
+        else {
             ClinicalSet cs;
             cs.append(c);
-            map.insert(Duration(0,0,t), cs);
+            map.insert(Duration(0, 0, t), cs);
         }
     }
 
@@ -2515,11 +2547,11 @@ void CurveModel::measuresChanged()
 
     //Get the measures from the database
     QList<SharedMeasure> measuresList;
-//    Response r = CORE->db()->getMeasuresByDrug(_patient->id(), _drugId, measuresList);
+    //    Response r = CORE->db()->getMeasuresByDrug(_patient->id(), _drugId, measuresList);
     Tucuxi::Response r = NEWDB->getMeasuresFromPatientAndDrug(_patient->id(), _drugId, measuresList);
     if (r.error != NoError && r.error != NotFound) {
         emit error(tr("Could not retrieve patient."));
-//        emit error(tr("Could not retrieve patient ID '%1' measures from the database %2.\nError :\n%3").arg(_patient->id()).arg(r.responder).arg(CORE->database()->errorString(r.error)));
+        //        emit error(tr("Could not retrieve patient ID '%1' measures from the database %2.\nError :\n%3").arg(_patient->id()).arg(r.responder).arg(CORE->database()->errorString(r.error)));
         return;
     }
 
@@ -2562,7 +2594,14 @@ void CurveModel::measuresChanged()
  * used is this function are relative to the curve's first take, and stored/manipulated as Duration objects.
  * Please note that the interval is specified by a global start time (outStart) and a global stop time (stop).
  * It is really the key function of this application, as pretty much any model and plugin will use it. */
-DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, uint points, ParameterType type, bool cacheMode, const SharedDosage &dosage, bool uniform)
+DataSet CurveModel::calculate(
+        const Duration& outStart,
+        const Duration& stop,
+        uint points,
+        ParameterType type,
+        bool cacheMode,
+        const SharedDosage& dosage,
+        bool uniform)
 {
     //WARNING(QString("Calculate in %1 mode from %2 to %3 (%4 points)").arg(cacheMode?"cache":"normal").arg(outStart.toString(),stop.toString()).arg(points));
 
@@ -2709,7 +2748,8 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
              * current cycle/start of the next one, only if the current stop time is after the begining of the next cycle. */
             if (crtTime - oldTime > crtDosage->interval())
                 crtTime = oldTime + crtDosage->interval();
-        } else {
+        }
+        else {
 
             /* If the firstTime duration is not empty, it means that we are in the first iteration and that the prediction doesn't start
              * at the begining of a cycle. We therefore set the current stop time at the initial residual time plus the current dosage interval,
@@ -2732,7 +2772,7 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
         rest = dp - crtPoints + rest;
 
         //If the rest is bigger or almost equal to a point, add it to this iteration
-        if (rest >= 0.99999 && ! cacheMode) {
+        if (rest >= 0.99999 && !cacheMode) {
             crtPoints++;
             rest -= 1.0; //Take away the virtual point from the remainder
         }
@@ -2754,13 +2794,14 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
          * set exactly at or before the current cycle, which is why we call the prevCycle function in case of oldTime not
          * matching the begining of the current cycle. Finally, the last argument is the residual point which corresponds to
          * the first point of this cycle's prediction, whether the prediction start or not at the begining of the cycle. */
-        DataSet data = _model->predict(firstTime,
-                                       crtTime - oldTime,
-                                       parametersAtTime(prevCycle(oldTime), type),
-                                       qMax(crtPoints, 1),     //Calculate at least 1 point
-                                       crtDosage,
-                                       residual,
-                                       uniform);
+        DataSet data = _model->predict(
+                firstTime,
+                crtTime - oldTime,
+                parametersAtTime(prevCycle(oldTime), type),
+                qMax(crtPoints, 1), //Calculate at least 1 point
+                crtDosage,
+                residual,
+                uniform);
 
 
         //Check if the residual is valid
@@ -2790,12 +2831,13 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
 
             //Set the start and end date for both internal cycles
             data.cycleData(0).setTimes(startDate, infuDate, CycleData::START);
-            data.cycleData(1).setTimes(infuDate,  stopDate, CycleData::END);
+            data.cycleData(1).setTimes(infuDate, stopDate, CycleData::END);
 
             //If room was made for the initial residual point, or if partial cycle
             if (((oldTime == start) && (points > 1) && (firstTime.isEmpty())) || (!firstTime.isEmpty()))
                 data.cycleData(0).setType(CycleData::INTERMEDIATE);
-        } else {
+        }
+        else {
 
             //In the other cases, simply set the start and stop dates
             data.setTimes(startDate, stopDate);
@@ -2831,7 +2873,7 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
          * of it). We can therefore add this iteration prediction's last point to the residuals cache.
          * There is a special case when we are in the first iteration with a prevision that doesn't correspond
          * to the begining of a cycle, but ends at the end of the same cyle: in this case we do not save the residual. */
-        if (doResidual && (crtTime != stop || oldTime + crtDosage->interval() == crtTime) ) {
+        if (doResidual && (crtTime != stop || oldTime + crtDosage->interval() == crtTime)) {
 
             //Save the residual at the current stop time, which correspond to the begining of the next cycle
             _residuals[type].insert(crtTime, residual);
@@ -2888,15 +2930,20 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
                 // necessary steady-states. Will have to get fixed when refactoring the curve model.
                 /////////////////////////////////////////////////////////////////////////////////////////////////
 
-                Duration nextCovariate = nextCovariateChange(crtTime);              // The next covariate change is taken from the end of the current cycle
-                Duration nextDosage = nextDosageTime(oldTime);                    // The next dosage change is taken from the start of the current cycle
-                Duration prevCovariate = nextCovariateChange(oldTime);              // This is used to check if there was a covariate change during the current cycle
+                Duration nextCovariate = nextCovariateChange(
+                        crtTime); // The next covariate change is taken from the end of the current cycle
+                Duration nextDosage =
+                        nextDosageTime(oldTime); // The next dosage change is taken from the start of the current cycle
+                Duration prevCovariate = nextCovariateChange(
+                        oldTime); // This is used to check if there was a covariate change during the current cycle
 
-                if (crtTime > nextDosage &&                                         // Be sure there is no further dosage changes
-                    crtTime > nextCovariate &&                                      // Be sure there is no further covaraite changes
-                    !(oldTime < prevCovariate && prevCovariate <= crtTime) &&       // Manage the case when a covariate is change during the current cycle
-                    !_steadyStates[type].contains(crtTime) &&                             // Do not add duplicates, as it can and will happen
-                    (_steadyStates[type].isEmpty() || _steadyStates[type].last() < crtTime))    // Do not add intermediate steady states when possible
+                if (crtTime > nextDosage &&    // Be sure there is no further dosage changes
+                    crtTime > nextCovariate && // Be sure there is no further covaraite changes
+                    !(oldTime < prevCovariate && prevCovariate <= crtTime)
+                    && // Manage the case when a covariate is change during the current cycle
+                    !_steadyStates[type].contains(crtTime) && // Do not add duplicates, as it can and will happen
+                    (_steadyStates[type].isEmpty()
+                     || _steadyStates[type].last() < crtTime)) // Do not add intermediate steady states when possible
                     _steadyStates[type].append(crtTime);
 
                 //Will be used as the next covariate/parameter change time (in this case, oldTime always matches the beginning of a cycle)
@@ -2910,8 +2957,7 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
                  * residual points. It makes sense because we are in steady state, so the residual will not change unless
                  * there is a change in the dosages or in the covariates. We also need to update the current stop time
                  * accordingly. */
-                while (cacheMode
-                       && (crtTime + crtDosage->interval()) < stop
+                while (cacheMode && (crtTime + crtDosage->interval()) < stop
                        && (nextChangeTime.isEmpty() || (crtTime + crtDosage->interval()) < nextChangeTime)
                        && (nextCovariateTime.isEmpty() || (crtTime + crtDosage->interval()) < nextCovariateTime)) {
 
@@ -2919,7 +2965,7 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
                     crtTime += crtDosage->interval();
 
                     //Set the next residual point in the cache
-                    _residuals[type].insert(crtTime,residual);
+                    _residuals[type].insert(crtTime, residual);
                 }
             }
         }
@@ -2931,7 +2977,7 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
 
     //Once the prediction is done, we need to set the caches time's validity and set the last residual point
     if (doResidual) {
-        if (crtTime == nextChangeTime || (crtTime-oldTime) == crtDosage->interval()) {
+        if (crtTime == nextChangeTime || (crtTime - oldTime) == crtDosage->interval()) {
 
             // ToDo /////////////////////////////////////////////////////////////////////////////////////////
             // Redisual might be empty at this point. It should only occure when calling steady-state when
@@ -2946,15 +2992,16 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
 
             if (!residual.size()) {
                 Q_ASSERT(start.mSecs() == 0);
-                WARNING(tr("Empty residual vector added to the residuals at time '%1' with cacheValidUntil value of '%2' (should be ignored if time is 0 and if 'cacheValidUntil' is negative)").arg(crtTime.toString(), _cacheValidUntil[type].toString()));
+                WARNING(tr("Empty residual vector added to the residuals at time '%1' with cacheValidUntil value of '%2' (should be ignored if time is 0 and if 'cacheValidUntil' is negative)")
+                                .arg(crtTime.toString(), _cacheValidUntil[type].toString()));
             }
 
             /* If the current stop time corresponds exactly to the begining of the next cycle, then add the last point
              * of the prediction to the residual cache, and set the caches time validity to the current stop time. */
-            _residuals[type].insert(crtTime,residual);
+            _residuals[type].insert(crtTime, residual);
             _cacheValidUntil[type] = crtTime;
-
-        } else
+        }
+        else
 
             /* Else just update the caches time validity to the current start time, which corresponds to the begining
              * of the previous cycle. */
@@ -2978,7 +3025,7 @@ DataSet CurveModel::calculate(const Duration &outStart, const Duration &stop, ui
 }
 
 //Use calculate in cache mode
-void CurveModel::calculateCache(ParameterType type, const Duration &until)
+void CurveModel::calculateCache(ParameterType type, const Duration& until)
 {
     //If the wanted time is before the current cache state, do nothing
     if (until <= _cacheValidUntil[type])
@@ -2989,7 +3036,7 @@ void CurveModel::calculateCache(ParameterType type, const Duration &until)
 }
 
 //Calculate the initial concentration of the curve
-void CurveModel::calculateInitialResidual(const ParameterType &type, bool uniform)
+void CurveModel::calculateInitialResidual(const ParameterType& type, bool uniform)
 {
     //Check if the curve is partial
     if (curveType() == Continous)
@@ -3026,7 +3073,16 @@ void CurveModel::calculateInitialResidual(const ParameterType &type, bool unifor
     //Get the steady state
     Residuals residual;
 
-    DataSet result = _model->steadystate(Duration(), initial->interval(), parametersAtTime(Duration(), type), initial, halflife, multiplier, 1, residual, uniform);
+    DataSet result = _model->steadystate(
+            Duration(),
+            initial->interval(),
+            parametersAtTime(Duration(), type),
+            initial,
+            halflife,
+            multiplier,
+            1,
+            residual,
+            uniform);
 
     if (!result.size())
         ERROR(DATAERROR, failed + tr("the steady state value could not be found"));
@@ -3055,7 +3111,7 @@ void CurveModel::calculateInitialResidual(const ParameterType &type, bool unifor
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 
 //Updates the parameters
-void CurveModel::calculateParameters(ParameterType type, const Duration &until)
+void CurveModel::calculateParameters(ParameterType type, const Duration& until)
 {
     //Check if the type is relevant
     if (type != APRIORI && type != APOSTERIORI)
@@ -3078,7 +3134,7 @@ void CurveModel::calculateParameters(ParameterType type, const Duration &until)
 
         //Ignore if there is no change between the cache and the next measure and covariate change
         if ((nextCovariate.isEmpty() && (!withPna() || (nextDay > until))) && type == APOSTERIORI) {
-            _parametersValidUntil[APRIORI]     = until;
+            _parametersValidUntil[APRIORI] = until;
             _parametersValidUntil[APOSTERIORI] = until;
             return;
         }
@@ -3134,7 +3190,7 @@ bool CurveModel::withPna()
 }
 
 //Updates the APRIORI parameters
-void CurveModel::calculateAprioriParam(const Duration &until)
+void CurveModel::calculateAprioriParam(const Duration& until)
 {
     //The next covariate change time
     Duration nextCovariate;
@@ -3170,7 +3226,8 @@ void CurveModel::calculateAprioriParam(const Duration &until)
         while (nextCovariate <= until) {
 
             //Insert the parameters set for the current covariate
-            _parameters[APRIORI].insert(nextCovariate, CORE->drugManager()->drug(_drugId)->apriori(_covariates.value(nextCovariate)));
+            _parameters[APRIORI].insert(
+                    nextCovariate, CORE->drugManager()->drug(_drugId)->apriori(_covariates.value(nextCovariate)));
 
             //Search for the next covariate change time, if any
             if ((nextCovariate = nextCovariateChange(nextCovariate)).isEmpty())
@@ -3191,35 +3248,47 @@ void CurveModel::calculateAprioriParam(const Duration &until)
         if (!moreCovariates) {
 
             //Insert the parameters set for the current PNA
-            _parameters[APRIORI].insert(nextDay, CORE->drugManager()->drug(_drugId)->apriori(currentCovariates(nextDay), _daysFromBirthToFirstTake + nextDay));
+            _parameters[APRIORI].insert(
+                    nextDay,
+                    CORE->drugManager()->drug(_drugId)->apriori(
+                            currentCovariates(nextDay), _daysFromBirthToFirstTake + nextDay));
 
             //Set the next day time
             nextDay.addHours(24);
 
-        //Case with covariates changes only
-        } else if (!morePNA) {
+            //Case with covariates changes only
+        }
+        else if (!morePNA) {
 
             //Insert the parameters set for the current covariates
-            _parameters[APRIORI].insert(nextCovariate, CORE->drugManager()->drug(_drugId)->apriori(_covariates.value(nextCovariate), _daysFromBirthToFirstTake + currentDayTime(nextCovariate)));
+            _parameters[APRIORI].insert(
+                    nextCovariate,
+                    CORE->drugManager()->drug(_drugId)->apriori(
+                            _covariates.value(nextCovariate),
+                            _daysFromBirthToFirstTake + currentDayTime(nextCovariate)));
 
             //Set the next covariates change time
             nextCovariate = nextCovariateChange(nextCovariate);
 
-        //Case with both covariates and PNA changes
-        } else {
+            //Case with both covariates and PNA changes
+        }
+        else {
 
             //Get the next change time
             Duration nextChange = nextCovariate < nextDay ? nextCovariate : nextDay;
 
             //Insert the parameters set for the current change
-            _parameters[APRIORI].insert(nextChange, CORE->drugManager()->drug(_drugId)->apriori(currentCovariates(nextChange), _daysFromBirthToFirstTake + currentDayTime(nextChange)));
+            _parameters[APRIORI].insert(
+                    nextChange,
+                    CORE->drugManager()->drug(_drugId)->apriori(
+                            currentCovariates(nextChange), _daysFromBirthToFirstTake + currentDayTime(nextChange)));
 
             //Set the next change time according to the most recent change
-            if (nextCovariate < nextDay)        //Set the next covariates change time
+            if (nextCovariate < nextDay) //Set the next covariates change time
                 nextCovariate = nextCovariateChange(nextCovariate);
-            else if (nextDay < nextCovariate)   //Set the next day time
+            else if (nextDay < nextCovariate) //Set the next day time
                 nextDay.addHours(24);
-            else {                              //Set both next day and covariates changes
+            else { //Set both next day and covariates changes
                 nextCovariate = nextCovariateChange(nextCovariate);
                 nextDay.addHours(24);
             }
@@ -3240,7 +3309,7 @@ void CurveModel::calculateAprioriParam(const Duration &until)
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 
 //Updates the APOSTERIORI parameters
-void CurveModel::calculateAposterioriParam(const Duration &until)
+void CurveModel::calculateAposterioriParam(const Duration& until)
 {
     bool calculateAPosteriori = false;
 
@@ -3248,7 +3317,9 @@ void CurveModel::calculateAposterioriParam(const Duration &until)
     QList<SharedMeasure> measures = _measures.values();
 
     //Get the time from which the paramaters need to be calculated
-    Duration start = _parametersValidUntil[APOSTERIORI] < _parametersValidUntil[APRIORI] ? _parametersValidUntil[APOSTERIORI] : _parametersValidUntil[APRIORI];
+    Duration start = _parametersValidUntil[APOSTERIORI] < _parametersValidUntil[APRIORI]
+                             ? _parametersValidUntil[APOSTERIORI]
+                             : _parametersValidUntil[APRIORI];
 
     //Set the iterator at the start of the map or the next element
     QMap<Duration, ParameterSet*>::const_iterator i;
@@ -3295,7 +3366,11 @@ bool CurveModel::getModelOptions()
     QList<Option> options;
 
     //Get the options from the database
-    if (!DATABASE->tryRequest(DB->getModelOptions(_model->descriptor().id, _id, options), tr("Could not load options for model ID '%1' and curve ID '%2'").arg(_model->descriptor().id, QString::number(_id)), _errors))
+    if (!DATABASE->tryRequest(
+                DB->getModelOptions(_model->descriptor().id, _id, options),
+                tr("Could not load options for model ID '%1' and curve ID '%2'")
+                        .arg(_model->descriptor().id, QString::number(_id)),
+                _errors))
         return false;
 
     //Set the model options
@@ -3303,19 +3378,22 @@ bool CurveModel::getModelOptions()
 
         //Check if exists
         if (!_model->optionExists(option.oid)) {
-            _errors = tr("The option '%1' is not compatible with the model '%2'").arg(option.oid, _model->descriptor().id);
+            _errors = tr("The option '%1' is not compatible with the model '%2'")
+                              .arg(option.oid, _model->descriptor().id);
             return false;
         }
 
         //Set the value
         if (!_model->setOptionValue(option.oid, option.value)) {
-            _errors = tr("Failed to set the value '%1' of option '%2' in the model '%3'").arg(option.value.toString(), option.oid, _model->descriptor().id);
+            _errors = tr("Failed to set the value '%1' of option '%2' in the model '%3'")
+                              .arg(option.value.toString(), option.oid, _model->descriptor().id);
             return false;
         }
 
         //Set the database ID
         if (option.sqlId == invalid_ident || !_model->setOptionDbId(option.oid, option.sqlId)) {
-            _errors = tr("Failed to set the database ID '%1' for option '%2' in the model '%3'").arg(QString::number(option.sqlId), option.oid, _model->descriptor().id);
+            _errors = tr("Failed to set the database ID '%1' for option '%2' in the model '%3'")
+                              .arg(QString::number(option.sqlId), option.oid, _model->descriptor().id);
             return false;
         }
     }
@@ -3329,12 +3407,20 @@ bool CurveModel::setModelOptions()
     foreach (Option option, _model->getOptions()) {
 
         //Save the current option
-        if (!DATABASE->tryRequest(DB->setModelOption(_model->descriptor().id, _id, option), tr("Could not save option ID '%1' for model ID '%2' and curve ID '%3'").arg(QString::number(option.sqlId), _model->descriptor().id, QString::number(_id)), _errors))
+        if (!DATABASE->tryRequest(
+                    DB->setModelOption(_model->descriptor().id, _id, option),
+                    tr("Could not save option ID '%1' for model ID '%2' and curve ID '%3'")
+                            .arg(QString::number(option.sqlId), _model->descriptor().id, QString::number(_id)),
+                    _errors))
             return false;
 
         //Set the option database ID
         if (!_model->setOptionDbId(option.oid, option.sqlId)) {
-            _errors = tr("Failed to set the database ID '%1' for option '%2' in model '%3' of curve ID '%4'").arg(QString::number(option.sqlId), option.oid, _model->descriptor().id, QString::number(_id));
+            _errors = tr("Failed to set the database ID '%1' for option '%2' in model '%3' of curve ID '%4'")
+                              .arg(QString::number(option.sqlId),
+                                   option.oid,
+                                   _model->descriptor().id,
+                                   QString::number(_id));
             return false;
         }
     }
@@ -3346,13 +3432,15 @@ bool CurveModel::setModelOptions()
 bool CurveModel::deleteModelsOptions()
 {
     //Delete all the options associated with this curve
-    if (!DATABASE->tryRequest(DB->deleteModelsOptions(_id), tr("Error while trying to delete the curve's models options"), _errors))
+    if (!DATABASE->tryRequest(
+                DB->deleteModelsOptions(_id), tr("Error while trying to delete the curve's models options"), _errors))
         return false;
 
     //Reset the current model options database ID
     foreach (Option option, _model->getOptions()) {
         if (!_model->setOptionDbId(option.oid, invalid_ident)) {
-            _errors = tr("Failed to reset the database ID of option '%1' in model '%2' of curve ID '%3'").arg(option.oid, _model->descriptor().id, QString::number(_id));
+            _errors = tr("Failed to reset the database ID of option '%1' in model '%2' of curve ID '%3'")
+                              .arg(option.oid, _model->descriptor().id, QString::number(_id));
             return false;
         }
     }
@@ -3365,7 +3453,11 @@ bool CurveModel::getPEOptions()
     QList<Option> options;
 
     //Get the options from the database
-    if (!DATABASE->tryRequest(DB->getPEOptions(_pe->descriptor().id, _id, options), tr("Could not load options for percentile engine ID '%1' and curve ID '%2'").arg(_pe->descriptor().id, QString::number(_id)), _errors))
+    if (!DATABASE->tryRequest(
+                DB->getPEOptions(_pe->descriptor().id, _id, options),
+                tr("Could not load options for percentile engine ID '%1' and curve ID '%2'")
+                        .arg(_pe->descriptor().id, QString::number(_id)),
+                _errors))
         return false;
 
     //Set the percentiles options
@@ -3373,19 +3465,22 @@ bool CurveModel::getPEOptions()
 
         //Check if exists
         if (!_pe->optionExists(option.oid)) {
-            _errors = tr("The option '%1' is not compatible with the percentile engine '%2'").arg(option.oid, _pe->descriptor().id);
+            _errors = tr("The option '%1' is not compatible with the percentile engine '%2'")
+                              .arg(option.oid, _pe->descriptor().id);
             return false;
         }
 
         //Set the value
         if (!_pe->setOptionValue(option.oid, option.value)) {
-            _errors = tr("Failed to set the value '%1' of option '%2' in the percentile engine '%3'").arg(option.value.toString(), option.oid, _pe->descriptor().id);
+            _errors = tr("Failed to set the value '%1' of option '%2' in the percentile engine '%3'")
+                              .arg(option.value.toString(), option.oid, _pe->descriptor().id);
             return false;
         }
 
         //Set the database ID
         if (option.sqlId == invalid_ident || !_pe->setOptionDbId(option.oid, option.sqlId)) {
-            _errors = tr("Failed to set the database ID '%1' for option '%2' in the percentile engine '%3'").arg(QString::number(option.sqlId), option.oid, _pe->descriptor().id);
+            _errors = tr("Failed to set the database ID '%1' for option '%2' in the percentile engine '%3'")
+                              .arg(QString::number(option.sqlId), option.oid, _pe->descriptor().id);
             return false;
         }
     }
@@ -3398,12 +3493,18 @@ bool CurveModel::setPEOptions()
     foreach (Option option, _pe->getOptions()) {
 
         //Save the current option
-        if (!DATABASE->tryRequest(DB->setPEOption(_pe->descriptor().id, _id, option), tr("Could not save option ID '%1' for percentile engine ID '%2' and curve ID '%3'").arg(QString::number(option.sqlId), _pe->descriptor().id, QString::number(_id)), _errors))
+        if (!DATABASE->tryRequest(
+                    DB->setPEOption(_pe->descriptor().id, _id, option),
+                    tr("Could not save option ID '%1' for percentile engine ID '%2' and curve ID '%3'")
+                            .arg(QString::number(option.sqlId), _pe->descriptor().id, QString::number(_id)),
+                    _errors))
             return false;
 
         //Set the option database ID
         if (!_pe->setOptionDbId(option.oid, option.sqlId)) {
-            _errors = tr("Failed to set the database ID '%1' for option '%2' in percentile engine '%3' of curve ID '%4'").arg(QString::number(option.sqlId), option.oid, _pe->descriptor().id, QString::number(_id));
+            _errors =
+                    tr("Failed to set the database ID '%1' for option '%2' in percentile engine '%3' of curve ID '%4'")
+                            .arg(QString::number(option.sqlId), option.oid, _pe->descriptor().id, QString::number(_id));
             return false;
         }
     }
@@ -3414,13 +3515,17 @@ bool CurveModel::setPEOptions()
 bool CurveModel::deletePEsOptions()
 {
     //Delete all the options associated with this curve
-    if (!DATABASE->tryRequest(DB->deletePEsOptions(_id), tr("Error while trying to delete the curve's percentiles engines options"), _errors))
+    if (!DATABASE->tryRequest(
+                DB->deletePEsOptions(_id),
+                tr("Error while trying to delete the curve's percentiles engines options"),
+                _errors))
         return false;
 
     //Reset the current percentiles engine options' database ID
     foreach (Option option, _pe->getOptions()) {
         if (!_pe->setOptionDbId(option.oid, invalid_ident)) {
-            _errors = tr("Failed to reset the database ID of option '%1' in percentile engine '%2' of curve ID '%3'").arg(option.oid, _pe->descriptor().id, QString::number(_id));
+            _errors = tr("Failed to reset the database ID of option '%1' in percentile engine '%2' of curve ID '%3'")
+                              .arg(option.oid, _pe->descriptor().id, QString::number(_id));
             return false;
         }
     }
@@ -3433,7 +3538,11 @@ bool CurveModel::getPOOptions()
     QList<Option> options;
 
     //Get the options from the database
-    if (!DATABASE->tryRequest(DB->getPOOptions(_po->descriptor().id, _id, options), tr("Could not load options for post engine ID '%1' and curve ID '%2'").arg(_po->descriptor().id, QString::number(_id)), _errors))
+    if (!DATABASE->tryRequest(
+                DB->getPOOptions(_po->descriptor().id, _id, options),
+                tr("Could not load options for post engine ID '%1' and curve ID '%2'")
+                        .arg(_po->descriptor().id, QString::number(_id)),
+                _errors))
         return false;
 
     //Set the post engine options
@@ -3441,19 +3550,22 @@ bool CurveModel::getPOOptions()
 
         //Check if exists
         if (!_po->optionExists(option.oid)) {
-            _errors = tr("The option '%1' is not compatible with the post engine '%2'").arg(option.oid, _po->descriptor().id);
+            _errors = tr("The option '%1' is not compatible with the post engine '%2'")
+                              .arg(option.oid, _po->descriptor().id);
             return false;
         }
 
         //Set the value
         if (!_po->setOptionValue(option.oid, option.value)) {
-            _errors = tr("Failed to set the value '%1' of option '%2' in the post engine '%3'").arg(option.value.toString(), option.oid, _po->descriptor().id);
+            _errors = tr("Failed to set the value '%1' of option '%2' in the post engine '%3'")
+                              .arg(option.value.toString(), option.oid, _po->descriptor().id);
             return false;
         }
 
         //Set the database ID
         if (option.sqlId == invalid_ident || !_po->setOptionDbId(option.oid, option.sqlId)) {
-            _errors = tr("Failed to set the database ID '%1' for option '%2' in the post engine '%3'").arg(QString::number(option.sqlId), option.oid, _po->descriptor().id);
+            _errors = tr("Failed to set the database ID '%1' for option '%2' in the post engine '%3'")
+                              .arg(QString::number(option.sqlId), option.oid, _po->descriptor().id);
             return false;
         }
     }
@@ -3466,12 +3578,18 @@ bool CurveModel::setPOOptions()
     foreach (Option option, _po->getOptions()) {
 
         //Save the current option
-        if (!DATABASE->tryRequest(DB->setPOOption(_po->descriptor().id, _id, option), tr("Could not save option ID '%1' for post engine ID '%2' and curve ID '%3'").arg(QString::number(option.sqlId), _po->descriptor().id, QString::number(_id)), _errors))
+        if (!DATABASE->tryRequest(
+                    DB->setPOOption(_po->descriptor().id, _id, option),
+                    tr("Could not save option ID '%1' for post engine ID '%2' and curve ID '%3'")
+                            .arg(QString::number(option.sqlId), _po->descriptor().id, QString::number(_id)),
+                    _errors))
             return false;
 
         //Set the option database ID
         if (!_po->setOptionDbId(option.oid, option.sqlId)) {
-            _errors = tr("Failed to set the database ID '%1' for option '%2' in post engine '%3' of curve ID '%4'").arg(QString::number(option.sqlId), option.oid, _po->descriptor().id, QString::number(_id));
+            _errors =
+                    tr("Failed to set the database ID '%1' for option '%2' in post engine '%3' of curve ID '%4'")
+                            .arg(QString::number(option.sqlId), option.oid, _po->descriptor().id, QString::number(_id));
             return false;
         }
     }
@@ -3482,13 +3600,17 @@ bool CurveModel::setPOOptions()
 bool CurveModel::deletePOsOptions()
 {
     //Delete all the options associated with this curve
-    if (!DATABASE->tryRequest(DB->deletePOsOptions(_id), tr("Error while trying to delete the curve's post engines options"), _errors))
+    if (!DATABASE->tryRequest(
+                DB->deletePOsOptions(_id),
+                tr("Error while trying to delete the curve's post engines options"),
+                _errors))
         return false;
 
     //Reset the current post engine options' database ID
     foreach (Option option, _po->getOptions()) {
         if (!_po->setOptionDbId(option.oid, invalid_ident)) {
-            _errors = tr("Failed to reset the database ID of option '%1' in post engine '%2' of curve ID '%3'").arg(option.oid, _po->descriptor().id, QString::number(_id));
+            _errors = tr("Failed to reset the database ID of option '%1' in post engine '%2' of curve ID '%3'")
+                              .arg(option.oid, _po->descriptor().id, QString::number(_id));
             return false;
         }
     }
@@ -3501,7 +3623,11 @@ bool CurveModel::getREOptions()
     QList<Option> options;
 
     //Get the options from the database
-    if (!DATABASE->tryRequest(DB->getREOptions(_re->descriptor().id, _id, options), tr("Could not load options for reverse engine ID '%1' and curve ID '%2'").arg(_re->descriptor().id, QString::number(_id)), _errors))
+    if (!DATABASE->tryRequest(
+                DB->getREOptions(_re->descriptor().id, _id, options),
+                tr("Could not load options for reverse engine ID '%1' and curve ID '%2'")
+                        .arg(_re->descriptor().id, QString::number(_id)),
+                _errors))
         return false;
 
     //Set the reverse engine options
@@ -3509,19 +3635,22 @@ bool CurveModel::getREOptions()
 
         //Check if exists
         if (!_re->optionExists(option.oid)) {
-            _errors = tr("The option '%1' is not compatible with the reverse engine '%2'").arg(option.oid, _re->descriptor().id);
+            _errors = tr("The option '%1' is not compatible with the reverse engine '%2'")
+                              .arg(option.oid, _re->descriptor().id);
             return false;
         }
 
         //Set the value
         if (!_re->setOptionValue(option.oid, option.value)) {
-            _errors = tr("Failed to set the value '%1' of option '%2' in the reverse engine '%3'").arg(option.value.toString(), option.oid, _re->descriptor().id);
+            _errors = tr("Failed to set the value '%1' of option '%2' in the reverse engine '%3'")
+                              .arg(option.value.toString(), option.oid, _re->descriptor().id);
             return false;
         }
 
         //Set the database ID
         if (option.sqlId == invalid_ident || !_re->setOptionDbId(option.oid, option.sqlId)) {
-            _errors = tr("Failed to set the database ID '%1' for option '%2' in the reverse engine '%3'").arg(QString::number(option.sqlId), option.oid, _re->descriptor().id);
+            _errors = tr("Failed to set the database ID '%1' for option '%2' in the reverse engine '%3'")
+                              .arg(QString::number(option.sqlId), option.oid, _re->descriptor().id);
             return false;
         }
     }
@@ -3534,12 +3663,18 @@ bool CurveModel::setREOptions()
     foreach (Option option, _re->getOptions()) {
 
         //Save the current option
-        if (!DATABASE->tryRequest(DB->setREOption(_re->descriptor().id, _id, option), tr("Could not save option ID '%1' for reverse engine ID '%2' and curve ID '%3'").arg(QString::number(option.sqlId), _re->descriptor().id, QString::number(_id)), _errors))
+        if (!DATABASE->tryRequest(
+                    DB->setREOption(_re->descriptor().id, _id, option),
+                    tr("Could not save option ID '%1' for reverse engine ID '%2' and curve ID '%3'")
+                            .arg(QString::number(option.sqlId), _re->descriptor().id, QString::number(_id)),
+                    _errors))
             return false;
 
         //Set the option database ID
         if (!_re->setOptionDbId(option.oid, option.sqlId)) {
-            _errors = tr("Failed to set the database ID '%1' for option '%2' in reverse engine '%3' of curve ID '%4'").arg(QString::number(option.sqlId), option.oid, _re->descriptor().id, QString::number(_id));
+            _errors =
+                    tr("Failed to set the database ID '%1' for option '%2' in reverse engine '%3' of curve ID '%4'")
+                            .arg(QString::number(option.sqlId), option.oid, _re->descriptor().id, QString::number(_id));
             return false;
         }
     }
@@ -3550,13 +3685,17 @@ bool CurveModel::setREOptions()
 bool CurveModel::deleteREsOptions()
 {
     //Delete all the options associated with this curve
-    if (!DATABASE->tryRequest(DB->deleteREsOptions(_id), tr("Error while trying to delete the curve's reverse engines options"), _errors))
+    if (!DATABASE->tryRequest(
+                DB->deleteREsOptions(_id),
+                tr("Error while trying to delete the curve's reverse engines options"),
+                _errors))
         return false;
 
     //Reset the current reverse engine options' database ID
     foreach (Option option, _re->getOptions()) {
         if (!_re->setOptionDbId(option.oid, invalid_ident)) {
-            _errors = tr("Failed to reset the database ID of option '%1' in reverse engine '%2' of curve ID '%3'").arg(option.oid, _re->descriptor().id, QString::number(_id));
+            _errors = tr("Failed to reset the database ID of option '%1' in reverse engine '%2' of curve ID '%3'")
+                              .arg(option.oid, _re->descriptor().id, QString::number(_id));
             return false;
         }
     }
@@ -3567,9 +3706,9 @@ bool CurveModel::deleteREsOptions()
 //--------------------------------- UTILITIES ---------------------------------
 
 //Previous on the upperBound on the parameters
-ParameterSet* CurveModel::parametersAtTime(const Duration &time, ParameterType type) const
+ParameterSet* CurveModel::parametersAtTime(const Duration& time, ParameterType type) const
 {
-    QMap<Duration,ParameterSet*>::const_iterator i = _parameters[type].upperBound(time);
+    QMap<Duration, ParameterSet*>::const_iterator i = _parameters[type].upperBound(time);
     //If it's not the first item, take the preceding item
     if (i != _parameters[type].constBegin())
         i--;
@@ -3577,7 +3716,7 @@ ParameterSet* CurveModel::parametersAtTime(const Duration &time, ParameterType t
 }
 
 //Previous on the upperBound on the dosages, or the given dosage
-SharedDosage CurveModel::dosageAtTime(const Duration &time, const SharedDosage defaultDosage) const
+SharedDosage CurveModel::dosageAtTime(const Duration& time, const SharedDosage defaultDosage) const
 {
     //If the default dosage's dose is not -1.0, use it
     if (defaultDosage->dose().value() != -1.0)
@@ -3598,12 +3737,12 @@ SharedDosage CurveModel::dosageAtTime(const Duration &time, const SharedDosage d
         d->setApplied(_firstTake.addSecs(time.seconds()));
         d->setDose(Amount(0, doseUnit()));
         d->setInterval(Duration(9999999));
-        d->setTinf(Duration(0,0,1));
+        d->setTinf(Duration(0, 0, 1));
         return d;
     }
 
     //Fetch it
-    QMap<Duration,SharedDosage>::const_iterator i = _dosages.upperBound(time);
+    QMap<Duration, SharedDosage>::const_iterator i = _dosages.upperBound(time);
     //If it's not the first item, take the preceding item
     if (i != _dosages.constBegin())
         i--;
@@ -3611,7 +3750,7 @@ SharedDosage CurveModel::dosageAtTime(const Duration &time, const SharedDosage d
 }
 
 //Updates the dosages map
-void CurveModel::updateDosages(const QDateTime &newDate)
+void CurveModel::updateDosages(const QDateTime& newDate)
 {
     QMap<Duration, SharedDosage> dosages;
 
@@ -3638,14 +3777,14 @@ void CurveModel::updateDosages(const QDateTime &newDate)
 }
 
 //Previous on the upperBound on the residuals
-Duration CurveModel::lastResidual(const Duration &time, ParameterType type) const
+Duration CurveModel::lastResidual(const Duration& time, ParameterType type) const
 {
     //If the residuals is empty for this type, return an empty duration
     if (_residuals[type].isEmpty())
         return Duration();
 
     //Fetch it
-    QMap<Duration,Residuals>::const_iterator i = _residuals[type].upperBound(time);
+    QMap<Duration, Residuals>::const_iterator i = _residuals[type].upperBound(time);
 
     //If 'i' is the first, return 0, else, use the preceding value
     if (i == _residuals[type].constBegin())
@@ -3656,9 +3795,9 @@ Duration CurveModel::lastResidual(const Duration &time, ParameterType type) cons
 }
 
 //Previous on the upperBound on the covariates
-Duration CurveModel::lastCovariates(const Duration &time) const
+Duration CurveModel::lastCovariates(const Duration& time) const
 {
-    QMap<Duration,PatientVariateSet*>::const_iterator i = _covariates.upperBound(time);
+    QMap<Duration, PatientVariateSet*>::const_iterator i = _covariates.upperBound(time);
     //If it's not the first item, take the preceding item
     if (i != _covariates.constBegin())
         i--;
@@ -3677,14 +3816,14 @@ Duration CurveModel::lastCovariates(const Duration &time) const
 //////////////////////////////////////////////////////////////////////////////////////////////////////
 
 //Use the other resetCache, resetting the APRIORI and APOSTERIORI stuff
-void CurveModel::resetCache(const Duration &time)
+void CurveModel::resetCache(const Duration& time)
 {
     resetCache(APRIORI, time);
     resetCache(APOSTERIORI, time);
 }
 
 //Reset the validity and erase the data
-void CurveModel::resetCache(ParameterType type, const Duration &time)
+void CurveModel::resetCache(ParameterType type, const Duration& time)
 {
     //Reset to the lower value
     _parametersValidUntil[type] = qMin(time.isNegative() ? Duration() : time, _parametersValidUntil[type]);
@@ -3700,12 +3839,12 @@ void CurveModel::resetCache(ParameterType type, const Duration &time)
     }
 
     //Remove the data from the upperBound to the last one
-    QMap<Duration,Residuals>::iterator ri = _residuals[type].upperBound(time);
+    QMap<Duration, Residuals>::iterator ri = _residuals[type].upperBound(time);
     while (ri != _residuals[type].constEnd())
         _residuals[type].erase(ri++); //Okay, that's an ugly way to gain one line
 
     //The same for the parameters
-    QMap<Duration,ParameterSet*>::iterator pi = _parameters[type].upperBound(time);
+    QMap<Duration, ParameterSet*>::iterator pi = _parameters[type].upperBound(time);
     while (pi != _parameters[type].constEnd())
         _parameters[type].erase(pi++); //Okay, that's an ugly way to gain one line
 
@@ -3741,7 +3880,7 @@ bool CurveModel::checkObjects(ObjectType toCheck)
 }
 
 //Checks if the PNA has reached the maximum
-bool CurveModel::isPnaValid(const Duration &dayToTest)
+bool CurveModel::isPnaValid(const Duration& dayToTest)
 {
     return (dayToTest + _daysFromBirthToFirstTake).toHours() / 24 <= PNA_MAX;
 }
@@ -3754,7 +3893,7 @@ void CurveModel::invalidatePostEngine()
 }
 
 //Calculates the total number of points to have uniform delta for the points exportation
-uint CurveModel::uniformPoints(uint points, const Duration &start, const Duration &stop) const
+uint CurveModel::uniformPoints(uint points, const Duration& start, const Duration& stop) const
 {
     //Move the current to the initial cycle
     Duration current = start;
@@ -3789,4 +3928,3 @@ void CurveModel::setSaved()
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

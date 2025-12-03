@@ -24,8 +24,8 @@
 #define FORMULATIONANDROUTETRANSLATOR_H
 
 
-#include <QString>
 #include <QMap>
+#include <QString>
 
 #include "tucucore/drugmodel/formulationandroute.h"
 
@@ -47,13 +47,11 @@ class ChuvFormulationAndRouteTranslator : public FormulationAndRouteTranslator
 public:
     ChuvFormulationAndRouteTranslator();
 
-    Tucuxi::Core::FormulationAndRoute restToInternalFormulationAndRoute(QString drugId,
-                                                                        QString intake) override;
+    Tucuxi::Core::FormulationAndRoute restToInternalFormulationAndRoute(QString drugId, QString intake) override;
 
 private:
     QMap<QString, QMap<QString, Tucuxi::Core::FormulationAndRoute>> map;
     QMap<QString, Tucuxi::Core::FormulationAndRoute> mapIntake;
-
 };
 
 class ExternalFormulationAndRouteTranslator : public FormulationAndRouteTranslator
@@ -61,18 +59,17 @@ class ExternalFormulationAndRouteTranslator : public FormulationAndRouteTranslat
 public:
     ExternalFormulationAndRouteTranslator() = default;
 
-    void setFileName(const QString &fileName);
+    void setFileName(const QString& fileName);
 
-    Tucuxi::Core::FormulationAndRoute restToInternalFormulationAndRoute(QString drugId,
-                                                                        QString intake) override;
+    Tucuxi::Core::FormulationAndRoute restToInternalFormulationAndRoute(QString drugId, QString intake) override;
 
 private:
     QString m_fileName;
 };
 
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // FORMULATIONANDROUTETRANSLATOR_H

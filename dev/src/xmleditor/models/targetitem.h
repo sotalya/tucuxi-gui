@@ -8,7 +8,6 @@ class TargetItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the target type name.
      * @return The target type name.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private constructor
-    TargetItem(QDomElement node, DomItem *parent);
+    TargetItem(QDomElement node, DomItem* parent);
 };
 
 #endif // TARGETITEM_H

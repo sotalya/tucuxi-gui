@@ -35,7 +35,7 @@ namespace Core {
 
 Descriptor::Descriptor() = default;
 
-QString Descriptor::getName () const
+QString Descriptor::getName() const
 {
     QString n = StdParamNames::getName(id);
     if (n.isEmpty())
@@ -43,7 +43,7 @@ QString Descriptor::getName () const
     return n;
 }
 
-QString Descriptor::getDescription () const
+QString Descriptor::getDescription() const
 {
     QString d = StdParamNames::getDesc(id);
     if (d.isEmpty())
@@ -62,15 +62,14 @@ QString Descriptor::toString()
 }
 
 //Check only the non-empty fields
-bool Descriptor::operator ==(const Descriptor &other) const
+bool Descriptor::operator==(const Descriptor& other) const
 {
     bool allEmpty = id.isEmpty() && name.isEmpty() && description.isEmpty();
     bool allOtherEmpty = other.id.isEmpty() && other.name.isEmpty() && other.description.isEmpty();
-    return  ( id == other.id || id.isEmpty() || other.id.isEmpty() ) &&
-            ( name == other.name || name.isEmpty() || other.name.isEmpty() ) &&
-            ( description == other.description || description.isEmpty() || other.description.isEmpty() ) &&
-            ! ( allEmpty ^ allOtherEmpty )
-            ;
+    return (id == other.id || id.isEmpty() || other.id.isEmpty())
+           && (name == other.name || name.isEmpty() || other.name.isEmpty())
+           && (description == other.description || description.isEmpty() || other.description.isEmpty())
+           && !(allEmpty ^ allOtherEmpty);
 }
 
 //----------------------- MODELDESCRIPTOR --------------------------
@@ -88,25 +87,21 @@ QString ModelDescriptor::toString()
     return QString("%1, Known Model Id: %2, Intake : %3").arg(Descriptor::toString(), modelId, intake);
 }
 
-bool ModelDescriptor::operator ==(const ModelDescriptor &other) const
+bool ModelDescriptor::operator==(const ModelDescriptor& other) const
 {
     bool allEmpty = id.isEmpty() && modelId.isEmpty() && name.isEmpty() && description.isEmpty() && intake.isEmpty();
-    bool allOtherEmpty = other.id.isEmpty() && other.modelId.isEmpty() && other.name.isEmpty() && other.description.isEmpty() && intake.isEmpty();
-    return  ( id == other.id || id.isEmpty() || other.id.isEmpty() ) &&
-            ( modelId == other.modelId || modelId.isEmpty() || other.modelId.isEmpty() ) &&
-            ( name == other.name || name.isEmpty() || other.name.isEmpty() ) &&
-            ( description == other.description || description.isEmpty() || other.description.isEmpty() ) &&
-            ( intake == other.intake || intake.isEmpty() || other.intake.isEmpty() ) &&
-            ! ( allEmpty ^ allOtherEmpty )
-            ;
+    bool allOtherEmpty = other.id.isEmpty() && other.modelId.isEmpty() && other.name.isEmpty()
+                         && other.description.isEmpty() && intake.isEmpty();
+    return (id == other.id || id.isEmpty() || other.id.isEmpty())
+           && (modelId == other.modelId || modelId.isEmpty() || other.modelId.isEmpty())
+           && (name == other.name || name.isEmpty() || other.name.isEmpty())
+           && (description == other.description || description.isEmpty() || other.description.isEmpty())
+           && (intake == other.intake || intake.isEmpty() || other.intake.isEmpty()) && !(allEmpty ^ allOtherEmpty);
 }
 
 //----------------------- OPTION --------------------------
 
-Option::Option() : readonly(false), sqlId(invalid_ident)
-{
-
-}
+Option::Option() : readonly(false), sqlId(invalid_ident) {}
 
 Option::Option(Descriptor infos, int type, QVariant value, QString oid, QString group, bool readonly)
     : infos(infos), value(value), oid(oid), group(group), readonly(readonly), sqlId(invalid_ident)
@@ -118,13 +113,11 @@ Option::Option(Descriptor infos, int type, QVariant value, QString oid, QString 
 
 FileName::FileName() = default;
 
-FileName::FileName(const QString &name):QString(name)
-{
-}
+FileName::FileName(const QString& name) : QString(name) {}
 
-FileName::FileName(const QString &name,const QString &ext):QString(name)
+FileName::FileName(const QString& name, const QString& ext) : QString(name)
 {
-    this->ext=ext;
+    this->ext = ext;
 }
 
 
@@ -132,11 +125,8 @@ FileName::FileName(const QString &name,const QString &ext):QString(name)
 
 DirName::DirName() = default;
 
-DirName::DirName(const QString &name):QString(name)
-{
-}
+DirName::DirName(const QString& name) : QString(name) {}
 
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

@@ -20,9 +20,9 @@
  */
 
 
-#include "settings.h"
-
 #include <QMutexLocker>
+
+#include "settings.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -30,7 +30,7 @@ namespace Core {
 
 
 
-Settings &Settings::getInstance()
+Settings& Settings::getInstance()
 {
     static Settings settings;
     return settings;
@@ -49,7 +49,7 @@ void Settings::clearModule(Module module)
     remove(root);
 }
 
-void Settings::clearClass(Module module, const QString &className)
+void Settings::clearClass(Module module, const QString& className)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -62,7 +62,7 @@ void Settings::clearClass(Module module, const QString &className)
     remove(root.append("/").append(className));
 }
 
-void Settings::clearSetting(Module module, const QString &name)
+void Settings::clearSetting(Module module, const QString& name)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -75,7 +75,7 @@ void Settings::clearSetting(Module module, const QString &name)
     remove(root.append("/").append(name));
 }
 
-void Settings::clearSetting(Module module, const QString &className, const QString &name)
+void Settings::clearSetting(Module module, const QString& className, const QString& name)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -88,7 +88,7 @@ void Settings::clearSetting(Module module, const QString &className, const QStri
     remove(root.append("/").append(className).append("/").append(name));
 }
 
-QVariant Settings::get(Module module, const QString &name, const QVariant &defaultValue)
+QVariant Settings::get(Module module, const QString& name, const QVariant& defaultValue)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -101,7 +101,7 @@ QVariant Settings::get(Module module, const QString &name, const QVariant &defau
     return value(root.append("/").append(name), defaultValue);
 }
 
-QVariant Settings::get(Module module, const QString &className, const QString &name, const QVariant &defaultValue)
+QVariant Settings::get(Module module, const QString& className, const QString& name, const QVariant& defaultValue)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -114,12 +114,12 @@ QVariant Settings::get(Module module, const QString &className, const QString &n
     return value(root.append("/").append(className).append("/").append(name), defaultValue);
 }
 
-QVariant Settings::get(Module module, const QString &className, const char *name, const QVariant &defaultValue)
+QVariant Settings::get(Module module, const QString& className, const char* name, const QVariant& defaultValue)
 {
     return get(module, className, QString(name), defaultValue);
 }
 
-QMap<QString, QVariant> Settings::getSettings(Module module, const QMap<QString, QVariant> &settings)
+QMap<QString, QVariant> Settings::getSettings(Module module, const QMap<QString, QVariant>& settings)
 {
     QMap<QString, QVariant> result;
 
@@ -139,7 +139,8 @@ QMap<QString, QVariant> Settings::getSettings(Module module, const QMap<QString,
     return result;
 }
 
-QMap<QString, QVariant> Settings::getSettings(Module module, const QString &className, const QMap<QString, QVariant> &settings)
+QMap<QString, QVariant> Settings::getSettings(
+        Module module, const QString& className, const QMap<QString, QVariant>& settings)
 {
     QMap<QString, QVariant> result;
 
@@ -161,7 +162,7 @@ QMap<QString, QVariant> Settings::getSettings(Module module, const QString &clas
     return result;
 }
 
-void Settings::set(Module module, const QString &name, const QVariant &value)
+void Settings::set(Module module, const QString& name, const QVariant& value)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -174,7 +175,7 @@ void Settings::set(Module module, const QString &name, const QVariant &value)
     setValue(root.append("/").append(name), value);
 }
 
-void Settings::set(Module module, const QString &className, const QString &name, const QVariant &value)
+void Settings::set(Module module, const QString& className, const QString& name, const QVariant& value)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -187,7 +188,7 @@ void Settings::set(Module module, const QString &className, const QString &name,
     setValue(root.append("/").append(className).append("/").append(name), value);
 }
 
-void Settings::setSettings(Module module, const QMap<QString, QVariant> &settings)
+void Settings::setSettings(Module module, const QMap<QString, QVariant>& settings)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -203,7 +204,7 @@ void Settings::setSettings(Module module, const QMap<QString, QVariant> &setting
     endGroup();
 }
 
-void Settings::setSettings(Module module, const QString &className, const QMap<QString, QVariant> &settings)
+void Settings::setSettings(Module module, const QString& className, const QMap<QString, QVariant>& settings)
 {
     //Get the module name
     QString root = _modules.value(module);
@@ -221,17 +222,17 @@ void Settings::setSettings(Module module, const QString &className, const QMap<Q
     endGroup();
 }
 
-Settings::Settings(QObject *parent) : QSettings("Sotalya", "Tucuxi", parent)
+Settings::Settings(QObject* parent) : QSettings("Sotalya", "Tucuxi", parent)
 //Settings::Settings(QObject *parent) : QSettings("tucuxi_settings.ini", QSettings::IniFormat, parent)
 {
     //Associate a name for each module
-    _modules.insert(Module::Chart,    "chart");
-    _modules.insert(Module::CLI,      "cli");
-    _modules.insert(Module::Core,     "core");
+    _modules.insert(Module::Chart, "chart");
+    _modules.insert(Module::CLI, "cli");
+    _modules.insert(Module::Core, "core");
     _modules.insert(Module::Database, "database");
-    _modules.insert(Module::GUI,      "gui");
-    _modules.insert(Module::Plugin,   "plugin");
-    _modules.insert(Module::Report,   "report");
+    _modules.insert(Module::GUI, "gui");
+    _modules.insert(Module::Plugin, "plugin");
+    _modules.insert(Module::Report, "report");
 }
 
 Settings::~Settings() = default;
@@ -239,4 +240,3 @@ Settings::~Settings() = default;
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

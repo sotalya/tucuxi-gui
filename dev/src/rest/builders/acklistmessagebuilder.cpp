@@ -20,25 +20,22 @@
  */
 
 
-#include "acklistmessagebuilder.h"
-#include "rest/model/acklistxmlmessage.h"
-
 #include <QDomDocument>
+
+#include "acklistmessagebuilder.h"
+
+#include "rest/model/acklistxmlmessage.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
 
-AckListMessageBuilder::AckListMessageBuilder(QObject *parent) :
-    XmlMessageBuilder(parent)
-{
-
-}
+AckListMessageBuilder::AckListMessageBuilder(QObject* parent) : XmlMessageBuilder(parent) {}
 
 AckListMessageBuilder::~AckListMessageBuilder() = default;
 
-Message *AckListMessageBuilder::message() const
+Message* AckListMessageBuilder::message() const
 {
     QDomDocument doc;
     QDomElement rootNode = addDocumentElement(doc, "ack_list");
@@ -49,7 +46,7 @@ Message *AckListMessageBuilder::message() const
     if (_content.isValueSet("ackMessage"))
         addNode(doc, rootNode, "ackMessage", "acknowledgmentMessage");
 
-    Message *message = new AckListXmlMessage;
+    Message* message = new AckListXmlMessage;
     message->setData(doc.toByteArray(2));
 
     Q_ASSERT(message->isValid());
@@ -62,6 +59,6 @@ MessageContent AckListMessageBuilder::messageContent() const
     return MessageContent();
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

@@ -1,7 +1,8 @@
 #include "operationitemwidget.h"
+
 #include "ui_operationitemwidget.h"
 
-OperationItemWidget::OperationItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::OperationItemWidget)
+OperationItemWidget::OperationItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::OperationItemWidget)
 {
     ui->setupUi(this);
 }

@@ -20,15 +20,14 @@
  */
 
 
-#include "startupwindow.h"
-
 #include <QQmlContext>
 #include <QQuickItem>
 
+#include "startupwindow.h"
+
 using namespace Tucuxi::Gui::GuiUtils;
 
-StartupWindow::StartupWindow(QWidget *parent) :
-    QQuickWidget(parent)
+StartupWindow::StartupWindow(QWidget* parent) : QQuickWidget(parent)
 {
     setWindowFlags(Qt::Dialog | Qt::FramelessWindowHint);
     setWindowModality(Qt::WindowModal);

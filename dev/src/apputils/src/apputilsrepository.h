@@ -34,24 +34,23 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-    class DrugModel;
-    class DBAccount;
-    class ValidDoses;
-    class ValidIntervals;
-    class ValidInfusions;
-    class DrugVariate;
-    class Descriptor;
-    class ActiveSubstance;
-}
-}
-}
+class DrugModel;
+class DBAccount;
+class ValidDoses;
+class ValidIntervals;
+class ValidInfusions;
+class DrugVariate;
+class Descriptor;
+class ActiveSubstance;
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 class AppUtilsRepository : public Tucuxi::Gui::Core::AbstractRepository
 {
 public:
-
-    virtual bool connect (Tucuxi::Gui::Core::DBAccount& account) = 0;
-    virtual bool disconnect () = 0;
-    virtual void needs (bool &url, bool &user, bool &password) = 0;
+    virtual bool connect(Tucuxi::Gui::Core::DBAccount& account) = 0;
+    virtual bool disconnect() = 0;
+    virtual void needs(bool& url, bool& user, bool& password) = 0;
     virtual bool tryRequest(const Tucuxi::Gui::Core::Response&, const QString&, QString&) = 0;
 
     virtual Tucuxi::Gui::Core::Response getUser(int, User&) = 0;
@@ -66,12 +65,13 @@ public:
     virtual Tucuxi::Gui::Core::Response setEncrypted(const bool&) = 0;
     virtual Tucuxi::Gui::Core::Response encryptDatabase(const bool&) = 0;
 
-    virtual Tucuxi::Gui::Core::Response getDrugFromId(const int&, Tucuxi::Gui::Core::DrugModel* ) = 0;
+    virtual Tucuxi::Gui::Core::Response getDrugFromId(const int&, Tucuxi::Gui::Core::DrugModel*) = 0;
     virtual Tucuxi::Gui::Core::Response setDrug(Tucuxi::Gui::Core::DrugModel*) = 0;
     virtual Tucuxi::Gui::Core::Response getDrugsList(QList<Tucuxi::Gui::Core::DrugModel*>&) = 0;
     virtual Tucuxi::Gui::Core::Response deleteDrug(Tucuxi::Gui::Core::DrugModel*) = 0;
     virtual Tucuxi::Gui::Core::Response getDrugOfName(const QString&, Tucuxi::Gui::Core::DrugModel*&) = 0;
-    virtual Tucuxi::Gui::Core::Response getActiveSubstanceOfId(const QString&, Tucuxi::Gui::Core::ActiveSubstance*&) = 0;
+    virtual Tucuxi::Gui::Core::Response getActiveSubstanceOfId(
+            const QString&, Tucuxi::Gui::Core::ActiveSubstance*&) = 0;
     virtual Tucuxi::Gui::Core::Response getDrugOfDrugId(const QString&, Tucuxi::Gui::Core::DrugModel*&) = 0;
 
     virtual Tucuxi::Gui::Core::Response setValidDoses(const int&, Tucuxi::Gui::Core::ValidDoses*) = 0;

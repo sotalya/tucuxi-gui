@@ -23,13 +23,14 @@
 #ifndef PROCESSINGPROXY_H
 #define PROCESSINGPROXY_H
 
-#include "processinginterface.h"
 #include <QHostAddress>
-#include <QTimer>
 #include <QTcpSocket>
+#include <QTimer>
+
 #include "prediction.h"
-#include "processingresponse.h"
+#include "processinginterface.h"
 #include "processingrequest.h"
+#include "processingresponse.h"
 
 using namespace Tucuxi::Gui::Core::Core;
 
@@ -41,7 +42,8 @@ public:
     ~ProcessingProxy();
 
     //! Enum type describing the state of the connection with the server
-    enum STATE{
+    enum STATE
+    {
         INIT,              //!< Initial state
         WAITFORCONNECTION, //!< Waiting for the connection to be established
         VERSIONERROR,      //!< The version of the server does not match the one of the client
@@ -49,33 +51,35 @@ public:
         WAITFORCOMMAND     //!< Connection ready, a command can be sent to the server
     };
 
-    virtual int points(const SharedDrugResponseAnalysis analysis, const PointsTraits traits, DataSet &data);
+    virtual int points(const SharedDrugResponseAnalysis analysis, const PointsTraits traits, DataSet& data);
 
-    virtual int point(const SharedDrugResponseAnalysis analysis, const PointTraits traits, Amount &amount);
+    virtual int point(const SharedDrugResponseAnalysis analysis, const PointTraits traits, Amount& amount);
 
-    virtual int peak(const SharedDrugResponseAnalysis analysis, const PeakTraits traits, Amount &amount);
+    virtual int peak(const SharedDrugResponseAnalysis analysis, const PeakTraits traits, Amount& amount);
 
-    virtual int percentiles(const SharedDrugResponseAnalysis analysis, const PercentilesTraits traits, QMap<double,DataSet> &concentrations);
+    virtual int percentiles(
+            const SharedDrugResponseAnalysis analysis,
+            const PercentilesTraits traits,
+            QMap<double, DataSet>& concentrations);
 
-//    virtual int point(const SharedPrediction prediction, const QDateTime &moment, Amount &amount);
+    //    virtual int point(const SharedPrediction prediction, const QDateTime &moment, Amount &amount);
 
-//    virtual int peak(const SharedPrediction _pred, QDateTime &peakTime, Amount &amount);
-    
+    //    virtual int peak(const SharedPrediction _pred, QDateTime &peakTime, Amount &amount);
+
     bool checkServerVersion();
 
 
-    int connectToHost(QHostAddress address,int port=0);
-    int connectToHostBlocked(QHostAddress address,int timeout,int port=0);
+    int connectToHost(QHostAddress address, int port = 0);
+    int connectToHostBlocked(QHostAddress address, int timeout, int port = 0);
 
 protected:
-
-    bool process(const ProcessingRequest &request, ProcessingResponse &response);
+    bool process(const ProcessingRequest& request, ProcessingResponse& response);
 
     //! Sends a block to the server
-    int sendBlock(const QByteArray &array);
+    int sendBlock(const QByteArray& array);
 
     //! A timer to detect the impossibility to connect to the server
-    QTimer *m_timer;
+    QTimer* m_timer;
     //! The port on which the server is waiting connections
     /*! By default, it refers to sm_port, but it can be set by the function
         connectToHost().
@@ -94,20 +98,20 @@ protected:
     //! IP address of the host server
     QHostAddress m_address;
     //! Socket open to exchange data with the server
-    QTcpSocket *m_socket;
+    QTcpSocket* m_socket;
 
     void printMessage(QString message);
 
     int sendCommand(int command);
     int disconnectAll();
 
-    int getResponse(ProcessingResponse &response);
+    int getResponse(ProcessingResponse& response);
 
 signals:
     //! The connection did not succeed (timed out)
     void connectTimeout();
     //! The version of the server is not the one expected. QString to be changed to a custom type
-    void versionError(QString expected,QString current);
+    void versionError(QString expected, QString current);
     //! The server has been disconnected
     void disconnected();
     //! The connection is established
@@ -120,7 +124,6 @@ public slots:
     void looseConnection();
     void dataReady();
     void connectionTimeout();
-
 };
 
 #endif // PROCESSINGPROXY_H

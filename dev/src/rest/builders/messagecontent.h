@@ -23,9 +23,9 @@
 #ifndef MESSAGECONTENT_H
 #define MESSAGECONTENT_H
 
-#include <QString>
 #include <QMap>
 #include <QMultiMap>
+#include <QString>
 
 namespace Tucuxi {
 namespace Gui {
@@ -39,23 +39,23 @@ public:
     MessageContent();
     ~MessageContent();
 
-    [[nodiscard]] QString value(const QString &key, const QString &defaultValue = QString()) const;
-    [[nodiscard]] bool isValueSet(const QString &key) const;
-    void setValue(const QString &key, const QString &value);
-    void removeValue(const QString &key);
+    [[nodiscard]] QString value(const QString& key, const QString& defaultValue = QString()) const;
+    [[nodiscard]] bool isValueSet(const QString& key) const;
+    void setValue(const QString& key, const QString& value);
+    void removeValue(const QString& key);
 
-    [[nodiscard]] QList<MessageContent> list(const QString &key) const;
-    [[nodiscard]] int listCount(const QString &key) const;
-    void addToList(const QString &key, const MessageContent &item);
-    void removeList(const QString &key);
+    [[nodiscard]] QList<MessageContent> list(const QString& key) const;
+    [[nodiscard]] int listCount(const QString& key) const;
+    void addToList(const QString& key, const MessageContent& item);
+    void removeList(const QString& key);
 
 private:
     QMap<QString, QString> content;
     QMultiMap<QString, MessageContent> lists;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // MESSAGECONTENT_H

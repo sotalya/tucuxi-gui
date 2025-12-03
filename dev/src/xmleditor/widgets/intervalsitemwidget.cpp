@@ -1,8 +1,9 @@
 #include "intervalsitemwidget.h"
-#include "ui_intervalsitemwidget.h"
-#include "durationspinbox.h"
 
-IntervalsItemWidget::IntervalsItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::IntervalsItemWidget)
+#include "durationspinbox.h"
+#include "ui_intervalsitemwidget.h"
+
+IntervalsItemWidget::IntervalsItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::IntervalsItemWidget)
 {
     ui->setupUi(this);
 }
@@ -23,7 +24,7 @@ void IntervalsItemWidget::setData()
     ui->intervalList->clear();
     ui->intervalList->setEnabled(true);
     foreach (double value, _parser.values()) {
-        QListWidgetItem *item = new QListWidgetItem(DurationSpinBox::toString(value));
+        QListWidgetItem* item = new QListWidgetItem(DurationSpinBox::toString(value));
         item->setData(Qt::UserRole, value);
 
         ui->intervalList->addItem(item);

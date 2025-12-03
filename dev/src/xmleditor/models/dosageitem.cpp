@@ -1,13 +1,11 @@
 #include "dosageitem.h"
-#include "dosageparser.h"
+
 #include "core.h"
 #include "definitionmanager.h"
+#include "dosageparser.h"
 
 //Constructor
-DosageItem::DosageItem(QDomElement node, DomItem *parent) : OuterItem(node, parent)
-{
-
-}
+DosageItem::DosageItem(QDomElement node, DomItem* parent) : OuterItem(node, parent) {}
 
 //Returns the dosage name
 QString DosageItem::name() const

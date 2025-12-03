@@ -45,9 +45,9 @@ class User
     Q_DECLARE_TR_FUNCTIONS(User)
 
 public:
-
     //! The authorization levels
-    enum Level {
+    enum Level
+    {
         UserLevel,
         AdminLevel,
         LEVEL_COUNT
@@ -75,7 +75,7 @@ public:
      * @param username The username.
      * @param level The authorization level.
      */
-    User(const QString &username, Level level = UserLevel);
+    User(const QString& username, Level level = UserLevel);
 
     /** \brief Check if the user is valid.
      * @return True if the user is valid, otherwise false.
@@ -90,7 +90,7 @@ public:
     /** \brief Sets the username.
      * @param username The username.
      */
-    void setUsername(const QString &username);
+    void setUsername(const QString& username);
 
     //! Returns the private key.
     /** Returns the private key stored in the database. This function will make a call to the
@@ -108,7 +108,7 @@ public:
      * @param key The private key.
      * @return True if successfully set, otherwise false.
      */
-    bool setPrivateKey(const QString &key);
+    bool setPrivateKey(const QString& key);
 
     /** \brief Returns the authorization level.
      * @return The authorization level.
@@ -122,14 +122,14 @@ public:
 
 private:
     //The authorizathion names
-    static const char *const _LEVEL_ADMIN_NAME;
-    static const char *const _LEVEL_USER_NAME;
-    static const char *const _LEVEL_UNKOWN_NAME;
+    static const char* const _LEVEL_ADMIN_NAME;
+    static const char* const _LEVEL_USER_NAME;
+    static const char* const _LEVEL_UNKOWN_NAME;
 
     //The authorizathion descriptions
-    static const char *const _LEVEL_ADMIN_DESC;
-    static const char *const _LEVEL_USER_DESC;
-    static const char *const _LEVEL_UNKOWN_DESC;
+    static const char* const _LEVEL_ADMIN_DESC;
+    static const char* const _LEVEL_USER_DESC;
+    static const char* const _LEVEL_UNKOWN_DESC;
 
     //The username
     QString _username;

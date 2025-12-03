@@ -20,28 +20,28 @@
  */
 
 
-#include <iostream>
 #include <QBuffer>
+#include <iostream>
 
 #include "interpretationtorequestxmlexport.h"
+
+#include "core/dal/coremeasure.h"
+#include "core/dal/covariate.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/translatablestring.h"
+#include "core/dal/drugtreatment.h"
+#include "dal/clinical.h"
 #include "dal/interpretation.h"
 #include "dal/interpretationanalysis.h"
 #include "dal/interpretationrequest.h"
-#include "core/dal/drugtreatment.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/coremeasure.h"
 #include "dal/measure.h"
-#include "core/dal/covariate.h"
-#include "dal/clinical.h"
 #include "dal/patient.h"
-
-#include "core/dal/drug/translatablestring.h"
 
 using namespace Tucuxi::Gui::Admin;
 
 InterpretationToRequestXmlExport::InterpretationToRequestXmlExport() = default;
 
-QString InterpretationToRequestXmlExport::toXml(Interpretation *interpretation)
+QString InterpretationToRequestXmlExport::toXml(Interpretation* interpretation)
 {
     QByteArray byteArray;
     QBuffer buffer(&byteArray);
@@ -49,25 +49,25 @@ QString InterpretationToRequestXmlExport::toXml(Interpretation *interpretation)
 
     writer.setDevice(&buffer);
     writer.setAutoFormatting(true);
-    writer.writeStartDocument("1.0",false);
+    writer.writeStartDocument("1.0", false);
 
     QString namespaceUri = "http://www.w3.org/2001/XMLSchema-instance";
     writer.writeStartElement("data");
-    writer.writeNamespace(namespaceUri,"xsi");
-    writer.writeAttribute("controlId","cid");
-    writer.writeAttribute("errorCondition","OK");
-    writer.writeAttribute("lang","FRA");
-    writer.writeAttribute("type","reply_request");
-    writer.writeAttribute("version","0.2");
+    writer.writeNamespace(namespaceUri, "xsi");
+    writer.writeAttribute("controlId", "cid");
+    writer.writeAttribute("errorCondition", "OK");
+    writer.writeAttribute("lang", "FRA");
+    writer.writeAttribute("type", "reply_request");
+    writer.writeAttribute("version", "0.2");
     writer.writeAttribute(namespaceUri, "noNamespaceSchemaLocation", "eep.xsd");
 
     writer.writeStartElement("dataset");
     writer.writeTextElement("requestId", "12345678");
-    writer.writeTextElement("requestState","open");
+    writer.writeTextElement("requestState", "open");
 
     bool ok = true;
     // Todo : something about it
-//    ok &= saveActiveSubstance(interpretation->getRequest()->getTreatment()->getDrug());
+    //    ok &= saveActiveSubstance(interpretation->getRequest()->getTreatment()->getDrug());
     ok &= saveDosages(interpretation->getRequest()->getTreatment()->getDosages());
     ok &= saveSamples(interpretation->getRequest()->getTreatment()->getMeasures());
     ok &= saveCovariates(interpretation->getRequest()->getTreatment()->getCovariates());
@@ -89,10 +89,9 @@ QString InterpretationToRequestXmlExport::toXml(Interpretation *interpretation)
 
 
     return QString(byteArray);
-
 }
 
-bool InterpretationToRequestXmlExport::saveActiveSubstance(Tucuxi::Gui::Core::ActiveSubstance *activeSubstance)
+bool InterpretationToRequestXmlExport::saveActiveSubstance(Tucuxi::Gui::Core::ActiveSubstance* activeSubstance)
 {
     writer.writeStartElement("drug");
     writer.writeTextElement("drugId", activeSubstance->getSubstanceId());
@@ -118,11 +117,11 @@ bool InterpretationToRequestXmlExport::saveActiveSubstance(Tucuxi::Gui::Core::Ac
     return true;
 }
 
-bool InterpretationToRequestXmlExport::saveDosages(Tucuxi::Gui::Core::DosageHistory *dosageHistory)
+bool InterpretationToRequestXmlExport::saveDosages(Tucuxi::Gui::Core::DosageHistory* dosageHistory)
 {
     writer.writeStartElement("dosages");
     for (int i = 0; i < dosageHistory->size(); i++) {
-        Tucuxi::Gui::Core::Dosage *dosage = dosageHistory->at(i);
+        Tucuxi::Gui::Core::Dosage* dosage = dosageHistory->at(i);
         writer.writeStartElement("dosage");
         writer.writeTextElement("startDate", dosage->getApplied().toString(Qt::ISODate));
         writer.writeTextElement("lastDate", dosage->getEndTime().toString(Qt::ISODate));
@@ -149,11 +148,11 @@ bool InterpretationToRequestXmlExport::saveDosages(Tucuxi::Gui::Core::DosageHist
     return true;
 }
 
-bool InterpretationToRequestXmlExport::saveSamples(Tucuxi::Gui::Core::CoreMeasureList *samples)
+bool InterpretationToRequestXmlExport::saveSamples(Tucuxi::Gui::Core::CoreMeasureList* samples)
 {
     writer.writeStartElement("samples");
     for (int i = 0; i < samples->size(); i++) {
-        auto *sample = dynamic_cast<Measure*>(samples->at(i));
+        auto* sample = dynamic_cast<Measure*>(samples->at(i));
         writer.writeStartElement("sample");
         writer.writeTextElement("id", sample->sampleID());
         writer.writeTextElement("sampleDate", sample->getMoment().toString(Qt::ISODate));
@@ -175,11 +174,11 @@ bool InterpretationToRequestXmlExport::saveSamples(Tucuxi::Gui::Core::CoreMeasur
     return true;
 }
 
-bool InterpretationToRequestXmlExport::saveCovariates(Tucuxi::Gui::Core::PatientVariateList *covariates)
+bool InterpretationToRequestXmlExport::saveCovariates(Tucuxi::Gui::Core::PatientVariateList* covariates)
 {
     writer.writeStartElement("covariates");
     for (int i = 0; i < covariates->size(); i++) {
-        Tucuxi::Gui::Core::PatientVariate *covariate = covariates->at(i);
+        Tucuxi::Gui::Core::PatientVariate* covariate = covariates->at(i);
         writer.writeStartElement("covariate");
         // Or covariate->getName() ... To be solved
         writer.writeTextElement("name", covariate->getCovariateId());
@@ -198,7 +197,7 @@ bool InterpretationToRequestXmlExport::saveCovariates(Tucuxi::Gui::Core::Patient
     return true;
 }
 
-bool InterpretationToRequestXmlExport::saveClinicals(ClinicalSet *clinicals)
+bool InterpretationToRequestXmlExport::saveClinicals(ClinicalSet* clinicals)
 {
     if (clinicals == nullptr) {
         writer.writeEmptyElement("clinicals");
@@ -218,7 +217,7 @@ bool InterpretationToRequestXmlExport::saveClinicals(ClinicalSet *clinicals)
     return true;
 }
 
-bool InterpretationToRequestXmlExport::savePatient(Patient *patient)
+bool InterpretationToRequestXmlExport::savePatient(Patient* patient)
 {
     writer.writeStartElement("patient");
     writer.writeStartElement("name");
@@ -235,5 +234,4 @@ bool InterpretationToRequestXmlExport::savePatient(Patient *patient)
     writer.writeEndElement(); // patient
 
     return true;
-
 }

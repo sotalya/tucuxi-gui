@@ -29,7 +29,7 @@
 class FlatRequestParameters
 {
 public:
-    static FlatRequestParameters *getInstance();
+    static FlatRequestParameters* getInstance();
 
     QString reportNameXml();
     QString reportsNameXml();

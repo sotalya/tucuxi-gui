@@ -23,8 +23,8 @@
 #ifndef CALCULATIONREQUESTLOGGER_H
 #define CALCULATIONREQUESTLOGGER_H
 
-#include <QString>
 #include <QMutex>
+#include <QString>
 
 namespace Tucuxi {
 namespace Gui {
@@ -32,19 +32,18 @@ namespace Core {
 
 class PredictionSpec;
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 class CalculationRequestLogger
 {
 public:
+    static CalculationRequestLogger* getInstance();
 
-    static CalculationRequestLogger *getInstance();
 
+    void log(Tucuxi::Gui::Core::PredictionSpec* spec);
 
-    void log(Tucuxi::Gui::Core::PredictionSpec *spec);
-
-    void setPath(const QString &path);
+    void setPath(const QString& path);
 
     void setEnable(bool enable);
 
@@ -56,7 +55,6 @@ private:
     bool enabled;
 
     QMutex mutex;
-
 };
 
 #endif // CALCULATIONREQUESTLOGGER_H

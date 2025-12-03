@@ -23,19 +23,19 @@
 #ifndef DRUGLISTER_H
 #define DRUGLISTER_H
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QMap>
-#include <QCoreApplication>
 #include <QXmlStreamReader>
 
 namespace Tucuxi {
-    namespace Gui {
-    namespace Core {
+namespace Gui {
+namespace Core {
 
-        class DrugXmlDescriptor;
-    }
-    }
+class DrugXmlDescriptor;
 }
+} // namespace Gui
+} // namespace Tucuxi
 
 /** \defgroup drugxmlfiles Drug XML Files
  *  \ingroup core
@@ -78,7 +78,6 @@ class DrugLister
     Q_DECLARE_TR_FUNCTIONS(DrugLister)
 
 public:
-
     //! Constructor.
     DrugLister();
 
@@ -101,23 +100,23 @@ public:
      * @param filePath The absolute path to the drug XML file.
      * @return A pointer to the corresponding XML descriptor.
      */
-    const Tucuxi::Gui::Core::DrugXmlDescriptor *scanDrug(const QString &filePath);
+    const Tucuxi::Gui::Core::DrugXmlDescriptor* scanDrug(const QString& filePath);
 
     /** \brief Return the XML descriptor of a drug.
      * @param drugModelId The drug ID.
      * @return The drug XML descriptor.
      */
-    [[nodiscard]] const Tucuxi::Gui::Core::DrugXmlDescriptor *drug(const QString &drugModelId) const;
+    [[nodiscard]] const Tucuxi::Gui::Core::DrugXmlDescriptor* drug(const QString& drugModelId) const;
 
     /** \brief Return the list of the drugs' XML descriptors.
      * @return The list of the drugs' XML descriptors.
      */
-    [[nodiscard]] QList<const Tucuxi::Gui::Core::DrugXmlDescriptor *> drugs() const;
+    [[nodiscard]] QList<const Tucuxi::Gui::Core::DrugXmlDescriptor*> drugs() const;
 
     /** \brief Remove a drug from the lister.
      * @param drugModelId The drug ID.
      */
-    void removeDrug(const QString &drugModelId);
+    void removeDrug(const QString& drugModelId);
 
     //! Return the list of directories.
     /** Return the list of directories in which the drugs editor will search for drugs XML
@@ -134,13 +133,13 @@ public:
      * @param directory Directory to add.
      * @return True if successfully added, otherwise false.
      */
-    bool addDirectory(const QDir &directory);
+    bool addDirectory(const QDir& directory);
 
     /** \brief Remove a directory from the scan list.
      * @param directory Directory to remove.
      * @return True if successfully removed, otherwise false.
      */
-    bool removeDirectory(const QDir &directory);
+    bool removeDirectory(const QDir& directory);
 
     /** \brief Returns the last error message.
      * @return The last error message.
@@ -149,29 +148,29 @@ public:
 
 private:
     //The error messages
-    static const char *const _DIRECTORY_UNREADABLE;
-    static const char *const _FILE_BAD_EXTENSION;
-    static const char *const _FILE_UNREADABLE;
-    static const char *const _FILE_INVALID_XML;
-    static const char *const _FILE_CANNOT_OPEN;
-    static const char *const _DRUG_PARSING_ERROR;
-    static const char *const _DRUG_INVALID_DESC;
-    static const char *const _DRUG_DUPLICATED;
+    static const char* const _DIRECTORY_UNREADABLE;
+    static const char* const _FILE_BAD_EXTENSION;
+    static const char* const _FILE_UNREADABLE;
+    static const char* const _FILE_INVALID_XML;
+    static const char* const _FILE_CANNOT_OPEN;
+    static const char* const _DRUG_PARSING_ERROR;
+    static const char* const _DRUG_INVALID_DESC;
+    static const char* const _DRUG_DUPLICATED;
 
     //The shared strings
-    static const char *const _IGNORING;
+    static const char* const _IGNORING;
 
     /* Function used to scan the directories and search for each drug xml file.
      * The function scanDirectory() will scan each file it finds and register
      * each drug that were successfully parsed. */
-    void scanDirectory(const QDir &directory);
+    void scanDirectory(const QDir& directory);
 
     /* Scans a <model> element, get the version attribute and check if it matches
      * the current drug version. If not, raises an XML stream reader error. */
     void validateVersion();
 
     //Scans a <drug> element and create the corresponding drug xml descriptor
-    Tucuxi::Gui::Core::DrugXmlDescriptor *buildDescriptor(const QString &filePath);
+    Tucuxi::Gui::Core::DrugXmlDescriptor* buildDescriptor(const QString& filePath);
 
     //Deletes the existing drugs XML descriptors
     void resetDrugs();
@@ -186,7 +185,7 @@ private:
     QList<QDir> _directories;
 
     //QMap of <Drug model ID, Drug XML descriptor>
-    QMap<QString, const Tucuxi::Gui::Core::DrugXmlDescriptor *> _drugs;
+    QMap<QString, const Tucuxi::Gui::Core::DrugXmlDescriptor*> _drugs;
 };
 
 } //namespace AppUtils

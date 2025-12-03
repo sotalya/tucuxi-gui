@@ -21,6 +21,7 @@
 
 
 #include "core/dal/drug/errormodel.h"
+
 #include "core/dal/drug/translatablestring.h"
 
 namespace Tucuxi {
@@ -38,9 +39,3 @@ AUTO_PROPERTY_IMPL(ErrorModel, TranslatableString*, comments, Comments)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-
-
-
-
-
-

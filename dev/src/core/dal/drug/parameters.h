@@ -26,11 +26,11 @@
 #include <QMetaType>
 #include <QString>
 
-#include "core/utils/ezutils.h"
-#include "core/utils/units.h"
+#include "core/dal/drug/operableamount.h"
 #include "core/dal/entity.h"
 #include "core/utils/duration.h"
-#include "core/dal/drug/operableamount.h"
+#include "core/utils/ezutils.h"
+#include "core/utils/units.h"
 
 Q_MOC_INCLUDE("core/dal/drug/bsv.h")
 Q_MOC_INCLUDE("core/dal/drug/operation.h")
@@ -52,7 +52,8 @@ class TranslatableString;
    A Percentile Engine and a predictor must be able to predict a concentration using different sets of parameters.
    For example, the population parameters use only default value that have no link with the patient, while the current parameters use user-entered values.
   */
-enum ParameterType {
+enum ParameterType
+{
     //! Population or default parameters.
     POPULATION = 0,
     //! Parameters adapted to the patient using its covariates.
@@ -80,7 +81,8 @@ ParameterType fromString(QString s);
   The variability distribution type is used by the PercentileEngine in order to define the distribution in the variability.
   \sa Distribution
   */
-class Parameter : public Entity {
+class Parameter : public Entity
+{
     Q_OBJECT
 
     ENTITY_UTILS(Parameter)
@@ -101,20 +103,21 @@ class Parameter : public Entity {
     AUTO_PROPERTY_DECL(OperationList*, operations, Operations)
 
 protected:
-
-    Q_INVOKABLE Parameter(AbstractRepository *repository, QObject* parent = nullptr);
-    Q_INVOKABLE Parameter(AbstractRepository *repository, QObject* parent, QString pid,
-              double value,
-              double standard = 0.0,
-              double proportional = 0.0,
-              double min = 0.0,
-              double max = 0.0,
-              double step = 0.0,
-              Unit unit = Unit());
-    Parameter(AbstractRepository *repository, QObject* parent, Parameter* _p);
+    Q_INVOKABLE Parameter(AbstractRepository* repository, QObject* parent = nullptr);
+    Q_INVOKABLE Parameter(
+            AbstractRepository* repository,
+            QObject* parent,
+            QString pid,
+            double value,
+            double standard = 0.0,
+            double proportional = 0.0,
+            double min = 0.0,
+            double max = 0.0,
+            double step = 0.0,
+            Unit unit = Unit());
+    Parameter(AbstractRepository* repository, QObject* parent, Parameter* _p);
 
 public:
-
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
         return true;
@@ -154,7 +157,7 @@ QML_POINTERLIST_CLASS_DECL(Parameters, Parameter)
  * \ingroup utils
  * This object can be seen like a list of parameters, but whith some parameter-specific functions and data, like for example the global additive and proportional variablities, or the covariances.
  */
-class ParameterSet: public Entity
+class ParameterSet : public Entity
 {
     Q_OBJECT
 
@@ -163,13 +166,12 @@ class ParameterSet: public Entity
     AUTO_PROPERTY_DECL(Parameters*, parameters, Parameters)
 
 public:
-
     //! Create a parameter set and define its type and model.
-    ParameterSet(ParameterType type = POPULATION, const QString &model = "");
+    ParameterSet(ParameterType type = POPULATION, const QString& model = "");
 
-    ParameterSet(AbstractRepository *repository, QObject* parent);
+    ParameterSet(AbstractRepository* repository, QObject* parent);
     //! Create a parameter set from another parameter set.
-    ParameterSet(AbstractRepository *repository, QObject* parent, ParameterSet* other);
+    ParameterSet(AbstractRepository* repository, QObject* parent, ParameterSet* other);
 
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
@@ -180,28 +182,34 @@ public:
     [[nodiscard]] ParameterType type() const;
 
     //! Set the parameter type of this set.
-    void setType (ParameterType type);
+    void setType(ParameterType type);
 
     //! List of contained parameters ID.
     [[nodiscard]] QStringList pids() const;
 
     //! Indicate if the parameter that corresponds to this ID exists in the set.
-    [[nodiscard]] bool contains(const QString &pid) const;
+    [[nodiscard]] bool contains(const QString& pid) const;
 
     //! Get the parameter that corresponds to this ID.
-    [[nodiscard]] SharedParameter get(const QString &pid) const;
+    [[nodiscard]] SharedParameter get(const QString& pid) const;
 
     //! Set this parameter if it exists, add it otherwise
-    void set(const SharedParameter &parameter);
+    void set(const SharedParameter& parameter);
 
     //! Copy the other set parameters into ourselves (remove the old ones)
-    void copy (const ParameterSet* other);
+    void copy(const ParameterSet* other);
 
     //! Remove all the parameters in this set, but keep the parameter type.
-    void clear ();
+    void clear();
 
-    [[nodiscard]] Duration duration() const { return _duration; }
-    void setDuration(Duration duration) {_duration = duration;}
+    [[nodiscard]] Duration duration() const
+    {
+        return _duration;
+    }
+    void setDuration(Duration duration)
+    {
+        _duration = duration;
+    }
 
     //! Number of parameters contained within.
     [[nodiscard]] int size() const;
@@ -212,7 +220,7 @@ public:
      * @param value The correlation value.
      * @return True if successfully added, otherwise false.
      */
-    bool setCorrelation(QString param1, QString param2, const double &value);
+    bool setCorrelation(QString param1, QString param2, const double& value);
 
     /** Get the value of the specified correlation, or 0 if it doesn't exist.
      * @param param1 The first parameter ID.
@@ -221,9 +229,9 @@ public:
      */
     [[nodiscard]] double correlation(QString param1, QString param2) const;
 
-    bool setCorrelationComments(QString param1, QString param2, TranslatableString *comments);
+    bool setCorrelationComments(QString param1, QString param2, TranslatableString* comments);
 
-    [[nodiscard]] TranslatableString *correlationComments(QString param1, QString param2) const;
+    [[nodiscard]] TranslatableString* correlationComments(QString param1, QString param2) const;
 
     /**
      * @brief ParameterSet::correlationsKeys returns the correlations' keys AKA the concatenation of `param1 "__" param2`
@@ -231,10 +239,10 @@ public:
      */
     [[nodiscard]] QStringList correlationsKeys() const;
 
-    void copyCorrelationsFrom(ParameterSet &source);
+    void copyCorrelationsFrom(ParameterSet& source);
 
 
-/*
+    /*
     //! Set the global additive and proportional variablities.
     void setGlobal (double additive, double proportional);
 
@@ -248,13 +256,13 @@ public:
     [[nodiscard]] QString model() const;
 
     //! Set this parameter set model ID
-    void setModel (const QString &model);
+    void setModel(const QString& model);
 
     //! Access the parameter through its ID.
-    SharedParameter& operator[] (const QString &pid);
+    SharedParameter& operator[](const QString& pid);
 
     //! Access the constant parameter through its ID.
-    const SharedParameter operator[] (const QString &pid) const;
+    const SharedParameter operator[](const QString& pid) const;
 
 private:
     //The parameters type, eg. a posteriori
@@ -263,16 +271,16 @@ private:
     Duration _duration;
 
     //The paramaters list
-    QMap<QString,SharedParameter> _parametersmap;
+    QMap<QString, SharedParameter> _parametersmap;
 
     //The correlations list
-    QMap<QString,double> _correlations;
+    QMap<QString, double> _correlations;
 
     //The correlations comments list
     QMap<QString, TranslatableString*> _correlationsComments;
 
     //The global additive and proportional variablities
-//    ErrorModel *_errorModel;
+    //    ErrorModel *_errorModel;
 
     //The model's id
     QString _model;

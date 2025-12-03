@@ -34,7 +34,7 @@ class ControlId : public QObject
     Q_OBJECT
 
 public:
-    static ControlId &getInstance();
+    static ControlId& getInstance();
     qint64 next();
 
 private:
@@ -44,8 +44,8 @@ private:
     qint64 currentId;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // CONTROLID_H

@@ -20,31 +20,30 @@
  */
 
 
+#include <iostream>
+
 #include "processingresponse.h"
 
-#include <iostream>
 #include "dataset.h"
 
 using namespace Tucuxi::Gui::Core::Core;
 
-ProcessingResponse::ProcessingResponse()
-{
-}
+ProcessingResponse::ProcessingResponse() {}
 
 
-QDataStream &operator>>(QDataStream &stream, Unit & unit)
+QDataStream& operator>>(QDataStream& stream, Unit& unit)
 {
     QString u;
     stream >> u;
     unit.fromString(u);
 }
 
-QDataStream &operator<<(QDataStream &stream, const Unit & unit)
+QDataStream& operator<<(QDataStream& stream, const Unit& unit)
 {
     stream << unit.toString();
 }
 
-QDataStream &operator>>(QDataStream &stream, CycleData & cycle)
+QDataStream& operator>>(QDataStream& stream, CycleData& cycle)
 {
     uint size;
     Unit unit;
@@ -66,14 +65,14 @@ QDataStream &operator>>(QDataStream &stream, CycleData & cycle)
     cycle = CycleData(size, unit);
     cycle.setTimes(startTime, endTime, type);
     cycle.setPeak(peak, peakTime);
-    for(int i=0;i<size;i++) {
+    for (int i = 0; i < size; i++) {
         double value;
         stream >> value;
-        cycle.set(i,value);
+        cycle.set(i, value);
     }
 }
 
-QDataStream &operator<<(QDataStream &stream, const CycleData & cycle)
+QDataStream& operator<<(QDataStream& stream, const CycleData& cycle)
 {
     stream << cycle.size();
     stream << cycle.unit();
@@ -82,15 +81,15 @@ QDataStream &operator<<(QDataStream &stream, const CycleData & cycle)
     stream << cycle.endTime();
     stream << cycle.peakTime();
     stream << cycle.peak();
-    for(int i=0;i<cycle.size();i++)
+    for (int i = 0; i < cycle.size(); i++)
         stream << cycle.at(i);
 }
 
-QDataStream &operator>>(QDataStream &stream, DataSet & dataset)
+QDataStream& operator>>(QDataStream& stream, DataSet& dataset)
 {
     int nbCycles;
     stream >> nbCycles;
-    for(int i=0;i<nbCycles;i++) {
+    for (int i = 0; i < nbCycles; i++) {
         CycleData cycle;
         stream >> cycle;
         dataset.addCycleData(cycle);
@@ -98,40 +97,40 @@ QDataStream &operator>>(QDataStream &stream, DataSet & dataset)
 }
 
 
-QDataStream &operator<<(QDataStream &stream, const DataSet & dataset)
+QDataStream& operator<<(QDataStream& stream, const DataSet& dataset)
 {
     int size = dataset.nbCycles();
     QList<CycleData> cycles = dataset.allCycles();
     stream << size;
-    for(int i=0;i<size;i++) {
+    for (int i = 0; i < size; i++) {
         CycleData cycle = dataset.cycleData(i);
         stream << dataset.cycleData(i);
     }
 }
 
-QDataStream &operator>>(QDataStream &stream, ProcessingResponse & resp)
+QDataStream& operator>>(QDataStream& stream, ProcessingResponse& resp)
 {
     stream >> resp.error;
     stream >> resp.fakeData;
-//    std::cout << "Error: " << resp.error << std::endl;
-//    std::cout << "Data: " << resp.fakeData << std::endl;
+    //    std::cout << "Error: " << resp.error << std::endl;
+    //    std::cout << "Data: " << resp.fakeData << std::endl;
 
     quint32 size;
     stream >> size;
     resp.data.resize(size);
-    for(int i=0;i<size;i++)
+    for (int i = 0; i < size; i++)
         stream >> resp.data[i];
     stream >> resp.dataset;
-  //  stream >> resp.data;
+    //  stream >> resp.data;
 }
 
-QDataStream &operator<<(QDataStream &stream, const ProcessingResponse & resp)
+QDataStream& operator<<(QDataStream& stream, const ProcessingResponse& resp)
 {
     stream << resp.error;
     stream << resp.fakeData;
     // The copy of data could be optimized
     stream << static_cast<quint32>(resp.data.size());
-    for(int i=0;i<resp.data.size();i++)
+    for (int i = 0; i < resp.data.size(); i++)
         stream << resp.data[i];
     stream << resp.dataset;
 }

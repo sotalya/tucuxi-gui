@@ -1,10 +1,10 @@
-#include "translatablelineedit.h"
-
-#include <QToolButton>
 #include <QLineEdit>
 #include <QStyle>
+#include <QToolButton>
 
-TranslatableLineEdit::TranslatableLineEdit(QWidget *parent) : QLineEdit(parent)
+#include "translatablelineedit.h"
+
+TranslatableLineEdit::TranslatableLineEdit(QWidget* parent) : QLineEdit(parent)
 {
     _languageBtn = new QToolButton(this);
     _languageBtn->setText("en");
@@ -19,12 +19,12 @@ QString TranslatableLineEdit::language() const
     return _languageBtn->text();
 }
 
-void TranslatableLineEdit::setLanguage(const QString &lang)
+void TranslatableLineEdit::setLanguage(const QString& lang)
 {
     _languageBtn->setText(lang);
 }
 
-void TranslatableLineEdit::resizeEvent(QResizeEvent *e)
+void TranslatableLineEdit::resizeEvent(QResizeEvent* e)
 {
     //Padding around the button
     int padding = 3;

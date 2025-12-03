@@ -42,9 +42,7 @@ class StandardTreatment : public Entity
     AUTO_PROPERTY_DECL(Duration, duration, Duration)
 
 protected:
-
-    Q_INVOKABLE explicit StandardTreatment(AbstractRepository *repository, QObject *parent = nullptr);
-
+    Q_INVOKABLE explicit StandardTreatment(AbstractRepository* repository, QObject* parent = nullptr);
 };
 
 } // namespace Core

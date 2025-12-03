@@ -37,14 +37,14 @@ class XmlRestToInterpretationRequest
 public:
     XmlRestToInterpretationRequest();
 
-    Tucuxi::Gui::Admin::InterpretationRequest *interpretationRequestFromXml(const QByteArray &data);
+    Tucuxi::Gui::Admin::InterpretationRequest* interpretationRequestFromXml(const QByteArray& data);
 
 protected:
     QXmlStreamReader reader;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // XMLTOINTERPRETATIONREQUEST_H

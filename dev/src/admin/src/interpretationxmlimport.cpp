@@ -20,70 +20,65 @@
  */
 
 
+#include <iostream>
+
 #include "interpretationxmlimport.h"
 
+#include "admin/src/dal/practician.h"
+#include "apputils/src/appcore.h"
+#include "apputils/src/apputilsrepository.h"
+#include "apputils/src/drugmanager.h"
+#include "core/core.h"
+#include "core/corefactory.h"
+#include "core/dal/coremeasure.h"
+#include "core/dal/covariate.h"
+#include "core/dal/dosage.h"
+#include "core/dal/drug/adme.h"
+#include "core/dal/drug/bsv.h"
+#include "core/dal/drug/doses.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/drugvariate.h"
+#include "core/dal/drug/errormodel.h"
+#include "core/dal/drug/halflife.h"
+#include "core/dal/drug/infusions.h"
+#include "core/dal/drug/intervals.h"
+#include "core/dal/drug/operation.h"
+#include "core/dal/drug/parameters.h"
+#include "core/dal/drug/target.h"
+#include "core/dal/drug/translatablestring.h"
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/drugtreatment.h"
+#include "core/utils/duration.h"
+#include "dal/clinical.h"
 #include "dal/interpretation.h"
 #include "dal/interpretationanalysis.h"
 #include "dal/interpretationrequest.h"
 #include "dal/measure.h"
-#include "dal/clinical.h"
 #include "dal/patient.h"
-#include "dal/validationstatus.h"
 #include "dal/steptypes.h"
-
+#include "dal/validationstatus.h"
 #include "stdadminrepository.h"
 
-#include "core/corefactory.h"
-#include "core/core.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/drug/adme.h"
-#include "core/dal/drug/halflife.h"
-#include "core/dal/drug/doses.h"
-#include "core/dal/drug/intervals.h"
-#include "core/dal/drug/infusions.h"
-#include "core/dal/drug/target.h"
-#include "core/dal/drug/drugvariate.h"
-#include "core/dal/drug/errormodel.h"
-#include "core/dal/drug/bsv.h"
-#include "core/dal/drug/operation.h"
-
-#include "core/dal/drug/parameters.h"
-#include "core/dal/drug/translatablestring.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/dal/drugtreatment.h"
-#include "core/dal/coremeasure.h"
-#include "core/dal/covariate.h"
-#include "core/dal/dosage.h"
-
-#include "admin/src/dal/practician.h"
-
-#include "core/utils/duration.h"
-
-#include "apputils/src/appcore.h"
-#include "apputils/src/drugmanager.h"
-#include "apputils/src/apputilsrepository.h"
-
-#include <iostream>
-
-#define WHILE_NOT_END_ELEM(elem)     while(isOk && !reader.hasError() && (!reader.isEndElement() || reader.name() != QString(elem)))
+#define WHILE_NOT_END_ELEM(elem) \
+    while (isOk && !reader.hasError() && (!reader.isEndElement() || reader.name() != QString(elem)))
 
 using namespace Tucuxi::Gui::Admin;
 
 InterpretationXmlImport::InterpretationXmlImport() = default;
 
-Interpretation *InterpretationXmlImport::load(const QByteArray &data)
+Interpretation* InterpretationXmlImport::load(const QByteArray& data)
 {
     isOk = true;
 
-    Interpretation *interpretation = nullptr;
+    Interpretation* interpretation = nullptr;
 
     reader.addData(data);
     reader.readNext();
-    while(!reader.atEnd() && isOk){
+    while (!reader.atEnd() && isOk) {
         QString name = reader.name().toString();
 
-        switch(reader.tokenType()){
-        case QXmlStreamReader::StartElement :
+        switch (reader.tokenType()) {
+        case QXmlStreamReader::StartElement:
             if (name == "interpretation") {
                 interpretation = loadInterpretation("interpretation");
             }
@@ -94,9 +89,9 @@ Interpretation *InterpretationXmlImport::load(const QByteArray &data)
         reader.readNext();
     }
 
-    if(reader.hasError() || !isOk){
-        std::cout <<"reader error " << qPrintable(errorString()) << std::endl;
-        std::cout <<"reader error " << qPrintable(_errorString) << std::endl;
+    if (reader.hasError() || !isOk) {
+        std::cout << "reader error " << qPrintable(errorString()) << std::endl;
+        std::cout << "reader error " << qPrintable(_errorString) << std::endl;
         delete interpretation;
         interpretation = nullptr;
     }
@@ -112,7 +107,7 @@ void InterpretationXmlImport::checkValidity(bool condition)
          *****************/
         isOk = false;
         _errorString = errorString();
-        std::cout <<"reader error " << qPrintable(errorString()) << std::endl;
+        std::cout << "reader error " << qPrintable(errorString()) << std::endl;
     }
 }
 
@@ -124,14 +119,13 @@ void InterpretationXmlImport::checkReaderError()
          *****************/
         isOk = false;
         _errorString = errorString();
-        std::cout <<"reader error " << qPrintable(errorString()) << std::endl;
+        std::cout << "reader error " << qPrintable(errorString()) << std::endl;
     }
-
 }
 
 QDateTime InterpretationXmlImport::extractDate(bool essential)
 {
-    QDateTime date = QDateTime::fromString(extractor(),Qt::ISODate);
+    QDateTime date = QDateTime::fromString(extractor(), Qt::ISODate);
     if (essential)
         checkValidity(date.isValid());
     return date;
@@ -168,7 +162,7 @@ bool InterpretationXmlImport::extractBool()
     return false;
 }
 
-Interpretation::InterpretationType stringToInterpretationType(const QString &s)
+Interpretation::InterpretationType stringToInterpretationType(const QString& s)
 {
     if (s == "fromRequest")
         return Interpretation::InterpretationType::FromRequest;
@@ -180,25 +174,27 @@ Interpretation::InterpretationType stringToInterpretationType(const QString &s)
     return Interpretation::InterpretationType::Undefined;
 }
 
-Interpretation *InterpretationXmlImport::loadInterpretation(const QString &tagName, QObject *parent)
+Interpretation* InterpretationXmlImport::loadInterpretation(const QString& tagName, QObject* parent)
 {
-    auto *interpretation = Tucuxi::Gui::Core::CoreFactory::createEntity<Interpretation>(ADMINREPO, parent);
+    auto* interpretation = Tucuxi::Gui::Core::CoreFactory::createEntity<Interpretation>(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "interpretationType") {
                 QString t = extractor();
                 Interpretation::InterpretationType interpretationType = stringToInterpretationType(t);
                 interpretation->setInterpretationType(interpretationType);
-
-            } else if (name == "analysis") {
+            }
+            else if (name == "analysis") {
                 interpretation->setAnalysis(loadAnalysis("analysis", interpretation));
             }
             else if (name == "drugResponseAnalysis") {
-                Tucuxi::Gui::Core::DrugResponseAnalysis *analysis = loadDrugResponseAnalysis("drugResponseAnalysis", interpretation);
+                Tucuxi::Gui::Core::DrugResponseAnalysis* analysis =
+                        loadDrugResponseAnalysis("drugResponseAnalysis", interpretation);
                 if (analysis == nullptr) {
                     // Something went wrong
                     return nullptr;
@@ -228,11 +224,12 @@ Interpretation *InterpretationXmlImport::loadInterpretation(const QString &tagNa
     return interpretation;
 }
 
-void InterpretationXmlImport::loadAdjustment(const QString &tagName, Interpretation *interpretation)
+void InterpretationXmlImport::loadAdjustment(const QString& tagName, Interpretation* interpretation)
 {
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "adjustmentDateIsSet") {
@@ -251,13 +248,14 @@ void InterpretationXmlImport::loadAdjustment(const QString &tagName, Interpretat
     }
 }
 
-InterpretationAnalysis *InterpretationXmlImport::loadAnalysis(const QString &tagName, QObject *parent)
+InterpretationAnalysis* InterpretationXmlImport::loadAnalysis(const QString& tagName, QObject* parent)
 {
-    auto *analysis = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationAnalysis>(ADMINREPO, parent);
+    auto* analysis = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationAnalysis>(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "nextControl") {
                 analysis->setNextControl(extractDate());
@@ -268,8 +266,9 @@ InterpretationAnalysis *InterpretationXmlImport::loadAnalysis(const QString &tag
             else if (name == "field") {
                 QString fieldName;
                 QString fieldValue;
-                WHILE_NOT_END_ELEM("field"){
-                    if(isOk && reader.readNextStartElement()){
+                WHILE_NOT_END_ELEM("field")
+                {
+                    if (isOk && reader.readNextStartElement()) {
                         QString insideName = reader.name().toString();
                         if (insideName == "name")
                             fieldName = extractor();
@@ -296,19 +295,20 @@ InterpretationAnalysis *InterpretationXmlImport::loadAnalysis(const QString &tag
     return analysis;
 }
 
-InterpretationRequest *InterpretationXmlImport::loadRequest(const QString &tagName, QObject *parent)
+InterpretationRequest* InterpretationXmlImport::loadRequest(const QString& tagName, QObject* parent)
 {
 
-    auto *request = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationRequest>(ADMINREPO, parent);
+    auto* request = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationRequest>(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "clinicals") {
                 request->setClinicals(loadClinicals("clinicals", request));
             }
-            if (name == "physician"){
+            if (name == "physician") {
                 request->setPractician(loadPractician("physician", request));
             }
         }
@@ -316,14 +316,15 @@ InterpretationRequest *InterpretationXmlImport::loadRequest(const QString &tagNa
     return request;
 }
 
-ClinicalSet *InterpretationXmlImport::loadClinicals(const QString &tagName, QObject *parent)
+ClinicalSet* InterpretationXmlImport::loadClinicals(const QString& tagName, QObject* parent)
 {
 
-    auto *clinicals = new ClinicalSet(ADMINREPO, parent);
+    auto* clinicals = new ClinicalSet(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "clinical") {
@@ -334,13 +335,14 @@ ClinicalSet *InterpretationXmlImport::loadClinicals(const QString &tagName, QObj
     return clinicals;
 }
 
-Clinical *InterpretationXmlImport::loadClinical(const QString &tagName, QObject *parent)
+Clinical* InterpretationXmlImport::loadClinical(const QString& tagName, QObject* parent)
 {
-    auto *clinical = Tucuxi::Gui::Core::CoreFactory::createEntity<Clinical>(ADMINREPO, parent);
+    auto* clinical = Tucuxi::Gui::Core::CoreFactory::createEntity<Clinical>(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "name")
                 clinical->setName(extractor());
@@ -356,13 +358,14 @@ Clinical *InterpretationXmlImport::loadClinical(const QString &tagName, QObject 
 }
 
 
-Practician *InterpretationXmlImport::loadPractician(const QString &tagName, QObject *parent)
+Practician* InterpretationXmlImport::loadPractician(const QString& tagName, QObject* parent)
 {
-    auto *practician = Tucuxi::Gui::Core::CoreFactory::createEntity<Practician>(ADMINREPO, parent);
+    auto* practician = Tucuxi::Gui::Core::CoreFactory::createEntity<Practician>(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "personId")
                 practician->person_id(extractInt());
@@ -383,7 +386,7 @@ Practician *InterpretationXmlImport::loadPractician(const QString &tagName, QObj
     return practician;
 }
 
-ValidationStatus::ValidationStatusType statusFromString(const QString &status)
+ValidationStatus::ValidationStatusType statusFromString(const QString& status)
 {
     if (status == "validated")
         return ValidationStatus::Validated;
@@ -394,10 +397,10 @@ ValidationStatus::ValidationStatusType statusFromString(const QString &status)
     return ValidationStatus::UnValidated;
 }
 
-StepType::Enum validationStepFromString(const QString &step)
+StepType::Enum validationStepFromString(const QString& step)
 {
     if (step == "patient")
-        return  StepType::Patient;
+        return StepType::Patient;
     if (step == "drug")
         return StepType::Drug;
     if (step == "dosage")
@@ -419,19 +422,21 @@ StepType::Enum validationStepFromString(const QString &step)
     return StepType::Patient;
 }
 
-ValidationStatus *InterpretationXmlImport::loadValidationStatus(const QString &tagName, QObject *parent)
+ValidationStatus* InterpretationXmlImport::loadValidationStatus(const QString& tagName, QObject* parent)
 {
-    auto *validationStatus = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidationStatus>(ADMINREPO,parent);
+    auto* validationStatus = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidationStatus>(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "stepStatus") {
                 QString step;
                 QString status;
-                WHILE_NOT_END_ELEM("stepStatus"){
-                    if(isOk && reader.readNextStartElement()){
+                WHILE_NOT_END_ELEM("stepStatus")
+                {
+                    if (isOk && reader.readNextStartElement()) {
                         QString insideName = reader.name().toString();
                         if (insideName == "step")
                             step = extractor();
@@ -447,14 +452,15 @@ ValidationStatus *InterpretationXmlImport::loadValidationStatus(const QString &t
 }
 
 
-std::vector<double> InterpretationXmlImport::loadPercentiles(const QString &tagName, QObject *parent)
+std::vector<double> InterpretationXmlImport::loadPercentiles(const QString& tagName, QObject* parent)
 {
     Q_UNUSED(parent);
     std::vector<double> percentiles;
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "p") {
@@ -466,18 +472,21 @@ std::vector<double> InterpretationXmlImport::loadPercentiles(const QString &tagN
     return percentiles;
 }
 
-Tucuxi::Gui::Core::DrugModel *findDrugModelFromId(const QString &drugModelId)
+Tucuxi::Gui::Core::DrugModel* findDrugModelFromId(const QString& drugModelId)
 {
     return APPCORE->drugManager()->drug(drugModelId);
 }
 
-Tucuxi::Gui::Core::DrugResponseAnalysis * InterpretationXmlImport::loadDrugResponseAnalysis(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::DrugResponseAnalysis* InterpretationXmlImport::loadDrugResponseAnalysis(
+        const QString& tagName, QObject* parent)
 {
-    auto *analysis = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugResponseAnalysis>(ABSTRACTREPO, parent);
+    auto* analysis =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugResponseAnalysis>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "treatment") {
@@ -485,7 +494,7 @@ Tucuxi::Gui::Core::DrugResponseAnalysis * InterpretationXmlImport::loadDrugRespo
             }
             else if (name == "drugModelId") {
                 QString drugModelId = extractor();
-                Tucuxi::Gui::Core::DrugModel *drugModel = findDrugModelFromId(drugModelId);
+                Tucuxi::Gui::Core::DrugModel* drugModel = findDrugModelFromId(drugModelId);
                 if (drugModel == nullptr) {
                     // TODO : We are facing an issue here
                     // Log error
@@ -500,15 +509,17 @@ Tucuxi::Gui::Core::DrugResponseAnalysis * InterpretationXmlImport::loadDrugRespo
 }
 
 
-Tucuxi::Gui::Core::DrugTreatment * InterpretationXmlImport::loadDrugTreatment(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::DrugTreatment* InterpretationXmlImport::loadDrugTreatment(const QString& tagName, QObject* parent)
 {
 
-    auto *treatment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugTreatment>(ABSTRACTREPO, parent);
+    auto* treatment =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugTreatment>(ABSTRACTREPO, parent);
 
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "activeSubstanceId") {
@@ -516,20 +527,24 @@ Tucuxi::Gui::Core::DrugTreatment * InterpretationXmlImport::loadDrugTreatment(co
             }
             else if (name == "patient") {
                 treatment->setPatient(loadPatient("patient", treatment));
-            } else if (name == "measures") {
-                auto* list =  Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO, treatment);
+            }
+            else if (name == "measures") {
+                auto* list = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(
+                        ABSTRACTREPO, treatment);
 
-                WHILE_NOT_END_ELEM("measures"){
+                WHILE_NOT_END_ELEM("measures")
+                {
 
-                    if(isOk && reader.readNextStartElement()){
+                    if (isOk && reader.readNextStartElement()) {
                         QString name = reader.name().toString();
 
                         if (name == "measure") {
-                            auto* measure =  Tucuxi::Gui::Core::CoreFactory::createEntity<Measure>(ADMINREPO, list);
+                            auto* measure = Tucuxi::Gui::Core::CoreFactory::createEntity<Measure>(ADMINREPO, list);
 
-                            WHILE_NOT_END_ELEM("measure"){
+                            WHILE_NOT_END_ELEM("measure")
+                            {
 
-                                if(isOk && reader.readNextStartElement()){
+                                if (isOk && reader.readNextStartElement()) {
                                     QString name = reader.name().toString();
 
                                     if (name == "analyteId") {
@@ -552,7 +567,6 @@ Tucuxi::Gui::Core::DrugTreatment * InterpretationXmlImport::loadDrugTreatment(co
                                         measure->setMoment(extractDate());
                                     }
                                     else if (name == "uncastedValues") {
-
                                     }
                                 }
                             }
@@ -589,14 +603,15 @@ Tucuxi::Gui::Core::DrugTreatment * InterpretationXmlImport::loadDrugTreatment(co
 
 
 
-Patient *InterpretationXmlImport::loadPatient(const QString &tagName, QObject *parent)
+Patient* InterpretationXmlImport::loadPatient(const QString& tagName, QObject* parent)
 {
 
-    auto *patient = Tucuxi::Gui::Core::CoreFactory::createEntity<Patient>(ADMINREPO, parent);
+    auto* patient = Tucuxi::Gui::Core::CoreFactory::createEntity<Patient>(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "personId") {
@@ -616,13 +631,14 @@ Patient *InterpretationXmlImport::loadPatient(const QString &tagName, QObject *p
     return patient;
 }
 
-Person *InterpretationXmlImport::loadPerson(const QString &tagName, QObject *parent)
+Person* InterpretationXmlImport::loadPerson(const QString& tagName, QObject* parent)
 {
-    auto *person = Tucuxi::Gui::Core::CoreFactory::createEntity<Person>(ADMINREPO, parent);
+    auto* person = Tucuxi::Gui::Core::CoreFactory::createEntity<Person>(ADMINREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "name") {
@@ -663,12 +679,13 @@ Person *InterpretationXmlImport::loadPerson(const QString &tagName, QObject *par
     return person;
 }
 
-PhoneList *InterpretationXmlImport::loadPhoneNumber(const QString &tagName, QObject *parent)
+PhoneList* InterpretationXmlImport::loadPhoneNumber(const QString& tagName, QObject* parent)
 {
-    auto *phoneListSet = Tucuxi::Gui::Core::CoreFactory::createEntity<PhoneList>(ABSTRACTREPO, parent);
+    auto* phoneListSet = Tucuxi::Gui::Core::CoreFactory::createEntity<PhoneList>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() && isOk){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement() && isOk) {
             auto* phone = Tucuxi::Gui::Core::CoreFactory::createEntity<Phone>(ABSTRACTREPO, phoneListSet);
             phone->setNumber(extractor());
             phoneListSet->append(phone);
@@ -679,15 +696,18 @@ PhoneList *InterpretationXmlImport::loadPhoneNumber(const QString &tagName, QObj
     return phoneListSet;
 }
 
-Tucuxi::Gui::Core::PatientVariateList *InterpretationXmlImport::loadPatientVariates(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::PatientVariateList* InterpretationXmlImport::loadPatientVariates(
+        const QString& tagName, QObject* parent)
 {
-    auto *patientVariateSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, parent);
+    auto* patientVariateSet =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
         /******************************************
          * TODO : Check the tag name : covariate
          *****************************************/
-        if(reader.readNextStartElement() && isOk){
+        if (reader.readNextStartElement() && isOk) {
             patientVariateSet->append(loadPatientVariate("patientVariate", patientVariateSet));
         }
     }
@@ -696,13 +716,15 @@ Tucuxi::Gui::Core::PatientVariateList *InterpretationXmlImport::loadPatientVaria
     return patientVariateSet;
 }
 
-Tucuxi::Gui::Core::PatientVariate *InterpretationXmlImport::loadPatientVariate(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::PatientVariate* InterpretationXmlImport::loadPatientVariate(const QString& tagName, QObject* parent)
 {
-    auto *patientVariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, parent);
+    auto* patientVariate =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "name") {
@@ -731,15 +753,18 @@ Tucuxi::Gui::Core::PatientVariate *InterpretationXmlImport::loadPatientVariate(c
     return patientVariate;
 }
 
-Tucuxi::Gui::Core::DosageHistory *InterpretationXmlImport::loadDosageHistory(const QString &tagName, QObject *parent, bool isAdjustment)
+Tucuxi::Gui::Core::DosageHistory* InterpretationXmlImport::loadDosageHistory(
+        const QString& tagName, QObject* parent, bool isAdjustment)
 {
-    auto *history = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, parent);
+    auto* history =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
         /******************************************
          * TODO : Check the tag name : dosage
          *****************************************/
-        if(reader.readNextStartElement() && isOk){
+        if (reader.readNextStartElement() && isOk) {
             if (isAdjustment)
                 history->append(loadAdjustmentDosage("dosage", history));
             else
@@ -757,16 +782,14 @@ Tucuxi::Gui::Core::DosageHistory *InterpretationXmlImport::loadDosageHistory(con
 Tucuxi::Core::Formulation extractFormulation(QString s)
 {
 
-    static std::map<std::string, Tucuxi::Core::Formulation> m =
-    {
-        {"undefined", Tucuxi::Core::Formulation::Undefined},
-        {"parenteralSolution", Tucuxi::Core::Formulation::ParenteralSolution},
-        {"oralSolution", Tucuxi::Core::Formulation::OralSolution},
-        // Backward compatibility
-        {"parenteral solution", Tucuxi::Core::Formulation::ParenteralSolution},
-        {"oral solution", Tucuxi::Core::Formulation::OralSolution},
-        {"test", Tucuxi::Core::Formulation::Test}
-    };
+    static std::map<std::string, Tucuxi::Core::Formulation> m = {
+            {"undefined", Tucuxi::Core::Formulation::Undefined},
+            {"parenteralSolution", Tucuxi::Core::Formulation::ParenteralSolution},
+            {"oralSolution", Tucuxi::Core::Formulation::OralSolution},
+            // Backward compatibility
+            {"parenteral solution", Tucuxi::Core::Formulation::ParenteralSolution},
+            {"oral solution", Tucuxi::Core::Formulation::OralSolution},
+            {"test", Tucuxi::Core::Formulation::Test}};
 
     auto it = m.find(s.toStdString());
     if (it != m.end()) {
@@ -779,20 +802,18 @@ Tucuxi::Core::Formulation extractFormulation(QString s)
 Tucuxi::Core::AdministrationRoute extractAdministrationRoute(QString s)
 {
 
-    static std::map<std::string, Tucuxi::Core::AdministrationRoute> m =
-    {
-        {"undefined", Tucuxi::Core::AdministrationRoute::Undefined},
-        {"intramuscular", Tucuxi::Core::AdministrationRoute::Intramuscular},
-        {"intravenousBolus", Tucuxi::Core::AdministrationRoute::IntravenousBolus},
-        {"intravenousDrip", Tucuxi::Core::AdministrationRoute::IntravenousDrip},
-        {"nasal", Tucuxi::Core::AdministrationRoute::Nasal},
-        {"oral", Tucuxi::Core::AdministrationRoute::Oral},
-        {"rectal", Tucuxi::Core::AdministrationRoute::Rectal},
-        {"subcutaneous", Tucuxi::Core::AdministrationRoute::Subcutaneous},
-        {"sublingual", Tucuxi::Core::AdministrationRoute::Sublingual},
-        {"transdermal", Tucuxi::Core::AdministrationRoute::Transdermal},
-        {"vaginal", Tucuxi::Core::AdministrationRoute::Vaginal}
-    };
+    static std::map<std::string, Tucuxi::Core::AdministrationRoute> m = {
+            {"undefined", Tucuxi::Core::AdministrationRoute::Undefined},
+            {"intramuscular", Tucuxi::Core::AdministrationRoute::Intramuscular},
+            {"intravenousBolus", Tucuxi::Core::AdministrationRoute::IntravenousBolus},
+            {"intravenousDrip", Tucuxi::Core::AdministrationRoute::IntravenousDrip},
+            {"nasal", Tucuxi::Core::AdministrationRoute::Nasal},
+            {"oral", Tucuxi::Core::AdministrationRoute::Oral},
+            {"rectal", Tucuxi::Core::AdministrationRoute::Rectal},
+            {"subcutaneous", Tucuxi::Core::AdministrationRoute::Subcutaneous},
+            {"sublingual", Tucuxi::Core::AdministrationRoute::Sublingual},
+            {"transdermal", Tucuxi::Core::AdministrationRoute::Transdermal},
+            {"vaginal", Tucuxi::Core::AdministrationRoute::Vaginal}};
 
     auto it = m.find(s.toStdString());
     if (it != m.end()) {
@@ -805,14 +826,12 @@ Tucuxi::Core::AdministrationRoute extractAdministrationRoute(QString s)
 Tucuxi::Core::AbsorptionModel extractAbsorptionModel(QString s)
 {
 
-    static std::map<std::string, Tucuxi::Core::AbsorptionModel> m =
-    {
-        {"undefined", Tucuxi::Core::AbsorptionModel::Undefined},
-        {"bolus", Tucuxi::Core::AbsorptionModel::Intravascular},
-        {"extra", Tucuxi::Core::AbsorptionModel::Extravascular},
-        {"extra.lag", Tucuxi::Core::AbsorptionModel::ExtravascularLag},
-        {"infusion", Tucuxi::Core::AbsorptionModel::Infusion}
-    };
+    static std::map<std::string, Tucuxi::Core::AbsorptionModel> m = {
+            {"undefined", Tucuxi::Core::AbsorptionModel::Undefined},
+            {"bolus", Tucuxi::Core::AbsorptionModel::Intravascular},
+            {"extra", Tucuxi::Core::AbsorptionModel::Extravascular},
+            {"extra.lag", Tucuxi::Core::AbsorptionModel::ExtravascularLag},
+            {"infusion", Tucuxi::Core::AbsorptionModel::Infusion}};
 
     auto it = m.find(s.toStdString());
     if (it != m.end()) {
@@ -820,11 +839,10 @@ Tucuxi::Core::AbsorptionModel extractAbsorptionModel(QString s)
     }
 
     return Tucuxi::Core::AbsorptionModel::Undefined;
-
 }
 
 
-Tucuxi::Gui::Core::Admin *InterpretationXmlImport::loadAdmin(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::Admin* InterpretationXmlImport::loadAdmin(const QString& tagName, QObject* parent)
 {
     auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, parent);
 
@@ -834,9 +852,10 @@ Tucuxi::Gui::Core::Admin *InterpretationXmlImport::loadAdmin(const QString &tagN
     Tucuxi::Core::AdministrationRoute administrationRoute = Tucuxi::Core::AdministrationRoute::Undefined;
     std::string administrationName;
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "formulation")
@@ -849,21 +868,25 @@ Tucuxi::Gui::Core::Admin *InterpretationXmlImport::loadAdmin(const QString &tagN
     }
     checkReaderError();
 
-    admin->setFormulationAndRoute(Tucuxi::Core::FormulationAndRoute(formulation, administrationRoute, administrationName));
+    admin->setFormulationAndRoute(
+            Tucuxi::Core::FormulationAndRoute(formulation, administrationRoute, administrationName));
 
     return admin;
 }
 
-Tucuxi::Gui::Core::AdjustmentDosage *InterpretationXmlImport::loadAdjustmentDosage(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::AdjustmentDosage* InterpretationXmlImport::loadAdjustmentDosage(
+        const QString& tagName, QObject* parent)
 {
-    auto *dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::AdjustmentDosage>(ABSTRACTREPO, parent);
+    auto* dosage =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::AdjustmentDosage>(ABSTRACTREPO, parent);
 
     // By default, not at steady state
 
     dosage->setIsAtSteadyState(false);
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "type")
@@ -908,13 +931,14 @@ Tucuxi::Gui::Core::AdjustmentDosage *InterpretationXmlImport::loadAdjustmentDosa
 
 
 
-Tucuxi::Gui::Core::Dosage *InterpretationXmlImport::loadDosage(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::Dosage* InterpretationXmlImport::loadDosage(const QString& tagName, QObject* parent)
 {
-    auto *dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, parent);
+    auto* dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
+    WHILE_NOT_END_ELEM(tagName)
+    {
 
-        if(isOk && reader.readNextStartElement()){
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
 
             if (name == "dbinterval")
@@ -958,12 +982,13 @@ Tucuxi::Gui::Core::Dosage *InterpretationXmlImport::loadDosage(const QString &ta
 }
 
 
-Tucuxi::Gui::Core::ValidDoses *InterpretationXmlImport::loadValidDoses(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::ValidDoses* InterpretationXmlImport::loadValidDoses(const QString& tagName, QObject* parent)
 {
-    auto* doses = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDoses>(ABSTRACTREPO,parent);
+    auto* doses = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDoses>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "anyDose")
                 doses->setAnyDose(extractBool());
@@ -971,13 +996,16 @@ Tucuxi::Gui::Core::ValidDoses *InterpretationXmlImport::loadValidDoses(const QSt
                 doses->setQuantity(loadIdentifiableAmount("defaultDose", doses));
             else if (name == "doses") {
 
-                WHILE_NOT_END_ELEM("doses"){
-                    if(reader.readNextStartElement() ){
+                WHILE_NOT_END_ELEM("doses")
+                {
+                    if (reader.readNextStartElement()) {
                         QString name = reader.name().toString();
-                        if(name == "dose"){
-                            auto* dose = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDose>(ABSTRACTREPO,doses);
-                            WHILE_NOT_END_ELEM("dose") {
-                                if(reader.readNextStartElement() ){
+                        if (name == "dose") {
+                            auto* dose = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDose>(
+                                    ABSTRACTREPO, doses);
+                            WHILE_NOT_END_ELEM("dose")
+                            {
+                                if (reader.readNextStartElement()) {
                                     name = reader.name().toString();
                                     if (name == "route") {
                                         //Tucuxi::Gui::Core::Admin* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO,dose);
@@ -992,7 +1020,8 @@ Tucuxi::Gui::Core::ValidDoses *InterpretationXmlImport::loadValidDoses(const QSt
                         }
                     }
                 }
-            } else {
+            }
+            else {
                 break;
             }
         }
@@ -1001,15 +1030,16 @@ Tucuxi::Gui::Core::ValidDoses *InterpretationXmlImport::loadValidDoses(const QSt
     checkReaderError();
 
     return doses;
-
 }
 
-Tucuxi::Gui::Core::ValidIntervals *InterpretationXmlImport::loadValidIntervals(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::ValidIntervals* InterpretationXmlImport::loadValidIntervals(const QString& tagName, QObject* parent)
 {
-    auto* intervals = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidIntervals>(ABSTRACTREPO,parent);
+    auto* intervals =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidIntervals>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "any")
                 intervals->setAny(extractBool());
@@ -1017,13 +1047,17 @@ Tucuxi::Gui::Core::ValidIntervals *InterpretationXmlImport::loadValidIntervals(c
                 intervals->setQuantity(loadIdentifiableAmount("defaultInterval", intervals));
             else if (name == "intervals") {
 
-                WHILE_NOT_END_ELEM("intervals"){
-                    if(reader.readNextStartElement() ){
+                WHILE_NOT_END_ELEM("intervals")
+                {
+                    if (reader.readNextStartElement()) {
                         QString name = reader.name().toString();
-                        if(name == "interval"){
-                            auto* interval = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInterval>(ABSTRACTREPO,intervals);
-                            WHILE_NOT_END_ELEM("interval") {
-                                if(reader.readNextStartElement() ){
+                        if (name == "interval") {
+                            auto* interval =
+                                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInterval>(
+                                            ABSTRACTREPO, intervals);
+                            WHILE_NOT_END_ELEM("interval")
+                            {
+                                if (reader.readNextStartElement()) {
                                     name = reader.name().toString();
                                     if (name == "quantity")
                                         interval->setQuantity(loadIdentifiableAmount("quantity", interval));
@@ -1033,7 +1067,8 @@ Tucuxi::Gui::Core::ValidIntervals *InterpretationXmlImport::loadValidIntervals(c
                         }
                     }
                 }
-            } else {
+            }
+            else {
                 break;
             }
         }
@@ -1044,12 +1079,14 @@ Tucuxi::Gui::Core::ValidIntervals *InterpretationXmlImport::loadValidIntervals(c
     return intervals;
 }
 
-Tucuxi::Gui::Core::ValidInfusions *InterpretationXmlImport::loadValidInfusions(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::ValidInfusions* InterpretationXmlImport::loadValidInfusions(const QString& tagName, QObject* parent)
 {
-    auto* infusions = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInfusions>(ABSTRACTREPO,parent);
+    auto* infusions =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInfusions>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "any")
                 infusions->setAny(extractBool());
@@ -1057,13 +1094,17 @@ Tucuxi::Gui::Core::ValidInfusions *InterpretationXmlImport::loadValidInfusions(c
                 infusions->setQuantity(loadIdentifiableAmount("defaultInfusion", infusions));
             else if (name == "infusions") {
 
-                WHILE_NOT_END_ELEM("infusions"){
-                    if(reader.readNextStartElement() ){
+                WHILE_NOT_END_ELEM("infusions")
+                {
+                    if (reader.readNextStartElement()) {
                         QString name = reader.name().toString();
-                        if(name == "infusion"){
-                            auto* infusion = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInfusion>(ABSTRACTREPO,infusions);
-                            WHILE_NOT_END_ELEM("infusion") {
-                                if(reader.readNextStartElement() ){
+                        if (name == "infusion") {
+                            auto* infusion =
+                                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInfusion>(
+                                            ABSTRACTREPO, infusions);
+                            WHILE_NOT_END_ELEM("infusion")
+                            {
+                                if (reader.readNextStartElement()) {
                                     name = reader.name().toString();
                                     if (name == "quantity")
                                         infusion->setQuantity(loadIdentifiableAmount("quantity", infusion));
@@ -1073,7 +1114,8 @@ Tucuxi::Gui::Core::ValidInfusions *InterpretationXmlImport::loadValidInfusions(c
                         }
                     }
                 }
-            } else {
+            }
+            else {
                 break;
             }
         }
@@ -1084,13 +1126,14 @@ Tucuxi::Gui::Core::ValidInfusions *InterpretationXmlImport::loadValidInfusions(c
     return infusions;
 }
 
-Tucuxi::Gui::Core::TargetList *InterpretationXmlImport::loadTargets(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::TargetList* InterpretationXmlImport::loadTargets(const QString& tagName, QObject* parent)
 {
     auto* targetSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetList>(ABSTRACTREPO, parent);
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() && isOk){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement() && isOk) {
             QString name = reader.name().toString();
-            if(name == "target"){
+            if (name == "target") {
                 targetSet->append(loadTarget("target", targetSet));
             }
         }
@@ -1101,48 +1144,58 @@ Tucuxi::Gui::Core::TargetList *InterpretationXmlImport::loadTargets(const QStrin
     return targetSet;
 }
 
-Tucuxi::Gui::Core::Target *InterpretationXmlImport::loadTarget(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::Target* InterpretationXmlImport::loadTarget(const QString& tagName, QObject* parent)
 {
     auto* target = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Target>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "method"){
+            if (name == "method") {
                 target->getType()->setLabel(extractor());
-            } else if(name == "concentrations"){
-                QXmlStreamAttributes attributes ;
-                extractor(&attributes,false);
+            }
+            else if (name == "concentrations") {
+                QXmlStreamAttributes attributes;
+                extractor(&attributes, false);
                 Tucuxi::Gui::Core::Unit unit;
-                WHILE_NOT_END_ELEM("concentrations"){
-                    if(reader.readNextStartElement() ){
+                WHILE_NOT_END_ELEM("concentrations")
+                {
+                    if (reader.readNextStartElement()) {
                         name = reader.name().toString();
-                        if(name == "cmin"){
+                        if (name == "cmin") {
                             target->setCmin(loadOperableAmount("cmin", target));
-                        } else if(name == "cmax"){
+                        }
+                        else if (name == "cmax") {
                             target->setCmax(loadOperableAmount("cmax", target));
-                        } else if(name == "cbest"){
+                        }
+                        else if (name == "cbest") {
                             target->setCbest(loadOperableAmount("cbest", target));
                         }
                     }
                 }
-            } else if(name == "times"){
-                QXmlStreamAttributes attributes ;
-                extractor(&attributes,false);
+            }
+            else if (name == "times") {
+                QXmlStreamAttributes attributes;
+                extractor(&attributes, false);
                 Tucuxi::Gui::Core::Unit unit;
-                WHILE_NOT_END_ELEM("times"){
-                    if(reader.readNextStartElement() ){
+                WHILE_NOT_END_ELEM("times")
+                {
+                    if (reader.readNextStartElement()) {
                         name = reader.name().toString();
-                        if(name == "tmin"){
+                        if (name == "tmin") {
                             target->setTmin(loadOperableAmount("tmin", target));
-                        } else if(name == "tmax"){
+                        }
+                        else if (name == "tmax") {
                             target->setTmax(loadOperableAmount("tmax", target));
-                        } else if(name == "tbest"){
+                        }
+                        else if (name == "tbest") {
                             target->setTbest(loadOperableAmount("tbest", target));
                         }
                     }
                 }
-            } else if (name == "mic") {
+            }
+            else if (name == "mic") {
                 target->setMic(loadOperableAmount("mic", target));
             }
         }
@@ -1153,15 +1206,17 @@ Tucuxi::Gui::Core::Target *InterpretationXmlImport::loadTarget(const QString &ta
     return target;
 }
 
-Tucuxi::Gui::Core::DrugVariateList *InterpretationXmlImport::loadCovariates(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::DrugVariateList* InterpretationXmlImport::loadCovariates(const QString& tagName, QObject* parent)
 {
-    auto *drugVariateSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariateList>(ABSTRACTREPO, parent);
+    auto* drugVariateSet =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariateList>(ABSTRACTREPO, parent);
 
     /*******************************
      * TODO: Totally wrong down there
      *******************************/
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement()){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
             if (name == "drugVariate") {
                 drugVariateSet->append(loadCovariate("drugVariate", drugVariateSet));
@@ -1173,20 +1228,26 @@ Tucuxi::Gui::Core::DrugVariateList *InterpretationXmlImport::loadCovariates(cons
     return drugVariateSet;
 }
 
-Tucuxi::Gui::Core::DrugVariate *InterpretationXmlImport::loadCovariate(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::DrugVariate* InterpretationXmlImport::loadCovariate(const QString& tagName, QObject* parent)
 {
-    auto* drugVariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariate>(ABSTRACTREPO, parent);
-    auto* nameTranslation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO,drugVariate);
-    auto* descriptionTranslation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO,drugVariate);
+    auto* drugVariate =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariate>(ABSTRACTREPO, parent);
+    auto* nameTranslation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(
+            ABSTRACTREPO, drugVariate);
+    auto* descriptionTranslation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(
+            ABSTRACTREPO, drugVariate);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "name"){
+            if (name == "name") {
                 drugVariate->setCovariateId(extractor());
-            } else if (name == "quantity"){
+            }
+            else if (name == "quantity") {
                 drugVariate->setQuantity(loadOperableAmount("quantity", drugVariate));
-            } else if (name == "type"){
+            }
+            else if (name == "type") {
                 drugVariate->setType(extractType());
             }
         }
@@ -1197,16 +1258,19 @@ Tucuxi::Gui::Core::DrugVariate *InterpretationXmlImport::loadCovariate(const QSt
     return drugVariate;
 }
 
-Tucuxi::Gui::Core::ErrorModel *InterpretationXmlImport::loadErrorModel(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::ErrorModel* InterpretationXmlImport::loadErrorModel(const QString& tagName, QObject* parent)
 {
-    auto* errorModel = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ErrorModel>(ABSTRACTREPO,parent);
+    auto* errorModel =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ErrorModel>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "additive"){
+            if (name == "additive") {
                 errorModel->setAdditive(extractDouble());
-            } else if (name == "proportional"){
+            }
+            else if (name == "proportional") {
                 errorModel->setProportional(extractDouble());
             }
         }
@@ -1217,54 +1281,58 @@ Tucuxi::Gui::Core::ErrorModel *InterpretationXmlImport::loadErrorModel(const QSt
     return errorModel;
 }
 
-Tucuxi::Gui::Core::ParameterSet *InterpretationXmlImport::loadParameters(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::ParameterSet* InterpretationXmlImport::loadParameters(const QString& tagName, QObject* parent)
 {
 
-    auto* parameterSet = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ParameterSet>(ABSTRACTREPO,parent);
+    auto* parameterSet =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ParameterSet>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "parameters"){
+            if (name == "parameters") {
 
-                WHILE_NOT_END_ELEM("parameters"){
-                    if(reader.readNextStartElement() ){
+                WHILE_NOT_END_ELEM("parameters")
+                {
+                    if (reader.readNextStartElement()) {
                         QString name = reader.name().toString();
-                        if(name == "parameter"){
+                        if (name == "parameter") {
                             parameterSet->set(loadParameter("parameter", parameterSet));
                         }
                     }
                 }
-
             }
             else if (name == "correlations") {
 
                 QString param1, param2;
                 double value = 0.0;
-                WHILE_NOT_END_ELEM("correlations"){
-                    if(isOk && reader.readNextStartElement()  && reader.name() == QString("correlation")){
-                        WHILE_NOT_END_ELEM("correlation"){
-                            if(reader.readNextStartElement() ){
+                WHILE_NOT_END_ELEM("correlations")
+                {
+                    if (isOk && reader.readNextStartElement() && reader.name() == QString("correlation")) {
+                        WHILE_NOT_END_ELEM("correlation")
+                        {
+                            if (reader.readNextStartElement()) {
                                 QString name = reader.name().toString();
-                                if(name == "param1"){
+                                if (name == "param1") {
                                     param1 = extractor();
-                                } else if (name == "param2"){
+                                }
+                                else if (name == "param2") {
                                     param2 = extractor();
-                                } else if(name == "value"){
+                                }
+                                else if (name == "value") {
                                     value = extractDouble();
                                 }
                             }
                         }
                         //check and load
-                        if(isOk){
-                            parameterSet->setCorrelation(param1,param2,value);
+                        if (isOk) {
+                            parameterSet->setCorrelation(param1, param2, value);
                         }
-
                     }
                 }
-
             }
-            else if (name =="time") {
+            else if (name == "time") {
                 /*****************************************
                  * TODO: Check this. It seems to be empty
                  ****************************************/
@@ -1278,29 +1346,36 @@ Tucuxi::Gui::Core::ParameterSet *InterpretationXmlImport::loadParameters(const Q
     return parameterSet;
 }
 
-Tucuxi::Gui::Core::Parameter *InterpretationXmlImport::loadParameter(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::Parameter* InterpretationXmlImport::loadParameter(const QString& tagName, QObject* parent)
 {
-    auto* parameter = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Parameter>(ABSTRACTREPO,parent);
+    auto* parameter = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Parameter>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "name"){
+            if (name == "name") {
                 parameter->setName(extractor());
-            } else if (name == "unit") {//FIXME unkown unit in fileout
+            }
+            else if (name == "unit") { //FIXME unkown unit in fileout
                 QString extract = extractor();
                 Tucuxi::Gui::Core::Unit unit(extract);
                 bool isValid = unit.isValid();
                 parameter->getQuantity()->setUnit(extract);
-            } else if (name == "value") {
+            }
+            else if (name == "value") {
                 parameter->getQuantity()->setValue(extractDouble());
-            } else if (name == "bsv") {
+            }
+            else if (name == "bsv") {
                 parameter->setBsv(loadBsv("bsv", parameter));
-            } else if (name == "min") {
+            }
+            else if (name == "min") {
                 parameter->setMin(extractDouble());
-            } else if (name == "max") {
+            }
+            else if (name == "max") {
                 parameter->setMax(extractDouble());
-            } else if (name == "step") {//FIXME crazy steps in fileout
+            }
+            else if (name == "step") { //FIXME crazy steps in fileout
                 parameter->setStep(extractDouble());
             }
             else if (name == "operations") {
@@ -1314,19 +1389,23 @@ Tucuxi::Gui::Core::Parameter *InterpretationXmlImport::loadParameter(const QStri
     return parameter;
 }
 
-Tucuxi::Gui::Core::OperationList *InterpretationXmlImport::loadOperations(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::OperationList* InterpretationXmlImport::loadOperations(const QString& tagName, QObject* parent)
 {
-    auto* operations = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperationList>(ABSTRACTREPO,parent);
+    auto* operations =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperationList>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "operation"){
-                auto* operation = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Operation>(ABSTRACTREPO);
-                WHILE_NOT_END_ELEM("operation"){
-                    if(reader.readNextStartElement() ){
+            if (name == "operation") {
+                auto* operation =
+                        Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Operation>(ABSTRACTREPO);
+                WHILE_NOT_END_ELEM("operation")
+                {
+                    if (reader.readNextStartElement()) {
                         QString name = reader.name().toString();
-                        if(name == "type"){
+                        if (name == "type") {
                             QString t = extractor();
                             if (t == "Hardcoded")
                                 operation->setType(Tucuxi::Gui::Core::OperationType::HARDCODED);
@@ -1336,7 +1415,7 @@ Tucuxi::Gui::Core::OperationList *InterpretationXmlImport::loadOperations(const 
                                 // TODO: There is an error. It should be reported
                                 operation->setType(Tucuxi::Gui::Core::OperationType::NOOP);
                         }
-                        else if(name == "formula"){
+                        else if (name == "formula") {
                             QString formula = extractor();
                             operation->setFormula(formula);
                         }
@@ -1354,16 +1433,18 @@ Tucuxi::Gui::Core::OperationList *InterpretationXmlImport::loadOperations(const 
 }
 
 
-Tucuxi::Gui::Core::Bsv *InterpretationXmlImport::loadBsv(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::Bsv* InterpretationXmlImport::loadBsv(const QString& tagName, QObject* parent)
 {
-    auto* bsv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Bsv>(ABSTRACTREPO,parent);
+    auto* bsv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Bsv>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(isOk && reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "additive"){
+            if (name == "additive") {
                 bsv->setStandard(extractDouble());
-            } else if ( name == "proportional"){
+            }
+            else if (name == "proportional") {
                 bsv->setProportional(extractDouble());
             }
         }
@@ -1376,13 +1457,13 @@ Tucuxi::Gui::Core::Bsv *InterpretationXmlImport::loadBsv(const QString &tagName,
 }
 
 
-QString InterpretationXmlImport::extractor(QXmlStreamAttributes *attributes,bool readText)
+QString InterpretationXmlImport::extractor(QXmlStreamAttributes* attributes, bool readText)
 {
     QString data;
-    if(attributes != nullptr){
+    if (attributes != nullptr) {
         *attributes = reader.attributes();
     }
-    if(readText){
+    if (readText) {
         data = reader.readElementText();
     }
     return data;
@@ -1397,16 +1478,19 @@ QMetaType::Type InterpretationXmlImport::extractType()
     return t;
 }
 
-QMetaType::Type InterpretationXmlImport::qStringToType(QString stringType,bool &isConvertible)
-{//FIXME how many different types are there
+QMetaType::Type InterpretationXmlImport::qStringToType(QString stringType, bool& isConvertible)
+{ //FIXME how many different types are there
     QMetaType::Type type = QMetaType::Type::UnknownType;
-    if(stringType == "double"){
+    if (stringType == "double") {
         type = QMetaType::Type::Double;
-    } else if(stringType == "int"){
+    }
+    else if (stringType == "int") {
         type = QMetaType::Type::Int;
-    } else if (stringType == "bool"){
+    }
+    else if (stringType == "bool") {
         type = QMetaType::Type::Bool;
-    }else{
+    }
+    else {
         isConvertible = false;
     }
 
@@ -1428,18 +1512,23 @@ void InterpretationXmlImport::raiseConversionError()
 }
 
 
-Tucuxi::Gui::Core::IdentifiableAmount * InterpretationXmlImport::loadIdentifiableAmount(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::IdentifiableAmount* InterpretationXmlImport::loadIdentifiableAmount(
+        const QString& tagName, QObject* parent)
 {
 
-    auto* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, parent);
-    WHILE_NOT_END_ELEM(tagName){
-        if(isOk && reader.readNextStartElement() ){
+    auto* amount =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, parent);
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "amountId"){
+            if (name == "amountId") {
                 amount->setAmountId(extractor());
-            }else if(name == "value"){
+            }
+            else if (name == "value") {
                 amount->setDbvalue(extractDouble());
-            } else if (name == "unit"){
+            }
+            else if (name == "unit") {
                 Tucuxi::Gui::Core::Unit unit(extractor());
                 checkValidity(unit.isValid());
                 amount->setUnit(unit);
@@ -1452,19 +1541,23 @@ Tucuxi::Gui::Core::IdentifiableAmount * InterpretationXmlImport::loadIdentifiabl
     return amount;
 }
 
-Tucuxi::Gui::Core::OperableAmount *InterpretationXmlImport::loadOperableAmount(const QString &tagName, QObject *parent)
+Tucuxi::Gui::Core::OperableAmount* InterpretationXmlImport::loadOperableAmount(const QString& tagName, QObject* parent)
 {
 
-    auto* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, parent);
+    auto* amount =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, parent);
 
-    WHILE_NOT_END_ELEM(tagName){
-        if(isOk && reader.readNextStartElement() ){
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (isOk && reader.readNextStartElement()) {
             QString name = reader.name().toString();
-            if(name == "amountId"){
+            if (name == "amountId") {
                 amount->setAmountId(extractor());
-            }else if(name == "value"){
+            }
+            else if (name == "value") {
                 amount->setDbvalue(extractDouble());
-            } else if (name == "unit"){
+            }
+            else if (name == "unit") {
                 Tucuxi::Gui::Core::Unit unit(extractor());
                 checkValidity(unit.isValid());
                 amount->setUnit(unit);

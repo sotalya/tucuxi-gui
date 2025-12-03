@@ -1,11 +1,12 @@
-#include "dosageitemwidget.h"
-#include "ui_dosageitemwidget.h"
-#include "core.h"
-#include "definitionmanager.h"
-
 #include <limits>
 
-DosageItemWidget::DosageItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::DosageItemWidget)
+#include "dosageitemwidget.h"
+
+#include "core.h"
+#include "definitionmanager.h"
+#include "ui_dosageitemwidget.h"
+
+DosageItemWidget::DosageItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::DosageItemWidget)
 {
     ui->setupUi(this);
 
@@ -66,7 +67,8 @@ void DosageItemWidget::intakeChanged(int index)
         ui->durationLabel->show();
         ui->durationBox->show();
         ui->durationBox->setValue(_parser.duration());
-    } else {
+    }
+    else {
         ui->durationLabel->hide();
         ui->durationBox->hide();
         ui->durationBox->clear();

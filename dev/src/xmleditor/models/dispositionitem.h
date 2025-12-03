@@ -8,7 +8,6 @@ class DispositionItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the name or ID of the disposition.
      * @return The name or ID of the disposition.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private constructor
-    DispositionItem(QDomElement node, DomItem *parent);
+    DispositionItem(QDomElement node, DomItem* parent);
 };
 
 #endif // DISPOSITIONITEM_H

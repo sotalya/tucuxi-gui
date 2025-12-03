@@ -36,14 +36,15 @@ class InterpretationRequestToXmlRest
 public:
     InterpretationRequestToXmlRest();
 
-    void interpretationRequestToXmlRest(const Tucuxi::Gui::Admin::InterpretationRequest &interpretation, QByteArray &data);
+    void interpretationRequestToXmlRest(
+            const Tucuxi::Gui::Admin::InterpretationRequest& interpretation, QByteArray& data);
 
 protected:
     QXmlStreamWriter writer;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // INTERPRETATIONREQUESTTOXMLREST_H

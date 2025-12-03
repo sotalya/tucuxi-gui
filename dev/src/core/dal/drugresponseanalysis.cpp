@@ -22,8 +22,8 @@
 
 #include "core/dal/drugresponseanalysis.h"
 
-#include "core/dal/drugtreatment.h"
 #include "core/dal/drug/drug.h"
+#include "core/dal/drugtreatment.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -32,10 +32,9 @@ namespace Core {
 AUTO_PROPERTY_IMPL(DrugResponseAnalysis, DrugTreatment*, treatment, Treatment)
 AUTO_PROPERTY_IMPL(DrugResponseAnalysis, DrugModel*, drugModel, DrugModel)
 
-DrugResponseAnalysis::DrugResponseAnalysis(AbstractRepository *repository, QObject* parent)
+DrugResponseAnalysis::DrugResponseAnalysis(AbstractRepository* repository, QObject* parent)
     : Entity(repository, parent),
-      _treatment(Tucuxi::Gui::Core::CoreFactory::createEntity<DrugTreatment>(repository, this)),
-      _drugModel(nullptr)
+      _treatment(Tucuxi::Gui::Core::CoreFactory::createEntity<DrugTreatment>(repository, this)), _drugModel(nullptr)
 {
 }
 

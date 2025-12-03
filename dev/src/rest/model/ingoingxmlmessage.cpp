@@ -26,14 +26,9 @@ namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
-IngoingXmlMessage::IngoingXmlMessage(QObject *parent) :
-    XmlMessage(parent)
-{
-
-}
+IngoingXmlMessage::IngoingXmlMessage(QObject* parent) : XmlMessage(parent) {}
 
 IngoingXmlMessage::~IngoingXmlMessage() = default;
-}
-}
-}
-
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

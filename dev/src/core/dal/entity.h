@@ -23,20 +23,18 @@
 #ifndef ENTITY_H
 #define ENTITY_H
 
-#include <QObject>
-#include <QVariant>
 #include <QMetaObject>
 #include <QMetaProperty>
+#include <QObject>
+#include <QVariant>
 #include <QVector>
 
-#include "core/interfaces/abstractrepository.h"
-
-#include "factory.h"
 #include "core/corefactory.h"
-#include "core/utils/autoproperty.h"
-
-#include "core/utils/logging.h"
 #include "core/errors_core.h"
+#include "core/interfaces/abstractrepository.h"
+#include "core/utils/autoproperty.h"
+#include "core/utils/logging.h"
+#include "factory.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -53,14 +51,21 @@ class Entity : public QObject
     Q_PROPERTY(bool isValid READ isValid NOTIFY isValidChanged)
 
 public:
-    Entity(AbstractRepository *repository = nullptr, QObject *parent = nullptr);
+    Entity(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
 
-    Entity(AbstractRepository *repository, const int &id, QObject *parent = nullptr);
+    Entity(AbstractRepository* repository, const int& id, QObject* parent = nullptr);
 
     ~Entity() override = 0;
 
-    [[nodiscard]] virtual int id() const { return _id; }
-    virtual void setId(const int &id) {_id = id; emit idChanged(id);}
+    [[nodiscard]] virtual int id() const
+    {
+        return _id;
+    }
+    virtual void setId(const int& id)
+    {
+        _id = id;
+        emit idChanged(id);
+    }
 
     virtual bool isValid();
 
@@ -79,15 +84,15 @@ protected slots:
     void setModified(bool modified = true);
 
 signals:
-    void idChanged(const int &id);
-    void isValidChanged(const int &id);
+    void idChanged(const int& id);
+    void isValidChanged(const int& id);
     void hasBeenModified();
 
 protected:
     int _id;
     int _isValid;
     bool _isModified;
-    AbstractRepository *_repository;
+    AbstractRepository* _repository;
     QVector<bool> _isValids;
 };
 typedef Entity* SharedEntity;

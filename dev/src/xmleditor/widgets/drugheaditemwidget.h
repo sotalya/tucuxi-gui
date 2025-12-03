@@ -5,15 +5,15 @@
 #include "drugheadparser.h"
 
 namespace Ui {
-    class DrugHeadItemWidget;
+class DrugHeadItemWidget;
 }
 
 class DrugHeadItemWidget : public DomItemWidget
 {
     Q_OBJECT
-    
+
 public:
-    explicit DrugHeadItemWidget(QWidget *parent = 0);
+    explicit DrugHeadItemWidget(QWidget* parent = 0);
     ~DrugHeadItemWidget();
 
 private:
@@ -21,7 +21,7 @@ private:
     void setData();
     void clearData();
 
-    Ui::DrugHeadItemWidget *ui;
+    Ui::DrugHeadItemWidget* ui;
     DrugHeadParser _parser;
 };
 

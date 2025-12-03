@@ -8,7 +8,6 @@ class ParametersItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the parameters parser class name.
      * @return The parameters parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    ParametersItem(QDomElement node, DomItem *parent);
+    ParametersItem(QDomElement node, DomItem* parent);
 };
 
 #endif // PARAMETERSITEM_H

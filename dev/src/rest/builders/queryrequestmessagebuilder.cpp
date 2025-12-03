@@ -24,21 +24,18 @@
 #include <QDomDocument>
 
 #include "queryrequestmessagebuilder.h"
+
 #include "rest/model/queryrequestxmlmessage.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
-QueryRequestMessageBuilder::QueryRequestMessageBuilder(QObject *parent) :
-    XmlMessageBuilder(parent)
-{
-
-}
+QueryRequestMessageBuilder::QueryRequestMessageBuilder(QObject* parent) : XmlMessageBuilder(parent) {}
 
 QueryRequestMessageBuilder::~QueryRequestMessageBuilder() = default;
 
-Message *QueryRequestMessageBuilder::message() const
+Message* QueryRequestMessageBuilder::message() const
 {
     QDomDocument doc;
     QDomElement rootNode = addDocumentElement(doc, "query_request");
@@ -47,7 +44,7 @@ Message *QueryRequestMessageBuilder::message() const
     addNode(doc, rootNode, "patient.id", "patientId");
     addNode(doc, rootNode, "drug.id", "drugId");
 
-    Message *message = new QueryRequestXmlMessage;
+    Message* message = new QueryRequestXmlMessage;
     message->setData(doc.toByteArray(2));
 
     Q_ASSERT(message->isValid());
@@ -60,6 +57,6 @@ MessageContent QueryRequestMessageBuilder::messageContent() const
     return MessageContent();
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

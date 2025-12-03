@@ -26,9 +26,9 @@
 
 #include <QObject>
 
-#include "core/utils/autoproperty.h"
 #include "abstractviewcontroller.h"
 #include "core/dal/drug/target.h"
+#include "core/utils/autoproperty.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -38,8 +38,8 @@ namespace Core {
 class TargetList;
 
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -50,7 +50,7 @@ class TargetTabController : public AbstractViewController
     Q_OBJECT
 
 public:
-    explicit TargetTabController(QObject *parent = nullptr);
+    explicit TargetTabController(QObject* parent = nullptr);
 
     //! This property is used by TargetTab.qml to access the list of targets
     STD_PROPERTY_DECL(Tucuxi::Gui::Core::TargetList*, targets, Targets)
@@ -77,19 +77,19 @@ public:
 private:
     bool isIndexValid(int index);
 
-    void adaptMin(double &min, double &best, double &max, const double dMinBest, const double dMaxBest);
-    void adaptBest(double &min, double &best, double &max, const double dMinBest, const double dMaxBest);
-    void adaptMax(double &min, double &best, double &max, const double dMinBest, const double dMaxBest);
+    void adaptMin(double& min, double& best, double& max, const double dMinBest, const double dMaxBest);
+    void adaptBest(double& min, double& best, double& max, const double dMinBest, const double dMaxBest);
+    void adaptMax(double& min, double& best, double& max, const double dMinBest, const double dMaxBest);
 
-    void prepareCupdate(int index, double &min, double &best, double &max, double &dMinBest, double& dMaxBest);
-    void updateCvalues(int index, double &min, double &best, double &max);
+    void prepareCupdate(int index, double& min, double& best, double& max, double& dMinBest, double& dMaxBest);
+    void updateCvalues(int index, double& min, double& best, double& max);
 
-    void prepareTupdate(int index, double &min, double &best, double &max, double &dMinBest, double& dMaxBest);
-    void updateTvalues(int index, double &min, double &best, double &max);
+    void prepareTupdate(int index, double& min, double& best, double& max, double& dMinBest, double& dMaxBest);
+    void updateTvalues(int index, double& min, double& best, double& max);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // TARGETTABCONTROLLER_H

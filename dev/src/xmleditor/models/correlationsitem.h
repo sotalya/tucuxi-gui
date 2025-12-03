@@ -8,7 +8,6 @@ class CorrelationsItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the correlations parser class name.
      * @return The correlations parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    CorrelationsItem(QDomElement node, DomItem *parent);
+    CorrelationsItem(QDomElement node, DomItem* parent);
 };
 
 #endif // CORRELATIONSITEM_H

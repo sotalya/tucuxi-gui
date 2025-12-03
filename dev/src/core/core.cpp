@@ -28,20 +28,19 @@
 
 #include "core/core.h"
 //#include "coremessagehandler.h"
-#include "core/corerepository.h"
-#include "core/utils/version.h"
-#include "core/pluginmanager.h"
-#include "distributor.h"
-#include "core/definitionmanager.h"
-#include "core/utils/units.h"
-#include "core/utils/xmlvalidator.h"
-#include "settings.h"
 #include "../current_version.h"
-#include "core/interfaces/database.h"
-
-#include "ephemeraldb.h"
+#include "core/corerepository.h"
+#include "core/definitionmanager.h"
 #include "core/errors_core.h"
+#include "core/interfaces/database.h"
+#include "core/pluginmanager.h"
 #include "core/utils/logging.h"
+#include "core/utils/units.h"
+#include "core/utils/version.h"
+#include "core/utils/xmlvalidator.h"
+#include "distributor.h"
+#include "ephemeraldb.h"
+#include "settings.h"
 
 
 //! Declare some system-related data
@@ -68,21 +67,23 @@ namespace Core {
 
 
 //The settings names
-const char *const Core::_stgLanguage       = "language";
-const char *const Core::_stgCustomDrugPath = "customDrugPath";
+const char* const Core::_stgLanguage = "language";
+const char* const Core::_stgCustomDrugPath = "customDrugPath";
 
 //The core instance
-Core *Core::_instance = nullptr;
+Core* Core::_instance = nullptr;
 
 //If the local path doesn't exists, copy the global one into it
 void Core::init()
 {
-    QDir data (path(ApplicationData));
+    QDir data(path(ApplicationData));
     if (!data.exists()) {
         //Use a path relative to the executable if it's relative
         QString global = QFileInfo(APPDATA).isAbsolute() ? APPDATA : path(Executable) + "/" + APPDATA;
-        LOG(QtDebugMsg, Tucuxi::Gui::Core::NOEZERROR, QObject::tr("Copying the global directory to the local one (%1 -> %2)").arg(global,data.path()));
-        Core::cpDir(global,data.absolutePath());
+        LOG(QtDebugMsg,
+            Tucuxi::Gui::Core::NOEZERROR,
+            QObject::tr("Copying the global directory to the local one (%1 -> %2)").arg(global, data.path()));
+        Core::cpDir(global, data.absolutePath());
     }
 }
 
@@ -97,43 +98,43 @@ void Core::quit()
 }
 
 //Standard singleton function
-Core * Core::instance()
+Core* Core::instance()
 {
     if (!_instance)
         _instance = new Core();
     return _instance;
 }
 
-void Core::setInstance(Core *core)
+void Core::setInstance(Core* core)
 {
     _instance = core;
 }
 
-CoreMessageHandler* Core::messageHandler ()
+CoreMessageHandler* Core::messageHandler()
 {
     return _messageHandler;
 }
 
-void Core::setMessageHandler (CoreMessageHandler* mh)
+void Core::setMessageHandler(CoreMessageHandler* mh)
 {
     _messageHandler = mh;
 }
 
-DefinitionManager *Core::definitionManager()
+DefinitionManager* Core::definitionManager()
 {
     if (!_definitionManager)
         _definitionManager = new DefinitionManager();
     return _definitionManager;
 }
 
-ProcessingInterface *Core::getProcessingInterface()
+ProcessingInterface* Core::getProcessingInterface()
 {
     Q_ASSERT(_processingInterface != nullptr);
     return _processingInterface;
 }
 
 
-void Core::setProcessingInterface(ProcessingInterface *interface)
+void Core::setProcessingInterface(ProcessingInterface* interface)
 {
     _processingInterface = interface;
 }
@@ -147,7 +148,7 @@ void Core::createPluginManager()
         this->_pluginManager = new PluginManager(this);
 }
 
-void Core::preloadPlugins ()
+void Core::preloadPlugins()
 {
     pluginloader->core = this;
     pluginPreloadMutex->lock();
@@ -159,17 +160,17 @@ void Core::preloadPlugins ()
     pluginPreloadMutex->unlock();
 }
 
-void ThreadPluginLoader::run() {
+void ThreadPluginLoader::run()
+{
     core->pluginMutex->lock();
     core->createPluginManager();
     core->pluginMutex->unlock();
 }
 
 
-PluginManager* Core::pluginManager ()
+PluginManager* Core::pluginManager()
 {
-    if (!_pluginManager)
-    {
+    if (!_pluginManager) {
         pluginMutex->lock();
         createPluginManager();
         pluginMutex->unlock();
@@ -191,7 +192,7 @@ void Core::setLanguage(QString language)
 }
 
 //Sets a translator
-bool Core::setTranslators(const QStringList &components, const QString &given)
+bool Core::setTranslators(const QStringList& components, const QString& given)
 {
     bool result = true;
 
@@ -207,28 +208,33 @@ bool Core::setTranslators(const QStringList &components, const QString &given)
         return true;
 
     //Translate each component
-    foreach(QString component, components) {
-        auto *translator = new QTranslator();
+    foreach (QString component, components) {
+        auto* translator = new QTranslator();
 
         //The current component translation file
         QString translationFile = CORE->path(Core::Translations) + "/" + component + "_" + language;
 
         //Load the component translation file
         if (!translator->load(translationFile)) {
-            LOG(QtWarningMsg, NOEZERROR, QObject::tr("The translation file '%1' could not be found").arg(translationFile));
+            LOG(QtWarningMsg,
+                NOEZERROR,
+                QObject::tr("The translation file '%1' could not be found").arg(translationFile));
             result = false;
             continue;
         }
 
         //Install the compoment translation file
         if (!_application->installTranslator(translator)) {
-            LOG(QtWarningMsg, NOEZERROR, QObject::tr("The translation file '%1' could not be installed").arg(translationFile));
+            LOG(QtWarningMsg,
+                NOEZERROR,
+                QObject::tr("The translation file '%1' could not be installed").arg(translationFile));
             result = false;
             continue;
         }
 
         //Display a message upon success
-        qDebug() << QObject::tr("The translation file '%1' was successfully installed for the component '%2'").arg(translationFile, component);
+        qDebug() << QObject::tr("The translation file '%1' was successfully installed for the component '%2'")
+                            .arg(translationFile, component);
     }
 
     return result;
@@ -241,7 +247,7 @@ QString Core::path(Core::PathType type)
 }
 
 //Sets the paths
-void Core::setPath(Core::PathType type, const QString &p)
+void Core::setPath(Core::PathType type, const QString& p)
 {
     QString path = QDir::cleanPath(p);
 
@@ -261,11 +267,12 @@ void Core::setPath(Core::PathType type, const QString &p)
         SETTINGS.set(Module::Core, _stgCustomDrugPath, path);
 }
 
-Tucuxi::Gui::Core::AbstractRepository *Core::repository()
+Tucuxi::Gui::Core::AbstractRepository* Core::repository()
 {
     if (_repository == nullptr) {
         LOG(QtDebugMsg, Tucuxi::Gui::Core::NOEZERROR, QObject::tr("loading db"));
-        _repository = static_cast<AbstractRepository*>(static_cast<CoreRepository*>(new EphemeralDB())); // pluginManager()->loadDatabase(SQLITE3);
+        _repository = static_cast<AbstractRepository*>(
+                static_cast<CoreRepository*>(new EphemeralDB())); // pluginManager()->loadDatabase(SQLITE3);
     }
     return _repository;
 }
@@ -295,33 +302,37 @@ QString Core::buildID()
 Version Core::version(VersionType vType)
 {
     switch (vType) {
-    case Tucuxi: return Version(TUCUXI_VERSION);
-    case Editor:   return Version(EDITOR_VERSION);
-    case Data:     return Version(DATABASE_VERSION);
-    default:       return Version();
+    case Tucuxi:
+        return Version(TUCUXI_VERSION);
+    case Editor:
+        return Version(EDITOR_VERSION);
+    case Data:
+        return Version(DATABASE_VERSION);
+    default:
+        return Version();
     }
 }
 
-QCoreApplication * Core::application()
+QCoreApplication* Core::application()
 {
     return _application;
 }
 
-Distributor * Core::distributor()
+Distributor* Core::distributor()
 {
     if (!_distributor)
         _distributor = new Distributor();
     return _distributor;
 }
 
-XmlValidator *Core::xmlValidator()
+XmlValidator* Core::xmlValidator()
 {
     if (!_xmlValidator)
         _xmlValidator = new XmlValidator();
     return _xmlValidator;
 }
 
-Settings &Core::settings() const
+Settings& Core::settings() const
 {
     return Settings::getInstance();
 }
@@ -331,23 +342,25 @@ Settings &Core::settings() const
 //Recursively copy a directory, as Qt doesn't seems to do it
 //This piece of code comes from http://stackoverflow.com/questions/2536524/copy-directory-using-qt
 //All thanks to roop (http://stackoverflow.com/users/536368/roop)
-bool Core::cpDir(const QString &srcPath, const QString &dstPath)
+bool Core::cpDir(const QString& srcPath, const QString& dstPath)
 {
     QDir parentDstDir(QFileInfo(dstPath).path());
     if (!parentDstDir.mkdir(QFileInfo(dstPath).fileName()))
         return false;
 
     QDir srcDir(srcPath);
-    foreach(const QFileInfo &info, srcDir.entryInfoList(QDir::Dirs | QDir::Files | QDir::NoDotAndDotDot)) {
+    foreach (const QFileInfo& info, srcDir.entryInfoList(QDir::Dirs | QDir::Files | QDir::NoDotAndDotDot)) {
         QString srcItemPath = srcPath + "/" + info.fileName();
         QString dstItemPath = dstPath + "/" + info.fileName();
         if (info.isDir()) {
             if (!cpDir(srcItemPath, dstItemPath))
                 return false;
-        } else if (info.isFile()) {
+        }
+        else if (info.isFile()) {
             if (!QFile::copy(srcItemPath, dstItemPath))
                 return false;
-        } else {
+        }
+        else {
             LOG(QtWarningMsg, NOEZERROR, QString("Unhandled item : %1").arg(info.filePath()));
         }
     }
@@ -355,10 +368,10 @@ bool Core::cpDir(const QString &srcPath, const QString &dstPath)
 }
 
 //Constructor
-Core::Core() : _runningMode(Core::CLI), _messageHandler(nullptr), _definitionManager(nullptr),
-    _pluginManager(nullptr), _repository(nullptr),  /*_database(nullptr), */_application(nullptr),
-    _distributor(nullptr), _xmlValidator(nullptr),
-    _processingInterface(nullptr)
+Core::Core()
+    : _runningMode(Core::CLI), _messageHandler(nullptr), _definitionManager(nullptr), _pluginManager(nullptr),
+      _repository(nullptr), /*_database(nullptr), */ _application(nullptr), _distributor(nullptr),
+      _xmlValidator(nullptr), _processingInterface(nullptr)
 {
     //Initialize the instance
     _instance = this;
@@ -381,12 +394,12 @@ Core::Core() : _runningMode(Core::CLI), _messageHandler(nullptr), _definitionMan
 }
 
 //Destructs the pseudo-singletons
-Core::~Core ()
+Core::~Core()
 {
     if (_repository)
         delete _repository;
-//    if (_database)
-//        delete _database;
+    //    if (_database)
+    //        delete _database;
     if (_definitionManager)
         delete _definitionManager;
     if (_pluginManager)
@@ -426,25 +439,26 @@ void Core::initPaths()
     _paths[ApplicationData] = "assets:";
 #endif
 #ifdef TUCU_CMAKE_COMPILE
-    _paths[Databases]    = _paths[ApplicationData];
-#else // TUCU_CMAKE_COMPILE
-    _paths[Databases]    = _paths[ApplicationData] + "/dbs";
+    _paths[Databases] = _paths[ApplicationData];
+#else  // TUCU_CMAKE_COMPILE
+    _paths[Databases] = _paths[ApplicationData] + "/dbs";
 #endif // TUCU_CMAKE_COMPILE
-    _paths[Drugs]        = _paths[ApplicationData] + "/drugs";
-    _paths[Drugs2]       = _paths[ApplicationData] + "/drugfiles";
-    _paths[Plugins]      = _paths[ApplicationData] + "/plugins";
-    _paths[PluginsData]  = _paths[ApplicationData] + "/data";
+    _paths[Drugs] = _paths[ApplicationData] + "/drugs";
+    _paths[Drugs2] = _paths[ApplicationData] + "/drugfiles";
+    _paths[Plugins] = _paths[ApplicationData] + "/plugins";
+    _paths[PluginsData] = _paths[ApplicationData] + "/data";
     _paths[Translations] = _paths[ApplicationData] + "/trans";
-    _paths[Report]       = _paths[ApplicationData] + "/report";
+    _paths[Report] = _paths[ApplicationData] + "/report";
 
     //Set the report module paths
-    _paths[ReportTemplates]  = _paths[Report] + "/templates";
+    _paths[ReportTemplates] = _paths[Report] + "/templates";
 
     //Set the temporary paths
     _paths[Temporary] = QDir::tempPath();
 
     //Set the settings dependent paths
-    _paths[CustomDrugs] = SETTINGS.get(Module::Core, _stgCustomDrugPath, QVariant(QDir::homePath() + "/drugs")).toString();
+    _paths[CustomDrugs] =
+            SETTINGS.get(Module::Core, _stgCustomDrugPath, QVariant(QDir::homePath() + "/drugs")).toString();
 
     //Clean all the paths
     for (int i = 0; i < LAST; i++)
@@ -473,7 +487,6 @@ void Core::initLanguage()
     setLanguage(language);
 }
 
-} // namespace core
+} // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

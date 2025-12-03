@@ -47,11 +47,9 @@ class DrugResponseAnalysis : public Entity
 
 
 protected:
-
-    Q_INVOKABLE DrugResponseAnalysis(AbstractRepository *repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE DrugResponseAnalysis(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
 
 protected:
-
 };
 
 

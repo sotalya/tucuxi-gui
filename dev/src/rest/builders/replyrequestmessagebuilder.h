@@ -35,15 +35,15 @@ class ReplyRequestMessageBuilder : public XmlMessageBuilder
     Q_OBJECT
 
 public:
-    explicit ReplyRequestMessageBuilder(QObject *parent = nullptr);
+    explicit ReplyRequestMessageBuilder(QObject* parent = nullptr);
     ~ReplyRequestMessageBuilder() Q_DECL_OVERRIDE;
 
-    [[nodiscard]] Message *message() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message* message() const Q_DECL_OVERRIDE;
     [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // REPLYREQUESTMESSAGEBUILDER_H

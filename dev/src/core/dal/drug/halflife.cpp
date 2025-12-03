@@ -21,6 +21,7 @@
 
 
 #include "core/dal/drug/halflife.h"
+
 #include "core/dal/drug/translatablestring.h"
 
 namespace Tucuxi {
@@ -38,6 +39,3 @@ AUTO_PROPERTY_IMPL(Halflife, TranslatableString*, comments, Comments)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-
-
-

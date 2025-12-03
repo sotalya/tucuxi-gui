@@ -20,17 +20,15 @@
  */
 
 
+#include <iostream>
+
 #include "processingrequest.h"
 
 #include "drugresponseanalysis.h"
 
-#include <iostream>
-
 using namespace Tucuxi::Gui::Core::Core;
 
-ProcessingRequest::ProcessingRequest()
-{
-}
+ProcessingRequest::ProcessingRequest() {}
 
 /*
 QDataStream &operator<<(QDataStream &stream, const PostEngine & engine)
@@ -62,53 +60,37 @@ QDataStream &operator>>(QDataStream &stream, ReverseEngine & engine)
 }
 */
 
-QDataStream &operator<<(QDataStream &stream, const DrugModel & model)
-{
+QDataStream& operator<<(QDataStream& stream, const DrugModel& model) {}
 
-}
+QDataStream& operator<<(QDataStream& stream, const PatientVariateSet& set) {}
 
-QDataStream &operator<<(QDataStream &stream, const PatientVariateSet & set)
-{
+QDataStream& operator<<(QDataStream& stream, const CoreMeasureSet& model) {}
 
-}
+QDataStream& operator<<(QDataStream& stream, const TargetSet& model) {}
 
-QDataStream &operator<<(QDataStream &stream, const CoreMeasureSet & model)
-{
+QDataStream& operator<<(QDataStream& stream, const DosageHistory& model) {}
 
-}
-
-QDataStream &operator<<(QDataStream &stream, const TargetSet & model)
-{
-
-}
-
-QDataStream &operator<<(QDataStream &stream, const DosageHistory & model)
-{
-
-}
-
-QDataStream &operator<<(QDataStream &stream, const DrugTreatment & treatment)
+QDataStream& operator<<(QDataStream& stream, const DrugTreatment& treatment)
 {
     stream << *treatment.drugmodel();
     int size;
     size = treatment.covariates().size();
     stream << size;
-    for(int i=0;i<size;i++)
+    for (int i = 0; i < size; i++)
         stream << *treatment.covariates().at(i);
     stream << *treatment.measures();
     stream << *treatment.dosages();
     stream << *treatment.targets();
 }
 
-QDataStream &operator>>(QDataStream &stream, DrugTreatment & treatment)
+QDataStream& operator>>(QDataStream& stream, DrugTreatment& treatment)
 {
     int size;
     stream >> size;
-
 }
 
 
-QDataStream &operator>>(QDataStream &stream, DrugResponseAnalysis & analysis)
+QDataStream& operator>>(QDataStream& stream, DrugResponseAnalysis& analysis)
 {
     int postEngineId;
     int percentileEngineId;
@@ -118,18 +100,18 @@ QDataStream &operator>>(QDataStream &stream, DrugResponseAnalysis & analysis)
     stream >> reverseEngineId;
     // TODO : We need to create the various engines, based on their Ids.
 
-    DrugTreatment *treatment = new DrugTreatment(0);
+    DrugTreatment* treatment = new DrugTreatment(0);
     stream >> *treatment;
 }
 
-QDataStream &operator<<(QDataStream &stream, const DrugResponseAnalysis & analysis)
+QDataStream& operator<<(QDataStream& stream, const DrugResponseAnalysis& analysis)
 {
     if (!analysis.postEngine().isNull())
         stream << analysis.postEngine()->id();
     else
         stream << static_cast<int>(0);
     if (!analysis.percentileEngine().isNull())
-    stream << analysis.percentileEngine()->id();
+        stream << analysis.percentileEngine()->id();
     else
         stream << static_cast<int>(0);
     if (!analysis.reverseEngine().isNull())
@@ -137,12 +119,11 @@ QDataStream &operator<<(QDataStream &stream, const DrugResponseAnalysis & analys
     else
         stream << static_cast<int>(0);
     stream << *analysis.treatment();
-
 }
 
 
 // Seems complete
-QDataStream &operator>>(QDataStream &stream, PredictionSpec & req)
+QDataStream& operator>>(QDataStream& stream, PredictionSpec& req)
 {
     QDateTime start;
     QDateTime end;
@@ -154,32 +135,31 @@ QDataStream &operator>>(QDataStream &stream, PredictionSpec & req)
     stream >> end;
     stream >> nbPoints;
     stream >> nbPercentiles;
-    double *percentiles = new double[nbPercentiles];
-    for(int i=0;i<nbPercentiles;i++) {
+    double* percentiles = new double[nbPercentiles];
+    for (int i = 0; i < nbPercentiles; i++) {
         stream >> percentiles[i];
     }
-    req.setPercentileList(percentiles,nbPercentiles);
+    req.setPercentileList(percentiles, nbPercentiles);
 
     req.setStartDate(start);
     req.setEndDate(end);
     req.setNbPoints(nbPoints);
-
 }
 
 // Seems complete
-QDataStream &operator<<(QDataStream &stream, const PredictionSpec & req)
+QDataStream& operator<<(QDataStream& stream, const PredictionSpec& req)
 {
     stream << req.startDate();
     stream << req.endDate();
     stream << req.nbPoints();
     std::cout << "NB points: " << req.nbPoints() << std::endl;
     stream << static_cast<int>(req.nbPercentiles());
-    for(int i=0;i<req.nbPercentiles();i++)
+    for (int i = 0; i < req.nbPercentiles(); i++)
         stream << req.percentileList()[i];
 }
 
 // Seems complete
-QDataStream &operator>>(QDataStream &stream, Prediction & req)
+QDataStream& operator>>(QDataStream& stream, Prediction& req)
 {
     SharedPredictionSpec spec = SharedPredictionSpec(new PredictionSpec(0));
     stream >> *spec;
@@ -196,7 +176,7 @@ QDataStream &operator>>(QDataStream &stream, Prediction & req)
 }
 
 // Seems complete
-QDataStream &operator<<(QDataStream &stream, const Prediction & req)
+QDataStream& operator<<(QDataStream& stream, const Prediction& req)
 {
     stream << *req.spec();
     stream << static_cast<quint32>(req.curveType());
@@ -205,7 +185,7 @@ QDataStream &operator<<(QDataStream &stream, const Prediction & req)
 }
 
 // Seems complete
-QDataStream &operator>>(QDataStream &stream, ProcessingRequest & req)
+QDataStream& operator>>(QDataStream& stream, ProcessingRequest& req)
 {
     SharedDrugResponseAnalysis analysis = SharedDrugResponseAnalysis(new DrugResponseAnalysis(0));
     stream >> *analysis;
@@ -213,7 +193,7 @@ QDataStream &operator>>(QDataStream &stream, ProcessingRequest & req)
 }
 
 // Seems complete
-QDataStream &operator<<(QDataStream &stream, const ProcessingRequest & req)
+QDataStream& operator<<(QDataStream& stream, const ProcessingRequest& req)
 {
     stream << *req.analysis;
 }

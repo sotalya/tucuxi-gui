@@ -32,8 +32,10 @@ AUTO_PROPERTY_IMPL(StandardTreatment, Duration, duration, Duration)
 
 
 
-StandardTreatment::StandardTreatment(AbstractRepository *repository, QObject *parent)
-  : Entity(repository, parent) , _isFixedDuration(false), _duration(0) {}
+StandardTreatment::StandardTreatment(AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _isFixedDuration(false), _duration(0)
+{
+}
 
 } // namespace Core
 } // namespace Gui

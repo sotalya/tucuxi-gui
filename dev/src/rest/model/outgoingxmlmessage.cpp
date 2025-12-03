@@ -27,13 +27,9 @@ namespace Gui {
 namespace Rest {
 
 
-OutgoingXmlMessage::OutgoingXmlMessage(QObject *parent) :
-    XmlMessage(parent)
-{
-
-}
+OutgoingXmlMessage::OutgoingXmlMessage(QObject* parent) : XmlMessage(parent) {}
 
 OutgoingXmlMessage::~OutgoingXmlMessage() = default;
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

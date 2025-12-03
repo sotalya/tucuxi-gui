@@ -4,13 +4,10 @@
 const int DomItemModel::_nbColumns = 1;
 
 //Default constructor
-DomItemModel::DomItemModel(QObject *parent) : QAbstractItemModel(parent)
-{
-
-}
+DomItemModel::DomItemModel(QObject* parent) : QAbstractItemModel(parent) {}
 
 //Returns an item's flags
-Qt::ItemFlags DomItemModel::flags(const QModelIndex &index) const
+Qt::ItemFlags DomItemModel::flags(const QModelIndex& index) const
 {
     //Check if the index is valid
     if (!index.isValid())
@@ -20,7 +17,7 @@ Qt::ItemFlags DomItemModel::flags(const QModelIndex &index) const
 }
 
 //Returns an item's data
-QVariant DomItemModel::data(const QModelIndex &index, int role) const
+QVariant DomItemModel::data(const QModelIndex& index, int role) const
 {
     //Check if the index is valid
     if (!index.isValid())
@@ -31,7 +28,7 @@ QVariant DomItemModel::data(const QModelIndex &index, int role) const
         return QVariant();
 
     //Get the corresponding item
-    DomItem *item = static_cast<DomItem *>(index.internalPointer());
+    DomItem* item = static_cast<DomItem*>(index.internalPointer());
 
     //Return the display name
     if (role == Qt::DisplayRole)
@@ -63,22 +60,22 @@ QVariant DomItemModel::headerData(int section, Qt::Orientation orientation, int 
 }
 
 //Returns an item's index
-QModelIndex DomItemModel::index(int row, int column, const QModelIndex &parent) const
+QModelIndex DomItemModel::index(int row, int column, const QModelIndex& parent) const
 {
     //Check if the index is in range
     if (!hasIndex(row, column, parent))
         return QModelIndex();
 
     //Get the parent item
-    DomItem *parentItem;
+    DomItem* parentItem;
 
     if (!parent.isValid()) //Invalid parent refers to top-level item
         parentItem = _root.data();
     else
-        parentItem = static_cast<DomItem *>(parent.internalPointer());
+        parentItem = static_cast<DomItem*>(parent.internalPointer());
 
     //Get the child item
-    DomItem *childItem = parentItem->child(row);
+    DomItem* childItem = parentItem->child(row);
 
     //Check if the child is valid
     if (!childItem)
@@ -89,17 +86,17 @@ QModelIndex DomItemModel::index(int row, int column, const QModelIndex &parent) 
 }
 
 //Returns an item's parent index
-QModelIndex DomItemModel::parent(const QModelIndex &child) const
+QModelIndex DomItemModel::parent(const QModelIndex& child) const
 {
     //Check if the index is valid
     if (!child.isValid())
         return QModelIndex();
 
     //Get the child item
-    DomItem *childItem = static_cast<DomItem *>(child.internalPointer());
+    DomItem* childItem = static_cast<DomItem*>(child.internalPointer());
 
     //Get the parent item
-    DomItem *parentItem = childItem->parent();
+    DomItem* parentItem = childItem->parent();
 
     //Check if the child is top-level
     if (!parentItem)
@@ -110,7 +107,7 @@ QModelIndex DomItemModel::parent(const QModelIndex &child) const
 }
 
 //Returns an item's number of children
-int DomItemModel::rowCount(const QModelIndex &parent) const
+int DomItemModel::rowCount(const QModelIndex& parent) const
 {
     //Check if the root exists
     if (_root.isNull())
@@ -121,19 +118,19 @@ int DomItemModel::rowCount(const QModelIndex &parent) const
         return 0;
 
     //Get the parent item
-    DomItem *parentItem;
+    DomItem* parentItem;
 
     if (!parent.isValid()) //Invalid parent refers to top-level item
         parentItem = _root.data();
     else
-        parentItem = static_cast<DomItem *>(parent.internalPointer());
+        parentItem = static_cast<DomItem*>(parent.internalPointer());
 
     //Return the number of children
     return parentItem->childCount();
 }
 
 //Returns the model's number of columns
-int DomItemModel::columnCount(const QModelIndex &parent) const
+int DomItemModel::columnCount(const QModelIndex& parent) const
 {
     Q_UNUSED(parent)
 

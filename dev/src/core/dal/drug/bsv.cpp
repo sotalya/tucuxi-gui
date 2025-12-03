@@ -36,4 +36,3 @@ AUTO_PROPERTY_IMPL(Bsv, double, proportional, Proportional)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

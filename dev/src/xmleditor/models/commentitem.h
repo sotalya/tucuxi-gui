@@ -8,7 +8,6 @@ class CommentItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the comment parser class name.
      * @return The comment parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    CommentItem(QDomElement node, DomItem *parent);
+    CommentItem(QDomElement node, DomItem* parent);
 };
 
 #endif // COMMENTITEM_H

@@ -1,7 +1,8 @@
 #include "commentitemwidget.h"
+
 #include "ui_commentitemwidget.h"
 
-CommentItemWidget::CommentItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::CommentItemWidget)
+CommentItemWidget::CommentItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::CommentItemWidget)
 {
     ui->setupUi(this);
 

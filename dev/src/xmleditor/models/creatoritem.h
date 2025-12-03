@@ -8,7 +8,6 @@ class CreatorItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the creator parser class name.
      * @return The creator parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    CreatorItem(QDomElement node, DomItem *parent);
+    CreatorItem(QDomElement node, DomItem* parent);
 };
 
 #endif // CREATORITEM_H

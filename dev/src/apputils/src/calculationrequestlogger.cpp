@@ -20,31 +20,30 @@
  */
 
 
-#include <QFileInfo>
 #include <QFile>
+#include <QFileInfo>
 #include <QMutexLocker>
 
 #include "calculationrequestlogger.h"
 
-#include "core/dal/predictionspec.h"
 #include "apputils/src/predictionspecexporter.h"
 #include "apputils/src/predictionspecimporter.h"
+#include "core/dal/predictionspec.h"
 
 CalculationRequestLogger::CalculationRequestLogger()
 {
     enabled = false;
     path = "./log";
     currentPath = path + "/";
-
 }
 
-CalculationRequestLogger *CalculationRequestLogger::getInstance()
+CalculationRequestLogger* CalculationRequestLogger::getInstance()
 {
-    static auto *logger = new CalculationRequestLogger();
+    static auto* logger = new CalculationRequestLogger();
     return logger;
 }
 
-void CalculationRequestLogger::setPath(const QString &path)
+void CalculationRequestLogger::setPath(const QString& path)
 {
     this->path = path;
     currentPath = path + "/";
@@ -56,7 +55,7 @@ void CalculationRequestLogger::setEnable(bool enable)
 }
 
 
-void CalculationRequestLogger::log(Tucuxi::Gui::Core::PredictionSpec *spec)
+void CalculationRequestLogger::log(Tucuxi::Gui::Core::PredictionSpec* spec)
 {
     QMutexLocker locker(&mutex);
     if (!enabled)
@@ -64,7 +63,7 @@ void CalculationRequestLogger::log(Tucuxi::Gui::Core::PredictionSpec *spec)
     QDateTime currentTime = QDateTime::currentDateTime();
     QString baseFileName = QString("%1CalcReq_%2").arg(currentPath).arg(currentTime.toString("yyyy_MM_dd_hh_mm_ss"));
     QString fileName = baseFileName + ".xml";
-    int i=0;
+    int i = 0;
     while (QFileInfo::exists(fileName)) {
         fileName = QString("%1_%2.xml").arg(baseFileName).arg(i);
         i++;
@@ -84,10 +83,9 @@ void CalculationRequestLogger::log(Tucuxi::Gui::Core::PredictionSpec *spec)
 
     // The next lines are only for testing the importer. It should
     // generate a second file identical to the first one.
-    if (false)
-    {
+    if (false) {
         PredictionSpecImporter importer;
-        Tucuxi::Gui::Core::PredictionSpec *newSpec = importer.load(data);
+        Tucuxi::Gui::Core::PredictionSpec* newSpec = importer.load(data);
 
         fileName += ".2.xml";
         QFile f(fileName);
@@ -101,7 +99,5 @@ void CalculationRequestLogger::log(Tucuxi::Gui::Core::PredictionSpec *spec)
         exporter.save(newSpec, data);
         f.write(data);
         f.close();
-
     }
-
 }

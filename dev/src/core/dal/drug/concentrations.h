@@ -23,9 +23,9 @@
 #ifndef CONCENTRATIONS_H
 #define CONCENTRATIONS_H
 
-#include "core/utils/units.h"
-#include "core/dal/entity.h"
 #include "core/dal/amount.h"
+#include "core/dal/entity.h"
+#include "core/utils/units.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -41,10 +41,15 @@ class Concentrations : public Entity
     AMOUNT_PROPERTY_DECL(Amount, quantity, Quantity)
 
 protected:
-
-    Q_INVOKABLE explicit Concentrations(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent) { _quantity.setValue(-1.0);}
-    Q_INVOKABLE Concentrations(AbstractRepository *repository, const Unit &unit, double factor) : Entity(repository), _quantity(Amount(factor, unit)) {}
-
+    Q_INVOKABLE explicit Concentrations(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent)
+    {
+        _quantity.setValue(-1.0);
+    }
+    Q_INVOKABLE Concentrations(AbstractRepository* repository, const Unit& unit, double factor)
+        : Entity(repository), _quantity(Amount(factor, unit))
+    {
+    }
 };
 
 

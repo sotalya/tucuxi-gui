@@ -27,12 +27,7 @@ namespace Gui {
 namespace Rest {
 
 
-Message::Message(QObject *parent) :
-    QObject(parent),
-    _errorString()
-{
-
-}
+Message::Message(QObject* parent) : QObject(parent), _errorString() {}
 
 Message::~Message() = default;
 
@@ -41,16 +36,16 @@ QString Message::errorString() const
     return _errorString;
 }
 
-void Message::setErrorString(const QString &errorString)
+void Message::setErrorString(const QString& errorString)
 {
     _errorString = errorString;
 }
 
-void Message::appendErrorString(const QString &errorString)
+void Message::appendErrorString(const QString& errorString)
 {
     _errorString.append(errorString);
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

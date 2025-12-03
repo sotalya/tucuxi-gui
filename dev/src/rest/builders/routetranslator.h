@@ -25,8 +25,8 @@
 
 
 
-#include <QString>
 #include <QMap>
+#include <QString>
 
 #include "core/dal/drug/adme.h"
 
@@ -59,11 +59,11 @@ public:
     Tucuxi::Gui::Core::DMAdmin::Route restToInternalRoute(QString restRoute) override;
 
 private:
-    QMap<QString,Tucuxi::Gui::Core::DMAdmin::Route> map;
+    QMap<QString, Tucuxi::Gui::Core::DMAdmin::Route> map;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // ROUTETRANSLATOR_H

@@ -20,6 +20,7 @@
  */
 
 #include "acknotificationxmlmessage.h"
+
 #include "core/utils/xmlvalidator.h"
 
 namespace Tucuxi {
@@ -27,13 +28,9 @@ namespace Gui {
 namespace Rest {
 
 
-const char *const AckNotificationXmlMessage::_MESSAGE_TYPE = "ACK_NOTIFICATION";
+const char* const AckNotificationXmlMessage::_MESSAGE_TYPE = "ACK_NOTIFICATION";
 
-AckNotificationXmlMessage::AckNotificationXmlMessage(QObject *parent) :
-    IngoingXmlMessage(parent)
-{
-
-}
+AckNotificationXmlMessage::AckNotificationXmlMessage(QObject* parent) : IngoingXmlMessage(parent) {}
 
 AckNotificationXmlMessage::~AckNotificationXmlMessage() = default;
 
@@ -47,6 +44,6 @@ QString AckNotificationXmlMessage::messageType() const
     return _MESSAGE_TYPE;
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

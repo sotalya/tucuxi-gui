@@ -32,7 +32,3 @@ AMOUNT_PROPERTY_IMPL(Concentrations, Amount, quantity, Quantity)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-
-
-
-

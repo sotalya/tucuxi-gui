@@ -20,22 +20,18 @@
  */
 
 
-#include "abstractentitymodel.h"
-
 #include <QUndoStack>
+
+#include "abstractentitymodel.h"
 
 using namespace Tucuxi::Gui::GuiUtils;
 
-AbstractEntityModel::AbstractEntityModel(QObject *parent) :
-    QAbstractListModel(parent),
-    _undoStack(new QUndoStack(this))
+AbstractEntityModel::AbstractEntityModel(QObject* parent) : QAbstractListModel(parent), _undoStack(new QUndoStack(this))
 {
-
 }
 
-AbstractEntityModel::AbstractEntityModel(QUndoStack *undoStack, QObject *parent) :
-    QAbstractListModel(parent),
-    _undoStack(undoStack)
+AbstractEntityModel::AbstractEntityModel(QUndoStack* undoStack, QObject* parent)
+    : QAbstractListModel(parent), _undoStack(undoStack)
 {
     Q_ASSERT(undoStack);
 }
@@ -52,7 +48,7 @@ bool AbstractEntityModel::clearModel()
     return true;
 }
 
-bool AbstractEntityModel::setData(const QModelIndex &index, const QVariant &value, int role)
+bool AbstractEntityModel::setData(const QModelIndex& index, const QVariant& value, int role)
 {
     if (!index.isValid())
         return false;
@@ -67,12 +63,12 @@ bool AbstractEntityModel::setData(const QModelIndex &index, const QVariant &valu
     return true;
 }
 
-QUndoStack *AbstractEntityModel::undoStack() const
+QUndoStack* AbstractEntityModel::undoStack() const
 {
     return _undoStack;
 }
 
-void AbstractEntityModel::setUndoStack(QUndoStack *undoStack)
+void AbstractEntityModel::setUndoStack(QUndoStack* undoStack)
 {
     Q_ASSERT(undoStack);
 
@@ -82,26 +78,20 @@ void AbstractEntityModel::setUndoStack(QUndoStack *undoStack)
     _undoStack = undoStack;
 }
 
-void AbstractEntityModel::setDataImpl(const QModelIndex &index, const QVariant &value, int role)
+void AbstractEntityModel::setDataImpl(const QModelIndex& index, const QVariant& value, int role)
 {
     Q_UNUSED(index);
     Q_UNUSED(value);
     Q_UNUSED(role);
 }
 
-void AbstractEntityModel::emitDataChanged(const QModelIndex &index, const QVector<int> &roles)
+void AbstractEntityModel::emitDataChanged(const QModelIndex& index, const QVector<int>& roles)
 {
     emit dataChanged(index, index, roles);
 }
 
-SetDataCommand::SetDataCommand(const QModelIndex &index, const QVariant &value, int role, AbstractEntityModel *model) :
-    QUndoCommand(),
-    _model(model),
-    _oldValue(),
-    _newValue(value),
-    _role(role),
-    _row(-1),
-    _col(-1)
+SetDataCommand::SetDataCommand(const QModelIndex& index, const QVariant& value, int role, AbstractEntityModel* model)
+    : QUndoCommand(), _model(model), _oldValue(), _newValue(value), _role(role), _row(-1), _col(-1)
 {
     Q_ASSERT(index.isValid());
     Q_ASSERT(value.isValid());

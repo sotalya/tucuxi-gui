@@ -21,31 +21,22 @@
 
 
 #include "admin/src/dal/practician.h"
-#include "core/interfaces/abstractrepository.h"
+
 #include "../adminfactory.h"
+#include "core/interfaces/abstractrepository.h"
 #include "core/settings.h"
 
 using namespace Tucuxi::Gui::Admin;
 
-Practician::Practician(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent),
-    _externalId(),
-    _title(),
-    _role(),
-    _person_id(-1),
-    _institute_id(-1)
+Practician::Practician(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _externalId(), _title(), _role(), _person_id(-1), _institute_id(-1)
 {
     _institute = AdminFactory::createEntity<Institute>(repository);
     _person = AdminFactory::createEntity<Person>(repository);
 }
 
-Practician::Practician(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent) :
-    Entity(repository,parent),
-    _externalId(),
-    _title(),
-    _role(),
-    _person_id(-1),
-    _institute_id(-1)
+Practician::Practician(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
+    : Entity(repository, parent), _externalId(), _title(), _role(), _person_id(-1), _institute_id(-1)
 {
     auto _ins = AdminFactory::createEntity<Institute>(repository);
     institute(_ins);
@@ -65,7 +56,8 @@ void Practician::copyTo(Practician *other)
 }
 */
 
-PracticianSet::PracticianSet(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent, const PracticianSet* &other)
+PracticianSet::PracticianSet(
+        Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent, const PracticianSet*& other)
 {
     foreach (SharedPractician _p, *other) {
         auto _np = SharedPractician(new Practician(repository, parent));

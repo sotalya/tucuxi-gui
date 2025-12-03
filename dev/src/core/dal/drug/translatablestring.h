@@ -23,22 +23,23 @@
 #ifndef COMMENTS_H
 #define COMMENTS_H
 
-#include "core/dal/entity.h"
-#include "core/core.h"
 #include <string>
+
+#include "core/core.h"
+#include "core/dal/entity.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
 
-class TranslatableString : public Entity, public QMap<QString,QString>
+class TranslatableString : public Entity, public QMap<QString, QString>
 {
     Q_OBJECT
 
     ENTITY_UTILS(TranslatableString)
 
-//    AUTO_PROPERTY_DECL(QList<QString>, keys, Keys)
+    //    AUTO_PROPERTY_DECL(QList<QString>, keys, Keys)
     Q_PROPERTY(QStringList keys READ getKeys WRITE setKeys NOTIFY keysChanged)
     //TODO take care of .keys()
     //TODO take care of .Values()
@@ -47,16 +48,18 @@ class TranslatableString : public Entity, public QMap<QString,QString>
     //TODO a method returning default value
 
 
-//    typedef QMap<QString,QString> QStringTranslation;
+    //    typedef QMap<QString,QString> QStringTranslation;
 
     ///note to self: use CORE->language() for default language
 
-//    AUTO_PROPERTY_DECL(QStringTranslation,transMap,TransMap)
+    //    AUTO_PROPERTY_DECL(QStringTranslation,transMap,TransMap)
 
-    protected:
-
-        Q_INVOKABLE explicit TranslatableString(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent){}
-//    Q_INVOKABLE explicit TranslatableString(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent) {}
+protected:
+    Q_INVOKABLE explicit TranslatableString(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent)
+    {
+    }
+    //    Q_INVOKABLE explicit TranslatableString(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent) {}
 
 public:
     //    TranslatableString(TranslatableString& transString);
@@ -67,16 +70,22 @@ public:
     QStringList& getKeys();
     QString defaultLang();
     std::string toStdString();
-    Q_INVOKABLE QString at(const int index) {return keys().at(index);}
+    Q_INVOKABLE QString at(const int index)
+    {
+        return keys().at(index);
+    }
     Q_INVOKABLE QString value(QString lang = CORE->language());
-    Q_INVOKABLE void insert(const QString &value);
-    Q_INVOKABLE void insert(const QString &key, const QString &value);
-//    Q_INVOKABLE QList<QString> getKeys();
-    Q_INVOKABLE int size() { return QMap<QString,QString>::size();}
+    Q_INVOKABLE void insert(const QString& value);
+    Q_INVOKABLE void insert(const QString& key, const QString& value);
+    //    Q_INVOKABLE QList<QString> getKeys();
+    Q_INVOKABLE int size()
+    {
+        return QMap<QString, QString>::size();
+    }
     bool isEmpty();
-    bool operator==(QString &notTransString);
-    bool operator !=(QString &notTransString);
-    bool operator==(const QString &notTransString);
+    bool operator==(QString& notTransString);
+    bool operator!=(QString& notTransString);
+    bool operator==(const QString& notTransString);
 signals:
     void keysChanged(QList<QString>);
 

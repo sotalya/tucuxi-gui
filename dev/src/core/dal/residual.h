@@ -43,7 +43,8 @@ namespace Core {
 //public slots:
 //};
 
-class Residual {
+class Residual
+{
 
 public:
     //! Create a residual with value
@@ -59,15 +60,16 @@ public:
   The vector is automatically set with the needed size if trying to acces
   unavailable positions. New positions are set with the default residual value
   */
-class Residuals {
+class Residuals
+{
 public:
     Residuals();
     //! Create sized vector
     explicit Residuals(int size);
     //! Return the value at i, create new positions if needed.
-    const Residual &at(int i);
+    const Residual& at(int i);
     //! Provide acces to value at i, create new positions if needed.
-    Residual &operator[](int i);
+    Residual& operator[](int i);
     //! Return the size of the vector
     [[nodiscard]] int size() const;
     //! Clear all the values

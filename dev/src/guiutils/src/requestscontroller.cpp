@@ -22,24 +22,19 @@
 
 #include "requestscontroller.h"
 
-
-#include "core/utils/connect.h"
 #include "admin/src/requestsclient.h"
+#include "core/dal/drug/drug.h"
+#include "core/utils/connect.h"
 #include "models/partialrequestlistmodel.h"
 #include "models/sortfilterentitylistproxymodel.h"
-
-#include "core/dal/drug/drug.h"
 
 using namespace Tucuxi::Gui::Admin;
 using namespace Tucuxi::Gui::GuiUtils;
 
-RequestsController::RequestsController(QObject *parent)
-    : QObject(parent)
-    , client(nullptr)
-    ,
-    //_requestModel(new PartialRequestListModel(this)),
-    _requestModel(nullptr)
-    , _proxyModel(new SortFilterEntityListProxyModel(this))
+RequestsController::RequestsController(QObject* parent)
+    : QObject(parent), client(nullptr),
+      //_requestModel(new PartialRequestListModel(this)),
+      _requestModel(nullptr), _proxyModel(new SortFilterEntityListProxyModel(this))
 {
     _requestModel = PartialRequestListModel::currentModel();
     _proxyModel->setSourceModel(_requestModel);
@@ -48,11 +43,11 @@ RequestsController::RequestsController(QObject *parent)
 
 RequestsController::~RequestsController() = default;
 
-void RequestsController::setClient(RequestsClient *client)
+void RequestsController::setClient(RequestsClient* client)
 {
     this->client = client;
 
-//    CONNECT(client, SIGNAL(requestListReady(QList<PartialRequest*>)), this, SLOT(processListReady(QList<PartialRequest*>)));
+    //    CONNECT(client, SIGNAL(requestListReady(QList<PartialRequest*>)), this, SLOT(processListReady(QList<PartialRequest*>)));
     CONNECT(client, &RequestsClient::requestListReady, this, &RequestsController::processListReady);
 
     CONNECT(client, SIGNAL(requestReady(InterpretationRequest*)), this, SIGNAL(requestReady(InterpretationRequest*)));
@@ -64,9 +59,7 @@ void RequestsController::processListReady(QList<PartialRequest*> list)
     _requestModel->setModelData(list);
 }
 
-void RequestsController::queryList(QDateTime from,
-                       QDateTime to,
-                       bool state)
+void RequestsController::queryList(QDateTime from, QDateTime to, bool state)
 {
     Q_ASSERT(client);
 
@@ -77,21 +70,21 @@ void RequestsController::queryList(QDateTime from,
 }
 
 
-QAbstractItemModel *RequestsController::model()
+QAbstractItemModel* RequestsController::model()
 {
     _requestModel = PartialRequestListModel::currentModel();
     _proxyModel->setSourceModel(_requestModel);
     return _proxyModel;
 }
 
-void RequestsController::queryRequest(const QString &requestId, const QString &patientId, const QString &drugId)
+void RequestsController::queryRequest(const QString& requestId, const QString& patientId, const QString& drugId)
 {
     Q_ASSERT(client);
 
     client->queryRequest(requestId, patientId, drugId);
 }
 
-const PartialRequest *RequestsController::getPartialRequest(int id)
+const PartialRequest* RequestsController::getPartialRequest(int id)
 {
     _requestModel = PartialRequestListModel::currentModel();
     return _requestModel->requests().at(id);

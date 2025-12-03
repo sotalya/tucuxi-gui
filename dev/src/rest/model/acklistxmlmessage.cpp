@@ -21,6 +21,7 @@
 
 
 #include "acklistxmlmessage.h"
+
 #include "core/utils/xmlvalidator.h"
 
 namespace Tucuxi {
@@ -28,13 +29,9 @@ namespace Gui {
 namespace Rest {
 
 
-const char *const AckListXmlMessage::_MESSAGE_TYPE = "ACK_LIST";
+const char* const AckListXmlMessage::_MESSAGE_TYPE = "ACK_LIST";
 
-AckListXmlMessage::AckListXmlMessage(QObject *parent) :
-    OutgoingXmlMessage(parent)
-{
-
-}
+AckListXmlMessage::AckListXmlMessage(QObject* parent) : OutgoingXmlMessage(parent) {}
 
 AckListXmlMessage::~AckListXmlMessage() = default;
 
@@ -48,6 +45,6 @@ QString AckListXmlMessage::messageType() const
     return _MESSAGE_TYPE;
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

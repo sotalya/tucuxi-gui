@@ -34,7 +34,8 @@ class StartupWindow : public QQuickWidget
     Q_OBJECT
 
 public:
-    enum Option {
+    enum Option
+    {
         PendingRequests,
         PendingRequestGivenPatient,
         NewPatient,
@@ -43,9 +44,9 @@ public:
     };
     Q_ENUM(Option)
 
-    explicit StartupWindow(QWidget *parent = nullptr);
+    explicit StartupWindow(QWidget* parent = nullptr);
     ~StartupWindow() override = default;
-    
+
     Q_INVOKABLE void setWidth(int width);
     Q_INVOKABLE void setHeight(int height);
 
@@ -53,8 +54,8 @@ signals:
     void optionSelected(int option);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // STARTUPWINDOW_H

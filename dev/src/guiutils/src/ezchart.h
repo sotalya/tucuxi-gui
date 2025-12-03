@@ -23,9 +23,9 @@
 #ifndef EZCHART_H
 #define EZCHART_H
 
-#include <QtQuick/QQuickItem>
-#include <QtGui/QOpenGLShaderProgram>
 #include <QtGui/QOpenGLFunctions>
+#include <QtGui/QOpenGLShaderProgram>
+#include <QtQuick/QQuickItem>
 
 //#include <glm/glm.hpp>
 
@@ -36,21 +36,45 @@ class EzChartRenderer : public QObject, protected QOpenGLFunctions
 {
     Q_OBJECT
 public:
-    EzChartRenderer() : m_t(0), m_program(0) { }
+    EzChartRenderer() : m_t(0), m_program(0) {}
     ~EzChartRenderer();
 
-    void setT(qreal t) { m_t = t; }
+    void setT(qreal t)
+    {
+        m_t = t;
+    }
 
-    qreal scale() const { return m_scale; }
-    void setScale(qreal scale) {m_scale = scale;}
+    qreal scale() const
+    {
+        return m_scale;
+    }
+    void setScale(qreal scale)
+    {
+        m_scale = scale;
+    }
 
-    qreal offsetx() const { return m_offsetx; }
-    void setOffsetx(qreal offsetx) {m_offsetx = offsetx;}
+    qreal offsetx() const
+    {
+        return m_offsetx;
+    }
+    void setOffsetx(qreal offsetx)
+    {
+        m_offsetx = offsetx;
+    }
 
-    qreal offsety() const { return m_offsety; }
-    void setOffsety(qreal offsety) {m_offsety = offsety;}
+    qreal offsety() const
+    {
+        return m_offsety;
+    }
+    void setOffsety(qreal offsety)
+    {
+        m_offsety = offsety;
+    }
 
-    void setViewportSize(const QSize &size) { m_viewportSize = size; }
+    void setViewportSize(const QSize& size)
+    {
+        m_viewportSize = size;
+    }
     glm::mat4 viewport_transform(float x, float y, float width, float height);
 
 public slots:
@@ -62,7 +86,7 @@ private:
     qreal m_scale;
     qreal m_offsetx;
     qreal m_offsety;
-    QOpenGLShaderProgram *m_program;
+    QOpenGLShaderProgram* m_program;
 };
 //! [1]
 
@@ -78,16 +102,28 @@ class EzChart : public QQuickItem
 public:
     EzChart();
 
-    qreal t() const { return m_t; }
+    qreal t() const
+    {
+        return m_t;
+    }
     void setT(qreal t);
 
-    qreal scale() const { return m_scale; }
+    qreal scale() const
+    {
+        return m_scale;
+    }
     void setScale(qreal scale);
 
-    qreal offsetx() const { return m_offsetx; }
+    qreal offsetx() const
+    {
+        return m_offsetx;
+    }
     void setOffsetx(qreal offsetx);
 
-    qreal offsety() const { return m_offsety; }
+    qreal offsety() const
+    {
+        return m_offsety;
+    }
     void setOffsety(qreal offsety);
 
 signals:
@@ -103,14 +139,14 @@ public slots:
     Q_INVOKABLE void cleanup();
 
 private slots:
-    void handleWindowChanged(QQuickWindow *win);
+    void handleWindowChanged(QQuickWindow* win);
 
 private:
     qreal m_t;
     qreal m_scale;
     qreal m_offsetx;
     qreal m_offsety;
-    EzChartRenderer *m_renderer;
+    EzChartRenderer* m_renderer;
 };
 
 #endif // EZCHART_H

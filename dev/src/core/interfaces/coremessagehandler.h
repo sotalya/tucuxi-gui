@@ -54,11 +54,11 @@ namespace Core {
   */
 class CoreMessageHandler : public QObject
 {
-   //Q_OBJECT
+    //Q_OBJECT
 
 public:
-   //! \brief Handle an error message
-   /*! An error message is thrown when an irrecoverable event occur.
+    //! \brief Handle an error message
+    /*! An error message is thrown when an irrecoverable event occur.
       In this case, the function throwning the error will most likely stop.
       Thus, it is recommended to exit or properly stop the involved action.
       @param e The corresponding error and error code
@@ -67,25 +67,25 @@ public:
       @param object The name of the object throwning the error (defined dynamically)
       @param msg The message explaining the error
      */
-   virtual void error (CoreError e, int line, const char* file, const char* object, QString msg) = 0;
+    virtual void error(CoreError e, int line, const char* file, const char* object, QString msg) = 0;
 
-   //! \brief Handle a warning message
-   /*! Warning messages are sent when something strange append, but the execution can continue anyway.
+    //! \brief Handle a warning message
+    /*! Warning messages are sent when something strange append, but the execution can continue anyway.
       @param line The line where the warning was sent (defined at compilation time)
       @param file The file where the warning was sent (defined at compilation time)
       @param object The name of the object sending the warning (defined dynamically)
       @param msg The message explaining the error
      */
-   virtual void warning (int line, const char* file, const char* object, QString msg) = 0;
+    virtual void warning(int line, const char* file, const char* object, QString msg) = 0;
 
-   //! \brief Handle the debug message
-   /*! Deubuging data, can be ignored if no developper is around.
+    //! \brief Handle the debug message
+    /*! Deubuging data, can be ignored if no developper is around.
       @param line The line where the message was sent (defined at compilation time)
       @param file The file where the message was sent (defined at compilation time)
       @param object The name of the object sending the message (defined dynamically)
       @param msg The message explaining the error
      */
-   virtual void debug (int line, const char* file, const char* object, QString msg) = 0;
+    virtual void debug(int line, const char* file, const char* object, QString msg) = 0;
 };
 
 } // namespace Core

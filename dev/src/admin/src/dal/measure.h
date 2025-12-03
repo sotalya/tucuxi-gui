@@ -26,10 +26,9 @@
 #include <QObject>
 
 #include "core/dal/amount.h"
-#include "core/dal/entity.h"
-#include "core/dal/corepatient.h"
 #include "core/dal/coremeasure.h"
-#include "core/dal/amount.h"
+#include "core/dal/corepatient.h"
+#include "core/dal/entity.h"
 #include "core/interfaces/abstractrepository.h"
 #include "core/utils/ezutils.h"
 
@@ -47,8 +46,17 @@ class Measure : public Tucuxi::Gui::Core::CoreMeasure
     AUTO_PROPERTY(QDateTime, arrivalDate)
 
 public:
-    Q_INVOKABLE explicit Measure(Tucuxi::Gui::Core::AbstractRepository *repository = nullptr, QObject *parent = nullptr);
-    Q_INVOKABLE Measure(Tucuxi::Gui::Core::AbstractRepository *repository, QDateTime moment, Tucuxi::Gui::Core::IdentifiableAmount* amount, QString getAnalyteId, int dbid = -1, QString sampleID = QString(), QDateTime arrivalDate = QDateTime(), bool enable = true);
+    Q_INVOKABLE explicit Measure(
+            Tucuxi::Gui::Core::AbstractRepository* repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE Measure(
+            Tucuxi::Gui::Core::AbstractRepository* repository,
+            QDateTime moment,
+            Tucuxi::Gui::Core::IdentifiableAmount* amount,
+            QString getAnalyteId,
+            int dbid = -1,
+            QString sampleID = QString(),
+            QDateTime arrivalDate = QDateTime(),
+            bool enable = true);
 };
 
 //class MeasureList: public Tucuxi::Gui::Core::Entity {
@@ -76,9 +84,9 @@ public:
 //    QList<Measure*> _list;
 //};
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Measure*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Measure*>)

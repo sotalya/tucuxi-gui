@@ -8,7 +8,6 @@ class OperationItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the name (ID) of the operation parameter.
      * @return The name of the operation parameter.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private constructor
-    OperationItem(QDomElement node, DomItem *parent);
+    OperationItem(QDomElement node, DomItem* parent);
 };
 
 #endif // OPERATIONITEM_H

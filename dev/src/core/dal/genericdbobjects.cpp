@@ -42,48 +42,34 @@ namespace Tucuxi {
 
 //}
 
-bool Phone::operator==(const Phone &rhv)
+bool Phone::operator==(const Phone& rhv)
 {
     return m_number == rhv.number() && m_type == rhv.type();
 }
 
 //Set the DBInstitute default values
-Institute::Institute() : m_id(-1), m_location(-1)
-{
-
-}
+Institute::Institute() : m_id(-1), m_location(-1) {}
 
 //Set the DBPerson default values
-Person::Person() : m_id(-1), m_location(-1)
-{
-
-}
+Person::Person() : m_id(-1), m_location(-1) {}
 
 //Set the DBPatient default values
-Patient::Patient() : m_id(-1), m_person(-1), m_stat_ok(false)
-{
-
-}
+Patient::Patient() : m_id(-1), m_person(-1), m_stat_ok(false) {}
 
 
 //Set the DBPractician default values
-Practician::Practician() : m_id(-1), m_person(-1), m_institute(-1)
-{
-
-}
+Practician::Practician() : m_id(-1), m_person(-1), m_institute(-1) {}
 
 //Set the DBReport default values
-Report::Report() : m_id(-1), m_curve(-1), m_analyst(-1), m_applicant(-1),
-    m_recipient(-1), m_distributed(false), m_crtDate(QDateTime::currentDateTime()), m_refDate(QDateTime::currentDateTime())
+Report::Report()
+    : m_id(-1), m_curve(-1), m_analyst(-1), m_applicant(-1), m_recipient(-1), m_distributed(false),
+      m_crtDate(QDateTime::currentDateTime()), m_refDate(QDateTime::currentDateTime())
 {
     for (int i = 0; i < LAST_SECTION; i++)
         m_layout.append(sections(i));
 }
 
 //Set the DBCurve default values
-Curve::Curve() : m_id(-1), m_patient(-1), /*m_cType(CurveManager::Continous)*/, m_pType(APOSTERIORI)
-{
+Curve::Curve() : m_id(-1), m_patient(-1), /*m_cType(CurveManager::Continous)*/, m_pType(APOSTERIORI) {}
 
-}
-
-}
+} // namespace Tucuxi

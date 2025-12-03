@@ -23,10 +23,10 @@
 #ifndef INTERVALS_H
 #define INTERVALS_H
 
-#include "core/dal/entity.h"
 #include "core/dal/drug/operableamount.h"
-#include "core/utils/units.h"
+#include "core/dal/entity.h"
 #include "core/utils/duration.h"
+#include "core/utils/units.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -42,21 +42,20 @@ class ValidInterval : public Entity
     AUTO_PROPERTY_DECL(IdentifiableAmount*, quantity, Quantity)
 
 protected:
-
-    Q_INVOKABLE explicit ValidInterval(AbstractRepository *repository, QObject *parent = nullptr)
-      : Entity(repository, parent),
-        _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this))
+    Q_INVOKABLE explicit ValidInterval(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this))
     {
         _quantity->setValue(0);
         _quantity->setUnit(Unit(""));
     }
 
-    Q_INVOKABLE ValidInterval(AbstractRepository *repository, QObject *parent, const double &interval, const QString &unit)
-        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)) {
+    Q_INVOKABLE ValidInterval(
+            AbstractRepository* repository, QObject* parent, const double& interval, const QString& unit)
+        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this))
+    {
         _quantity->setValue(interval);
         _quantity->setUnit(unit);
     }
-
 };
 
 class ValidIntervals : public Entity, public QList<ValidInterval*>
@@ -71,29 +70,37 @@ class ValidIntervals : public Entity, public QList<ValidInterval*>
     AUTO_PROPERTY_DECL(QList<double>, intervalsList, IntervalsList)
 
 public:
-    explicit ValidIntervals(AbstractRepository *repository, QObject *parent = nullptr)
-        : Entity(repository, parent),
-        _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
-        _any(false)
+    explicit ValidIntervals(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
+          _any(false)
     {
         _quantity->setValue(0);
         _quantity->setUnit(Unit(""));
     }
 
-    ValidIntervals(AbstractRepository *repository, QObject *parent, const QList<double> &intervals, const Unit &unit, double defaultinterval, bool any, int did)
-        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)), _any(any) {
+    ValidIntervals(
+            AbstractRepository* repository,
+            QObject* parent,
+            const QList<double>& intervals,
+            const Unit& unit,
+            double defaultinterval,
+            bool any,
+            int did)
+        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
+          _any(any)
+    {
         _quantity->setValue(defaultinterval);
         _quantity->setUnit(unit);
-        foreach( double _i, intervals) {
-            auto *_vi = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidInterval>(repository);
+        foreach (double _i, intervals) {
+            auto* _vi = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidInterval>(repository);
             _vi->getQuantity()->setDbvalue(_i);
             _vi->getQuantity()->setUnit(Unit(unit.toString()));
             this->append(_vi);
         }
     }
 
-    [[nodiscard]]
-    QList<Duration> durations() const {
+    [[nodiscard]] QList<Duration> durations() const
+    {
         QList<Duration> _durations;
 
         for (auto interval : *this)
@@ -102,20 +109,19 @@ public:
         return _durations;
     }
 
-    [[nodiscard]]
-    QList<double> intervals() const {
+    [[nodiscard]] QList<double> intervals() const
+    {
         QList<double> _intervals;
 
-         for (auto interval : *this)
-             _intervals.append(interval->getQuantity()->value());
+        for (auto interval : *this)
+            _intervals.append(interval->getQuantity()->value());
 
-         return _intervals;
+        return _intervals;
     }
 
 private:
-
 };
-QML_POINTERLIST_CLASS_DECL(IntervalList,ValidInterval)
+QML_POINTERLIST_CLASS_DECL(IntervalList, ValidInterval)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi

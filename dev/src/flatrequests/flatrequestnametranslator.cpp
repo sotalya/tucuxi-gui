@@ -41,7 +41,7 @@ FlatrequestNameTranslator::FlatrequestNameTranslator()
 
 FlatrequestNameTranslator* FlatrequestNameTranslator::getInstance()
 {
-    if(instance == nullptr) {
+    if (instance == nullptr) {
         instance = new FlatrequestNameTranslator();
     }
     return instance;

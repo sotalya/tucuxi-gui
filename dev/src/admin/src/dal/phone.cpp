@@ -24,18 +24,14 @@
 
 using namespace Tucuxi::Gui::Admin;
 
-Phone::Phone(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent),
-    _number(),
-    _type(PhoneType::Professional)
+Phone::Phone(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _number(), _type(PhoneType::Professional)
 {
     setId(-1);
 }
 
-Phone::Phone(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent) :
-    Entity(repository,id, parent),
-    _number(),
-    _type(PhoneType::Professional)
+Phone::Phone(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
+    : Entity(repository, id, parent), _number(), _type(PhoneType::Professional)
 {
     setId(id);
 }
@@ -68,7 +64,7 @@ QML_POINTERLIST_CLASS_IMPL(PhoneList, Phone)
 //}
 
 
-void Phone::setTypeFromString(const QString &stype)
+void Phone::setTypeFromString(const QString& stype)
 {
     if (stype.compare("private") == 0)
         setType(PhoneType::Private);
@@ -76,16 +72,21 @@ void Phone::setTypeFromString(const QString &stype)
         setType(PhoneType::Professional);
     else if (stype.compare("cell") == 0)
         setType(PhoneType::Cell);
-    else setType(PhoneType::UnknownPhoneType);
+    else
+        setType(PhoneType::UnknownPhoneType);
 }
 
 QString Phone::typeToString() const
 {
     switch (_type) {
-    case PhoneType::Private          : return "private";
-    case PhoneType::Professional     : return "prof";
-    case PhoneType::Cell             : return "cell";
-    case PhoneType::UnknownPhoneType : return "unknown";
+    case PhoneType::Private:
+        return "private";
+    case PhoneType::Professional:
+        return "prof";
+    case PhoneType::Cell:
+        return "cell";
+    case PhoneType::UnknownPhoneType:
+        return "unknown";
     }
     return "unknown";
 }

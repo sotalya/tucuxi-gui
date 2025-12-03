@@ -20,12 +20,12 @@
  */
 
 
+#include <iostream>
+
 #include "core/dal/drug/target.h"
+
 #include "core/dal/drug/operableamount.h"
 #include "core/dal/drug/translatablestring.h"
-
-
-#include <iostream>
 
 namespace Tucuxi {
 namespace Gui {
@@ -56,32 +56,31 @@ AUTO_PROPERTY_IMPL(Target, OperableAmount*, mic, Mic)
 AUTO_PROPERTY_IMPL(Target, TranslatableString*, comments, Comments)
 
 
-Target::Target(AbstractRepository *repository, QObject *parent) : Entity(repository, parent),
-    _type(CoreFactory::createEntity<TargetMethod>(repository, this)),
-    _cmin(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _cmax(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _cbest(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _tmin(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _tmax(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _tbest(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _mic(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _comments(CoreFactory::createEntity<TranslatableString>(repository, this))
+Target::Target(AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _type(CoreFactory::createEntity<TargetMethod>(repository, this)),
+      _cmin(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _cmax(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _cbest(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _tmin(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _tmax(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _tbest(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _mic(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _comments(CoreFactory::createEntity<TranslatableString>(repository, this))
 {
-          _cmin->setValue(0);
-          _cmin->setUnit(Unit("mg/l"));
-          _cmax->setValue(0);
-          _cmax->setUnit(Unit("mg/l"));
-          _cbest->setValue(0);
-          _cbest->setUnit(Unit("mg/l"));
-          _tmin->setValue(-1);
-          _tmin->setUnit(Unit("h"));
-          _tmax->setValue(-1);
-          _tmax->setUnit(Unit("h"));
-          _tbest->setValue(-1);
-          _tbest->setUnit(Unit("h"));
-          _mic->setValue(-1);
-          _mic->setUnit(Unit("mg*h/l"));
-
+    _cmin->setValue(0);
+    _cmin->setUnit(Unit("mg/l"));
+    _cmax->setValue(0);
+    _cmax->setUnit(Unit("mg/l"));
+    _cbest->setValue(0);
+    _cbest->setUnit(Unit("mg/l"));
+    _tmin->setValue(-1);
+    _tmin->setUnit(Unit("h"));
+    _tmax->setValue(-1);
+    _tmax->setUnit(Unit("h"));
+    _tbest->setValue(-1);
+    _tbest->setUnit(Unit("h"));
+    _mic->setValue(-1);
+    _mic->setUnit(Unit("mg*h/l"));
 }
 
 /*
@@ -108,7 +107,7 @@ Target::Target(AbstractRepository *repository, QObject *parent) : Entity(reposit
 
 }
 */
-void Target::copyFrom(Target *other)
+void Target::copyFrom(Target* other)
 {
     _cmin->setValue(other->getCmin()->value());
     _cmin->setUnit(other->getCmin()->unit());
@@ -128,18 +127,17 @@ void Target::copyFrom(Target *other)
 
 
     _comments->clear();
-    for(auto key : other->getComments()->keys()) {
-        _comments->insert(key,other->getComments()->value(key));
+    for (auto key : other->getComments()->keys()) {
+        _comments->insert(key, other->getComments()->value(key));
     }
-
 }
 
 //bool Target::isValid()
 //{
-    // ToDo ///////////////////////////////////////////////////////////////////////////////////////
-    // We also need to check the target type (using the definition manager) when the targets are
-    // refactored.
-    // ////////////////////////////////////////////////////////////////////////////////////////////
+// ToDo ///////////////////////////////////////////////////////////////////////////////////////
+// We also need to check the target type (using the definition manager) when the targets are
+// refactored.
+// ////////////////////////////////////////////////////////////////////////////////////////////
 
 //    return _cmin->isValid() && _cmax->isValid() && _cbest->isValid();
 //}

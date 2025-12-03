@@ -1,16 +1,14 @@
 #include "headitem.h"
-#include "drugheadparser.h"
-#include "dispositionheadparser.h"
-#include "intakeheadparser.h"
+
 #include "comethheadparser.h"
-#include "xmleditormessagehandler.h"
 #include "core_errors.h"
+#include "dispositionheadparser.h"
+#include "drugheadparser.h"
+#include "intakeheadparser.h"
+#include "xmleditormessagehandler.h"
 
 //Constructor
-HeadItem::HeadItem(QDomElement node, DomItem *parent) : OuterItem(node, parent)
-{
-
-}
+HeadItem::HeadItem(QDomElement node, DomItem* parent) : OuterItem(node, parent) {}
 
 //Returns the corresponding head parser class name
 QByteArray HeadItem::parserType() const
@@ -33,5 +31,6 @@ QByteArray HeadItem::parserType() const
         return ComethHeadParser::staticMetaObject.className();
 
     //A parent should always be a model
-    ERROR(DATAERROR, "The parent item of the header is invalid"); return 0;
+    ERROR(DATAERROR, "The parent item of the header is invalid");
+    return 0;
 }

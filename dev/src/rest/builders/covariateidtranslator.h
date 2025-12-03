@@ -24,9 +24,9 @@
 #define COVARIATEIDTRANSLATOR_H
 
 
-#include <QString>
 #include <QMap>
 #include <QSettings>
+#include <QString>
 
 namespace Tucuxi {
 namespace Gui {
@@ -37,7 +37,7 @@ class CovariateIdTranslator
 {
 public:
     CovariateIdTranslator() = default;
-    
+
     virtual QString restToInternalId(QString restId) = 0;
 };
 
@@ -45,7 +45,7 @@ class DummyCovariateIdTranslator : public CovariateIdTranslator
 {
 public:
     DummyCovariateIdTranslator() = default;
-    
+
     QString restToInternalId(QString restId) override;
 };
 
@@ -57,7 +57,7 @@ public:
     QString restToInternalId(QString restId) override;
 
 private:
-    QMap<QString,QString> map;
+    QMap<QString, QString> map;
 };
 
 class ExternalCovariateIdTranslator : public CovariateIdTranslator
@@ -65,7 +65,7 @@ class ExternalCovariateIdTranslator : public CovariateIdTranslator
 public:
     ExternalCovariateIdTranslator() = default;
 
-    void setFileName(const QString &fileName);
+    void setFileName(const QString& fileName);
 
     QString restToInternalId(QString restId) override;
 
@@ -73,8 +73,8 @@ private:
     QString m_fileName;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // COVARIATEIDTRANSLATOR_H

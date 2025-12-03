@@ -1,7 +1,8 @@
 #include "drugheaditemwidget.h"
+
 #include "ui_drugheaditemwidget.h"
 
-DrugHeadItemWidget::DrugHeadItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::DrugHeadItemWidget)
+DrugHeadItemWidget::DrugHeadItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::DrugHeadItemWidget)
 {
     ui->setupUi(this);
 }
@@ -37,7 +38,7 @@ void DrugHeadItemWidget::setData()
     ui->brandList->clear();
     ui->brandList->setEnabled(true);
 
-    foreach(QString brand, _parser.brands())
+    foreach (QString brand, _parser.brands())
         ui->brandList->addItem(new QListWidgetItem(brand));
 }
 

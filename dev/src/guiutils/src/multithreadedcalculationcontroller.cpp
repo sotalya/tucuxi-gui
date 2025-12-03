@@ -23,7 +23,6 @@
 #include "multithreadedcalculationcontroller.h"
 
 #include "core/dal/predictionspec.h"
-
 #include "core/utils/connect.h"
 
 static const int nbThreads = 3;
@@ -32,17 +31,17 @@ using namespace Tucuxi;
 using namespace Gui::Core;
 using namespace Tucuxi::Gui::GuiUtils;
 
-MultiThreadedCalculationController::MultiThreadedCalculationController(QObject *parent) : CalculationController(parent),
-    nbDisengaged(0)
+MultiThreadedCalculationController::MultiThreadedCalculationController(QObject* parent)
+    : CalculationController(parent), nbDisengaged(0)
 {
-    for(int i = 0; i < nbThreads; i++) {
+    for (int i = 0; i < nbThreads; i++) {
 
         // First create the 3 objects
 
         // No parent, else moving to a thread don't work
-        auto *controller = new LocalCalculationController();
-        auto *buffer = new CalculationBuffer(this);
-        auto *workerThread = new CalculationThread(this);
+        auto* controller = new LocalCalculationController();
+        auto* buffer = new CalculationBuffer(this);
+        auto* workerThread = new CalculationThread(this);
 
         // Add them to the collections
         controllers.push_back(controller);
@@ -56,39 +55,102 @@ MultiThreadedCalculationController::MultiThreadedCalculationController(QObject *
 
 
 
-        controller->setAborters(new PopPercAborter(buffer), new AprPercAborter(buffer),
-                                new ApoPercAborter(buffer), new AdjPercAborter(buffer));
+        controller->setAborters(
+                new PopPercAborter(buffer),
+                new AprPercAborter(buffer),
+                new ApoPercAborter(buffer),
+                new AdjPercAborter(buffer));
 
 
         //CONNECT(controller, SIGNAL(disengage()), this, SIGNAL(disengage()));
         //CONNECT(controller, SIGNAL(engage()), this, SIGNAL(engage()));
         CONNECT(controller, SIGNAL(disengage()), this, SLOT(intDisengage()));
         CONNECT(controller, SIGNAL(engage()), this, SLOT(intEngage()));
-        CONNECT(controller, SIGNAL(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(controller, SIGNAL(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(controller, SIGNAL(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(controller, SIGNAL(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(controller, SIGNAL(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(controller, SIGNAL(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(controller, SIGNAL(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(controller, SIGNAL(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(controller, SIGNAL(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)), buffer, SLOT(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)));
-        CONNECT(controller, SIGNAL(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(controller,
+                SIGNAL(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)),
+                buffer,
+                SLOT(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)));
+        CONNECT(controller,
+                SIGNAL(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+                buffer,
+                SLOT(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
         CONNECT(controller, SIGNAL(popCalcFail()), this, SIGNAL(popCalcFail()));
         CONNECT(controller, SIGNAL(aprCalcFail()), this, SIGNAL(aprCalcFail()));
         CONNECT(controller, SIGNAL(apoCalcFail()), this, SIGNAL(apoCalcFail()));
         CONNECT(controller, SIGNAL(adjCalcFail()), this, SIGNAL(adjCalcFail()));
 
-        CONNECT(buffer, SIGNAL(sig_popPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(buffer, SIGNAL(sig_aprPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(buffer, SIGNAL(sig_apoPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(buffer, SIGNAL(sig_revPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(buffer, SIGNAL(sig_popPercUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(buffer, SIGNAL(sig_aprPercUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(buffer, SIGNAL(sig_apoPercUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(buffer, SIGNAL(sig_adjPercUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-        CONNECT(buffer, SIGNAL(sig_adjustmentsUpdated(QList<Tucuxi::Gui::Core::Dosage*>)), this, SIGNAL(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)));
-        CONNECT(buffer, SIGNAL(sig_adjPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_popPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_aprPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_apoPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_revPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_popPercUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_aprPercUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_apoPercUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_adjPercUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+        CONNECT(buffer,
+                SIGNAL(sig_adjustmentsUpdated(QList<Tucuxi::Gui::Core::Dosage*>)),
+                this,
+                SIGNAL(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)));
+        CONNECT(buffer,
+                SIGNAL(sig_adjPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+                this,
+                SIGNAL(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
 
         //#ifndef COMPILE_WITH_TUCUCORE
 #if 0
@@ -107,7 +169,7 @@ MultiThreadedCalculationController::MultiThreadedCalculationController(QObject *
         connect(&_adjperctimer, &QTimer::timeout, this, [this](){
             buffer->abortIfRunningAdjPerc();
         });
-#endif // 0
+#endif // 0 \
         //#endif // COMPILE_WITH_TUCUCORE
 
         workerThread->start();
@@ -120,7 +182,7 @@ MultiThreadedCalculationController::~MultiThreadedCalculationController()
     terminateWorker();
     // Wait for the thread to terminate
 
-    for(int i = 0; i < nbThreads; i++) {
+    for (int i = 0; i < nbThreads; i++) {
         workerThreads[i]->wait();
     }
 }
@@ -128,7 +190,7 @@ MultiThreadedCalculationController::~MultiThreadedCalculationController()
 
 void MultiThreadedCalculationController::intEngage()
 {
-    nbDisengaged --;
+    nbDisengaged--;
     if (nbDisengaged == 0) {
         emit engage();
     }
@@ -136,13 +198,18 @@ void MultiThreadedCalculationController::intEngage()
 
 void MultiThreadedCalculationController::intDisengage()
 {
-    nbDisengaged ++;
+    nbDisengaged++;
     if (nbDisengaged == 1) {
         emit disengage();
     }
 }
 
-enum { PREDICTION = 0, ADJUSTMENTS = 1, PERCENTILES = 2 };
+enum
+{
+    PREDICTION = 0,
+    ADJUSTMENTS = 1,
+    PERCENTILES = 2
+};
 
 #define APRTIMEOUT 20000
 #define APOTIMEOUT 35000
@@ -200,14 +267,14 @@ void MultiThreadedCalculationController::computeAdjPred(PredictionSpec* predicti
 
 void MultiThreadedCalculationController::abortAll()
 {
-    for(int i = 0; i < nbThreads; i++) {
+    for (int i = 0; i < nbThreads; i++) {
         buffers[i]->abortAll();
     }
 }
 
 void MultiThreadedCalculationController::terminateWorker()
 {
-    for(int i = 0; i < nbThreads; i++) {
+    for (int i = 0; i < nbThreads; i++) {
         buffers[i]->quit();
     }
 }

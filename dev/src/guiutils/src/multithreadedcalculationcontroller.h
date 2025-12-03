@@ -61,19 +61,19 @@ class MultiThreadedCalculationController : public CalculationController
 
     Q_OBJECT
 public:
-    explicit MultiThreadedCalculationController(QObject *parent = nullptr);
+    explicit MultiThreadedCalculationController(QObject* parent = nullptr);
     ~MultiThreadedCalculationController() override;
 
 public slots:
-    void computePopPred(Tucuxi::Gui::Core::PredictionSpec *) override;
-    void computePopPerc(Tucuxi::Gui::Core::PredictionSpec *) override;
-    void computeAprPred(Tucuxi::Gui::Core::PredictionSpec *) override;
-    void computeAprPerc(Tucuxi::Gui::Core::PredictionSpec *) override;
-    void computeApoPred(Tucuxi::Gui::Core::PredictionSpec *) override;
-    void computeApoPerc(Tucuxi::Gui::Core::PredictionSpec *) override;
-    void computeRevPred(Tucuxi::Gui::Core::PredictionSpec *) override;
-    void computeAdjPred(Tucuxi::Gui::Core::PredictionSpec *) override;
-    void computeAdjPerc(Tucuxi::Gui::Core::PredictionSpec *) override;
+    void computePopPred(Tucuxi::Gui::Core::PredictionSpec*) override;
+    void computePopPerc(Tucuxi::Gui::Core::PredictionSpec*) override;
+    void computeAprPred(Tucuxi::Gui::Core::PredictionSpec*) override;
+    void computeAprPerc(Tucuxi::Gui::Core::PredictionSpec*) override;
+    void computeApoPred(Tucuxi::Gui::Core::PredictionSpec*) override;
+    void computeApoPerc(Tucuxi::Gui::Core::PredictionSpec*) override;
+    void computeRevPred(Tucuxi::Gui::Core::PredictionSpec*) override;
+    void computeAdjPred(Tucuxi::Gui::Core::PredictionSpec*) override;
+    void computeAdjPerc(Tucuxi::Gui::Core::PredictionSpec*) override;
     void abortAll() override;
 
     void intEngage();
@@ -91,19 +91,17 @@ signals:
     void sig_updateAdjPerc(Tucuxi::Gui::Core::PredictionSpec*);
 
 private:
-
     void terminateWorker();
 
-    std::vector<CalculationThread *> workerThreads;
-    std::vector<CalculationController *> controllers;
-    std::vector<CalculationBuffer *> buffers;
+    std::vector<CalculationThread*> workerThreads;
+    std::vector<CalculationController*> controllers;
+    std::vector<CalculationBuffer*> buffers;
 
     int nbDisengaged;
-
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // MULTITHREADEDCALCULATIONCONTROLLER_H

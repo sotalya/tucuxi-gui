@@ -24,6 +24,7 @@
 #define PERCENTILE_H
 
 #include <QObject>
+
 #include "core/dal/drug/parameters.h"
 
 namespace Tucuxi {
@@ -50,7 +51,7 @@ private:
     int _high;
 };
 
-using SharedPercentile = Percentile *;
+using SharedPercentile = Percentile*;
 /** A percentiles list of a given type.
  * \ingroup utils
  */
@@ -59,8 +60,8 @@ class PercentileList : public QList<Percentile>
 
 public:
     PercentileList();
-    PercentileList(const QList<Percentile> &other);
-    PercentileList(const PercentileList &other);
+    PercentileList(const QList<Percentile>& other);
+    PercentileList(const PercentileList& other);
     explicit PercentileList(ParameterType type);
 
     [[nodiscard]] ParameterType type() const;

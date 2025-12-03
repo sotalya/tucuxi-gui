@@ -30,13 +30,13 @@ namespace Rest {
 
 XmlRestToInterpretationRequest::XmlRestToInterpretationRequest() = default;
 
-InterpretationRequest *XmlRestToInterpretationRequest::interpretationRequestFromXml(const QByteArray &data)
+InterpretationRequest* XmlRestToInterpretationRequest::interpretationRequestFromXml(const QByteArray& data)
 {
 
     // To implement that use the reader and maybe some hint from repplyrequestxmlmessage.h
     return nullptr;
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

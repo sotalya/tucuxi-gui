@@ -27,8 +27,8 @@
 
 //Used by cmake when pre-processing this file
 #ifndef PREPROC_ONLY
-#include <QString>
 #include <QObject>
+#include <QString>
 #endif
 
 namespace Tucuxi {
@@ -39,37 +39,40 @@ namespace Core {
 
 namespace DrugTag {
 
-    #undef DECLARE_DRUG_TAG
-    #define DECLARE_DRUG_TAG(x, t, n) x,
+#undef DECLARE_DRUG_TAG
+#define DECLARE_DRUG_TAG(x, t, n) x,
 
-    /** \brief Enumeration of the drug XML tags.
+/** \brief Enumeration of the drug XML tags.
      * The listing only includes the tags used in more than one parser, or used by other classes.
      */
-    enum Tag {
-        #include "drugtags.cpp"
-        UNKOWN_TAG
-    };
+enum Tag
+{
+#include "drugtags.cpp"
+    UNKOWN_TAG
+};
 
-    #undef DECLARE_DRUG_ATTRIBUTE
-    #define DECLARE_DRUG_ATTRIBUTE(x, a) x,
+#undef DECLARE_DRUG_ATTRIBUTE
+#define DECLARE_DRUG_ATTRIBUTE(x, a) x,
 
-    /** \brief Enumeration of the drug XML attributes.
+/** \brief Enumeration of the drug XML attributes.
      * The listing only includes the attributes used in more than one parser, or used by other classes.
      */
-    enum Attribute {
-        #include "drugattributes.cpp"
-        UNKOWN_ATTR
-    };
-}
+enum Attribute
+{
+#include "drugattributes.cpp"
+    UNKOWN_ATTR
+};
+} // namespace DrugTag
 
 class Tag
 {
     Q_DECLARE_TR_FUNCTIONS(Tag)
 
 public:
-
-    #undef DECLARE_DRUG_TAG
-    #define DECLARE_DRUG_TAG(x, t, n) if (name == #t) return DrugTag::x;
+#undef DECLARE_DRUG_TAG
+#define DECLARE_DRUG_TAG(x, t, n) \
+    if (name == #t)               \
+        return DrugTag::x;
 
     /** \brief Returns a drug tag.
      * @param name A tag name.
@@ -77,12 +80,14 @@ public:
      */
     static DrugTag::Tag drugTag(QString name)
     {
-        #include "drugtags.cpp"
+#include "drugtags.cpp"
         return DrugTag::UNKOWN_TAG;
     }
 
-    #undef DECLARE_DRUG_TAG
-    #define DECLARE_DRUG_TAG(x, t, n) case DrugTag::x: return #t;
+#undef DECLARE_DRUG_TAG
+#define DECLARE_DRUG_TAG(x, t, n) \
+    case DrugTag::x:              \
+        return #t;
 
     /** \brief Returns a drug's tag name.
      * @param tag A drug tag.
@@ -91,13 +96,16 @@ public:
     static QString name(DrugTag::Tag tag)
     {
         switch (tag) {
-        #include "drugtags.cpp"
-        default: return QString();
+#include "drugtags.cpp"
+        default:
+            return QString();
         }
     }
 
-    #undef DECLARE_DRUG_TAG
-    #define DECLARE_DRUG_TAG(x, t, n) case DrugTag::x: return tr(#n);
+#undef DECLARE_DRUG_TAG
+#define DECLARE_DRUG_TAG(x, t, n) \
+    case DrugTag::x:              \
+        return tr(#n);
 
     /** Returns a translation for the given drug tag.
      * @param tag A drug tag.
@@ -106,13 +114,16 @@ public:
     static QString translate(DrugTag::Tag tag)
     {
         switch (tag) {
-        #include "drugtags.cpp"
-        default: return QString();
+#include "drugtags.cpp"
+        default:
+            return QString();
         }
     }
 
-    #undef DECLARE_DRUG_ATTRIBUTE
-    #define DECLARE_DRUG_ATTRIBUTE(x, a) case DrugTag::x: return #a;
+#undef DECLARE_DRUG_ATTRIBUTE
+#define DECLARE_DRUG_ATTRIBUTE(x, a) \
+    case DrugTag::x:                 \
+        return #a;
 
     /** \brief Returns a drug attribute.
      * @param attr A drug attribute.
@@ -121,8 +132,9 @@ public:
     static QString attribute(DrugTag::Attribute attr)
     {
         switch (attr) {
-        #include "drugattributes.cpp"
-        default: return QString();
+#include "drugattributes.cpp"
+        default:
+            return QString();
         }
     }
 

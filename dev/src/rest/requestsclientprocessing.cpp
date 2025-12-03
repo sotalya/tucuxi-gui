@@ -21,20 +21,20 @@
 
 
 #include "requestsclientprocessing.h"
-#include "rest/builders/interpretationrequestbuilder.h"
-#include "core/dal/drugresponseanalysis.h"
+
+#include "admin/src/adminfactory.h"
+#include "admin/src/dal/partialrequest.h"
+#include "admin/src/stdadminrepository.h"
+#include "apputils/src/apputilsrepository.h"
+#include "cli/rlutil.h"
 #include "core/core.h"
 #include "core/corefactory.h"
-#include "admin/src/dal/partialrequest.h"
-#include "admin/src/adminfactory.h"
-#include "rest/builders/drugidtranslator.h"
-#include "apputils/src/apputilsrepository.h"
-#include "admin/src/stdadminrepository.h"
-#include "rest/model/replylistxmlmessage.h"
-#include "rest/builders/replylistmessagebuilder.h"
-
-#include "cli/rlutil.h"
+#include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drugtreatment.h"
+#include "rest/builders/drugidtranslator.h"
+#include "rest/builders/interpretationrequestbuilder.h"
+#include "rest/builders/replylistmessagebuilder.h"
+#include "rest/model/replylistxmlmessage.h"
 
 using namespace Tucuxi::Gui::Core;
 using namespace Tucuxi::Gui::Admin;
@@ -45,13 +45,9 @@ namespace Gui {
 namespace Rest {
 
 
-RequestsClientProcessing::RequestsClientProcessing(QObject *parent) :
-    RequestsClient(parent)
-{
+RequestsClientProcessing::RequestsClientProcessing(QObject* parent) : RequestsClient(parent) {}
 
-}
-
-int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &controlId)
+int RequestsClientProcessing::analyzeList(const QString& xmlList, QString& controlId)
 {
     QDomDocument reply_request;
     if (!reply_request.setContent(xmlList)) {
@@ -65,11 +61,13 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
     replyListMessage.setData(xmlList.toUtf8());
 
     if (!replyListMessage.isValid()) {
-        EXLOG(QtWarningMsg, NOEZERROR, tr("The content of the requests list is invalid (%1)").arg(replyListMessage.errorString()));
+        EXLOG(QtWarningMsg,
+              NOEZERROR,
+              tr("The content of the requests list is invalid (%1)").arg(replyListMessage.errorString()));
         return 0;
     }
 
-    auto *_replyListBuilder = new ReplyListMessageBuilder(this);
+    auto* _replyListBuilder = new ReplyListMessageBuilder(this);
     _replyListBuilder->setMessage(&replyListMessage);
     MessageContent content = _replyListBuilder->messageContent();
 
@@ -93,7 +91,7 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
         request->requestCpcl(content.value("state"));
 
         //The patient data
-        auto *patient = static_cast<Patient *>(request->patient());
+        auto* patient = static_cast<Patient*>(request->patient());
         patient->externalId(content.value("patient.id"));
         patient->stayNumber(content.value("patient.stayNumber"));
         patient->person()->firstname(content.value("patient.name.first"));
@@ -107,20 +105,25 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
 
         //The sample data
         if (content.listCount("sample.concentrations") > 0) {
-            auto *measure = static_cast<Measure *>(request->sample());
+            auto* measure = static_cast<Measure*>(request->sample());
             measure->sampleID(content.value("sample.id"));
             measure->setMoment(QDateTime::fromString(content.value("sample.date.sample"), Qt::ISODate));
             measure->arrivalDate(QDateTime::fromString(content.value("sample.date.arrival"), Qt::ISODate));
-            measure->setConcentration(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, measure));
-            measure->getConcentration()->setValue(content.list("sample.concentrations").first().value("value").toDouble());
+            measure->setConcentration(
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+                            ABSTRACTREPO, measure));
+            measure->getConcentration()->setValue(
+                    content.list("sample.concentrations").first().value("value").toDouble());
             measure->getConcentration()->setUnit(content.list("sample.concentrations").first().value("unit"));
         }
         else {
-            auto *measure = static_cast<Measure *>(request->sample());
+            auto* measure = static_cast<Measure*>(request->sample());
             measure->sampleID("nosample");
             measure->setMoment(QDateTime::currentDateTime());
             measure->arrivalDate(QDateTime::currentDateTime());
-            measure->setConcentration(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, measure));
+            measure->setConcentration(
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+                            ABSTRACTREPO, measure));
             measure->getConcentration()->setValue(0);
             measure->getConcentration()->setUnit(Unit("mg/l"));
         }
@@ -132,18 +135,20 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
         //        this->queryRequest(content.value("id"),content.value("patient.id"),content.value("drug.id"));
 
 #ifdef CONFIG_DEMO
-        DummyDrugIdTranslator *translator = new DummyDrugIdTranslator();
+        DummyDrugIdTranslator* translator = new DummyDrugIdTranslator();
 #else
-        auto *translator = new ExternalDrugIdTranslator();
+        auto* translator = new ExternalDrugIdTranslator();
         translator->setFileName(QCoreApplication::applicationDirPath() + "/drugidtranslations.ini");
 #endif
         QString restDrugId = content.value("drug.id");
         QString drugId = translator->restToInternalId(restDrugId);
         delete translator;
 
-        if (drugId.isEmpty())
-        {
-            EXLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, tr("Cannot build interpretationRequest from Pending Request. The drug id %1 is unknown. Aborting this request.").arg(restDrugId));
+        if (drugId.isEmpty()) {
+            EXLOG(QtWarningMsg,
+                  Tucuxi::Gui::Core::NOEZERROR,
+                  tr("Cannot build interpretationRequest from Pending Request. The drug id %1 is unknown. Aborting this request.")
+                          .arg(restDrugId));
             continue;
         }
 
@@ -158,30 +163,40 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
 
         QTextStream informer(stdout);
         rlutil::setColor(rlutil::GREEN);
-        informer << "RequestId:\t"; informer.flush();
+        informer << "RequestId:\t";
+        informer.flush();
         rlutil::resetColor();
-        informer << request->requestId(); informer.flush();
+        informer << request->requestId();
+        informer.flush();
         rlutil::setColor(rlutil::GREEN);
-        informer << "\tPatientId:\t"; informer.flush();
+        informer << "\tPatientId:\t";
+        informer.flush();
         rlutil::resetColor();
-        informer << request->patient()->externalId(); informer.flush();
+        informer << request->patient()->externalId();
+        informer.flush();
         rlutil::setColor(rlutil::GREEN);
-        informer << "\tDrugId:\t"; informer.flush();
+        informer << "\tDrugId:\t";
+        informer.flush();
         rlutil::resetColor();
         if (!request->drug()) {
             rlutil::setColor(rlutil::RED);
             informer << "DRUG NOT FOUND: " << content.value("drug.id") << Qt::endl;
-            EXLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, tr("Cannot build interpretationRequest from Pending Request. Aborting this request."));
+            EXLOG(QtWarningMsg,
+                  Tucuxi::Gui::Core::NOEZERROR,
+                  tr("Cannot build interpretationRequest from Pending Request. Aborting this request."));
             rlutil::resetColor();
             continue;
-        } else {
+        }
+        else {
             informer << request->drug()->getSubstanceId();
         }
         rlutil::resetColor();
         informer << Qt::endl;
 
         if (!request->drug()) {
-            EXLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, tr("Cannot build interpretationRequest from Pending Request. Aborting."));
+            EXLOG(QtWarningMsg,
+                  Tucuxi::Gui::Core::NOEZERROR,
+                  tr("Cannot build interpretationRequest from Pending Request. Aborting."));
             continue;
             return 0;
         }
@@ -197,7 +212,7 @@ int RequestsClientProcessing::analyzeList(const QString &xmlList, QString &contr
     return 1;
 }
 
-InterpretationRequest* SimpleBuilder::buildRequest(const QString &xmlRequest)
+InterpretationRequest* SimpleBuilder::buildRequest(const QString& xmlRequest)
 {
     QDomDocument doc;
     if (!doc.setContent(xmlRequest)) {
@@ -209,7 +224,9 @@ InterpretationRequest* SimpleBuilder::buildRequest(const QString &xmlRequest)
 
     InterpretationRequest* ir = irBuilder.buildInterpretationRequest();
     if (!ir) {
-        EXLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, tr("Could not build interpretationRequest from Pending Request. Aborting."));
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::NOEZERROR,
+              tr("Could not build interpretationRequest from Pending Request. Aborting."));
         return nullptr;
     }
 
@@ -218,7 +235,7 @@ InterpretationRequest* SimpleBuilder::buildRequest(const QString &xmlRequest)
     return ir;
 }
 
-int RequestsClientProcessing::analyzeRequest(const QString &xmlRequest)
+int RequestsClientProcessing::analyzeRequest(const QString& xmlRequest)
 {
     SimpleBuilder builder;
     InterpretationRequest* ir = builder.buildRequest(xmlRequest);
@@ -228,14 +245,17 @@ int RequestsClientProcessing::analyzeRequest(const QString &xmlRequest)
 
     QTextStream informer(stdout);
     rlutil::setColor(rlutil::CYAN);
-    informer <<  "Received Pending Request from Remote Server" << Qt::endl;
-    informer <<  "*******************************************" << Qt::endl;
+    informer << "Received Pending Request from Remote Server" << Qt::endl;
+    informer << "*******************************************" << Qt::endl;
     rlutil::setColor(rlutil::GREEN);
-    informer << "PatientId:\t"; informer.flush();
+    informer << "PatientId:\t";
+    informer.flush();
     rlutil::resetColor();
-    informer << static_cast<Patient*>(ir->getTreatment()->getPatient())->externalId(); informer.flush();
+    informer << static_cast<Patient*>(ir->getTreatment()->getPatient())->externalId();
+    informer.flush();
     rlutil::setColor(rlutil::GREEN);
-    informer << "\tDrugId:\t"; informer.flush();
+    informer << "\tDrugId:\t";
+    informer.flush();
     rlutil::resetColor();
     informer << ir->getTreatment()->getActiveSubstanceId();
     rlutil::resetColor();
@@ -244,9 +264,8 @@ int RequestsClientProcessing::analyzeRequest(const QString &xmlRequest)
     emit requestReady(ir);
 
     return 1;
-
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

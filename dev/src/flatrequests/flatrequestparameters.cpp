@@ -25,11 +25,11 @@
 
 FlatRequestParameters* FlatRequestParameters::instance = nullptr;
 
-FlatRequestParameters::FlatRequestParameters() =default;
+FlatRequestParameters::FlatRequestParameters() = default;
 
 FlatRequestParameters* FlatRequestParameters::getInstance()
 {
-    if(instance == nullptr) {
+    if (instance == nullptr) {
         instance = new FlatRequestParameters();
         return instance;
     }
@@ -38,50 +38,62 @@ FlatRequestParameters* FlatRequestParameters::getInstance()
     }
 }
 
-QString FlatRequestParameters::reportsNameXml() {
+QString FlatRequestParameters::reportsNameXml()
+{
     return "reports";
 }
 
-QString FlatRequestParameters::reportNameXml() {
+QString FlatRequestParameters::reportNameXml()
+{
     return "report";
 }
 
-QString FlatRequestParameters::fullDataNameXml() {
+QString FlatRequestParameters::fullDataNameXml()
+{
     return "name";
 }
 
-QString FlatRequestParameters::detailsListNameXml() {
+QString FlatRequestParameters::detailsListNameXml()
+{
     return "details_list";
 }
 
-QString FlatRequestParameters::siteNameXmls() {
+QString FlatRequestParameters::siteNameXmls()
+{
     return "site";
 }
 
-QString FlatRequestParameters::drugNameXml() {
+QString FlatRequestParameters::drugNameXml()
+{
     return "drug_name";
 }
 
-QString FlatRequestParameters::timeNameXml() {
+QString FlatRequestParameters::timeNameXml()
+{
     return "time";
 }
 
-QString FlatRequestParameters::unitNameXml() {
+QString FlatRequestParameters::unitNameXml()
+{
     return "unit";
 }
 
-QString FlatRequestParameters::valueNameXml() {
+QString FlatRequestParameters::valueNameXml()
+{
     return "value";
 }
 
-QString FlatRequestParameters::dataNameXml() {
+QString FlatRequestParameters::dataNameXml()
+{
     return "data";
 }
 
-QString FlatRequestParameters::encounteridNameXml() {
+QString FlatRequestParameters::encounteridNameXml()
+{
     return "encounterid";
 }
 
-QString FlatRequestParameters::detailsNameXml() {
+QString FlatRequestParameters::detailsNameXml()
+{
     return "details";
 }

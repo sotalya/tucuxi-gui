@@ -3,8 +3,8 @@
 
 //Used by cmake when pre-processing this file
 #ifndef PREPROC_ONLY
-#include <QString>
 #include <QObject>
+#include <QString>
 #endif
 
 //XML editor errors enumeration
@@ -14,8 +14,9 @@
 /** \ingroup errors
  * Enumeration of the XML editor.
  */
-enum XmlEditorError {
-    #include "xmleditorerrors.cpp"
+enum XmlEditorError
+{
+#include "xmleditorerrors.cpp"
     //! Last possible XML editor error (not to be used).
     XMLEDITORLASTERROR = 250
 };
@@ -28,9 +29,10 @@ class XmlEditorErrorInfo
 {
 
 public:
-
-    #undef DECLARE_XML_EDITOR_ERROR
-    #define DECLARE_XML_EDITOR_ERROR(x, i) case i : return #x;
+#undef DECLARE_XML_EDITOR_ERROR
+#define DECLARE_XML_EDITOR_ERROR(x, i) \
+    case i:                            \
+        return #x;
 
     /** \brief Returns the XML editor's error name.
      *  \sa CoreErrorInfo::name
@@ -38,13 +40,16 @@ public:
     static QString name(XmlEditorError d)
     {
         switch (d) {
-         #include "xmleditorerrors.cpp"
-        default: return "UNKNOWNERROR";
+#include "xmleditorerrors.cpp"
+        default:
+            return "UNKNOWNERROR";
         }
     }
 
-    #undef DECLARE_XML_EDITOR_ERROR
-    #define DECLARE_XML_EDITOR_ERROR(x, i) case i : return QObject::tr(#x);
+#undef DECLARE_XML_EDITOR_ERROR
+#define DECLARE_XML_EDITOR_ERROR(x, i) \
+    case i:                            \
+        return QObject::tr(#x);
 
     /** \brief Returns the possibly translated XML editor's error name.
      *  \sa CoreErrorInfo::desc
@@ -52,8 +57,9 @@ public:
     static QString desc(XmlEditorError d)
     {
         switch (d) {
-        #include "xmleditorerrors.cpp"
-        default: return QObject::tr("UNKNOWNERROR");
+#include "xmleditorerrors.cpp"
+        default:
+            return QObject::tr("UNKNOWNERROR");
         }
     }
 };

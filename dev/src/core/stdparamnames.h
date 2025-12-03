@@ -38,8 +38,8 @@ class AbstractStdParamNameHandler : public QObject
 
 public:
     AbstractStdParamNameHandler() = default;
-    virtual QString getName(const QString &id) = 0;
-    virtual QString getDesc(const QString &id) = 0;
+    virtual QString getName(const QString& id) = 0;
+    virtual QString getDesc(const QString& id) = 0;
 };
 
 
@@ -87,10 +87,10 @@ public:
 
     static QList<AbstractStdParamNameHandler*> handlersList;
 
-    static void addStdParamNameHandler(AbstractStdParamNameHandler *handler);
+    static void addStdParamNameHandler(AbstractStdParamNameHandler* handler);
 
-    static QString getName(const QString &id);
-    static QString getDesc(const QString &id);
+    static QString getName(const QString& id);
+    static QString getDesc(const QString& id);
 
     static QString getNameCL();
     static QString getDescCL();

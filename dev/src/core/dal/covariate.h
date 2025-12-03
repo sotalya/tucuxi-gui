@@ -23,17 +23,15 @@
 #ifndef COVARIATE_H
 #define COVARIATE_H
 
-#include <QString>
-#include <QMetaType>
 #include <QDateTime>
 #include <QMetaType>
+#include <QString>
 
 #include "core/utils/ezutils.h"
 #include "core/utils/units.h"
 //#include "dbobjects.h"
-#include "drug/operableamount.h"
-
 #include "core/dal/entity.h"
+#include "drug/operableamount.h"
 
 Q_MOC_INCLUDE("core/dal/uncastedvalue.h")
 
@@ -44,7 +42,8 @@ namespace Core {
 
 class UncastedValueList;
 
-class PatientVariate : public Entity {
+class PatientVariate : public Entity
+{
     Q_OBJECT
 
     ENTITY_UTILS(PatientVariate)
@@ -64,12 +63,15 @@ class PatientVariate : public Entity {
     AUTO_PROPERTY_DECL(UncastedValueList*, uncastedValues, UncastedValues)
 
 protected:
-
-    Q_INVOKABLE PatientVariate(AbstractRepository *repository = nullptr, QObject *parent = nullptr, const QString &id = "", const QDateTime &date = QDateTime());
-    Q_INVOKABLE PatientVariate(AbstractRepository *repository, QObject *parent, const QString &id, const QDateTime &date, double value);
+    Q_INVOKABLE PatientVariate(
+            AbstractRepository* repository = nullptr,
+            QObject* parent = nullptr,
+            const QString& id = "",
+            const QDateTime& date = QDateTime());
+    Q_INVOKABLE PatientVariate(
+            AbstractRepository* repository, QObject* parent, const QString& id, const QDateTime& date, double value);
 
 public:
-
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
         return true;
@@ -79,29 +81,38 @@ public:
     {
         QString stringType;
 
-        if(_type == QMetaType::Type::Double){
+        if (_type == QMetaType::Type::Double) {
             stringType = "double";
-        } else if(_type == QMetaType::Type::Int){
+        }
+        else if (_type == QMetaType::Type::Int) {
             stringType = "int";
-        } else if (_type ==  QMetaType::Type::Bool){
+        }
+        else if (_type == QMetaType::Type::Bool) {
             stringType = "bool";
-        }else{
+        }
+        else {
             stringType = "noType";
         }
 
         return stringType;
     }
 
-    [[nodiscard]] QString getCovariateId() const { return _covariateId; }
+    [[nodiscard]] QString getCovariateId() const
+    {
+        return _covariateId;
+    }
     bool setCovariateId(const QString covariateId);
-    [[nodiscard]] QString getName() const { return _name; }
+    [[nodiscard]] QString getName() const
+    {
+        return _name;
+    }
     bool setName(const QString name);
 
     [[nodiscard]] QString toString() const;
     [[nodiscard]] bool isValid() const;
-    void operator= (double value);
-    bool operator== (const PatientVariate &) const;
-    bool operator!= (const PatientVariate &) const;
+    void operator=(double value);
+    bool operator==(const PatientVariate&) const;
+    bool operator!=(const PatientVariate&) const;
 
 signals:
     void nameChanged(QString);

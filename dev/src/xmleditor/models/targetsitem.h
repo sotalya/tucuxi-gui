@@ -8,7 +8,6 @@ class TargetsItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the targets parser class name.
      * @return The targets parser class name.
      */
@@ -16,8 +15,7 @@ public:
 
 private:
     //Private constructor
-    TargetsItem(QDomElement node, DomItem *parent);
-
+    TargetsItem(QDomElement node, DomItem* parent);
 };
 
 #endif // TARGETSITEM_H

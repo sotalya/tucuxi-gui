@@ -34,8 +34,8 @@ namespace Admin {
 class Interpretation;
 
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 using StatusType = Tucuxi::Gui::Admin::ValidationStatus::StatusType;
 using DataStatusType = Tucuxi::Gui::Admin::ValidationStatus::DataStatusType;
@@ -51,15 +51,15 @@ class FlowController : public QObject
 {
     Q_OBJECT
 public:
-    explicit FlowController(QObject *parent = nullptr);
+    explicit FlowController(QObject* parent = nullptr);
 
     ~FlowController() override;
-    void setInterpretation(Tucuxi::Gui::Admin::Interpretation *interpretation);
+    void setInterpretation(Tucuxi::Gui::Admin::Interpretation* interpretation);
 
     void patientChanged(int index);
     void drugChanged(int index);
 
-    void setFlowView(QObject *flowView);
+    void setFlowView(QObject* flowView);
     void initialize();
 
     /**
@@ -78,7 +78,10 @@ public:
 
     void validateInterpretation();
     void invalidateInterpretation();
-    bool isInterpretationValidated() { return _isInterpretationValidated; }
+    bool isInterpretationValidated()
+    {
+        return _isInterpretationValidated;
+    }
 
 public slots:
 
@@ -98,23 +101,22 @@ protected:
     void start();
     void end();
 
-    Tucuxi::Gui::Admin::Interpretation *interpretation;
-    Tucuxi::Gui::Admin::ValidationStatus *currentStatus;
-    Tucuxi::Gui::Admin::ValidationStatus * oldStatus;
+    Tucuxi::Gui::Admin::Interpretation* interpretation;
+    Tucuxi::Gui::Admin::ValidationStatus* currentStatus;
+    Tucuxi::Gui::Admin::ValidationStatus* oldStatus;
 
     Tucuxi::Gui::Admin::StepType::Enum validating;
     Tucuxi::Gui::Admin::StepType::Enum invalidating;
 
-    QObject *flowView;
+    QObject* flowView;
 
     bool _isInterpretationValidated;
 
-    InterpretationController *interpretationController;
-
+    InterpretationController* interpretationController;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // FLOWCONTROLLER_H

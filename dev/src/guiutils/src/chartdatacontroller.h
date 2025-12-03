@@ -23,8 +23,8 @@
 #ifndef CHARTDATACONTROLLER_H
 #define CHARTDATACONTROLLER_H
 
-#include <QObject>
 #include <QDateTime>
+#include <QObject>
 
 #include "admin/src/dal/steptypes.h"
 
@@ -35,9 +35,9 @@ namespace Core {
 class ChartData;
 class PredictionSpec;
 class PredictionResult;
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -49,9 +49,9 @@ class ChartDataController : public QObject
 {
     Q_OBJECT
 public:
-    explicit ChartDataController(QObject *parent = nullptr);
+    explicit ChartDataController(QObject* parent = nullptr);
 
-    void setCalculationController(CalculationController *controller);
+    void setCalculationController(CalculationController* controller);
 
     void start();
     void adjustmentUpdated();
@@ -98,7 +98,8 @@ public slots:
     void receiveResultsAdjPerc(Tucuxi::Gui::Core::PredictionResult*);
 
 private:
-    enum computationType {
+    enum computationType
+    {
         POP_PRED,
         POP_PERC,
         APO_PRED,
@@ -115,7 +116,6 @@ private:
 
 
 protected:
-
     [[nodiscard]] bool isPopulationValid() const;
     [[nodiscard]] bool isAPrioriValid() const;
     [[nodiscard]] bool isAPosterioriValid() const;
@@ -124,18 +124,17 @@ protected:
 
     Tucuxi::Gui::Admin::StepType::Enum _currentTab;
 
-    CalculationController *calculationController;
+    CalculationController* calculationController;
 
 
 public:
-
     Tucuxi::Gui::Core::ChartData* chartData;
 
     Tucuxi::Gui::Core::PredictionSpec* predictionspec;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // CHARTDATACONTROLLER_H

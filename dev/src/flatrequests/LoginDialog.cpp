@@ -21,19 +21,20 @@
 
 
 #include <QDialog>
-#include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QVBoxLayout>
+
 #include "LoginDialog.h"
 
 using namespace Tucuxi::Gui::FlatRequest;
 
-LoginDialog::LoginDialog(QWidget *parent): QDialog(parent)
+LoginDialog::LoginDialog(QWidget* parent) : QDialog(parent)
 {
     // Create the username label and edit
-    auto *usernameLabel = new QLabel("Username:");
+    auto* usernameLabel = new QLabel("Username:");
     usernameEdit = new QLineEdit;
 
     // Create the password label and edit

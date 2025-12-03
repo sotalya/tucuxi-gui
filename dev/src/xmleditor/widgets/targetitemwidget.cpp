@@ -1,26 +1,27 @@
-#include "targetitemwidget.h"
-#include "ui_targetitemwidget.h"
-#include "core.h"
-#include "definitionmanager.h"
-
 #include <limits>
 
-TargetItemWidget::TargetItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::TargetItemWidget)
+#include "targetitemwidget.h"
+
+#include "core.h"
+#include "definitionmanager.h"
+#include "ui_targetitemwidget.h"
+
+TargetItemWidget::TargetItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::TargetItemWidget)
 {
     ui->setupUi(this);
 
     foreach (Descriptor d, CORE->definitionManager()->targets())
         ui->targetBox->addItem(d.name, d.id);
 
-    ui->CMinValBox->setMaximum((double)std::numeric_limits<int>::max());
-    ui->CMaxValBox->setMaximum((double)std::numeric_limits<int>::max());
-    ui->CBestValBox->setMaximum((double)std::numeric_limits<int>::max());
+    ui->CMinValBox->setMaximum(( double )std::numeric_limits<int>::max());
+    ui->CMaxValBox->setMaximum(( double )std::numeric_limits<int>::max());
+    ui->CBestValBox->setMaximum(( double )std::numeric_limits<int>::max());
 
-    ui->TMinValBox->setMaximum((double)std::numeric_limits<int>::max());
+    ui->TMinValBox->setMaximum(( double )std::numeric_limits<int>::max());
     ui->TMinValBox->setSuffix(" hours");
-    ui->TMaxValBox->setMaximum((double)std::numeric_limits<int>::max());
+    ui->TMaxValBox->setMaximum(( double )std::numeric_limits<int>::max());
     ui->TMaxValBox->setSuffix(" hours");
-    ui->TBestValBox->setMaximum((double)std::numeric_limits<int>::max());
+    ui->TBestValBox->setMaximum(( double )std::numeric_limits<int>::max());
     ui->TBestValBox->setSuffix(" hours");
 
     connect(ui->targetBox, SIGNAL(currentIndexChanged(int)), this, SLOT(targetChanged(int)));
@@ -98,7 +99,8 @@ void TargetItemWidget::targetChanged(int index)
         ui->TBestForText->setPlainText(_parser.timeBestFormula().trimmed());
 
         ui->timeBox->show();
-    } else {
+    }
+    else {
         ui->TMinValBox->clear();
         ui->TMaxValBox->clear();
         ui->TBestValBox->clear();

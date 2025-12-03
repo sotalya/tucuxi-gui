@@ -25,9 +25,11 @@
 #define VALIDATION_SECTIONS 5
 
 #include <QObject>
-#include "core/dal/entity.h"
+
 #include "tucucommon/xmldocument.h"
 #include "tucucommon/xmlimporter.h"
+
+#include "core/dal/entity.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -48,7 +50,7 @@ public:
     AUTO_PROPERTY_DECL(QString, text, Text)
 
 public:
-    Q_INVOKABLE explicit Sentence(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
+    Q_INVOKABLE explicit Sentence(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
     Q_INVOKABLE Sentence(int key, int modifier, QString text);
 
     bool operator==(const Sentence& _other) const;
@@ -67,8 +69,7 @@ class DrugSentences : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY_DECL(QList<Sentence*>, sentences, Sentences)
 
 public:
-
-    Q_INVOKABLE explicit DrugSentences(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr){}
+    Q_INVOKABLE explicit DrugSentences(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr) {}
     void addSentence(Sentence* _sentence);
     void editSentence(int _listIndex, Sentence* _sentence);
     void removeSentence(int _listIndex);
@@ -87,20 +88,20 @@ class Section : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY_DECL(QList<Sentence*>, globalSentences, GlobalSentences)
     AUTO_PROPERTY_DECL(QList<DrugSentences*>, specificSentences, SpecificSentences)
 
-    Q_INVOKABLE explicit Section(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
+    Q_INVOKABLE explicit Section(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
 
     void addDrugSentences(QString _drugId);
 
-    Tucuxi::Gui::Core::AbstractRepository *_repository;
+    Tucuxi::Gui::Core::AbstractRepository* _repository;
 
 public:
-
     Q_INVOKABLE void addSentenceToGlobal(int key, int modifier, QString text);
     Q_INVOKABLE void editSentenceOfGlobal(int key, int modifier, QString text, int _listIndex);
     Q_INVOKABLE void removeSentenceFromGlobal(int _listIndex);
 
     Q_INVOKABLE void addSentenceToDrugSentencesList(QString drugId, int key, int modifier, QString text);
-    Q_INVOKABLE void editSentenceOfDrugSentencesList(QString _drugId, int key, int modifier, QString text, int _listIndex);
+    Q_INVOKABLE void editSentenceOfDrugSentencesList(
+            QString _drugId, int key, int modifier, QString text, int _listIndex);
     Q_INVOKABLE void removeSentenceFromDrugSentencesList(QString _drugId, int _listIndex);
 
     ///
@@ -137,7 +138,8 @@ class SentencesPalettes : public Tucuxi::Gui::Core::Entity
     /// \brief This object is used to convert the xml file into SentencesPalettes
     class SentencesPalettesImporter : public Tucuxi::Common::XMLImporter
     {
-        [[nodiscard]] const std::vector<std::string> &ignoredTags() const override{
+        [[nodiscard]] const std::vector<std::string>& ignoredTags() const override
+        {
             static std::vector<std::string> ignored;
             return ignored;
         }
@@ -145,7 +147,7 @@ class SentencesPalettes : public Tucuxi::Gui::Core::Entity
         bool isXMLSentenceExisting(QList<Sentence*> _sentence, Sentence* _xmlSentence);
 
     public:
-        void importXml(SentencesPalettes *_sentencesPalettes, QString _fileName);
+        void importXml(SentencesPalettes* _sentencesPalettes, QString _fileName);
 
         int stringToKey(QString keyString);
         int stringToModifier(QString modifierString);
@@ -163,15 +165,18 @@ class SentencesPalettes : public Tucuxi::Gui::Core::Entity
 
     Tucuxi::Common::XmlDocument m_doc;
 
-    SentencesPalettesImporter *m_sentencesPalettesImporter;
+    SentencesPalettesImporter* m_sentencesPalettesImporter;
 
 public:
-
-    Q_INVOKABLE explicit SentencesPalettes(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
+    Q_INVOKABLE explicit SentencesPalettes(
+            Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
 
     // Used in QML to get the reference to the section.
     // Especially used to write the sentence from list to the TextArea
-    Q_INVOKABLE Section* getSection(int i) { return _sectionsList->at(i);}
+    Q_INVOKABLE Section* getSection(int i)
+    {
+        return _sectionsList->at(i);
+    }
 
     Q_INVOKABLE void exportToXml();
     Q_INVOKABLE void saveXMLPath();
@@ -188,9 +193,9 @@ public:
     std::string keyToString(int key);
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Section*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Section*>)

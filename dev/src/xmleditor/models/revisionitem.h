@@ -8,7 +8,6 @@ class RevisionItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the date of the revision.
      * @return The date of the revision.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private constructor
-    RevisionItem(QDomElement node, DomItem *parent);
+    RevisionItem(QDomElement node, DomItem* parent);
 };
 
 #endif // REVISIONITEM_H

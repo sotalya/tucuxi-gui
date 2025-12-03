@@ -21,26 +21,28 @@
 
 
 #include "graphinformationselection.h"
+
 #include "core/settings.h"
 
 using namespace Tucuxi::Gui::Admin;
 
-GraphInformationSelection::GraphInformationSelection(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent),
-    _currentStep(StepType::Patient)
+GraphInformationSelection::GraphInformationSelection(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _currentStep(StepType::Patient)
 {
-	// Initialize what curve is visible for each activity
+    // Initialize what curve is visible for each activity
     //                                                    Population      Apriori    Aposteriori  Measure Target   Adjustment
     //                                                   Pred   Perc   Pred   Perc   Pred   Perc                 List  Selected
-    std::array<bool, CurveType::size> patientInfo =    { false, false, false, false, false, false, false, false, false, false };
-    std::array<bool, CurveType::size> drugInfo =       { false, false, false, false, false, false, false, false, false, false };
-    std::array<bool, CurveType::size> dosageInfo =     { true,  true,  false, false, false, false, false, false, false, false };
-    std::array<bool, CurveType::size> covariateInfo =  { false, false, true,  true,  false, false, false, false, false, false };
-    std::array<bool, CurveType::size> measureInfo =    { false, false, false, false, true,  true,  true,  false, false, false };
-    std::array<bool, CurveType::size> targetInfo =     { false, false, false, false, true,  true,  true,  true,  false, false };
-    std::array<bool, CurveType::size> adjustmentInfo = { false, false, false, false, true,  true,  true,  true,  true,  true  };
-    std::array<bool, CurveType::size> validationInfo = { true,  true,  true,  true,  true,  true,  true,  true,  false, true  };
-    std::array<bool, CurveType::size> reportInfo =     { true,  true,  true,  true,  true,  true,  true,  true,  false, true  };
+    std::array<bool, CurveType::size> patientInfo = {
+            false, false, false, false, false, false, false, false, false, false};
+    std::array<bool, CurveType::size> drugInfo = {false, false, false, false, false, false, false, false, false, false};
+    std::array<bool, CurveType::size> dosageInfo = {true, true, false, false, false, false, false, false, false, false};
+    std::array<bool, CurveType::size> covariateInfo = {
+            false, false, true, true, false, false, false, false, false, false};
+    std::array<bool, CurveType::size> measureInfo = {false, false, false, false, true, true, true, false, false, false};
+    std::array<bool, CurveType::size> targetInfo = {false, false, false, false, true, true, true, true, false, false};
+    std::array<bool, CurveType::size> adjustmentInfo = {false, false, false, false, true, true, true, true, true, true};
+    std::array<bool, CurveType::size> validationInfo = {true, true, true, true, true, true, true, true, false, true};
+    std::array<bool, CurveType::size> reportInfo = {true, true, true, true, true, true, true, true, false, true};
 
     initStep(StepType::Patient, patientInfo);
     initStep(StepType::Drug, drugInfo);
@@ -56,23 +58,21 @@ GraphInformationSelection::GraphInformationSelection(Tucuxi::Gui::Core::Abstract
     _displayCovariateChange = true;
 
     loadDisplayParametersSettings();
-
 }
 
-QString GraphInformationSelection::getCurrentTab() const{
+QString GraphInformationSelection::getCurrentTab() const
+{
 
-    static std::map<StepType::Enum, std::string> stringMap =
-    {
-        {StepType::Enum::Patient, "Patient"},
-        {StepType::Enum::Drug, "Drug"},
-        {StepType::Enum::Dosage, "Dosage"},
-        {StepType::Enum::Covariate, "Covariate"},
-        {StepType::Enum::Measure, "Measure"},
-        {StepType::Enum::Target, "Target"},
-        {StepType::Enum::Adjustment, "Adjustment"},
-        {StepType::Enum::Validation, "Validation"},
-        {StepType::Enum::Report, "Report"}
-    };
+    static std::map<StepType::Enum, std::string> stringMap = {
+            {StepType::Enum::Patient, "Patient"},
+            {StepType::Enum::Drug, "Drug"},
+            {StepType::Enum::Dosage, "Dosage"},
+            {StepType::Enum::Covariate, "Covariate"},
+            {StepType::Enum::Measure, "Measure"},
+            {StepType::Enum::Target, "Target"},
+            {StepType::Enum::Adjustment, "Adjustment"},
+            {StepType::Enum::Validation, "Validation"},
+            {StepType::Enum::Report, "Report"}};
 
     auto it = stringMap.find(_currentStep);
     if (it != stringMap.end()) {
@@ -82,20 +82,22 @@ QString GraphInformationSelection::getCurrentTab() const{
     return ""; // SHOULDN'T GO HERE
 }
 
-void GraphInformationSelection::loadDisplayParametersSettings(){
+void GraphInformationSelection::loadDisplayParametersSettings()
+{
 
 
-    QMap<QString, QVariant> displayParameters = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "GraphDisplayParameters").toMap();
+    QMap<QString, QVariant> displayParameters =
+            SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "GraphDisplayParameters").toMap();
     QList<QVariant> listParametersValues;
     int curveIndex = 0;
 
-    for (int stepIndex=0; stepIndex<=StepType::last; stepIndex++){
+    for (int stepIndex = 0; stepIndex <= StepType::last; stepIndex++) {
         QString qIndex = QString::fromStdString(std::to_string(stepIndex));
 
-        if (displayParameters.contains(qIndex)){
+        if (displayParameters.contains(qIndex)) {
             listParametersValues = displayParameters[qIndex].toList();
-            for (const QVariant &value : listParametersValues){
-                setAvailable(StepType::Enum(stepIndex),CurveType::Enum(curveIndex), value.toBool());
+            for (const QVariant& value : listParametersValues) {
+                setAvailable(StepType::Enum(stepIndex), CurveType::Enum(curveIndex), value.toBool());
                 curveIndex++;
             }
             curveIndex = 0;
@@ -103,30 +105,30 @@ void GraphInformationSelection::loadDisplayParametersSettings(){
     }
 
     QList<QVariant> percentile = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "PercentilesDisplayParameters").toList();
-    if (percentile.length() != 0){
+    if (percentile.length() != 0) {
         _perc50 = percentile[0].toBool();
         _perc25_75 = percentile[1].toBool();
         _perc10_90 = percentile[2].toBool();
         _perc5_95 = percentile[3].toBool();
     }
-    else{
+    else {
         _perc50 = true;
         _perc25_75 = true;
         _perc10_90 = true;
         _perc5_95 = true;
     }
 
-    QMap<QString, QVariant> generalParameters = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "GeneralDisplayParameters").toMap();
+    QMap<QString, QVariant> generalParameters =
+            SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "GeneralDisplayParameters").toMap();
     _displayCurrentTime = generalParameters.value("displayCurrentTime", true).toBool();
     _displayCovariateChange = generalParameters.value("displayCovariateChange", true).toBool();
     _displayLiveAnnotations = generalParameters.value("displayLiveAnnotations", true).toBool();
-
 }
 
 void GraphInformationSelection::setCurrentTab(StepType::Enum step)
 {
     _currentStep = step;
-	updateProperties();
+    updateProperties();
 }
 
 void GraphInformationSelection::setAvailable(CurveType::Enum curveType, bool isAvailable)
@@ -136,11 +138,9 @@ void GraphInformationSelection::setAvailable(CurveType::Enum curveType, bool isA
 
 void GraphInformationSelection::setAvailable(StepType::Enum stepType, CurveType::Enum curveType, bool isAvailable)
 {
-    if (_graphInfo[stepType][curveType].available != isAvailable)
-    {
+    if (_graphInfo[stepType][curveType].available != isAvailable) {
         _graphInfo[stepType][curveType].available = isAvailable;
-        if (stepType == _currentStep)
-        {
+        if (stepType == _currentStep) {
             updateProperties();
         }
     }
@@ -148,14 +148,14 @@ void GraphInformationSelection::setAvailable(StepType::Enum stepType, CurveType:
 
 void GraphInformationSelection::initStep(StepType::Enum stepType, std::array<bool, CurveType::size> curveInfo)
 {
-    for (int i=CurveType::first; i<=CurveType::last; i++)
-    {
+    for (int i = CurveType::first; i <= CurveType::last; i++) {
         _graphInfo[stepType][i].available = curveInfo[i];
         _graphInfo[stepType][i].visible = true;
     }
 }
 
-void GraphInformationSelection::saveSettings(){
+void GraphInformationSelection::saveSettings()
+{
 
     QString currentTab = QString::fromStdString(std::to_string(_currentStep));
     QList<QVariant> parametersTypeList;
@@ -171,22 +171,22 @@ void GraphInformationSelection::saveSettings(){
     percentiles.append(_perc10_90);
     percentiles.append(_perc5_95);
 
-    for (int i=CurveType::first; i<=CurveType::last; i++)
-    {
+    for (int i = CurveType::first; i <= CurveType::last; i++) {
         parametersTypeList.append(_graphInfo[_currentStep][i].available);
     }
 
     _parametersSettingsMap[currentTab] = parametersTypeList;
 
 
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "GraphDisplayParameters" ,_parametersSettingsMap);
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "GraphDisplayParameters", _parametersSettingsMap);
 
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "PercentilesDisplayParameters" ,percentiles);
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "PercentilesDisplayParameters", percentiles);
 
     SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "GeneralDisplayParameters", general);
 }
 
-void GraphInformationSelection::setPercentile(PercentileRangeEnum percentileRange, bool isAvailable){
+void GraphInformationSelection::setPercentile(PercentileRangeEnum percentileRange, bool isAvailable)
+{
 
     switch (percentileRange) {
 
@@ -267,9 +267,14 @@ AUTO_PROPERTY_IMPL(GraphInformationSelection, bool, displayLiveAnnotations, Disp
 
 // We write the two functions here instead of using the macros, to add
 // updateProperties() in case of modification
-bool GraphInformationSelection::getDisplayCurrentTime() const { return _displayCurrentTime; }
-void GraphInformationSelection::setDisplayCurrentTime(bool value) {
-    if (_displayCurrentTime == value) return;
+bool GraphInformationSelection::getDisplayCurrentTime() const
+{
+    return _displayCurrentTime;
+}
+void GraphInformationSelection::setDisplayCurrentTime(bool value)
+{
+    if (_displayCurrentTime == value)
+        return;
     _displayCurrentTime = value;
     _isModified = true;
     emit displayCurrentTimeChanged(value);
@@ -280,9 +285,14 @@ void GraphInformationSelection::setDisplayCurrentTime(bool value) {
 
 // We write the two functions here instead of using the macros, to add
 // updateProperties() in case of modification
-bool GraphInformationSelection::getDisplayCovariateChange() const { return _displayCovariateChange; }
-void GraphInformationSelection::setDisplayCovariateChange(bool value) {
-    if (_displayCovariateChange == value) return;
+bool GraphInformationSelection::getDisplayCovariateChange() const
+{
+    return _displayCovariateChange;
+}
+void GraphInformationSelection::setDisplayCovariateChange(bool value)
+{
+    if (_displayCovariateChange == value)
+        return;
     _displayCovariateChange = value;
     _isModified = true;
     emit displayCovariateChangeChanged(value);

@@ -20,8 +20,9 @@
  */
 
 
-#include "core/utils/logging.h"
 #include <QFile>
+
+#include "core/utils/logging.h"
 
 
 // Instanciation of static data members
@@ -33,4 +34,3 @@ void Tucuxi::logging::Logger::initLogFile(QString appDirectory)
     logFile.setFileName(appDirectory + "/log.txt");
     logFile.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Unbuffered);
 }
-

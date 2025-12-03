@@ -24,14 +24,14 @@
 #define GUERRORS
 
 #include <QDebug>
+
 #include "core/utils/logging.h"
 
 namespace Tucuxi {
 namespace Gui {
 
-EZERROR(GUI, NOEZERROR,"There is no error.")
+EZERROR(GUI, NOEZERROR, "There is no error.")
 
-}//namespace cli
-}//namespace Tucuxi
+} // namespace Gui
+} //namespace Tucuxi
 #endif // GUERRORS
-

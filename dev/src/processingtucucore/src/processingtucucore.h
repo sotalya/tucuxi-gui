@@ -25,32 +25,31 @@
 
 
 #include "core/errors_processing.h"
-
 #include "core/interfaces/processinginterface.h"
 #include "core/utils/logging.h"
 
 
 namespace Tucuxi {
-    namespace processing {
-        class PredictionCalculator;
-        class TargetEvaluator;
-    }
-    namespace Gui {
-    namespace Core {
+namespace processing {
+class PredictionCalculator;
+class TargetEvaluator;
+} // namespace processing
+namespace Gui {
+namespace Core {
 
-        class ValidDose;
-        class ValidDoses;
-        class ValidInterval;
-        class ValidInfusion;
-    }
-    }
-}
+class ValidDose;
+class ValidDoses;
+class ValidInterval;
+class ValidInfusion;
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
-    namespace Core {
-        class CacheComputing;
-    }
+namespace Core {
+class CacheComputing;
 }
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -70,38 +69,40 @@ public:
     ProcessingTucucore();
     virtual ~ProcessingTucucore();
 
-    Tucuxi::ProcessingResult points(const Tucuxi::Gui::Core::DrugResponseAnalysis *analysis,
-                                    const Tucuxi::Gui::Core::PointsTraits traits,
-                                    Tucuxi::Gui::Core::PredictionResult &prediction) override;
+    Tucuxi::ProcessingResult points(
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::PointsTraits traits,
+            Tucuxi::Gui::Core::PredictionResult& prediction) override;
 
-    Tucuxi::ProcessingResult point(const Tucuxi::Gui::Core::DrugResponseAnalysis *analysis,
-                                   const Tucuxi::Gui::Core::PointTraits traits,
-                                   Tucuxi::Gui::Core::Amount &amount,
-                                   Tucuxi::Gui::Core::PredictionResult &prediction) override;
+    Tucuxi::ProcessingResult point(
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::PointTraits traits,
+            Tucuxi::Gui::Core::Amount& amount,
+            Tucuxi::Gui::Core::PredictionResult& prediction) override;
 
-    Tucuxi::ProcessingResult percentiles(const Tucuxi::Gui::Core::DrugResponseAnalysis *analysis,
-                                         const Tucuxi::Gui::Core::PercentilesTraits traits,
-                                         Tucuxi::Gui::Core::PredictionResult &prediction,
-                                         Tucuxi::math::ProcessingAborter *aborter) override;
+    Tucuxi::ProcessingResult percentiles(
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::PercentilesTraits traits,
+            Tucuxi::Gui::Core::PredictionResult& prediction,
+            Tucuxi::math::ProcessingAborter* aborter) override;
 
     Tucuxi::ProcessingResult calculateAposterioriPercentiles(
-        const Tucuxi::Gui::Core::DrugResponseAnalysis *analysis,
-        const Tucuxi::Gui::Core::PercentilesTraits traits,
-        Tucuxi::Gui::Core::PredictionResult &prediction,
-        Tucuxi::math::ProcessingAborter *aborter) override;
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::PercentilesTraits traits,
+            Tucuxi::Gui::Core::PredictionResult& prediction,
+            Tucuxi::math::ProcessingAborter* aborter) override;
 
     Tucuxi::ProcessingResult computeSuggestedAdjustments(
-        const Tucuxi::Gui::Core::DrugResponseAnalysis *analysis,
-        const Tucuxi::Gui::Core::ReverseTraits spec,
-        Tucuxi::Gui::Core::PredictionResult &prediction) override;
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::ReverseTraits spec,
+            Tucuxi::Gui::Core::PredictionResult& prediction) override;
 
 protected:
-
-
-    virtual Tucuxi::ProcessingResult generalCalculatePercentiles(const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
-                               const Tucuxi::Gui::Core::PercentilesTraits traits,
-                               Tucuxi::Gui::Core::PredictionResult &pred,
-                               Tucuxi::math::ProcessingAborter *aborter);
+    virtual Tucuxi::ProcessingResult generalCalculatePercentiles(
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::PercentilesTraits traits,
+            Tucuxi::Gui::Core::PredictionResult& pred,
+            Tucuxi::math::ProcessingAborter* aborter);
 
     int m_requestID;
 
@@ -116,8 +117,8 @@ protected:
     std::vector<std::unique_ptr<Tucuxi::Core::CacheComputing> > m_caches;
 };
 
-}
-}
-}
+} // namespace Processing
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // PROCESSINGTUCUCORE_H

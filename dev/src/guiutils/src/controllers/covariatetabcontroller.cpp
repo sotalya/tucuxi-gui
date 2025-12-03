@@ -21,19 +21,19 @@
 
 
 #include "covariatetabcontroller.h"
-#include "core/dal/drug/drugvariate.h"
+
 #include "core/dal/covariate.h"
-#include "interpretationcontroller.h"
+#include "core/dal/drug/drugvariate.h"
 #include "core/dal/drug/translatablestring.h"
+#include "interpretationcontroller.h"
 
 using namespace Tucuxi::Gui::GuiUtils;
 
-DrugVariateInfo::DrugVariateInfo(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent),
-    _actualValue(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(repository, this)),
-    _defaultValue(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(repository, this)),
-    _type(QMetaType::Int),
-    _automatic(false)
+DrugVariateInfo::DrugVariateInfo(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent),
+      _actualValue(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(repository, this)),
+      _defaultValue(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(repository, this)),
+      _type(QMetaType::Int), _automatic(false)
 {
 }
 
@@ -47,17 +47,28 @@ AUTO_PROPERTY_IMPL(DrugVariateInfo, bool, automatic, Automatic)
 AUTO_PROPERTY_IMPL(DrugVariateInfo, Tucuxi::Gui::Core::CovariateType, covariateType, CovariateType)
 QML_POINTERLIST_CLASS_IMPL(DrugVariateInfoList, DrugVariateInfo)
 
-STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::CovariateTabController, DrugVariateInfoList*, drugVariateInfos, DrugVariateInfos)
-STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::CovariateTabController, Tucuxi::Gui::Core::PatientVariateList*, fileredVariates, FileredVariates)
-STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::CovariateTabController, Tucuxi::Gui::Core::PatientVariateList*, patientVariates, PatientVariates)
+STD_PROPERTY_IMPL(
+        Tucuxi::Gui::GuiUtils::CovariateTabController, DrugVariateInfoList*, drugVariateInfos, DrugVariateInfos)
+STD_PROPERTY_IMPL(
+        Tucuxi::Gui::GuiUtils::CovariateTabController,
+        Tucuxi::Gui::Core::PatientVariateList*,
+        fileredVariates,
+        FileredVariates)
+STD_PROPERTY_IMPL(
+        Tucuxi::Gui::GuiUtils::CovariateTabController,
+        Tucuxi::Gui::Core::PatientVariateList*,
+        patientVariates,
+        PatientVariates)
 
 
 
-Tucuxi::Gui::GuiUtils::CovariateTabController::CovariateTabController(QObject *parent) : AbstractViewController(parent)
+Tucuxi::Gui::GuiUtils::CovariateTabController::CovariateTabController(QObject* parent) : AbstractViewController(parent)
 {
     _drugVariateInfos = Tucuxi::Gui::Core::CoreFactory::createEntity<DrugVariateInfoList>(ABSTRACTREPO, this);
-    _fileredVariates = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, this);
-    _patientVariates = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, this);
+    _fileredVariates =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, this);
+    _patientVariates =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, this);
 }
 
 void Tucuxi::Gui::GuiUtils::CovariateTabController::reset(Tucuxi::Gui::Core::DrugVariateList* drugVariates)
@@ -69,8 +80,7 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::reset(Tucuxi::Gui::Core::Dru
         return;
 
     // Create a copy of all drug variates
-    foreach (Tucuxi::Gui::Core::DrugVariate* dv, drugVariates->getList())
-    {
+    foreach (Tucuxi::Gui::Core::DrugVariate* dv, drugVariates->getList()) {
         auto* copy = Tucuxi::Gui::Core::CoreFactory::createEntity<DrugVariateInfo>(ABSTRACTREPO, _drugVariateInfos);
         // copy->setName(dv->getCovariateId());
         copy->setCovariateId(dv->getCovariateId());
@@ -89,16 +99,15 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::reset(Tucuxi::Gui::Core::Dru
 
 void Tucuxi::Gui::GuiUtils::CovariateTabController::selectDrugVariate(int drugVariateFromIndex)
 {
-    if (!isDrugIndexValid(drugVariateFromIndex)) return;
+    if (!isDrugIndexValid(drugVariateFromIndex))
+        return;
 
-    DrugVariateInfo *drugVariate = _drugVariateInfos->at(drugVariateFromIndex);
+    DrugVariateInfo* drugVariate = _drugVariateInfos->at(drugVariateFromIndex);
 
     // Refresh our list containing the history for the currently selected drug variate
     _fileredVariates->clear();
-    foreach (Tucuxi::Gui::Core::PatientVariate* patientVariate, _patientVariates->getList())
-    {
-        if (patientVariate->getCovariateId() == drugVariate->getCovariateId())
-        {
+    foreach (Tucuxi::Gui::Core::PatientVariate* patientVariate, _patientVariates->getList()) {
+        if (patientVariate->getCovariateId() == drugVariate->getCovariateId()) {
             _fileredVariates->append(patientVariate);
         }
     }
@@ -109,12 +118,14 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::selectDrugVariate(int drugVa
 
 void Tucuxi::Gui::GuiUtils::CovariateTabController::addPatientVariate(const int drugVariateFromIndex)
 {
-    if (!isDrugIndexValid(drugVariateFromIndex)) return;
+    if (!isDrugIndexValid(drugVariateFromIndex))
+        return;
 
-    DrugVariateInfo *drugVariate = _drugVariateInfos->at(drugVariateFromIndex);
+    DrugVariateInfo* drugVariate = _drugVariateInfos->at(drugVariateFromIndex);
     QString variateName = drugVariate->getCovariateId();
 
-    auto* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, _patientVariates);
+    auto* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(
+            ABSTRACTREPO, _patientVariates);
     pv->setDate(QDateTime::currentDateTime());
     pv->setCovariateId(variateName);
     pv->setName(drugVariate->getName());
@@ -135,30 +146,30 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::addPatientVariate(const int 
 void Tucuxi::Gui::GuiUtils::CovariateTabController::setBirthdate(QDateTime date)
 {
     // Remove the birthdate if it exists
-    for(int i = 0; i < _patientVariates->size() ; i++) {
+    for (int i = 0; i < _patientVariates->size(); i++) {
         if (_patientVariates->at(i)->getCovariateId() == "birthdate") {
             _patientVariates->remove(i);
             i = _patientVariates->size() + 1;
         }
     }
 
-    auto* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, _patientVariates);
+    auto* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(
+            ABSTRACTREPO, _patientVariates);
     pv->setDate(QDateTime::currentDateTime());
     pv->setValueAsString(date.toString(Qt::ISODate));
     pv->setCovariateId("birthdate");
     pv->setName("birthdate");
     pv->setType(QMetaType::Type::Int);
-    pv->getQuantity()->setDbvalue(date.toMSecsSinceEpoch() / (qint64)1000);
+    pv->getQuantity()->setDbvalue(date.toMSecsSinceEpoch() / ( qint64 )1000);
     pv->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit("s"));
     _patientVariates->append(pv);
 
 
     // Remove the AgeInYears, AgeInMonths, AgeInWeeks, and AgeInDays
-    for(int i = 0; i < _patientVariates->size() ; i++) {
+    for (int i = 0; i < _patientVariates->size(); i++) {
         auto covarType = findCovariateTypeFromPatientVariate(_patientVariates->at(i));
-        if (covarType == Core::CovariateType::AgeInYears || covarType == Core::CovariateType::AgeInDays ||
-            covarType == Core::CovariateType::AgeInWeeks || covarType == Core::CovariateType::AgeInMonths)
-        {
+        if (covarType == Core::CovariateType::AgeInYears || covarType == Core::CovariateType::AgeInDays
+            || covarType == Core::CovariateType::AgeInWeeks || covarType == Core::CovariateType::AgeInMonths) {
             _patientVariates->remove(i);
         }
     }
@@ -166,13 +177,12 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::setBirthdate(QDateTime date)
     QDate birthday = date.date();
     bool oneChanged = false;
 
-    foreach (DrugVariateInfo* drugVariate, _drugVariateInfos->getList())
-    {
+    foreach (DrugVariateInfo* drugVariate, _drugVariateInfos->getList()) {
         auto covarType = drugVariate->getCovariateType();
-        if (covarType == Core::CovariateType::AgeInYears || covarType == Core::CovariateType::AgeInDays ||
-            covarType == Core::CovariateType::AgeInWeeks || covarType == Core::CovariateType::AgeInMonths)
-        {
-            auto* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, _patientVariates);
+        if (covarType == Core::CovariateType::AgeInYears || covarType == Core::CovariateType::AgeInDays
+            || covarType == Core::CovariateType::AgeInWeeks || covarType == Core::CovariateType::AgeInMonths) {
+            auto* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(
+                    ABSTRACTREPO, _patientVariates);
             pv->setDate(QDateTime::currentDateTime());
             pv->setCovariateId(drugVariate->getCovariateId());
             pv->setName(drugVariate->getName());
@@ -200,12 +210,11 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::setSinglePatientVariate(QStr
 {
     bool specialSet = false;
     // Remove the AgeInYears, AgeInMonths, AgeInWeeks, AgeInDays, and sex
-    for(int i = 0; i < _patientVariates->size() ; i++) {
+    for (int i = 0; i < _patientVariates->size(); i++) {
         auto covarType = findCovariateTypeFromPatientVariate(_patientVariates->at(i));
-        if (covarType == Core::CovariateType::AgeInYears || covarType == Core::CovariateType::AgeInDays ||
-            covarType == Core::CovariateType::AgeInWeeks || covarType == Core::CovariateType::AgeInMonths ||
-            covarType == Core::CovariateType::Sex)
-        {
+        if (covarType == Core::CovariateType::AgeInYears || covarType == Core::CovariateType::AgeInDays
+            || covarType == Core::CovariateType::AgeInWeeks || covarType == Core::CovariateType::AgeInMonths
+            || covarType == Core::CovariateType::Sex) {
             _patientVariates->remove(i);
             specialSet = true;
         }
@@ -213,10 +222,10 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::setSinglePatientVariate(QStr
 
 
     QString variateName = id;
-    foreach (DrugVariateInfo* drugVariate, _drugVariateInfos->getList())
-    {
+    foreach (DrugVariateInfo* drugVariate, _drugVariateInfos->getList()) {
         if (drugVariate->getCovariateId() == id) {
-            auto* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, _patientVariates);
+            auto* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(
+                    ABSTRACTREPO, _patientVariates);
             pv->setDate(QDateTime::currentDateTime());
             pv->setCovariateId(variateName);
             pv->setName(drugVariate->getName());
@@ -239,7 +248,7 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::setSinglePatientVariate(QStr
             return;
         }
     }
-/*
+    /*
     if (id == "birthdate") {
         Tucuxi::Gui::Core::PatientVariate* pv = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, _patientVariates);
         pv->setDate(QDateTime::currentDateTime());
@@ -256,7 +265,8 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::setSinglePatientVariate(QStr
 
 void Tucuxi::Gui::GuiUtils::CovariateTabController::removePatientVariate(int index)
 {
-    if (!isPatientIndexValid(index)) return;
+    if (!isPatientIndexValid(index))
+        return;
 
     // Remove the variate from the list of displayed variates
     Tucuxi::Gui::Core::PatientVariate* pv = _fileredVariates->at(index);
@@ -265,10 +275,8 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::removePatientVariate(int ind
     QString variateName = pv->getCovariateId();
 
     // Remove the variate from the "real" list
-    for (int i=0; i<_patientVariates->size(); i++)
-    {
-        if (_patientVariates->at(i) == pv)
-        {
+    for (int i = 0; i < _patientVariates->size(); i++) {
+        if (_patientVariates->at(i) == pv) {
             _patientVariates->remove(i);
             break;
         }
@@ -282,11 +290,11 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::removePatientVariate(int ind
 
 void Tucuxi::Gui::GuiUtils::CovariateTabController::setDbValue(int index, double value)
 {
-    if (!isPatientIndexValid(index)) return;
+    if (!isPatientIndexValid(index))
+        return;
 
-    Tucuxi::Gui::Core::PatientVariate *pv = _fileredVariates->at(index);
-    if (pv->getQuantity()->getDbvalue() != value)
-    {
+    Tucuxi::Gui::Core::PatientVariate* pv = _fileredVariates->at(index);
+    if (pv->getQuantity()->getDbvalue() != value) {
         pv->getQuantity()->setDbvalue(value);
         updateActualValue(pv->getCovariateId());
     }
@@ -294,11 +302,11 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::setDbValue(int index, double
 
 void Tucuxi::Gui::GuiUtils::CovariateTabController::setDate(int index, QDateTime time)
 {
-    if (!isPatientIndexValid(index)) return;
+    if (!isPatientIndexValid(index))
+        return;
 
-    Tucuxi::Gui::Core::PatientVariate *pv = _fileredVariates->at(index);
-    if (pv->getDate() != time)
-    {
+    Tucuxi::Gui::Core::PatientVariate* pv = _fileredVariates->at(index);
+    if (pv->getDate() != time) {
         pv->setDate(time);
         updateActualValue(pv->getCovariateId());
     }
@@ -306,18 +314,14 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::setDate(int index, QDateTime
 
 void Tucuxi::Gui::GuiUtils::CovariateTabController::updateAllActualValues()
 {
-    foreach (DrugVariateInfo *dv, _drugVariateInfos->getList())
-    {
-         // Update the "latest value" field with the value of the latest variate
-        qint64 latestDate = std::numeric_limits < qint64 >::min();
-        foreach (Tucuxi::Gui::Core::PatientVariate *pv, _patientVariates->getList())
-        {
-            if (pv->getCovariateId() == dv->getCovariateId())
-            {
+    foreach (DrugVariateInfo* dv, _drugVariateInfos->getList()) {
+        // Update the "latest value" field with the value of the latest variate
+        qint64 latestDate = std::numeric_limits<qint64>::min();
+        foreach (Tucuxi::Gui::Core::PatientVariate* pv, _patientVariates->getList()) {
+            if (pv->getCovariateId() == dv->getCovariateId()) {
                 pv->setName(dv->getName());
                 qint64 date = pv->getDate().toMSecsSinceEpoch();
-                if ((latestDate < date) && (pv->getDate() <= QDateTime::currentDateTime()))
-                {
+                if ((latestDate < date) && (pv->getDate() <= QDateTime::currentDateTime())) {
                     latestDate = date;
                     dv->getActualValue()->setDbvalue(pv->getQuantity()->getDbvalue());
                     dv->getActualValue()->setUnitstring(pv->getQuantity()->getUnitstring());
@@ -327,8 +331,7 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::updateAllActualValues()
         }
 
         // If history is empty then set then display the default value
-        if (latestDate == 0)
-        {
+        if (latestDate == 0) {
             dv->getActualValue()->setDbvalue(dv->getDefaultValue()->value());
             dv->getActualValue()->setUnitstring(dv->getDefaultValue()->getUnitstring());
         }
@@ -340,19 +343,14 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::updateAllActualValues()
 void Tucuxi::Gui::GuiUtils::CovariateTabController::updateActualValue(QString variateName)
 {
     // Find the currently selected drug
-    foreach (DrugVariateInfo *dv, _drugVariateInfos->getList())
-    {
-        if (dv->getCovariateId() == variateName)
-        {
+    foreach (DrugVariateInfo* dv, _drugVariateInfos->getList()) {
+        if (dv->getCovariateId() == variateName) {
             // Update the "latest value" field with the value of the latest variate
             qint64 latestDate = 0;
-            foreach (Tucuxi::Gui::Core::PatientVariate *pv, _patientVariates->getList())
-            {
-                if (pv->getCovariateId() == variateName)
-                {
+            foreach (Tucuxi::Gui::Core::PatientVariate* pv, _patientVariates->getList()) {
+                if (pv->getCovariateId() == variateName) {
                     qint64 date = pv->getDate().toMSecsSinceEpoch();
-                    if ((latestDate < date) && (pv->getDate() <= QDateTime::currentDateTime()))
-                    {
+                    if ((latestDate < date) && (pv->getDate() <= QDateTime::currentDateTime())) {
                         latestDate = date;
                         dv->getActualValue()->setDbvalue(pv->getQuantity()->getDbvalue());
                         dv->getActualValue()->setUnitstring(pv->getQuantity()->getUnitstring());
@@ -362,8 +360,7 @@ void Tucuxi::Gui::GuiUtils::CovariateTabController::updateActualValue(QString va
             }
 
             // If history is empty then set then display the default value
-            if (latestDate == 0)
-            {
+            if (latestDate == 0) {
                 dv->getActualValue()->setDbvalue(dv->getDefaultValue()->value());
                 dv->getActualValue()->setUnitstring(dv->getDefaultValue()->getUnitstring());
             }
@@ -389,32 +386,36 @@ bool Tucuxi::Gui::GuiUtils::CovariateTabController::isDrugIndexValid(int index)
     return (index >= 0) && (index < _drugVariateInfos->size());
 }
 
-bool Tucuxi::Gui::GuiUtils::CovariateTabController::compareVariate(const Tucuxi::Gui::Core::PatientVariate* a, const Tucuxi::Gui::Core::PatientVariate* b)
+bool Tucuxi::Gui::GuiUtils::CovariateTabController::compareVariate(
+        const Tucuxi::Gui::Core::PatientVariate* a, const Tucuxi::Gui::Core::PatientVariate* b)
 {
     return (a->getDate() < b->getDate());
 }
 
-Tucuxi::Gui::Core::CovariateType Tucuxi::Gui::GuiUtils::CovariateTabController::findCovariateTypeFromPatientVariate(const Tucuxi::Gui::Core::PatientVariate* patientVariate)
+Tucuxi::Gui::Core::CovariateType Tucuxi::Gui::GuiUtils::CovariateTabController::findCovariateTypeFromPatientVariate(
+        const Tucuxi::Gui::Core::PatientVariate* patientVariate)
 {
-    foreach (DrugVariateInfo* drugVariate, _drugVariateInfos->getList()){
-        if(patientVariate->getCovariateId() == drugVariate->getCovariateId()){
+    foreach (DrugVariateInfo* drugVariate, _drugVariateInfos->getList()) {
+        if (patientVariate->getCovariateId() == drugVariate->getCovariateId()) {
             return drugVariate->getCovariateType();
         }
     }
     return Tucuxi::Gui::Core::CovariateType::Standard;
 }
 
-double Tucuxi::Gui::GuiUtils::CovariateTabController::computeTimeBasedOnCovariateType(const QDate date, const Tucuxi::Gui::Core::CovariateType covarType){
-    if (covarType == Tucuxi::Gui::Core::CovariateType::AgeInYears){
+double Tucuxi::Gui::GuiUtils::CovariateTabController::computeTimeBasedOnCovariateType(
+        const QDate date, const Tucuxi::Gui::Core::CovariateType covarType)
+{
+    if (covarType == Tucuxi::Gui::Core::CovariateType::AgeInYears) {
         return date.daysTo(QDate::currentDate()) / 365;
     }
-    else if (covarType == Tucuxi::Gui::Core::CovariateType::AgeInDays){
+    else if (covarType == Tucuxi::Gui::Core::CovariateType::AgeInDays) {
         return date.daysTo(QDate::currentDate());
     }
-    else if (covarType == Tucuxi::Gui::Core::CovariateType::AgeInWeeks){
+    else if (covarType == Tucuxi::Gui::Core::CovariateType::AgeInWeeks) {
         return date.daysTo(QDate::currentDate()) / 7;
     }
-    else if (covarType == Tucuxi::Gui::Core::CovariateType::AgeInMonths){
+    else if (covarType == Tucuxi::Gui::Core::CovariateType::AgeInMonths) {
         return date.daysTo(QDate::currentDate()) / 30;
     }
     return 0;

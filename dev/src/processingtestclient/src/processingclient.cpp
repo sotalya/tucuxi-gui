@@ -20,14 +20,13 @@
  */
 
 
-#include "processingclient.h"
-
 #include <QTcpSocket>
 
-ProcessingClient::ProcessingClient(QObject *parent) :
-    QObject(parent)
+#include "processingclient.h"
+
+ProcessingClient::ProcessingClient(QObject* parent) : QObject(parent)
 {
-    m_socket=0;
+    m_socket = 0;
 }
 
 ProcessingClient::~ProcessingClient()

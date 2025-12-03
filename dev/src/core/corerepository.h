@@ -23,8 +23,8 @@
 #ifndef REPOSITORY_H
 #define REPOSITORY_H
 
-#include <QObject>
 #include <QList>
+#include <QObject>
 
 #include "core/dal/covariate.h"
 #include "core/dal/prediction.h"
@@ -68,20 +68,20 @@ public:
 class CoreRepository : /*public QObject,*/ public AbstractRepository
 {
 public:
-//    explicit Repository(QObject *parent = nullptr);
+    //    explicit Repository(QObject *parent = nullptr);
 
     //! \brief Error string
     /** Will always responds that DBPlugin cannot connect or disconnect as it is a dead-end.
       */
-    virtual QString errorString () = 0;
+    virtual QString errorString() = 0;
 
-//    virtual Response getPatientVariate(int, SharedPatientVariate &) = 0;
-//    virtual Response setPatientVariate(SharedPatientVariate &) = 0;
-//    virtual Response setPatientVariate(int, SharedPatientVariate &) = 0;
-//    virtual Response getPatientVariatesList(QList<SharedPatientVariate>&) = 0;
-//    virtual Response getPatientVariatesByDate(int, QList<SharedPatientVariate>&) = 0;
-//    virtual Response deletePatientVariate(SharedPatientVariate&) = 0;
-//    virtual Response deletePatientVariate(int) = 0;
+    //    virtual Response getPatientVariate(int, SharedPatientVariate &) = 0;
+    //    virtual Response setPatientVariate(SharedPatientVariate &) = 0;
+    //    virtual Response setPatientVariate(int, SharedPatientVariate &) = 0;
+    //    virtual Response getPatientVariatesList(QList<SharedPatientVariate>&) = 0;
+    //    virtual Response getPatientVariatesByDate(int, QList<SharedPatientVariate>&) = 0;
+    //    virtual Response deletePatientVariate(SharedPatientVariate&) = 0;
+    //    virtual Response deletePatientVariate(int) = 0;
 
     virtual Response getDrugVariateFromId(const int&, DrugVariate*) = 0;
     virtual Response setDrugVariate(const int&, DrugVariate*) = 0;
@@ -91,17 +91,17 @@ public:
     virtual Response deleteDrugVariate(DrugVariate*) = 0;
     virtual Response deleteDrugVariate(const int&) = 0;
 
-//    virtual Response getCurve(int, SharedCurve &) = 0;
-//    virtual Response setCurve(SharedCurve &) = 0;
-//    virtual Response getCurvesList(QList<SharedCurve>&) = 0;
-//    virtual Response getCurvesList(QList<int>&, QStringList&) = 0;
-//    virtual Response getCurvesList(QList<int>&, const ident&, const QString&) = 0;
-//    virtual Response getCurvesList(QList<SharedCurve>&, const ident&, const QString&) = 0;
-//    virtual Response deleteCurve(SharedCurve&) = 0;
-//    virtual Response deleteCurve(int) = 0;
+    //    virtual Response getCurve(int, SharedCurve &) = 0;
+    //    virtual Response setCurve(SharedCurve &) = 0;
+    //    virtual Response getCurvesList(QList<SharedCurve>&) = 0;
+    //    virtual Response getCurvesList(QList<int>&, QStringList&) = 0;
+    //    virtual Response getCurvesList(QList<int>&, const ident&, const QString&) = 0;
+    //    virtual Response getCurvesList(QList<SharedCurve>&, const ident&, const QString&) = 0;
+    //    virtual Response deleteCurve(SharedCurve&) = 0;
+    //    virtual Response deleteCurve(int) = 0;
 
-    virtual Response getPredictionFromId(const int&, Prediction* ) = 0;
-    virtual Response setPrediction(Prediction* ) = 0;
+    virtual Response getPredictionFromId(const int&, Prediction*) = 0;
+    virtual Response setPrediction(Prediction*) = 0;
     virtual Response getPredictionsList(QList<Prediction*>&) = 0;
     virtual Response getPredictionsList(const int&, QList<Prediction*>&) = 0;
     virtual Response getPredictionsList(QList<int>&, QStringList&) = 0;
@@ -112,39 +112,39 @@ public:
 
     virtual Response getDrugResponseAnalysisFromId(const int&, DrugResponseAnalysis*&) = 0;
     virtual Response setDrugResponseAnalysis(DrugResponseAnalysis*) = 0;
-//    virtual Response getDrugResponseAnalysesList(QList<SharedDrugResponseAnalysis>&) = 0;
-//    virtual Response getDrugResponseAnalysesList(const int&, QList<SharedDrugResponseAnalysis>&) = 0;
-//    virtual Response getDrugResponseAnalysesList(QList<int>&, QStringList&) = 0;
-//    virtual Response getDrugResponseAnalysesList(QList<int>&, const ident&, const QString&) = 0;
-//    virtual Response getDrugResponseAnalysesList(QList<SharedDrugResponseAnalysis>&, const ident&, const QString&) = 0;
-//    virtual Response deleteDrugResponseAnalysis(SharedDrugResponseAnalysis&) = 0;
-//    virtual Response deleteDrugResponseAnalysis(const int&) = 0;
+    //    virtual Response getDrugResponseAnalysesList(QList<SharedDrugResponseAnalysis>&) = 0;
+    //    virtual Response getDrugResponseAnalysesList(const int&, QList<SharedDrugResponseAnalysis>&) = 0;
+    //    virtual Response getDrugResponseAnalysesList(QList<int>&, QStringList&) = 0;
+    //    virtual Response getDrugResponseAnalysesList(QList<int>&, const ident&, const QString&) = 0;
+    //    virtual Response getDrugResponseAnalysesList(QList<SharedDrugResponseAnalysis>&, const ident&, const QString&) = 0;
+    //    virtual Response deleteDrugResponseAnalysis(SharedDrugResponseAnalysis&) = 0;
+    //    virtual Response deleteDrugResponseAnalysis(const int&) = 0;
 
-    virtual Response getDosageFromId(const int&, Dosage* &) = 0;
-    virtual Response setDosage(Dosage* &) = 0;
+    virtual Response getDosageFromId(const int&, Dosage*&) = 0;
+    virtual Response setDosage(Dosage*&) = 0;
     virtual Response getDosagesList(DosageHistory*) = 0;
     virtual Response getDosagesByDate(const int&, DosageHistory*) = 0;
     virtual Response deleteDosage(Dosage*&) = 0;
     virtual Response deleteDosage(const int&) = 0;
-//    virtual Response getDosagesOfPatientAndDrug(const int&, const int&, DosageHistory*) = 0;
-//    virtual Response getDosagesTakenOfPatientAndDrug(const int&, const int&, DosageHistory*) = 0;
-//    virtual Response getDosagesTakenOfPatientAndDrugAndOfPrediction(const int&, const int&, const int&, DosageHistory*) = 0;
-//    virtual Response getDosagesOfPred(const int&, DosageHistory*) = 0;
+    //    virtual Response getDosagesOfPatientAndDrug(const int&, const int&, DosageHistory*) = 0;
+    //    virtual Response getDosagesTakenOfPatientAndDrug(const int&, const int&, DosageHistory*) = 0;
+    //    virtual Response getDosagesTakenOfPatientAndDrugAndOfPrediction(const int&, const int&, const int&, DosageHistory*) = 0;
+    //    virtual Response getDosagesOfPred(const int&, DosageHistory*) = 0;
 
-    virtual Response getValidDosesOfDrug(const int &, ValidDoses* ) = 0;
-    virtual Response getValidInfusionsOfDrug(const int &, ValidInfusions* ) = 0;
-    virtual Response getValidIntervalsOfDrug(const int &, ValidIntervals* ) = 0;
+    virtual Response getValidDosesOfDrug(const int&, ValidDoses*) = 0;
+    virtual Response getValidInfusionsOfDrug(const int&, ValidInfusions*) = 0;
+    virtual Response getValidIntervalsOfDrug(const int&, ValidIntervals*) = 0;
 
-//    virtual Response getDrug(int, SharedDrug &) = 0;
-//    virtual Response setDrug(SharedDrug &) = 0;
-//    virtual Response getDrugsList(QList<SharedDrug>&) = 0;
-//    virtual Response deleteDrug(SharedDrug&) = 0;
+    //    virtual Response getDrug(int, SharedDrug &) = 0;
+    //    virtual Response setDrug(SharedDrug &) = 0;
+    //    virtual Response getDrugsList(QList<SharedDrug>&) = 0;
+    //    virtual Response deleteDrug(SharedDrug&) = 0;
 
-//    virtual Response setValidDoses(int, SharedValidDoses&) = 0;
+    //    virtual Response setValidDoses(int, SharedValidDoses&) = 0;
 
-//    virtual Response setValidIntervals(int, SharedValidIntervals&) = 0;
+    //    virtual Response setValidIntervals(int, SharedValidIntervals&) = 0;
 
-//    virtual Response setValidInfusions(int, SharedValidInfusions&) = 0;
+    //    virtual Response setValidInfusions(int, SharedValidInfusions&) = 0;
 
     /*
     virtual Response getEmail(int, SharedEmail &) = 0;
@@ -162,21 +162,21 @@ public:
     virtual Response getLocationsList(QList<SharedLocation>&) = 0;
     virtual Response deleteLocation(SharedLocation&) = 0;
 */
-//    virtual Response getInfusions(int, SharedValidInfusions &) = 0;
-//    virtual Response setInfusions(SharedValidInfusions &) = 0;
-//    virtual Response getInfusionssList(QList<SharedValidInfusions>&) = 0;
-//    virtual Response deleteInfusions(SharedValidInfusions&) = 0;
+    //    virtual Response getInfusions(int, SharedValidInfusions &) = 0;
+    //    virtual Response setInfusions(SharedValidInfusions &) = 0;
+    //    virtual Response getInfusionssList(QList<SharedValidInfusions>&) = 0;
+    //    virtual Response deleteInfusions(SharedValidInfusions&) = 0;
 
-//    virtual Response getIntervals(int, SharedValidIntervals &) = 0;
-//    virtual Response setIntervals(SharedValidIntervals &) = 0;
-//    virtual Response getIntervalssList(QList<SharedValidIntervals>&) = 0;
-//    virtual Response deleteIntervals(SharedValidIntervals&) = 0;
+    //    virtual Response getIntervals(int, SharedValidIntervals &) = 0;
+    //    virtual Response setIntervals(SharedValidIntervals &) = 0;
+    //    virtual Response getIntervalssList(QList<SharedValidIntervals>&) = 0;
+    //    virtual Response deleteIntervals(SharedValidIntervals&) = 0;
 
     virtual Response getCorePatient(const int&, CorePatient*) = 0;
 
     virtual Response getCoreMeasure(const int&, CoreMeasure*) = 0;
     virtual Response setCoreMeasure(CoreMeasure*) = 0;
-//    virtual Response setCoreMeasure(const int&, SharedCoreMeasure &) = 0;
+    //    virtual Response setCoreMeasure(const int&, SharedCoreMeasure &) = 0;
     virtual Response getCoreMeasuresList(QList<CoreMeasure*>&) = 0;
     virtual Response deleteCoreMeasure(CoreMeasure*) = 0;
     virtual Response deleteCoreMeasure(const int&) = 0;
@@ -184,29 +184,29 @@ public:
     virtual Response getCoreMeasuresFromPatientAndDrug(const int&, const int&, QList<CoreMeasure*>&) = 0;
     virtual Response getCoreMeasuresByDate(const int&, QList<CoreMeasure*>&) = 0;
 
-    virtual Response getOperationFromId(const int&, Operation* ) = 0;
-    virtual Response setOperation(Operation* ) = 0;
+    virtual Response getOperationFromId(const int&, Operation*) = 0;
+    virtual Response setOperation(Operation*) = 0;
     virtual Response getOperationsList(QList<Operation*>&) = 0;
     virtual Response deleteOperation(Operation*) = 0;
 
-    virtual Response getParameterFromId(const int&, SharedParameter &) = 0;
-    virtual Response setParameter(SharedParameter &) = 0;
+    virtual Response getParameterFromId(const int&, SharedParameter&) = 0;
+    virtual Response setParameter(SharedParameter&) = 0;
     virtual Response getParametersList(QList<SharedParameter>&) = 0;
     virtual Response deleteParameter(SharedParameter&) = 0;
 
-//    virtual Response getPosology(int, SharedPosology &) = 0;
-//    virtual Response setPosology(SharedPosology &) = 0;
-//    virtual Response getPosologysList(QList<SharedPosology>&) = 0;
-//    virtual Response deletePosology(SharedPosology&) = 0;
+    //    virtual Response getPosology(int, SharedPosology &) = 0;
+    //    virtual Response setPosology(SharedPosology &) = 0;
+    //    virtual Response getPosologysList(QList<SharedPosology>&) = 0;
+    //    virtual Response deletePosology(SharedPosology&) = 0;
 
-    virtual Response getTargetFromId(const int&, Target* ) = 0;
-    virtual Response setTarget(Target* ) = 0;
+    virtual Response getTargetFromId(const int&, Target*) = 0;
+    virtual Response setTarget(Target*) = 0;
     virtual Response getTargetsList(QList<Target*>&) = 0;
     virtual Response deleteTarget(Target*) = 0;
 
-    virtual Response getTargetsOfDrug(const int & , TargetList* ) = 0;
+    virtual Response getTargetsOfDrug(const int&, TargetList*) = 0;
 
-/*
+    /*
  *
     // The following methods represent a subset of the old database interface
     // I think some things are missing, for sure, but that presents the idea
@@ -232,7 +232,6 @@ public:
     // returns a list of patients (not all their information, but only first name and last name
     virtual Response getPatientList(QString from,QString to, QList<ShortPatient> *list) = 0;
 */
-
 };
 
 } // namespace Core

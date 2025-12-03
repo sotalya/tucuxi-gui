@@ -23,10 +23,10 @@
 #ifndef ABSTRACTENTITYMODEL_H
 #define ABSTRACTENTITYMODEL_H
 
-#include "core/dal/entity.h"
-
 #include <QAbstractListModel>
 #include <QUndoCommand>
+
+#include "core/dal/entity.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -39,39 +39,37 @@ class AbstractEntityModel : public QAbstractListModel
     friend class SetDataCommand;
 
 public:
-    explicit AbstractEntityModel(QObject *parent = nullptr);
-    explicit AbstractEntityModel(QUndoStack *undoStack, QObject *parent = nullptr);
+    explicit AbstractEntityModel(QObject* parent = nullptr);
+    explicit AbstractEntityModel(QUndoStack* undoStack, QObject* parent = nullptr);
     ~AbstractEntityModel() Q_DECL_OVERRIDE = 0;
 
     Q_INVOKABLE virtual bool clearModel();
 
-    Q_INVOKABLE bool setData(const QModelIndex &index,
-                             const QVariant &value,
-                             int role = Qt::EditRole) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool setData(const QModelIndex& index, const QVariant& value, int role = Qt::EditRole) Q_DECL_OVERRIDE;
 
-    [[nodiscard]] QUndoStack *undoStack() const;
-    void setUndoStack(QUndoStack *undoStack);
+    [[nodiscard]] QUndoStack* undoStack() const;
+    void setUndoStack(QUndoStack* undoStack);
 
 private:
-    virtual void setDataImpl(const QModelIndex &index, const QVariant &value, int role);
+    virtual void setDataImpl(const QModelIndex& index, const QVariant& value, int role);
 
-    void emitDataChanged(const QModelIndex &index, const QVector<int> &roles = QVector<int>());
+    void emitDataChanged(const QModelIndex& index, const QVector<int>& roles = QVector<int>());
 
-    QUndoStack *_undoStack;
+    QUndoStack* _undoStack;
 };
 
 class SetDataCommand : public QUndoCommand
 {
 
 public:
-    SetDataCommand(const QModelIndex &index, const QVariant &value, int role, AbstractEntityModel *model);
+    SetDataCommand(const QModelIndex& index, const QVariant& value, int role, AbstractEntityModel* model);
     ~SetDataCommand() override;
 
     void redo() Q_DECL_OVERRIDE;
     void undo() Q_DECL_OVERRIDE;
 
 private:
-    AbstractEntityModel *_model;
+    AbstractEntityModel* _model;
     QVariant _oldValue;
     QVariant _newValue;
     int _role;
@@ -79,8 +77,8 @@ private:
     int _col;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // ABSTRACTENTITYMODEL_H

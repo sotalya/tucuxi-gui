@@ -21,6 +21,7 @@
 
 
 #include "datacrypter.h"
+
 #include "core/core.h"
 //#include "coremessagehandler.h"
 ////#include "core_errors.h"
@@ -28,25 +29,23 @@
 #ifdef Q_WS_WIN
 #include <botan/cipher_mode.h>
 #endif
+#include <QDebug>
+
 #include <botan/b64_filt.h>
 #include <botan/key_filt.h>
 #include <botan/lookup.h>
+
 #include "core/utils/logging.h"
 #include "errors_apputils.h"
-
-#include <QDebug>
 
 using namespace Tucuxi::Gui::Core;
 namespace Tucuxi {
 namespace Gui {
 namespace AppUtils {
 
-DataCrypter::DataCrypter(QObject *parent) :
-    QObject(parent)
-{
-}
+DataCrypter::DataCrypter(QObject* parent) : QObject(parent) {}
 
-QString DataCrypter::createUser(const QString &login, const QString &password)
+QString DataCrypter::createUser(const QString& login, const QString& password)
 {
     // Simply concatenate login and password before to feed the hashing function
     QString credential = login + password;
@@ -70,10 +69,9 @@ QString DataCrypter::createUser(const QString &login, const QString &password)
     return QString::fromStdString(iv.as_string()) + cipher;
 }
 
-std::string DataCrypter::encrypt(const std::string &plain)
+std::string DataCrypter::encrypt(const std::string& plain)
 {
-    if (masterKey.length() <= 0)
-    {
+    if (masterKey.length() <= 0) {
         LOG(QtCriticalMsg, NORIGHTS, tr("No masterkey available. A valid user needs to be logged in."));
     }
 
@@ -90,44 +88,41 @@ std::string DataCrypter::encrypt(const std::string &plain)
         // Return the IV and the ciphertext
         return iv.as_string() + cipher;
     }
-    catch (...)
-    {
+    catch (...) {
         LOG(QtCriticalMsg, ENCRYPTIONFAILED, tr("Unexpected encryption exception"));
     }
 
     return std::string();
 }
 
-std::string DataCrypter::encrypt(const QString &plain)
+std::string DataCrypter::encrypt(const QString& plain)
 {
     return encrypt(plain.toStdString());
 }
 
-std::string DataCrypter::decrypt(const std::string &encrypted)
+std::string DataCrypter::decrypt(const std::string& encrypted)
 {
-    if (masterKey.length() <= 0)
-    {
-        LOG(QtWarningMsg, Tucuxi::Gui::AppUtils::NOEZERROR, "No masterkey available. A valid user needs to be logged in.");
+    if (masterKey.length() <= 0) {
+        LOG(QtWarningMsg,
+            Tucuxi::Gui::AppUtils::NOEZERROR,
+            "No masterkey available. A valid user needs to be logged in.");
         return std::string();
     }
 
     // The encrypted data contains 2 parts : [IV][Cipher]
     Botan::InitializationVector iv;
-    try
-    {
-        iv = Botan::InitializationVector(encrypted.substr(0,32));
-//        iv.change(encrypted.substr(0, 32));
+    try {
+        iv = Botan::InitializationVector(encrypted.substr(0, 32));
+        //        iv.change(encrypted.substr(0, 32));
     }
-    catch (std::invalid_argument &e)
-    {
+    catch (std::invalid_argument& e) {
         LOG(QtWarningMsg, Tucuxi::Gui::AppUtils::NOEZERROR, tr("Unexpected data format (%1)").arg(e.what()));
         return std::string();
     }
 
     std::string cipher = encrypted.size() < 32 ? std::string() : encrypted.substr(32);
 
-    try
-    {
+    try {
         // Create the decryption pipe
         Botan::Pipe pipe(new Botan::Base64_Decoder(), get_cipher("AES-256/CBC", masterKey, iv, Botan::DECRYPTION));
 
@@ -135,29 +130,25 @@ std::string DataCrypter::decrypt(const std::string &encrypted)
         pipe.process_msg(cipher);
         return pipe.read_all_as_string(0);
     }
-    catch (Botan::Algorithm_Not_Found &e)
-    {
+    catch (Botan::Algorithm_Not_Found& e) {
         LOG(QtWarningMsg, Tucuxi::Gui::AppUtils::NOEZERROR, tr("Algorithm not found (%1)").arg(e.what()));
         return std::string();
     }
-    catch (Botan::Invalid_IV_Length &e)
-    {
+    catch (Botan::Invalid_IV_Length& e) {
         LOG(QtWarningMsg, Tucuxi::Gui::AppUtils::NOEZERROR, tr("Invalid lenght (%1)").arg(e.what()));
         return std::string();
     }
-    catch (Botan::Decoding_Error &e)
-    {
+    catch (Botan::Decoding_Error& e) {
         LOG(QtWarningMsg, Tucuxi::Gui::AppUtils::NOEZERROR, tr("Decoding error (%1)").arg(e.what()));
         return std::string();
     }
-    catch (...)
-    {
+    catch (...) {
         LOG(QtWarningMsg, Tucuxi::Gui::AppUtils::NOEZERROR, tr("Unexpected decryption exception"));
         return std::string();
     }
 }
 
-std::string DataCrypter::decrypt(const QString &encrypted)
+std::string DataCrypter::decrypt(const QString& encrypted)
 {
     return decrypt(encrypted.toStdString());
 }
@@ -169,7 +160,7 @@ void DataCrypter::createMasterKey()
     masterKey = rng.random_vec(32);
 }
 
-void DataCrypter::setMasterKey(const QString &key)
+void DataCrypter::setMasterKey(const QString& key)
 {
     masterKey = Botan::SymmetricKey(key.toStdString());
 }
@@ -179,7 +170,7 @@ QString DataCrypter::getMasterKey()
     return QString::fromStdString(masterKey.as_string());
 }
 
-bool DataCrypter::login(const QString &login, const QString &password, const QString &userKey)
+bool DataCrypter::login(const QString& login, const QString& password, const QString& userKey)
 {
     // Simply concatenate login and password before to feed the hashing function
     QString credential = login + password;
@@ -198,21 +189,19 @@ bool DataCrypter::login(const QString &login, const QString &password, const QSt
     Botan::Pipe pipe(new Botan::Base64_Decoder(), get_cipher("AES-256/CBC", key, iv, Botan::DECRYPTION));
 
     // Decrypt the user crypted master key
-    try
-    {
+    try {
         pipe.process_msg(cipher.toStdString());
         masterKey = Botan::SymmetricKey(pipe.read_all_as_string(0));
     }
 
     // Corrupted data or invalid passphrase
-    catch (Botan::Decoding_Error)
-    {
+    catch (Botan::Decoding_Error) {
         return false;
     }
 
     return true;
 }
 
-}//namespace AppUtils
-}//namespace Gui
-}//namespace Tucuxi
+} //namespace AppUtils
+} //namespace Gui
+} //namespace Tucuxi

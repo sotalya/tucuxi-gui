@@ -21,32 +21,20 @@
 
 
 #include "institute.h"
+
 #include "../adminfactory.h"
 
 using namespace Tucuxi::Gui::Admin;
 
-Institute::Institute(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent),
-    _location_id(-1),
-    _name(),
-    _externalId(),
-    _logo(),
-    _location(),
-    _phones(),
-    _emails()
+Institute::Institute(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _location_id(-1), _name(), _externalId(), _logo(), _location(), _phones(), _emails()
 {
     _location = AdminFactory::createEntity<Location>(repository);
 }
 
-Institute::Institute(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent) :
-    Entity(repository,id, parent),
-    _location_id(-1),
-    _name(),
-    _externalId(),
-    _logo(),
-    _location(),
-    _phones(),
-    _emails()
+Institute::Institute(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
+    : Entity(repository, id, parent), _location_id(-1), _name(), _externalId(), _logo(), _location(), _phones(),
+      _emails()
 {
     auto* _loc = AdminFactory::createEntity<Location>(repository);
     location(_loc);
@@ -102,10 +90,10 @@ QList<SharedPhone> Institute::phones() const
     return _phones;
 }
 
-void Institute::setPhones(const QList<SharedPhone> &phones)
+void Institute::setPhones(const QList<SharedPhone>& phones)
 {
     _phones = phones;
-//    emit phonesChanged(phones);
+    //    emit phonesChanged(phones);
 }
 
 QList<Email*> Institute::emails() const
@@ -113,13 +101,13 @@ QList<Email*> Institute::emails() const
     return _emails;
 }
 
-void Institute::setEmails(const QList<Email*> &emails)
+void Institute::setEmails(const QList<Email*>& emails)
 {
     _emails = emails;
-//    emit emailsChanged(emails);
+    //    emit emailsChanged(emails);
 }
 
-SharedPhone Institute::phone(const PhoneType &type) const
+SharedPhone Institute::phone(const PhoneType& type) const
 {
     for (int i = 0; i < _phones.count(); ++i)
         if (_phones.at(i)->getType() == type)
@@ -128,7 +116,7 @@ SharedPhone Institute::phone(const PhoneType &type) const
     return nullptr;
 }
 
-Email* Institute::email(const EmailType &type) const
+Email* Institute::email(const EmailType& type) const
 {
     for (int i = 0; i < _emails.count(); ++i)
         if (_emails.at(i)->getType() == type)
@@ -137,7 +125,8 @@ Email* Institute::email(const EmailType &type) const
     return nullptr;
 }
 
-InstituteSet::InstituteSet(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent, const InstituteSet* &other)
+InstituteSet::InstituteSet(
+        Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent, const InstituteSet*& other)
 {
     foreach (SharedInstitute _i, *other) {
         auto _ni = SharedInstitute(new Institute(repository, parent));

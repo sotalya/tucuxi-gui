@@ -23,8 +23,8 @@
 #ifndef DOMTRANSLATOR_H
 #define DOMTRANSLATOR_H
 
-#include <QString>
 #include <QDomElement>
+#include <QString>
 #include <QXmlStreamReader>
 
 namespace Tucuxi {
@@ -61,20 +61,19 @@ class XmlTranslator
 {
 
 public:
-
     //! Constructor.
     /** The default language used by the XML translator is the one use by the Core.
      * It is possible to set another language upon the creation of a new translator.
      * @param language An optional language.
      */
-    XmlTranslator(const QString &lanugage = QString());
+    XmlTranslator(const QString& lanugage = QString());
 
     //! Translates the given DOM.
     /** Translates the given DOM. The language is searched in the attribute with the gieven name.
      * @param element The element to translate.
      * @return The translated text of the element.
      */
-    [[nodiscard]] QString translate(QDomElement element, const QString &langAttribute) const;
+    [[nodiscard]] QString translate(QDomElement element, const QString& langAttribute) const;
 
     //! Translates the current element of a XML stream reader.
     /** Translates the current element of a XML stream reader. The language is searched in the
@@ -82,7 +81,7 @@ public:
      * @param parser The parser pointing to the element to translate.
      * @return The translated text of the element.
      */
-    QString translate(QXmlStreamReader &parser, const QString &langAttribute) const;
+    QString translate(QXmlStreamReader& parser, const QString& langAttribute) const;
 
 private:
     //Language used by the translator

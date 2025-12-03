@@ -20,22 +20,22 @@
  */
 
 
-#include "processingproxy.h"
-#include "networkutils.h"
 #include <QCoreApplication>
+#include <iostream>
+
+#include "networkutils.h"
+#include "processingproxy.h"
 #include "processingrequest.h"
 #include "processingresponse.h"
 
-#include <iostream>
-
 using namespace Tucuxi::Gui::Core::Core;
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
-    QCoreApplication app(argc,argv);
+    QCoreApplication app(argc, argv);
 
     ProcessingProxy proxy;
-    proxy.connectToHostBlocked(QHostAddress::LocalHost,10000,DEFAULTPORT);
+    proxy.connectToHostBlocked(QHostAddress::LocalHost, 10000, DEFAULTPORT);
 
     if (proxy.checkServerVersion())
         std::cout << "Server Version OK" << std::endl;
@@ -55,27 +55,36 @@ int main(int argc, char *argv[])
     {
         DataSet data;
         spec->setNbPoints(5);
-        proxy.points(prediction->analysis(), PointsTraits(spec->startDate(), spec->endDate(), spec->nbPoints(), &paramtrts, std::vector<double>(0)), data);
-        std::cout << "Points received: " ;
-        for(int i=0;i<data.size();i++)
+        proxy.points(
+                prediction->analysis(),
+                PointsTraits(spec->startDate(), spec->endDate(), spec->nbPoints(), &paramtrts, std::vector<double>(0)),
+                data);
+        std::cout << "Points received: ";
+        for (int i = 0; i < data.size(); i++)
             std::cout << data.at(i) << ", ";
         std::cout << std::endl;
     }
     {
         DataSet data;
         spec->setNbPoints(10);
-        proxy.points(prediction->analysis(), PointsTraits(spec->startDate(), spec->endDate(), spec->nbPoints(), &paramtrts, std::vector<double>(0)), data);
-        std::cout << "Points received: " ;
-        for(int i=0;i<data.size();i++)
+        proxy.points(
+                prediction->analysis(),
+                PointsTraits(spec->startDate(), spec->endDate(), spec->nbPoints(), &paramtrts, std::vector<double>(0)),
+                data);
+        std::cout << "Points received: ";
+        for (int i = 0; i < data.size(); i++)
             std::cout << data.at(i) << ", ";
         std::cout << std::endl;
     }
     {
         DataSet data;
         spec->setNbPoints(15);
-        proxy.points(prediction->analysis(), PointsTraits(spec->startDate(), spec->endDate(), spec->nbPoints(), &paramtrts, std::vector<double>(0)), data);
-        std::cout << "Points received: " ;
-        for(int i=0;i<data.size();i++)
+        proxy.points(
+                prediction->analysis(),
+                PointsTraits(spec->startDate(), spec->endDate(), spec->nbPoints(), &paramtrts, std::vector<double>(0)),
+                data);
+        std::cout << "Points received: ";
+        for (int i = 0; i < data.size(); i++)
             std::cout << data.at(i) << ", ";
         std::cout << std::endl;
     }

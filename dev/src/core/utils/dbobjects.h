@@ -23,11 +23,11 @@
 #ifndef DBCONTAINER_H
 #define DBCONTAINER_H
 
-#include <QString>
 #include <QDate>
 #include <QList>
-#include <QVariant>
 #include <QMetaType>
+#include <QString>
+#include <QVariant>
 
 namespace Tucuxi {
 namespace Gui {
@@ -46,24 +46,26 @@ static const ident invalid_ident = -1;
   An account is used by a database to connect to its storing method.
   A database backend (plugin) is able to give which of these data it needs through the DB::needs() function.
   */
-class DBAccount {
+class DBAccount
+{
 public:
-   //! The database URL, may contain the protocol (http://,ssh://,sql://) and the port used (:80,:1234)
-   QString url;
-   //! The user name used for the connection (no link with the Tucuxi user)
-   QString username;
-   //! The password used for the connection (no link with an Tucuxi password), in plain text
-   QString password;
-   //! The backend to use for this account
-   QString backend;
-   //! Used to know is the account is currently valid or not
-   bool valid;
+    //! The database URL, may contain the protocol (http://,ssh://,sql://) and the port used (:80,:1234)
+    QString url;
+    //! The user name used for the connection (no link with the Tucuxi user)
+    QString username;
+    //! The password used for the connection (no link with an Tucuxi password), in plain text
+    QString password;
+    //! The backend to use for this account
+    QString backend;
+    //! Used to know is the account is currently valid or not
+    bool valid;
 };
 
 //! \ingroup database
-enum Gender {
-   MALE,
-   FEMALE
+enum Gender
+{
+    MALE,
+    FEMALE
 };
 
 /** A physical location.
@@ -325,10 +327,12 @@ private:
  * It also contains the database IDs of needed object, as well as sections specific data and meta data, like the creation date and the reference date.
  * The creation date is the date at which the report was created, and the refence date is the date that will be used to fetch information like, for exemple, the last measure used in the report.
  */
-struct DBReport {
+struct DBReport
+{
 
     //! The report's sections enumeration
-    enum sections {
+    enum sections
+    {
         INTERPRETATION,
         ANALYST,
         APPLICANT,
@@ -342,7 +346,7 @@ struct DBReport {
         RECIPIENT,
         REFERENCES,
         GENERAL,
-        LAST_SECTION   //Only used to get the total number of values in this enum
+        LAST_SECTION //Only used to get the total number of values in this enum
     };
 
     //Constructors
@@ -394,7 +398,8 @@ struct DBReport {
  *
  * This object contains all the data required to save and load a curve to and from the database.
  */
-struct DBCurve {
+struct DBCurve
+{
     //Constructor
     DBCurve();
 

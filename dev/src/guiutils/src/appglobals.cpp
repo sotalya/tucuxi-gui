@@ -23,16 +23,16 @@
 
 #include "appglobals.h"
 
-#include "core/settings.h"
-
 #include "admin/src/dal/practician.h"
+#include "core/settings.h"
 
 #ifdef WIN32
 #include <direct.h>
 #define GetCurrentDir _getcwd
 #else
-#include <sys/stat.h>
 #include <unistd.h>
+
+#include <sys/stat.h>
 #define GetCurrentDir getcwd
 #endif
 
@@ -41,19 +41,14 @@ using namespace Tucuxi::Gui::GuiUtils;
 
 AppGlobals* AppGlobals::m_instance = nullptr;
 
-AppGlobals::AppGlobals() :
-    m_listFile(),
-    m_requestFile(),
-    m_flatFile(),
-    m_analyst(nullptr),
-    m_groupIntake(true),
-    m_flatImport(false),
-    m_cdssOnly(false)
+AppGlobals::AppGlobals()
+    : m_listFile(), m_requestFile(), m_flatFile(), m_analyst(nullptr), m_groupIntake(true), m_flatImport(false),
+      m_cdssOnly(false)
 {
 
-    m_showProcessingTime = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "showProcessingTime" ,true).toBool();
-    m_autoCalculation = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "autoCalculation" ,true).toBool();
-    m_percentileCalculation = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "percentileCalculation" ,true).toBool();
+    m_showProcessingTime = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "showProcessingTime", true).toBool();
+    m_autoCalculation = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "autoCalculation", true).toBool();
+    m_percentileCalculation = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "percentileCalculation", true).toBool();
     m_cdssOnly = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "cdssOnly", false).toBool();
     m_templateReportPath = loadTemplateReportPath();
     m_cdssReportPath = loadCDSSReportPath();
@@ -81,7 +76,7 @@ void AppGlobals::setAutoCalculation(bool enable)
 {
     if (enable != m_autoCalculation) {
         m_autoCalculation = enable;
-        SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "autoCalculation" ,enable);
+        SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "autoCalculation", enable);
     }
 }
 
@@ -112,43 +107,53 @@ void AppGlobals::setCdssOnly(bool cdssOnly)
     }
 }
 
-const QString AppGlobals::getListFile(){
+const QString AppGlobals::getListFile()
+{
     return m_listFile;
 }
 
-const QString AppGlobals::getRequestFile(){
+const QString AppGlobals::getRequestFile()
+{
     return m_requestFile;
 }
 
-const QString AppGlobals::getFlatFile(){
+const QString AppGlobals::getFlatFile()
+{
     return m_flatFile;
 }
 
-bool AppGlobals::getFlatImport(){
+bool AppGlobals::getFlatImport()
+{
     return m_flatImport;
 }
 
-bool AppGlobals::getGroupIntake(){
+bool AppGlobals::getGroupIntake()
+{
     return m_groupIntake;
 }
 
-void AppGlobals::setListFile(QString _listFile){
+void AppGlobals::setListFile(QString _listFile)
+{
     m_listFile = _listFile;
 }
 
-void AppGlobals::setRequestFile(QString _requestFile){
+void AppGlobals::setRequestFile(QString _requestFile)
+{
     m_requestFile = _requestFile;
 }
 
-void AppGlobals::setFlatFile(QString _flatFile){
+void AppGlobals::setFlatFile(QString _flatFile)
+{
     m_flatFile = _flatFile;
 }
 
-void AppGlobals::setFlatImport(bool enable){
+void AppGlobals::setFlatImport(bool enable)
+{
     m_flatImport = enable;
 }
 
-void AppGlobals::setGroupIntake(bool enable){
+void AppGlobals::setGroupIntake(bool enable)
+{
     m_groupIntake = enable;
 }
 
@@ -162,98 +167,117 @@ Practician* AppGlobals::getAnalyst()
     return m_analyst;
 }
 
-void AppGlobals::saveTemplateReportPath(){
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "templateReportPath" , m_templateReportPath);
+void AppGlobals::saveTemplateReportPath()
+{
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "templateReportPath", m_templateReportPath);
 }
 
-void AppGlobals::updateTemplateReportPath(QString path){
+void AppGlobals::updateTemplateReportPath(QString path)
+{
     m_templateReportPath = path;
 }
 
-QString AppGlobals::getTemplateReportPath(){
+QString AppGlobals::getTemplateReportPath()
+{
     return m_templateReportPath;
 }
 
-static QString getDefaultTemplatePath(){
+static QString getDefaultTemplatePath()
+{
 #ifdef MACOS
     QString path = QCoreApplication::applicationDirPath() + "/../Resources/reports/report.html";
-#else // MACOS
+#else  // MACOS
     QString path = QCoreApplication::applicationDirPath() + "/reports/report.html";
 #endif // MACOS
     return path;
 }
 
-QString AppGlobals::loadTemplateReportPath(){
+QString AppGlobals::loadTemplateReportPath()
+{
     QString templateReportPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "templateReportPath").toString();
 
     return (templateReportPath.isEmpty()) ? getDefaultTemplatePath() : templateReportPath;
 }
 
-void AppGlobals::saveCDSSReportPath(){
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "cdssReportPath" , m_cdssReportPath);
+void AppGlobals::saveCDSSReportPath()
+{
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "cdssReportPath", m_cdssReportPath);
 }
 
-void AppGlobals::updateCDSSReportPath(QString path){
+void AppGlobals::updateCDSSReportPath(QString path)
+{
     m_cdssReportPath = path;
 }
 
-QString AppGlobals::getCDSSReportPath(){
+QString AppGlobals::getCDSSReportPath()
+{
     return m_cdssReportPath;
 }
 
-QString AppGlobals::loadCDSSReportPath(){
+QString AppGlobals::loadCDSSReportPath()
+{
     QString cdssReportPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "cdssReportPath").toString();
 
     return (cdssReportPath.isEmpty()) ? getDefaultPath() : cdssReportPath;
 }
 
-QString AppGlobals::getDefaultPath(){
+QString AppGlobals::getDefaultPath()
+{
     std::array<char, FILENAME_MAX> buff;
-    GetCurrentDir( buff.data(), FILENAME_MAX );
+    GetCurrentDir(buff.data(), FILENAME_MAX);
     std::string current_working_dir(buff.data());
     return QString::fromStdString(current_working_dir);
 }
 
 void AppGlobals::loadAnalystSettings()
 {
-    m_analyst->title(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/title" ,"").toString());
-    m_analyst->role(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/role" ,"").toString());
-    m_analyst->person()->name(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/name" ,"").toString());
-    m_analyst->person()->firstname(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/firstname" ,"").toString());
+    m_analyst->title(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/title", "").toString());
+    m_analyst->role(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/role", "").toString());
+    m_analyst->person()->name(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/name", "").toString());
+    m_analyst->person()->firstname(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/firstname", "").toString());
 
-    m_analyst->person()->location()->address(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/address" ,"").toString());
-    m_analyst->person()->location()->city(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/city" ,"").toString());
-    m_analyst->person()->location()->postcode(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/postcode" ,"").toString());
-    m_analyst->person()->location()->state(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/state" ,"").toString());
-    m_analyst->person()->location()->country(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/country" ,"").toString());
+    m_analyst->person()->location()->address(
+            SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/address", "").toString());
+    m_analyst->person()->location()->city(
+            SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/city", "").toString());
+    m_analyst->person()->location()->postcode(
+            SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/postcode", "").toString());
+    m_analyst->person()->location()->state(
+            SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/state", "").toString());
+    m_analyst->person()->location()->country(
+            SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/address/country", "").toString());
 
-    auto phoneNumber = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/phones/default" ,"").toString();
+    auto phoneNumber = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/phones/default", "").toString();
     if (!phoneNumber.isEmpty()) {
         auto phone = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Admin::Phone>(ABSTRACTREPO);
         phone->setNumber(phoneNumber);
         m_analyst->person()->getPhones()->append(phone);
     }
 
-    m_analyst->institute()->name(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/institute/name" ,"").toString());
+    m_analyst->institute()->name(SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "analyst/institute/name", "").toString());
 }
 
 void AppGlobals::saveAnalystSettings()
 {
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/title" ,m_analyst->title());
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/role" ,m_analyst->role());
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/name" ,m_analyst->person()->name());
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/firstname" ,m_analyst->person()->firstname());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/title", m_analyst->title());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/role", m_analyst->role());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/name", m_analyst->person()->name());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/firstname", m_analyst->person()->firstname());
 
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/address" ,m_analyst->person()->location()->address());
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/city" ,m_analyst->person()->location()->city());
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/postcode" ,m_analyst->person()->location()->postcode());
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/state" ,m_analyst->person()->location()->state());
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/country" ,m_analyst->person()->location()->country());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/address", m_analyst->person()->location()->address());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/city", m_analyst->person()->location()->city());
+    SETTINGS.set(
+            Tucuxi::Gui::Core::Module::GUI, "analyst/address/postcode", m_analyst->person()->location()->postcode());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/state", m_analyst->person()->location()->state());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/address/country", m_analyst->person()->location()->country());
 
 
     if (m_analyst->person()->getPhones()->size() > 0) {
-        SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/phones/default" ,m_analyst->person()->getPhones()->at(0)->getNumber());
+        SETTINGS.set(
+                Tucuxi::Gui::Core::Module::GUI,
+                "analyst/phones/default",
+                m_analyst->person()->getPhones()->at(0)->getNumber());
     }
 
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/institute/name" ,m_analyst->institute()->name());
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/institute/name", m_analyst->institute()->name());
 }

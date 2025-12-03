@@ -20,22 +20,22 @@
  */
 
 
-#include "core/pluginmanager.h"
-
-#include <QDir>
-#include <QDebug>
-#include <QTranslator>
 #include <QCoreApplication>
+#include <QDebug>
+#include <QDir>
 #include <QString>
+#include <QTranslator>
+
+#include "core/pluginmanager.h"
 
 #include "core/interfaces/database.h"
 //#include "coremessagehandler.h"
 //#include "core_errors.h"
 #include "core/core.h"
-#include "core/definitionmanager.h"
-#include "core/utils/logging.h"
-#include "core/errors_core.h"
 #include "core/corerepository.h"
+#include "core/definitionmanager.h"
+#include "core/errors_core.h"
+#include "core/utils/logging.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -43,7 +43,7 @@ namespace Core {
 
 
 //Constructor
-PluginManager::PluginManager(Core *core)
+PluginManager::PluginManager(Core* core)
 {
     // ToDo /////////////////////////////////
     // Shouldn't be necessary to set the core
@@ -78,7 +78,7 @@ QString PluginManager::language() const
 }
 
 //Returns a list of models matching the given list of models IDs
-QList<QString> PluginManager::filter(const QList<QString> &models) const
+QList<QString> PluginManager::filter(const QList<QString>& models) const
 {
     QList<QString> mids;
 
@@ -96,7 +96,7 @@ QList<QString> PluginManager::filter(const QList<QString> &models) const
 }
 
 //Returns the compatible intakes for this models list.
-QList<QString> PluginManager::intakes(const QList<QString> &models) const
+QList<QString> PluginManager::intakes(const QList<QString>& models) const
 {
     QList<QString> iids;
 
@@ -133,7 +133,7 @@ const QStringList PluginManager::modelIds() const
 }
 
 //Returns the list of models of known model
-QList<ModelDescriptor> PluginManager::knownModels(const QString &knownModelId)
+QList<ModelDescriptor> PluginManager::knownModels(const QString& knownModelId)
 {
     QList<ModelDescriptor> models;
 
@@ -152,7 +152,7 @@ ModelDescriptor PluginManager::model(const QString modelId) const
 }
 
 //Checks if a model exists
-bool PluginManager::modelExists(const QString &modelId) const
+bool PluginManager::modelExists(const QString& modelId) const
 {
     return _ml.contains(modelId);
 }
@@ -166,7 +166,7 @@ bool PluginManager::modelExists(const QString &modelId) const
 
 
 //Add a directory to scan list
-bool PluginManager::addDirectory(const QDir &directory)
+bool PluginManager::addDirectory(const QDir& directory)
 {
     //Check if the directory is not already included
     if (_directories.contains(directory))
@@ -182,7 +182,7 @@ bool PluginManager::addDirectory(const QDir &directory)
 }
 
 //Remove a directory to scan list
-bool PluginManager::removeDirectory(const QDir &directory)
+bool PluginManager::removeDirectory(const QDir& directory)
 {
     //Find the corresponding index
     int index = _directories.indexOf(directory);
@@ -227,28 +227,32 @@ void PluginManager::scanPlugins()
         scanDirectory(dir);
 }
 
-AbstractRepository * PluginManager::loadDatabase(const DATABASEENGINE &engine) {
+AbstractRepository* PluginManager::loadDatabase(const DATABASEENGINE& engine)
+{
     //Plugins ID list
     QList<QString> pluginsId;
 
     AbstractRepository* repo = nullptr;
     LOG(QtDebugMsg, NOEZERROR, FILEPATH(Core::Databases));
     foreach (QFileInfo file, (QDir(FILEPATH(Core::Databases))).entryInfoList(QDir::Files)) {
-//        //If the file is not readable, error & continue
-        if ( ! file.isReadable() ) {
+        //        //If the file is not readable, error & continue
+        if (!file.isReadable()) {
             LOG(QtFatalMsg, NOEZERROR, tr("The file %1 is not readable").arg(file.filePath()));
             continue;
         }
         //Load the plugin
 //        qDebug() << "Loading " + file.fileName();
 #ifdef Q_OS_ANDROID
-        auto *loader = new QPluginLoader("libephemeraldb.so");
+        auto* loader = new QPluginLoader("libephemeraldb.so");
 #else
-        auto *loader = new QPluginLoader(file.filePath(),this);
+        auto* loader = new QPluginLoader(file.filePath(), this);
 #endif
-        if (!loader->load()){
-            LOG(QtWarningMsg, NOEZERROR, tr("Unable to load the db %1 with error %2").arg(file.filePath()).arg(loader->errorString()));
-        } else {
+        if (!loader->load()) {
+            LOG(QtWarningMsg,
+                NOEZERROR,
+                tr("Unable to load the db %1 with error %2").arg(file.filePath()).arg(loader->errorString()));
+        }
+        else {
             if ((repo = qobject_cast<CoreRepository*>(loader->instance()))) {
                 LOG(QtDebugMsg, Tucuxi::Gui::Core::NOEZERROR, QObject::tr("casted db, loaded plugin"));
                 return repo;
@@ -263,9 +267,9 @@ AbstractRepository * PluginManager::loadDatabase(const DATABASEENGINE &engine) {
 }
 
 //For each plugins directories, search for plugins, load the factories and save them
-void PluginManager::scanDirectory(const QDir &directory)
+void PluginManager::scanDirectory(const QDir& directory)
 {
-//    qDebug() << "Scanning " + directory.absolutePath();
+    //    qDebug() << "Scanning " + directory.absolutePath();
 
     //Plugins ID list
     QList<QString> pluginsId;
@@ -274,15 +278,15 @@ void PluginManager::scanDirectory(const QDir &directory)
     foreach (QFileInfo file, directory.entryInfoList(QDir::Files)) {
 
         //If the file is not readable, error & continue
-        if ( ! file.isReadable() ) {
+        if (!file.isReadable()) {
             LOG(QtWarningMsg, NOEZERROR, tr("The file %1 is not readable").arg(file.filePath()));
             continue;
         }
 
         //Load the plugin
-//        qDebug() << "Loading " + file.fileName();
-        auto *loader = new QPluginLoader(file.filePath());
-        if (!loader->load()){
+        //        qDebug() << "Loading " + file.fileName();
+        auto* loader = new QPluginLoader(file.filePath());
+        if (!loader->load()) {
             LOG(QtWarningMsg, NOEZERROR, tr("Unable to load the model") + " " + file.filePath());
             qDebug() << "Error : " + loader->errorString();
         }
@@ -290,12 +294,13 @@ void PluginManager::scanDirectory(const QDir &directory)
         //Now we try to cast the plugin to find out its type
 
         if (false) {
-
         }
 
         //Else, error (destroy the loader in any case)
         else {
-            LOG(QtWarningMsg, NOEZERROR, tr("That's strange, I was able to load this plugin, but it doesn't corresponds to any of the type I accept. Alien plugin?"));
+            LOG(QtWarningMsg,
+                NOEZERROR,
+                tr("That's strange, I was able to load this plugin, but it doesn't corresponds to any of the type I accept. Alien plugin?"));
             delete loader;
             continue;
         }
@@ -306,18 +311,19 @@ void PluginManager::scanDirectory(const QDir &directory)
     QString transDir = CORE->path(Core::Translations);
 
     //For each engines and models
-    foreach(QString id, pluginsId) {
+    foreach (QString id, pluginsId) {
 
         //Load the translator for the current language
         QFileInfo transFile(QString("%1/%2_%3.qm").arg(transDir, id, _language));
 
         //If it exists, load the translation
         if (transFile.isReadable()) {
-            auto *t = new QTranslator();
+            auto* t = new QTranslator();
             if (t->load(transFile.filePath())) {
                 CORE->application()->installTranslator(t);
                 LOG(QtDebugMsg, NOEZERROR, "Loaded a translation file for " + id + " (" + transFile.filePath() + ")");
-            } else {
+            }
+            else {
                 LOG(QtWarningMsg, NOEZERROR, tr("Unable to load the translation file for %1").arg(id));
             }
         }
@@ -327,4 +333,3 @@ void PluginManager::scanDirectory(const QDir &directory)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

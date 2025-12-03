@@ -22,40 +22,36 @@
 
 #include "predictionspecexporter.h"
 
-#include "core/dal/predictionspec.h"
-#include "core/dal/drug/parameters.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/dal/drugtreatment.h"
-#include "core/dal/drug/drug.h"
+#include "core/dal/amount.h"
 #include "core/dal/coremeasure.h"
-#include "core/dal/drug/target.h"
 #include "core/dal/covariate.h"
 #include "core/dal/dosage.h"
-#include "core/dal/amount.h"
-#include "core/dal/uncastedvalue.h"
 #include "core/dal/drug/adme.h"
+#include "core/dal/drug/bsv.h"
 #include "core/dal/drug/doses.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/drugvariate.h"
+#include "core/dal/drug/errormodel.h"
 #include "core/dal/drug/infusions.h"
 #include "core/dal/drug/intervals.h"
-#include "core/dal/drug/drugvariate.h"
-#include "core/dal/drug/bsv.h"
-#include "core/dal/drug/errormodel.h"
 #include "core/dal/drug/parameters.h"
 #include "core/dal/drug/standardtreatment.h"
+#include "core/dal/drug/target.h"
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/drugtreatment.h"
+#include "core/dal/predictionspec.h"
+#include "core/dal/uncastedvalue.h"
 
-PredictionSpecExporter::PredictionSpecExporter()
-{
-
-}
+PredictionSpecExporter::PredictionSpecExporter() {}
 
 #include <QTextStream>
 
-bool PredictionSpecExporter::save(Tucuxi::Gui::Core::PredictionSpec *spec, QByteArray &data)
+bool PredictionSpecExporter::save(Tucuxi::Gui::Core::PredictionSpec* spec, QByteArray& data)
 {
     writer = new QXmlStreamWriter(&data);
 
     writer->setAutoFormatting(true);
-    writer->writeStartDocument("1.0",false);
+    writer->writeStartDocument("1.0", false);
 
     /*
     writer.writeProcessingInstruction("xml-stylesheet", "href=\"drugsmodel.xsl\" type=\"text/xsl\"");
@@ -80,7 +76,7 @@ QString PredictionSpecExporter::writeDate(QDateTime date)
     return date.toString("yyyy-MM-dd. hh:mm:ss");
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::PredictionSpec *spec)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::PredictionSpec* spec)
 {
     writer->writeStartElement("predictionSpec");
     writer->writeTextElement("calculationType", spec->calculationTypeToString(spec->getCalculationType()));
@@ -91,14 +87,15 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::PredictionSpec *spec)
     writer->writeTextElement("paramsType", toString(spec->getParamsType()));
     writer->writeTextElement("adjustmentDate", writeDate(spec->getAdjustmentDate()));
     writer->writeStartElement("percentiles");
-    for(unsigned int i=0;i< spec->getPercentileList().size();i++)
+    for (unsigned int i = 0; i < spec->getPercentileList().size(); i++)
         writer->writeTextElement("p", QString("%1").arg(spec->getPercentileList()[i]));
     writer->writeEndElement();
     save(spec->getAnalysis());
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::saveIdentifiableAmount(const QString &tagName, Tucuxi::Gui::Core::IdentifiableAmount *amount)
+void PredictionSpecExporter::saveIdentifiableAmount(
+        const QString& tagName, Tucuxi::Gui::Core::IdentifiableAmount* amount)
 {
     writer->writeStartElement(tagName);
     writer->writeTextElement("amountId", amount->getAmountId());
@@ -107,7 +104,7 @@ void PredictionSpecExporter::saveIdentifiableAmount(const QString &tagName, Tucu
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::saveOperableAmount(const QString &tagName, Tucuxi::Gui::Core::OperableAmount *amount)
+void PredictionSpecExporter::saveOperableAmount(const QString& tagName, Tucuxi::Gui::Core::OperableAmount* amount)
 {
     writer->writeStartElement(tagName);
     writer->writeTextElement("amountId", amount->getAmountId());
@@ -117,16 +114,17 @@ void PredictionSpecExporter::saveOperableAmount(const QString &tagName, Tucuxi::
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::OperationList *list)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::OperationList* list)
 {
     writer->writeStartElement("operations");
     if (list != nullptr) {
-        foreach(Tucuxi::Gui::Core::Operation *operation, list->getList()) {
+        foreach (Tucuxi::Gui::Core::Operation* operation, list->getList()) {
             writer->writeStartElement("operation");
-            writer->writeTextElement("type",
-                                     (operation->getType() == Tucuxi::Gui::Core::OperationType::HARDCODED) ? "Hardcoded" :
-                                                                                                          (operation->getType() == Tucuxi::Gui::Core::OperationType::IMPORTED) ? "Imported" :
-                                                                                                                                                                              "Noop");
+            writer->writeTextElement(
+                    "type",
+                    (operation->getType() == Tucuxi::Gui::Core::OperationType::HARDCODED)  ? "Hardcoded"
+                    : (operation->getType() == Tucuxi::Gui::Core::OperationType::IMPORTED) ? "Imported"
+                                                                                           : "Noop");
             writer->writeTextElement("formula", operation->getFormula());
             writer->writeEndElement();
         }
@@ -134,7 +132,7 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::OperationList *list)
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugResponseAnalysis *analysis)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugResponseAnalysis* analysis)
 {
     writer->writeStartElement("drugResponseAnalysis");
     save(analysis->getTreatment());
@@ -143,7 +141,7 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugResponseAnalysis *analy
 }
 
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugTreatment *treatment)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugTreatment* treatment)
 {
     writer->writeStartElement("treatment");
     save(treatment->getDosages());
@@ -153,10 +151,10 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugTreatment *treatment)
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::CoreMeasureList *list)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::CoreMeasureList* list)
 {
     writer->writeStartElement("measures");
-    foreach (Tucuxi::Gui::Core::CoreMeasure *measure, list->getList()) {
+    foreach (Tucuxi::Gui::Core::CoreMeasure* measure, list->getList()) {
         writer->writeStartElement("measure");
         writer->writeTextElement("moment", writeDate(measure->getMoment()));
         saveIdentifiableAmount("concentration", measure->getConcentration());
@@ -166,10 +164,10 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::CoreMeasureList *list)
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::UncastedValueList *list)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::UncastedValueList* list)
 {
     writer->writeStartElement("uncastedValues");
-    foreach(Tucuxi::Gui::Core::UncastedValue *value, list->getList()) {
+    foreach (Tucuxi::Gui::Core::UncastedValue* value, list->getList()) {
         writer->writeStartElement("uncastedValue");
         writer->writeTextElement("field", value->getField());
         writer->writeTextElement("value", value->getText());
@@ -179,10 +177,10 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::UncastedValueList *list)
 }
 
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::DosageHistory *history)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::DosageHistory* history)
 {
     writer->writeStartElement("dosageHistory");
-    foreach(Tucuxi::Gui::Core::Dosage *dose, history->getList()) {
+    foreach (Tucuxi::Gui::Core::Dosage* dose, history->getList()) {
         writer->writeStartElement("dosage");
         writer->writeTextElement("dbinterval", QString("%1").arg(dose->getDbinterval()));
         writer->writeTextElement("dbtinf", QString("%1").arg(dose->getDbtinf()));
@@ -198,10 +196,10 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::DosageHistory *history)
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::PatientVariateList *list)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::PatientVariateList* list)
 {
     writer->writeStartElement("patientVariates");
-    foreach(Tucuxi::Gui::Core::PatientVariate *variate, list->getList()) {
+    foreach (Tucuxi::Gui::Core::PatientVariate* variate, list->getList()) {
         writer->writeStartElement("patientVariate");
         writer->writeTextElement("name", variate->getCovariateId());
         writer->writeTextElement("date", writeDate(variate->getDate()));
@@ -214,10 +212,10 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::PatientVariateList *list)
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::TargetList *list)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::TargetList* list)
 {
     writer->writeStartElement("targets");
-    foreach(Tucuxi::Gui::Core::Target *target, list->getList()) {
+    foreach (Tucuxi::Gui::Core::Target* target, list->getList()) {
         writer->writeStartElement("target");
         writer->writeTextElement("method", target->getType()->getLabel());
         writer->writeStartElement("concentrations");
@@ -236,7 +234,7 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::TargetList *list)
 }
 
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugModel *model)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugModel* model)
 {
     writer->writeStartElement("drugModel");
     // Activesubstance?
@@ -282,21 +280,21 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugModel *model)
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::ADME *adme)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::ADME* adme)
 {
     writer->writeStartElement("adme");
     writer->writeTextElement("defaultIntake", adme->getDefaultIntake()->getLabel());
     writer->writeTextElement("distribution", adme->getDistribution());
     writer->writeTextElement("elimination", adme->getElimination());
     writer->writeStartElement("intakes");
-    foreach(Tucuxi::Gui::Core::DMAdmin *admin, adme->getIntakes()->getList()) {
+    foreach (Tucuxi::Gui::Core::DMAdmin* admin, adme->getIntakes()->getList()) {
         writer->writeTextElement("intake", admin->getLabel());
     }
     writer->writeEndElement();
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidDoses *doses)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidDoses* doses)
 {
     writer->writeStartElement("validDoses");
     writer->writeTextElement("anyDose", doses->getAnyDose() ? "true" : "false");
@@ -314,7 +312,7 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidDoses *doses)
 }
 
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidInfusions *infusions)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidInfusions* infusions)
 {
     writer->writeStartElement("validInfusions");
     writer->writeTextElement("any", infusions->getAny() ? "true" : "false");
@@ -330,7 +328,7 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidInfusions *infusions)
 }
 
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidIntervals *intervals)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidIntervals* intervals)
 {
     writer->writeStartElement("validIntervals");
     writer->writeTextElement("any", intervals->getAny() ? "true" : "false");
@@ -346,10 +344,10 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::ValidIntervals *intervals)
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugVariateList *list)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugVariateList* list)
 {
     writer->writeStartElement("drugVariates");
-    foreach(Tucuxi::Gui::Core::DrugVariate *variate, list->getList()) {
+    foreach (Tucuxi::Gui::Core::DrugVariate* variate, list->getList()) {
         writer->writeStartElement("drugVariate");
         writer->writeTextElement("name", variate->getCovariateId());
         saveOperableAmount("quantity", variate->getQuantity());
@@ -360,12 +358,12 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugVariateList *list)
     writer->writeEndElement();
 }
 
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::ParameterSet *set)
+void PredictionSpecExporter::save(Tucuxi::Gui::Core::ParameterSet* set)
 {
     writer->writeStartElement("parameterSet");
     writer->writeTextElement("time", writeDate(set->getTime()));
     writer->writeStartElement("parameters");
-    foreach(Tucuxi::Gui::Core::Parameter *p, set->getParameters()->getList()) {
+    foreach (Tucuxi::Gui::Core::Parameter* p, set->getParameters()->getList()) {
         writer->writeStartElement("parameter");
         writer->writeTextElement("name", p->getName());
         saveOperableAmount("quantity", p->getQuantity());
@@ -381,7 +379,7 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::ParameterSet *set)
     }
     writer->writeEndElement();
     writer->writeStartElement("correlations");
-    foreach(QString pkey, set->correlationsKeys()) {
+    foreach (QString pkey, set->correlationsKeys()) {
         writer->writeStartElement("correlation");
         QStringList params = pkey.split("__");
         writer->writeTextElement("param1", params[0]);

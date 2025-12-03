@@ -24,27 +24,18 @@
 
 using namespace Tucuxi::Gui::Admin;
 
-Location::Location(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent),
-    _address(),
-    _postcode(),
-    _city(),
-    _state(),
-    _country()
+Location::Location(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _address(), _postcode(), _city(), _state(), _country()
 {
 }
 
-Location::Location(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent) :
-    Entity(repository, id, parent),
-    _address(),
-    _postcode(),
-    _city(),
-    _state(),
-    _country()
+Location::Location(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
+    : Entity(repository, id, parent), _address(), _postcode(), _city(), _state(), _country()
 {
 }
 
-QVariant Location::toQVariant() const{
+QVariant Location::toQVariant() const
+{
     QMap<QString, QVariant> locationMap;
 
     locationMap["city"] = _city;

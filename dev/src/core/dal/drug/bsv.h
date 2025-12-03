@@ -43,11 +43,14 @@ class Bsv : public Entity
     AUTO_PROPERTY_DECL(double, proportional, Proportional)
 
 protected:
-
-    Q_INVOKABLE Bsv(AbstractRepository *repository, QObject *parent = nullptr) :
-      Entity(repository, parent), _standard(0), _proportional(0) {}
-    Q_INVOKABLE Bsv(AbstractRepository *repository, QObject * parent, double standard, double proportional)
-        : Entity(repository, parent), _standard(standard), _proportional(proportional) {}
+    Q_INVOKABLE Bsv(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _standard(0), _proportional(0)
+    {
+    }
+    Q_INVOKABLE Bsv(AbstractRepository* repository, QObject* parent, double standard, double proportional)
+        : Entity(repository, parent), _standard(standard), _proportional(proportional)
+    {
+    }
 };
 
 } // namespace Core

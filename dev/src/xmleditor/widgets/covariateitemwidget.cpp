@@ -1,12 +1,13 @@
-#include "covariateitemwidget.h"
-#include "ui_covariateitemwidget.h"
-
-#include <QSpinBox>
-#include <QDoubleSpinBox>
 #include <QCheckBox>
+#include <QDoubleSpinBox>
+#include <QSpinBox>
 #include <limits>
 
-CovariateItemWidget::CovariateItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::CovariateItemWidget)
+#include "covariateitemwidget.h"
+
+#include "ui_covariateitemwidget.h"
+
+CovariateItemWidget::CovariateItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::CovariateItemWidget)
 {
     ui->setupUi(this);
 
@@ -77,34 +78,31 @@ void CovariateItemWidget::typeChanged(int index)
         return;
 
     switch (ui->typeBox->itemData(index).toInt()) {
-        case QMetaType::Bool:
-        {
-            QCheckBox *checkBox = new QCheckBox();
-            checkBox->setChecked(_parser.defaultValue() != 0.0);
+    case QMetaType::Bool: {
+        QCheckBox* checkBox = new QCheckBox();
+        checkBox->setChecked(_parser.defaultValue() != 0.0);
 
-            _defaultWidget.reset(checkBox);
-            break;
-        }
-        case QMetaType::Int:
-        {
-            QSpinBox *spinBox = new QSpinBox();
-            spinBox->setMaximum(std::numeric_limits<int>::max());
-            spinBox->setMinimum(std::numeric_limits<int>::min());
-            spinBox->setValue((int)_parser.defaultValue());
+        _defaultWidget.reset(checkBox);
+        break;
+    }
+    case QMetaType::Int: {
+        QSpinBox* spinBox = new QSpinBox();
+        spinBox->setMaximum(std::numeric_limits<int>::max());
+        spinBox->setMinimum(std::numeric_limits<int>::min());
+        spinBox->setValue(( int )_parser.defaultValue());
 
-            _defaultWidget.reset(spinBox);
-            break;
-        }
-        default:
-        {
-            QDoubleSpinBox *doubleSpinBox = new QDoubleSpinBox();
-            doubleSpinBox->setMaximum((double)std::numeric_limits<int>::max());
-            doubleSpinBox->setMinimum((double)std::numeric_limits<int>::min());
-            doubleSpinBox->setValue(_parser.defaultValue());
+        _defaultWidget.reset(spinBox);
+        break;
+    }
+    default: {
+        QDoubleSpinBox* doubleSpinBox = new QDoubleSpinBox();
+        doubleSpinBox->setMaximum(( double )std::numeric_limits<int>::max());
+        doubleSpinBox->setMinimum(( double )std::numeric_limits<int>::min());
+        doubleSpinBox->setValue(_parser.defaultValue());
 
-            _defaultWidget.reset(doubleSpinBox);
-            break;
-        }
+        _defaultWidget.reset(doubleSpinBox);
+        break;
+    }
     }
 
     ui->definitionLayout->setWidget(_defaultWidgetPosition, _defaultWidgetRole, _defaultWidget.data());

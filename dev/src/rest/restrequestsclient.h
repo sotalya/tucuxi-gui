@@ -23,9 +23,9 @@
 #define RESTREQUESTSCLIENT_H
 
 
+#include <QDomDocument>
 #include <QObject>
 #include <QString>
-#include <QDomDocument>
 
 #include "requestsclientprocessing.h"
 class QNetworkReply;
@@ -53,33 +53,34 @@ class RestRequestsClient : public RequestsClientProcessing
     Q_OBJECT
 
 public:
-    explicit RestRequestsClient(QObject *parent = nullptr);
+    explicit RestRequestsClient(QObject* parent = nullptr);
     ~RestRequestsClient() Q_DECL_OVERRIDE;
 
 public slots:
-    void queryList(QDateTime from = QDateTime::currentDateTime().addYears(-10),
-                   QDateTime to = QDateTime::currentDateTime().addYears(10),
-                   bool state = true) Q_DECL_OVERRIDE;
-    void queryRequest(const QString &requestId, const QString &patientId, const QString &drugId) Q_DECL_OVERRIDE;
+    void queryList(
+            QDateTime from = QDateTime::currentDateTime().addYears(-10),
+            QDateTime to = QDateTime::currentDateTime().addYears(10),
+            bool state = true) Q_DECL_OVERRIDE;
+    void queryRequest(const QString& requestId, const QString& patientId, const QString& drugId) Q_DECL_OVERRIDE;
 
 
 private:
-    QueryListMessageBuilder *_queryListBuilder;
-    QueryRequestMessageBuilder *_queryRequestBuilder;
-    ReplyListMessageBuilder *_replyListBuilder;
-    ReplyRequestMessageBuilder *_replyRequestBuilder;
-    AckListMessageBuilder *_ackListBuilder;
-    AckRequestMessageBuilder *_ackRequestBuilder;
+    QueryListMessageBuilder* _queryListBuilder;
+    QueryRequestMessageBuilder* _queryRequestBuilder;
+    ReplyListMessageBuilder* _replyListBuilder;
+    ReplyRequestMessageBuilder* _replyRequestBuilder;
+    AckListMessageBuilder* _ackListBuilder;
+    AckRequestMessageBuilder* _ackRequestBuilder;
 
     QScopedPointer<MirthRequest> _queryList;
     QScopedPointer<MirthRequest> _queryRequest;
     QScopedPointer<MirthRequest> _ackList;
     QScopedPointer<MirthRequest> _ackRequest;
 
-    RestLogger *_restLogger;
+    RestLogger* _restLogger;
 
-    void ackList(const QString &replyControlId, const QString &ackCode, const QString &ackMessage = QString());
-    void ackRequest(const QString &replyControlId, const QString &ackCode, const QString &ackMessage = QString());
+    void ackList(const QString& replyControlId, const QString& ackCode, const QString& ackMessage = QString());
+    void ackRequest(const QString& replyControlId, const QString& ackCode, const QString& ackMessage = QString());
 
 signals:
     void queryListFinished();
@@ -94,8 +95,8 @@ private slots:
     void processAckRequest(QNetworkReply*);
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // RESTREQUESTSCLIENT_H

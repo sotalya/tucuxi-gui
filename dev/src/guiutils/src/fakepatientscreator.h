@@ -29,8 +29,8 @@ namespace Core {
 
 class CorePatientList;
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -44,8 +44,8 @@ public:
     void createFakePatients(Tucuxi::Gui::Core::CorePatientList* patientsList);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // FAKEPATIENTSCREATOR_H

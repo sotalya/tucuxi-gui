@@ -24,9 +24,10 @@
 #define PERCENTILEPAIR_H
 
 #include <QObject>
+
+#include "core/dal/entity.h"
 #include "core/utils/autoproperty.h"
 #include "predictiondata.h"
-#include "core/dal/entity.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -40,13 +41,13 @@ class PercentileData : public Entity
     AUTO_PROPERTY_DECL(double, percentile, Percentile)
     AUTO_PROPERTY_DECL(PredictionData*, predictionData, PredictionData)
 public:
-    explicit PercentileData(AbstractRepository *repository, QObject *parent = nullptr);
+    explicit PercentileData(AbstractRepository* repository, QObject* parent = nullptr);
 };
 
 QML_POINTERLIST_CLASS_DECL(PercentileDataList, PercentileData)
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::PercentileData*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Core::PercentileData*>)

@@ -20,60 +20,69 @@
  */
 
 
-#include "validatedrugdialog.h"
-#include "ui_validatedrugdialog.h"
-#include "core/core.h"
-#include "persistentfiledialog.h"
+#include <QSettings>
+#include <QStandardPaths>
 
-#include "apputils/src/appcore.h"
+#include "validatedrugdialog.h"
 
 #include "tucucore/drugmodel/drugmodel.h"
 #include "tucucore/drugmodelchecker.h"
 #include "tucucore/drugmodelimport.h"
 #include "tucucore/pkmodel.h"
 
-#include <QStandardPaths>
-#include <QSettings>
+#include "apputils/src/appcore.h"
+#include "core/core.h"
+#include "persistentfiledialog.h"
+#include "ui_validatedrugdialog.h"
 
 using namespace Tucuxi::Gui::GuiUtils;
 
 //The shared strings
-const char *const ValidateDrugDialog::_OK               =  QT_TR_NOOP_UTF8("OK!");
-const char *const ValidateDrugDialog::_FAILED           =  QT_TR_NOOP_UTF8("Failed.");
+const char* const ValidateDrugDialog::_OK = QT_TR_NOOP_UTF8("OK!");
+const char* const ValidateDrugDialog::_FAILED = QT_TR_NOOP_UTF8("Failed.");
 
 //The scan strings
-const char *const ValidateDrugDialog::_SCAN_INIT        =  QT_TR_NOOP_UTF8("Step 1: Verifying the drug version, structure and header...");
-const char *const ValidateDrugDialog::_SCAN_ERROR       =  QT_TR_NOOP_UTF8("\nThe parser returned the following error:");
+const char* const ValidateDrugDialog::_SCAN_INIT =
+        QT_TR_NOOP_UTF8("Step 1: Verifying the drug version, structure and header...");
+const char* const ValidateDrugDialog::_SCAN_ERROR = QT_TR_NOOP_UTF8("\nThe parser returned the following error:");
 
 //The build strings
-const char *const ValidateDrugDialog::_BUILD_INIT       =  QT_TR_NOOP_UTF8("Step 2: Extracting the data and building the drug...");
-const char *const ValidateDrugDialog::_BUILD_ERROR      =  QT_TR_NOOP_UTF8("\nThe builder returned the following error:");
+const char* const ValidateDrugDialog::_BUILD_INIT =
+        QT_TR_NOOP_UTF8("Step 2: Extracting the data and building the drug...");
+const char* const ValidateDrugDialog::_BUILD_ERROR = QT_TR_NOOP_UTF8("\nThe builder returned the following error:");
 
 //The validation strings
-const char *const ValidateDrugDialog::_VALIDATION_INIT  =  QT_TR_NOOP_UTF8("Step 3: Validating the data and checking the model...");
-const char *const ValidateDrugDialog::_VALIDATION_ERROR =  QT_TR_NOOP_UTF8("\nThe validator returned the following error:");
+const char* const ValidateDrugDialog::_VALIDATION_INIT =
+        QT_TR_NOOP_UTF8("Step 3: Validating the data and checking the model...");
+const char* const ValidateDrugDialog::_VALIDATION_ERROR =
+        QT_TR_NOOP_UTF8("\nThe validator returned the following error:");
 
 //The label strings
-const char *const ValidateDrugDialog::_SUCCESS_MESSAGE  =  QT_TR_NOOP_UTF8("The drug is valid!");
-const char *const ValidateDrugDialog::_WARNING_MESSAGE  =  QT_TR_NOOP_UTF8("The drug file is well formed but contains incomplete or unknown data.");
-const char *const ValidateDrugDialog::_ERROR_MESSAGE    =  QT_TR_NOOP_UTF8("The drug is invalid.");
+const char* const ValidateDrugDialog::_SUCCESS_MESSAGE = QT_TR_NOOP_UTF8("The drug is valid!");
+const char* const ValidateDrugDialog::_WARNING_MESSAGE =
+        QT_TR_NOOP_UTF8("The drug file is well formed but contains incomplete or unknown data.");
+const char* const ValidateDrugDialog::_ERROR_MESSAGE = QT_TR_NOOP_UTF8("The drug is invalid.");
 
 //The label strings
-const char *const ValidateDrugDialog::_SUCCESS_COLOR    =  "color: darkGreen";
-const char *const ValidateDrugDialog::_WARNING_COLOR    =  "color: darkOrange";
-const char *const ValidateDrugDialog::_ERROR_COLOR      =  "color: darkRed";
+const char* const ValidateDrugDialog::_SUCCESS_COLOR = "color: darkGreen";
+const char* const ValidateDrugDialog::_WARNING_COLOR = "color: darkOrange";
+const char* const ValidateDrugDialog::_ERROR_COLOR = "color: darkRed";
 
 //Constructor
-ValidateDrugDialog::ValidateDrugDialog(QWidget *parent) :
-    QDialog(parent), _ui(new Ui::ValidateDrugDialog), _fileDialog(nullptr), _success_icon(":icons/checked.png"), _warning_icon(":icons/warning.png"), _error_icon(":icons/error.png")
+ValidateDrugDialog::ValidateDrugDialog(QWidget* parent)
+    : QDialog(parent), _ui(new Ui::ValidateDrugDialog), _fileDialog(nullptr), _success_icon(":icons/checked.png"),
+      _warning_icon(":icons/warning.png"), _error_icon(":icons/error.png")
 {
     //Setup the GUI
     _ui->setupUi(this);
 
     //Setup the file dialog
     QSettings settings;
-    QString path = settings.value("validatedrugdialog/path", QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)).toString();
-    _fileDialog = new PersistentFileDialog(this, tr("Select a drug"), path, tr("Tucuxi Drug Description files (*.tdd)"));
+    QString path = settings.value("validatedrugdialog/path",
+                                  QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation))
+                           .toString();
+    _fileDialog =
+            new PersistentFileDialog(this, tr("Select a drug"), path, tr("Tucuxi Drug Description files (*.tdd)"));
     _fileDialog->setFileMode(QFileDialog::ExistingFile);
 
     //Set the dialog title
@@ -104,7 +113,8 @@ int ValidateDrugDialog::exec()
 
 
 //Sets the error messages
-void ValidateDrugDialog::setErrorMessages(const char *errorInit, const char *errorMsg, const char *labelMsg, const char *labelColor, const QPixmap &icon)
+void ValidateDrugDialog::setErrorMessages(
+        const char* errorInit, const char* errorMsg, const char* labelMsg, const char* labelColor, const QPixmap& icon)
 {
     //Format the error message
     QString managerErrorMsg = QString::fromStdString(_errorMessage);
@@ -113,7 +123,7 @@ void ValidateDrugDialog::setErrorMessages(const char *errorInit, const char *err
 
     //Set the error widget text
     _ui->errorWidget->appendPlainText(tr(errorInit) + " " + tr(_FAILED));
-    _ui->errorWidget->appendPlainText(tr(errorMsg)  + " " + managerErrorMsg);
+    _ui->errorWidget->appendPlainText(tr(errorMsg) + " " + managerErrorMsg);
 
     //Set the validation label
     _ui->validateLabel->setText(tr(labelMsg));
@@ -184,7 +194,7 @@ void ValidateDrugDialog::validateDrug()
         return;
     }
 
-    Tucuxi::Core::DrugModel *dModel = uniqueDrugModel.release();
+    Tucuxi::Core::DrugModel* dModel = uniqueDrugModel.release();
 
     _ui->errorWidget->appendPlainText(tr(_SCAN_INIT) + " " + tr(_OK));
     _ui->errorWidget->appendPlainText(tr(_BUILD_INIT) + " " + tr(_OK));
@@ -214,7 +224,8 @@ void ValidateDrugDialog::validateDrug()
     _ui->validateLabel->setStyleSheet(_SUCCESS_COLOR);
 
     //Set the validation icon
-    _ui->validateIcon->setPixmap(_success_icon.scaledToHeight(_ui->validateLabel->size().height(), Qt::SmoothTransformation));
+    _ui->validateIcon->setPixmap(
+            _success_icon.scaledToHeight(_ui->validateLabel->size().height(), Qt::SmoothTransformation));
 }
 
 //Clears the errors

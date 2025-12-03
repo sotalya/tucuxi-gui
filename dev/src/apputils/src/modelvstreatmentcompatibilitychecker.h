@@ -31,9 +31,9 @@ namespace Core {
 class DrugModel;
 class DrugTreatment;
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 /**
  * @brief The ModelVsTreatmentCompatibilityChecker class
@@ -59,8 +59,7 @@ public:
      * greater than a certain value, then a model for neonates should not
      * be used.
      */
-    bool check(Tucuxi::Gui::Core::DrugModel *model,
-               Tucuxi::Gui::Core::DrugTreatment *treatment);
+    bool check(Tucuxi::Gui::Core::DrugModel* model, Tucuxi::Gui::Core::DrugTreatment* treatment);
 };
 
 #endif // MODELVSTREATMENTCOMPATIBILITYCHECKER_H

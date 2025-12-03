@@ -5,23 +5,23 @@
 #include "operationparser.h"
 
 namespace Ui {
-    class OperationItemWidget;
+class OperationItemWidget;
 }
 
 class OperationItemWidget : public DomItemWidget
 {
     Q_OBJECT
-    
+
 public:
-    explicit OperationItemWidget(QWidget *parent = 0);
+    explicit OperationItemWidget(QWidget* parent = 0);
     ~OperationItemWidget();
-    
+
 private:
     bool setNodeImpl(QDomElement node);
     void setData();
     void clearData();
 
-    Ui::OperationItemWidget *ui;
+    Ui::OperationItemWidget* ui;
     OperationParser _parser;
 };
 

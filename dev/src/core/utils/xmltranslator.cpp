@@ -20,11 +20,13 @@
  */
 
 
-#include "core/utils/xmltranslator.h"
-#include "tag.h"
-#include "core/core.h"
 #include <QRegularExpression>
 #include <QString>
+
+#include "core/utils/xmltranslator.h"
+
+#include "core/core.h"
+#include "tag.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -33,7 +35,7 @@ namespace Core {
 
 
 //Default constructor
-XmlTranslator::XmlTranslator(const QString &language) : _language(language)
+XmlTranslator::XmlTranslator(const QString& language) : _language(language)
 {
     //Set the default language if none was specified to the constructor
     if (_language.isEmpty())
@@ -41,7 +43,7 @@ XmlTranslator::XmlTranslator(const QString &language) : _language(language)
 }
 
 //Translates a QDomeElement
-QString XmlTranslator::translate(QDomElement element, const QString &langAttribute) const
+QString XmlTranslator::translate(QDomElement element, const QString& langAttribute) const
 {
     //Holder for the translated text
     QString translation;
@@ -68,7 +70,7 @@ QString XmlTranslator::translate(QDomElement element, const QString &langAttribu
 }
 
 //Translates a QXmlStreamReader element
-QString XmlTranslator::translate(QXmlStreamReader &parser, const QString &langAttribute) const
+QString XmlTranslator::translate(QXmlStreamReader& parser, const QString& langAttribute) const
 {
     //Holder for the translated text
     QString translation;
@@ -104,4 +106,3 @@ QString XmlTranslator::translate(QXmlStreamReader &parser, const QString &langAt
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

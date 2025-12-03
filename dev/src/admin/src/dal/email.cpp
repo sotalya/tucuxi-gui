@@ -29,18 +29,14 @@ namespace Admin {
 AUTO_PROPERTY_IMPL(Email, QString, email, Email)
 AUTO_PROPERTY_IMPL(Email, EmailType, type, Type)
 
-Email::Email(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent),
-    _email(),
-    _type(EmailType::Professional)
+Email::Email(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _email(), _type(EmailType::Professional)
 {
     setId(-1);
 }
 
-Email::Email(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent) :
-    Entity(repository,id, parent),
-    _email(),
-    _type(EmailType::Professional)
+Email::Email(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
+    : Entity(repository, id, parent), _email(), _type(EmailType::Professional)
 {
     setId(-1);
 }
@@ -67,6 +63,6 @@ Email::Email(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, Q
 //    emit typeChanged(type);
 //}
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi

@@ -7,12 +7,11 @@ class InnerItem : public DomItem
 {
 
 public:
-
     /** \brief Constructor.
      * @param node The node of the item.
      * @param parent The parent of the item.
      */
-    InnerItem(QDomElement node, DomItem *parent);
+    InnerItem(QDomElement node, DomItem* parent);
 
     //! Pure virtual destructor.
     ~InnerItem() = 0;

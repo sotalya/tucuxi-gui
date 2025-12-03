@@ -25,10 +25,10 @@
 
 #include <QObject>
 
-#include "core/dal/entity.h"
-#include "core/utils/logging.h"
-#include "core/errors_core.h"
 #include "core/dal/drug/parameters.h"
+#include "core/dal/entity.h"
+#include "core/errors_core.h"
+#include "core/utils/logging.h"
 
 Q_MOC_INCLUDE("core/dal/drugresponseanalysis.h")
 Q_MOC_INCLUDE("core/dal/predictionspec.h")
@@ -42,9 +42,10 @@ class DrugResponseAnalysis;
 class DrugTreatment;
 class PredictionSpec;
 
-enum CurveType {
-    Continous,  //! A continuous curve is a curve that starts with an intial dosage (the first take) and an initial concentration of 0.
-    Partial     //! A partial curve is a curve that starts directly at steady state given an initial dosage and observation date or measure.
+enum CurveType
+{
+    Continous, //! A continuous curve is a curve that starts with an intial dosage (the first take) and an initial concentration of 0.
+    Partial //! A partial curve is a curve that starts directly at steady state given an initial dosage and observation date or measure.
 };
 
 class Prediction : public Entity
@@ -62,21 +63,17 @@ class Prediction : public Entity
     AUTO_PROPERTY_DECL(PredictionSpec*, spec, Spec)
 
 protected:
-
-
-    Q_INVOKABLE Prediction(AbstractRepository *repository = nullptr, QObject* parent = nullptr);
-    Q_INVOKABLE Prediction(AbstractRepository *repository, QObject* parent, DrugResponseAnalysis*);
+    Q_INVOKABLE Prediction(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE Prediction(AbstractRepository* repository, QObject* parent, DrugResponseAnalysis*);
 
 public:
+    void setFirsttake(const QDateTime& firsttake);
 
-    void setFirsttake(const QDateTime &firsttake);
-
-    [[nodiscard]] DrugTreatment *getTreatment() const;
+    [[nodiscard]] DrugTreatment* getTreatment() const;
 
 signals:
 
 private:
-
 };
 
 } // namespace Core

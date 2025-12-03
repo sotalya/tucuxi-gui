@@ -20,79 +20,72 @@
  */
 
 
-#include <iostream>
-#include <algorithm>
-#include <set>
-
-#include <QtWidgets>
-#include <QQmlContext>
-#include <QQuickItem>
-#include <QPrinter>
+#include <QFileDialog>
 #include <QMessageBox>
 #include <QMetaProperty>
-#include <QtWebSockets/QtWebSockets>
-#include <QFileDialog>
+#include <QPrinter>
+#include <QQmlContext>
+#include <QQuickItem>
+#include <QtWidgets>
+#include <algorithm>
+#include <iostream>
+#include <set>
 
+#include <QtWebSockets/QtWebSockets>
 
 #include "interpretationcontroller.h"
-#include "errors_guiutils.h"
 
-
-
-#include "core/utils/connect.h"
+#include "admin/src/adminfactory.h"
+#include "admin/src/dal/graphinformationselection.h"
+#include "admin/src/dal/interpretation.h"
+#include "admin/src/dal/interpretationanalysis.h"
+#include "admin/src/dal/interpretationrequest.h"
+#include "admin/src/dal/person.h"
+#include "admin/src/dataxmlexport.h"
+#include "admin/src/interpretationtorequestxmlexport.h"
+#include "admin/src/interpretationxmlexport.h"
+#include "admin/src/stdadminrepository.h"
+#include "apputils/src/apputilsrepository.h"
+#include "apputils/src/chartdataexporter.h"
+#include "apputils/src/modelvstreatmentcompatibilitychecker.h"
 #include "core/corefactory.h"
 #include "core/corerepository.h"
+#include "core/dal/chartdata.h"
+#include "core/dal/coremeasure.h"
+#include "core/dal/dosage.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/target.h"
+#include "core/dal/drug/translatablestring.h"
 #include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/prediction.h"
 #include "core/dal/predictionspec.h"
-#include "core/dal/dosage.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/coremeasure.h"
-#include "core/dal/drug/target.h"
-#include "core/dal/chartdata.h"
-#include "core/utils/logging.h"
-#include "core/settings.h"
-#include "core/dal/drug/translatablestring.h"
 #include "core/dal/uncastedvalue.h"
-
-#include "apputils/src/apputilsrepository.h"
-#include "apputils/src/modelvstreatmentcompatibilitychecker.h"
-#include "apputils/src/chartdataexporter.h"
-
-#include "admin/src/adminfactory.h"
-#include "admin/src/stdadminrepository.h"
-#include "admin/src/dal/person.h"
-#include "admin/src/dal/interpretation.h"
-#include "admin/src/dal/interpretationrequest.h"
-#include "admin/src/dal/interpretationanalysis.h"
-#include "admin/src/dal/graphinformationselection.h"
-#include "admin/src/interpretationxmlexport.h"
-#include "admin/src/interpretationtorequestxmlexport.h"
-#include "admin/src/dataxmlexport.h"
-
-#include "guiutils/src/flowcontroller.h"
+#include "core/settings.h"
+#include "core/utils/connect.h"
+#include "core/utils/logging.h"
+#include "errors_guiutils.h"
+#include "guiutils/src/calculationcontroller.h"
+#include "guiutils/src/chartdatacontroller.h"
 #include "guiutils/src/drugtohtml.h"
 #include "guiutils/src/fakepatientscreator.h"
-#include "guiutils/src/calculationcontroller.h"
+#include "guiutils/src/flowcontroller.h"
 #include "guiutils/src/multithreadedcalculationcontroller.h"
-#include "guiutils/src/chartdatacontroller.h"
 #include "guiutils/src/widgets/persistentfiledialog.h"
 #ifdef CONFIG_DEMO
 #include "guiutils/src/unavailablefunctionality.h"
 #endif // CONFIG_DEMO
-#include "guiutils/src/appmode.h"
-#include "guiutils/src/appglobals.h"
-
-#include "measuretabcontroller.h"
-#include "dosagetabcontroller.h"
-#include "targettabcontroller.h"
-#include "covariatetabcontroller.h"
-#include "adjustmenttabcontroller.h"
-#include "validationtabcontroller.h"
-#include "drugtabcontroller.h"
-
 #include "tucucore/version.h"
+
+#include "adjustmenttabcontroller.h"
+#include "covariatetabcontroller.h"
+#include "dosagetabcontroller.h"
+#include "drugtabcontroller.h"
+#include "guiutils/src/appglobals.h"
+#include "guiutils/src/appmode.h"
+#include "measuretabcontroller.h"
+#include "targettabcontroller.h"
+#include "validationtabcontroller.h"
 
 using namespace Tucuxi::Gui::Core;
 using namespace Tucuxi::Gui::Admin;
@@ -107,55 +100,42 @@ static const double NBCYCLES_AFTER_NOW = 2.0;
 static const double NBCYCLES_MAX_FOR_INITIAL_COMPUTATION = 15.0;
 
 
-STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::InterpretationController, Tucuxi::Gui::Core::DrugModel*, currentDrugModel, CurrentDrugModel)
-STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::InterpretationController, Tucuxi::Gui::Core::LightActiveSubstance*, currentActiveSubstance, CurrentActiveSubstance)
-STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::InterpretationController, Tucuxi::Gui::Admin::Interpretation*, interpretation, Interpretation)
+STD_PROPERTY_IMPL(
+        Tucuxi::Gui::GuiUtils::InterpretationController,
+        Tucuxi::Gui::Core::DrugModel*,
+        currentDrugModel,
+        CurrentDrugModel)
+STD_PROPERTY_IMPL(
+        Tucuxi::Gui::GuiUtils::InterpretationController,
+        Tucuxi::Gui::Core::LightActiveSubstance*,
+        currentActiveSubstance,
+        CurrentActiveSubstance)
+STD_PROPERTY_IMPL(
+        Tucuxi::Gui::GuiUtils::InterpretationController,
+        Tucuxi::Gui::Admin::Interpretation*,
+        interpretation,
+        Interpretation)
 STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::InterpretationController, QString, rawRequest, RawRequest)
 STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::InterpretationController, QString, clinicalsHtml, ClinicalsHtml)
 STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::InterpretationController, bool, isDemo, IsDemo)
 STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::InterpretationController, QString, reportFileName, ReportFileName)
 
 
-Tucuxi::Gui::GuiUtils::InterpretationController::InterpretationController(QObject *parent) :
-    QObject (parent),
-    _currentDrugModel(nullptr),
-    _currentActiveSubstance(nullptr),
-    _interpretation(nullptr),
-    _rawRequest(""),
-    #ifdef CONFIG_INTERNALREPORT
-    _isDemo(true),
-    #else
-    _isDemo(false),
-    #endif // CONFIG_DEMO
-    _currentPatient(nullptr),
-    root(nullptr),
-    rootContext(nullptr),
-    _chartscale(0),
-    _defaultUnit("mg/l"),
-    predictionspec(nullptr),
-    _drugs(nullptr),
-    _drugModelsForCurrentSubstance(nullptr),
-    _activeSubstances(nullptr),
-    _privateActiveSubstances(nullptr),
-    _patients(nullptr),
-    flowController(nullptr),
-    adjustmentsView(nullptr),
-    chartView(nullptr),
-    covariatesView(nullptr),
-    domainsView(nullptr),
-    dosagesView(nullptr),
-    drugsView(nullptr),
-    drugVariatesView(nullptr),
-    flowView(nullptr),
-    measuresView(nullptr),
-    patientsView(nullptr),
-    studiesView(nullptr),
-    targetsView(nullptr),
-    validationView(nullptr),
-    reportView(nullptr),
-    shouldPercentilesBeComputed(true),
-    printer(),
-    exportFileDialog()
+Tucuxi::Gui::GuiUtils::InterpretationController::InterpretationController(QObject* parent)
+    : QObject(parent), _currentDrugModel(nullptr), _currentActiveSubstance(nullptr), _interpretation(nullptr),
+      _rawRequest(""),
+#ifdef CONFIG_INTERNALREPORT
+      _isDemo(true),
+#else
+      _isDemo(false),
+#endif // CONFIG_DEMO
+      _currentPatient(nullptr), root(nullptr), rootContext(nullptr), _chartscale(0), _defaultUnit("mg/l"),
+      predictionspec(nullptr), _drugs(nullptr), _drugModelsForCurrentSubstance(nullptr), _activeSubstances(nullptr),
+      _privateActiveSubstances(nullptr), _patients(nullptr), flowController(nullptr), adjustmentsView(nullptr),
+      chartView(nullptr), covariatesView(nullptr), domainsView(nullptr), dosagesView(nullptr), drugsView(nullptr),
+      drugVariatesView(nullptr), flowView(nullptr), measuresView(nullptr), patientsView(nullptr), studiesView(nullptr),
+      targetsView(nullptr), validationView(nullptr), reportView(nullptr), shouldPercentilesBeComputed(true), printer(),
+      exportFileDialog()
 {
     _drugs = CoreFactory::createEntity<DrugModelList>(ABSTRACTREPO, this);
     _drugModelsForCurrentSubstance = CoreFactory::createEntity<DrugModelList>(ABSTRACTREPO, this);
@@ -166,9 +146,9 @@ Tucuxi::Gui::GuiUtils::InterpretationController::InterpretationController(QObjec
     flowController = new FlowController(this);
 
     calculationController = new MultiThreadedCalculationController(this);
-//    calculationController = new ThreadedCalculationController(this);
-//    calculationController = new LocalCalculationController(this);
-//    calculationController = new TucuxiCalculationController(this);
+    //    calculationController = new ThreadedCalculationController(this);
+    //    calculationController = new LocalCalculationController(this);
+    //    calculationController = new TucuxiCalculationController(this);
 
     _chartDataController = new ChartDataController(this);
     _chartDataController->setCalculationController(calculationController);
@@ -186,7 +166,8 @@ Tucuxi::Gui::GuiUtils::InterpretationController::InterpretationController(QObjec
 
     measureTabController = new MeasureTabController(this);
     measureTabController->setMasterController(this);
-    measureTabController->setMeasures(CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO, this));
+    measureTabController->setMeasures(
+            CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO, this));
 
     dosageTabController = new DosageTabController(this);
     dosageTabController->setMasterController(this);
@@ -199,11 +180,13 @@ Tucuxi::Gui::GuiUtils::InterpretationController::InterpretationController(QObjec
     covariateTabController = new CovariateTabController(this);
     covariateTabController->setMasterController(this);
     covariateTabController->reset(CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariateList>(ABSTRACTREPO, this));
-    covariateTabController->setPatientVariates(CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, this));
+    covariateTabController->setPatientVariates(
+            CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, this));
 
     adjustmentTabController = new AdjustmentTabController(this);
     adjustmentTabController->setMasterController(this);
-    adjustmentTabController->setAdjustments(CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, this));
+    adjustmentTabController->setAdjustments(
+            CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, this));
 
     validationTabController = new ValidationTabController(this);
     validationTabController->_sentencesPalettes = _sentencesPalettes;
@@ -225,7 +208,8 @@ Tucuxi::Gui::GuiUtils::InterpretationController::InterpretationController(QObjec
     adjustmentTabController->setChartData(chartData);
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::setNewInterpretation(Tucuxi::Gui::Admin::Interpretation *interpretation, bool newInterpretation)
+void Tucuxi::Gui::GuiUtils::InterpretationController::setNewInterpretation(
+        Tucuxi::Gui::Admin::Interpretation* interpretation, bool newInterpretation)
 {
     auto oldInterpretation = _interpretation;
     if (_interpretation != nullptr) {
@@ -235,7 +219,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setNewInterpretation(Tucux
         // that deletes the objects of the list. For instance, patients list clear will delete the patient
         // of the interpretation, and so the interpretation will be corrupted.
 
-       // _interpretation->deleteLater();
+        // _interpretation->deleteLater();
         //predictionspec->deleteLater();
     }
 
@@ -269,7 +253,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setNewInterpretation(Tucux
     else
         flowController->loadInterpretation();
 
-    Tucuxi::Gui::Core::DrugTreatment *newTreatment = interpretation->getDrugResponseAnalysis()->getTreatment();
+    Tucuxi::Gui::Core::DrugTreatment* newTreatment = interpretation->getDrugResponseAnalysis()->getTreatment();
     measureTabController->setMeasures(newTreatment->getMeasures());
     dosageTabController->setDosages(newTreatment->getDosages());
     targetTabController->setTargets(newTreatment->getTargets());
@@ -279,7 +263,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setNewInterpretation(Tucux
     }
     adjustmentTabController->setAdjustments(newTreatment->getAdjustments());
     if ((interpretation->getInterpretationType() == Interpretation::InterpretationType::FromRequest)
-            || (!newInterpretation)) {
+        || (!newInterpretation)) {
         covariateTabController->reset(nullptr);
         covariateTabController->updateAllActualValues();
     }
@@ -287,15 +271,14 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setNewInterpretation(Tucux
     flowController->evaluate();
     flowView->setProperty("currentIndex", QVariant::fromValue(0));
 
-    CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView,    "reset"));
+    CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView, "reset"));
     CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(patientsView, "reset"));
     CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(covariatesView, "reset"));
     CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(chartView, "reset"));
     CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(validationView, "reset"));
 
-    if (interpretation->getInterpretationType() == Interpretation::InterpretationType::FromRequest)
-    {
-        InterpretationRequest *interpretationRequest = interpretation->getRequest();
+    if (interpretation->getInterpretationType() == Interpretation::InterpretationType::FromRequest) {
+        InterpretationRequest* interpretationRequest = interpretation->getRequest();
         QString toDisplay;
 
         if (!interpretationRequest->getClinicals()->empty()) {
@@ -308,8 +291,9 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setNewInterpretation(Tucux
 
             toDisplay += "<table width=100% cellpadding=4 cellspacing=0>";
             toDisplay += "<tr><th>Clinical</th><th>Date</th><th>Text</th></tr>";
-            for(auto clinical : std::as_const(*interpretationRequest->getClinicals())) {
-                toDisplay += "<tr><td>" + clinical->getName() + "</td><td>" + clinical->getDate().toString() + "</td><td>" + clinical->getValue() + "</td></tr>";
+            for (auto clinical : std::as_const(*interpretationRequest->getClinicals())) {
+                toDisplay += "<tr><td>" + clinical->getName() + "</td><td>" + clinical->getDate().toString()
+                             + "</td><td>" + clinical->getValue() + "</td></tr>";
             }
             toDisplay += "</table>";
         }
@@ -327,16 +311,15 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setNewInterpretation(Tucux
     // Rebinds the interpretation
     rootContext->setContextProperty("interpretation", _interpretation);
     rootContext->setContextProperty("chartData", chartData);
-
 }
 
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::initAfterQmlLoading(QObject *root, QQmlContext *rootContext)
+void Tucuxi::Gui::GuiUtils::InterpretationController::initAfterQmlLoading(QObject* root, QQmlContext* rootContext)
 {
 #ifdef CONFIG_GUITEST
     this->root = root;
 #else
-    this->root = dynamic_cast<QQuickItem *>(root);
+    this->root = dynamic_cast<QQuickItem*>(root);
 #endif // CONFIG_GUITEST
     this->rootContext = rootContext;
 
@@ -344,7 +327,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::initAfterQmlLoading(QObjec
     initViewConnexions();
 }
 
-void InterpretationController::bindModelsToRootContext(QQmlContext *rootContext)
+void InterpretationController::bindModelsToRootContext(QQmlContext* rootContext)
 {
     //Set global controllers accessible from every QML element
 
@@ -362,69 +345,69 @@ void InterpretationController::bindModelsToRootContext(QQmlContext *rootContext)
     rootContext->setContextProperty("appMode", AppMode::getInstance());
     rootContext->setContextProperty("appGlobals", AppGlobals::getInstance());
     rootContext->setContextProperty("sentencesPalettes", _sentencesPalettes);
-
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::retrieveViewsFromQml()
 {
-    adjustmentsView = root->findChild<QObject *>("adjustmentsView");
+    adjustmentsView = root->findChild<QObject*>("adjustmentsView");
     Q_ASSERT(adjustmentsView);
 
-    chartView = root->findChild<QObject *>("chartView");
+    chartView = root->findChild<QObject*>("chartView");
     Q_ASSERT(chartView);
 
-    covariatesView = root->findChild<QObject *>("covariatesView");
+    covariatesView = root->findChild<QObject*>("covariatesView");
     Q_ASSERT(covariatesView);
 
-//    domainsView = root->findChild<QObject *>("domainsView");
-//    Q_ASSERT(domainsView);
+    //    domainsView = root->findChild<QObject *>("domainsView");
+    //    Q_ASSERT(domainsView);
 
-    dosagesView = root->findChild<QObject *>("dosagesView");
+    dosagesView = root->findChild<QObject*>("dosagesView");
     Q_ASSERT(dosagesView);
 
-    drugsView = root->findChild<QObject *>("drugsView");
+    drugsView = root->findChild<QObject*>("drugsView");
     Q_ASSERT(drugsView);
 
-    drugVariatesView = root->findChild<QObject *>("drugVariatesView");
+    drugVariatesView = root->findChild<QObject*>("drugVariatesView");
     Q_ASSERT(drugVariatesView);
 
-    flowView = root->findChild<QObject *>("flowView");
+    flowView = root->findChild<QObject*>("flowView");
     Q_ASSERT(flowView);
     flowController->setFlowView(flowView);
 
 
-    measuresView = root->findChild<QObject *>("measuresView");
+    measuresView = root->findChild<QObject*>("measuresView");
     Q_ASSERT(measuresView);
 
-    patientsView = root->findChild<QObject *>("patientsView");
+    patientsView = root->findChild<QObject*>("patientsView");
     Q_ASSERT(patientsView);
 
-//    studiesView = root->findChild<QObject *>("studiesView");
-//    Q_ASSERT(studiesView);
+    //    studiesView = root->findChild<QObject *>("studiesView");
+    //    Q_ASSERT(studiesView);
 
-    targetsView = root->findChild<QObject *>("targetsView");
+    targetsView = root->findChild<QObject*>("targetsView");
     Q_ASSERT(targetsView);
 
-    targetDialog = root->findChild<QObject *>("targetDialog");
+    targetDialog = root->findChild<QObject*>("targetDialog");
     Q_ASSERT(targetDialog);
 
-    reportView = root->findChild<QObject *>("reportView");
+    reportView = root->findChild<QObject*>("reportView");
     Q_ASSERT(reportView);
 
     webengineView = reportView->property("daweb").value<QObject*>();
 
-//    channelView = root->findChild<QObject*>("channelView");
-//    Q_ASSERT(channelView);
+    //    channelView = root->findChild<QObject*>("channelView");
+    //    Q_ASSERT(channelView);
 
-    validationView = root->findChild<QObject *>("validationView");
+    validationView = root->findChild<QObject*>("validationView");
     Q_ASSERT(validationView);
 
-    sentencePaletteDialog = root->findChild<QObject *>("expectednessPalette");
+    sentencePaletteDialog = root->findChild<QObject*>("expectednessPalette");
     Q_ASSERT(sentencePaletteDialog);
 }
 
 
-QString Tucuxi::Gui::GuiUtils::InterpretationController::getDefaultUnit() {
+QString Tucuxi::Gui::GuiUtils::InterpretationController::getDefaultUnit()
+{
     if (_currentDrugModel != nullptr) {
         return _currentDrugModel->getDefaultUnit();
     }
@@ -433,7 +416,11 @@ QString Tucuxi::Gui::GuiUtils::InterpretationController::getDefaultUnit() {
     }
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::setDefaultUnit(QString unit) {_defaultUnit = unit; emit defaultUnitChanged(unit);}
+void Tucuxi::Gui::GuiUtils::InterpretationController::setDefaultUnit(QString unit)
+{
+    _defaultUnit = unit;
+    emit defaultUnitChanged(unit);
+}
 
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::initViewConnexions()
@@ -444,16 +431,16 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::initViewConnexions()
     CONNECT(this, SIGNAL(chartscaleChanged(double)), this, SLOT(chartScaleChanged()));
 
     //Selections changes
-    CONNECT(drugsView,       SIGNAL(switchDrugModel(int)), this, SLOT(switchDrugModel(int)));
-    CONNECT(drugsView,       SIGNAL(switchActiveSubstance(int)), this, SLOT(switchActiveSubstance(int)));
+    CONNECT(drugsView, SIGNAL(switchDrugModel(int)), this, SLOT(switchDrugModel(int)));
+    CONNECT(drugsView, SIGNAL(switchActiveSubstance(int)), this, SLOT(switchActiveSubstance(int)));
 
     CONNECT(calculationController, SIGNAL(disengage()), chartView, SLOT(wait()));
     CONNECT(calculationController, SIGNAL(engage()), chartView, SLOT(resume()));
 
-//    CONNECT(adjustmentTabController, SIGNAL(adjustmentDateChanged(QDateTime)), adjustmentsView, SLOT(setAdjustmentDate(QDateTime)));
+    //    CONNECT(adjustmentTabController, SIGNAL(adjustmentDateChanged(QDateTime)), adjustmentsView, SLOT(setAdjustmentDate(QDateTime)));
 }
 
-QObject *Tucuxi::Gui::GuiUtils::InterpretationController::view() const
+QObject* Tucuxi::Gui::GuiUtils::InterpretationController::view() const
 {
     return flowView;
 }
@@ -466,11 +453,13 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::isFlowRequest() const
 bool Tucuxi::Gui::GuiUtils::InterpretationController::acceptAndQuit()
 {
     // Check if we can loose the work done
-    if (QMessageBox::warning(QApplication::activeWindow(),
-                             tr("Be careful"),
-                             tr("Are you sure you want to leave? You will loose your current treatment analysis"),
-                             QMessageBox::Yes,
-                             QMessageBox::No) == QMessageBox::No)
+    if (QMessageBox::warning(
+                QApplication::activeWindow(),
+                tr("Be careful"),
+                tr("Are you sure you want to leave? You will loose your current treatment analysis"),
+                QMessageBox::Yes,
+                QMessageBox::No)
+        == QMessageBox::No)
         return false;
 
     // Stop every calculation
@@ -481,7 +470,6 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::acceptAndQuit()
     //deleteCurrentRequest();
 
     return true;
-
 }
 
 
@@ -493,18 +481,20 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::deleteCurrentRequest()
     if (chartData)
         chartData->initialize();
 
-    measureTabController->setMeasures(CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO, this));
+    measureTabController->setMeasures(
+            CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO, this));
     dosageTabController->setDosages(CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, this));
     targetTabController->setTargets(CoreFactory::createEntity<Tucuxi::Gui::Core::TargetList>(ABSTRACTREPO, this));
     covariateTabController->reset(CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariateList>(ABSTRACTREPO, this));
-    covariateTabController->setPatientVariates(CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, this));
-    adjustmentTabController->setAdjustments(CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, this));
+    covariateTabController->setPatientVariates(
+            CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, this));
+    adjustmentTabController->setAdjustments(
+            CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, this));
     drugTabController->setDrugHtmlDescription(tr("No drug selected"));
-
 }
 
-bool activeSubstanceComparator(const Tucuxi::Gui::Core::LightActiveSubstance *a1,
-                               const Tucuxi::Gui::Core::LightActiveSubstance *a2)
+bool activeSubstanceComparator(
+        const Tucuxi::Gui::Core::LightActiveSubstance* a1, const Tucuxi::Gui::Core::LightActiveSubstance* a2)
 {
     return a1->getName()->value() < a2->getName()->value();
 }
@@ -515,10 +505,10 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::populateDrugModels()
     if (!populated) {
 
         if (APPUTILSREPO->getDrugsList(_drugs->getList()).error != Tucuxi::Gui::Core::NoError)
-        EXLOG(QtFatalMsg, Tucuxi::Gui::GuiUtils::MODELIOERROR, "Drugs list not retrieved.");
+            EXLOG(QtFatalMsg, Tucuxi::Gui::GuiUtils::MODELIOERROR, "Drugs list not retrieved.");
 
         for (int i = 0; i < _drugs->size(); ++i) {
-            Tucuxi::Gui::Core::DrugModel *model = _drugs->at(i);
+            Tucuxi::Gui::Core::DrugModel* model = _drugs->at(i);
             model->setParent(_drugs);
         }
         _drugs->update();
@@ -542,7 +532,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::populateMultipleActiveSubs
     for (int i = 0; i < _drugs->size(); ++i) {
         // We first check if the an active substance with the same Id is already in the list
         bool canAdd = true;
-        for(int j = 0; j < _activeSubstances->size(); j++) {
+        for (int j = 0; j < _activeSubstances->size(); j++) {
             if (_activeSubstances->at(j)->getSubstanceId() == _drugs->at(i)->getActiveSubstance()->getSubstanceId())
                 canAdd = false;
         }
@@ -560,7 +550,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::populateMultipleActiveSubs
     _activeSubstances->update();
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::populateSingleActiveSubstance(const QString &activeSubstanceId)
+void Tucuxi::Gui::GuiUtils::InterpretationController::populateSingleActiveSubstance(const QString& activeSubstanceId)
 {
     populateDrugModels();
 
@@ -577,10 +567,10 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::populateSingleActiveSubsta
             light->setName(_drugs->at(i)->getActiveSubstance()->getName());
             light->setSubstanceId(_drugs->at(i)->getActiveSubstance()->getSubstanceId());
             _activeSubstances->append(light);
-//            LightActiveSubstance *light2 = CoreFactory::createEntity<LightActiveSubstance>(ABSTRACTREPO, nullptr);
-//            light2->setName(_drugs->at(i)->getActiveSubstance()->getName());
-//            light2->setSubstanceId(_drugs->at(i)->getActiveSubstance()->getSubstanceId());
-//            _privateActiveSubstances->append(light2);
+            //            LightActiveSubstance *light2 = CoreFactory::createEntity<LightActiveSubstance>(ABSTRACTREPO, nullptr);
+            //            light2->setName(_drugs->at(i)->getActiveSubstance()->getName());
+            //            light2->setSubstanceId(_drugs->at(i)->getActiveSubstance()->getSubstanceId());
+            //            _privateActiveSubstances->append(light2);
             _privateActiveSubstances->append(light);
             break;
         }
@@ -603,7 +593,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setAnalystFromGlobals()
     analyst->person()->location()->country(globalAnalyst->person()->location()->country());
     analyst->person()->location()->postcode(globalAnalyst->person()->location()->postcode());
     analyst->role(globalAnalyst->role());
-    auto phone = CoreFactory::createEntity<Phone>(ABSTRACTREPO,analyst->person()->getPhones());
+    auto phone = CoreFactory::createEntity<Phone>(ABSTRACTREPO, analyst->person()->getPhones());
     if (globalAnalyst->person()->getPhones()->size() > 0) {
         phone->setNumber(globalAnalyst->person()->getPhones()->at(0)->getNumber());
     }
@@ -619,7 +609,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startNewPatient()
     interpretation->setStartInterpretationTime(QDateTime::currentDateTime());
 
     // Create a new treatment and assigns it to both objects
-    auto* newTreatment = CoreFactory::createEntity<DrugTreatment>(ABSTRACTREPO, _interpretation->getDrugResponseAnalysis());
+    auto* newTreatment =
+            CoreFactory::createEntity<DrugTreatment>(ABSTRACTREPO, _interpretation->getDrugResponseAnalysis());
 
     interpretation->getDrugResponseAnalysis()->setTreatment(newTreatment);
     interpretation->getRequest()->setTreatment(newTreatment);
@@ -647,7 +638,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startNewPatient()
     _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->clear();
     _interpretation->getDrugResponseAnalysis()->getTreatment()->getTargets()->clear();
     _interpretation->getDrugResponseAnalysis()->getTreatment()->getAdjustments()->clear();
-    _interpretation->getAnalysis()->getChartData()->setAdjPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
+    _interpretation->getAnalysis()->getChartData()->setAdjPred(
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
     _interpretation->getDrugResponseAnalysis()->getTreatment()->setPatient(_patients->at(0));
     flowController->patientChanged(0);
     _interpretation->getAnalysis()->getChartData()->getRevPred()->getAdjustments()->clear();
@@ -656,7 +648,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startNewPatient()
     setCurrentPatient(dynamic_cast<Patient*>(_patients->at(0)));
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest(InterpretationRequest *interpretationRequest)
+void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest(
+        InterpretationRequest* interpretationRequest)
 {
     // First build the interpretation
     auto* interpretation = CoreFactory::createEntity<Interpretation>(ABSTRACTREPO, this);
@@ -670,7 +663,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
     interpretation->setRequest(interpretationRequest);
 
 
-/*
+    /*
     foreach (CoreMeasure* cm, interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->getList()) {
         cm->getConcentration()->setUnitstring(_defaultUnit);
     }
@@ -680,9 +673,10 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
         tar->getCmin()->setUnitstring(_defaultUnit);
     }
 */
-    Dosage *lastDosage = interpretationRequest->getTreatment()->getDosages()->lastDosage();
+    Dosage* lastDosage = interpretationRequest->getTreatment()->getDosages()->lastDosage();
     if (lastDosage != nullptr) {
-        adjustmentTabController->setAdjustmentDateFromMaster(lastDosage->getEndTime().addMSecs(lastDosage->getInterval().mSecs()));
+        adjustmentTabController->setAdjustmentDateFromMaster(
+                lastDosage->getEndTime().addMSecs(lastDosage->getInterval().mSecs()));
     }
     else {
         adjustmentTabController->setAdjustmentDateFromMaster(QDateTime::currentDateTime());
@@ -706,17 +700,17 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
     flowView->setProperty("index", QVariant::fromValue(0));
 
 
-    CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView,    "reset"));
+    CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView, "reset"));
 
-//    drugsView->property("drugListView").value<QObject*>()->setProperty("currentIndex", QVariant::fromValue(0));
+    //    drugsView->property("drugListView").value<QObject*>()->setProperty("currentIndex", QVariant::fromValue(0));
 
     // The following lines are valid if we display all the active substances
     //find the treatment drug in the list of drugs for the gui. Set the index in the gui
-//    for (int i = 0; i < _drugs->size(); ++i) {
-        // TODO: Use activeSubstances instead
-//        if (_drugs->at(i)->getName() == dt->getDrug()->getName())
-//        drugsView->property("drugListView").value<QObject*>()->setProperty("currentIndex", QVariant::fromValue(i));
-//    }
+    //    for (int i = 0; i < _drugs->size(); ++i) {
+    // TODO: Use activeSubstances instead
+    //        if (_drugs->at(i)->getName() == dt->getDrug()->getName())
+    //        drugsView->property("drugListView").value<QObject*>()->setProperty("currentIndex", QVariant::fromValue(i));
+    //    }
     _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->update();
     _interpretation->getDrugResponseAnalysis()->getTreatment()->getCovariates()->update();
     _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->update();
@@ -726,13 +720,13 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
     CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(chartView, "reset"));
 
 
- //   CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(patientsView, "clearSelection"));
+    //   CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(patientsView, "clearSelection"));
 
     flowView->setProperty("currentIndex", QVariant::fromValue(0));
 
     // No choice about the active substance. Select the only one
-    CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView, "setCurrentActiveSubstance",
-                              Q_ARG(QVariant, QVariant::fromValue(0))));
+    CHECK_INVOKEMETHOD(
+            QMetaObject::invokeMethod(drugsView, "setCurrentActiveSubstance", Q_ARG(QVariant, QVariant::fromValue(0))));
 
     setCurrentActiveSubstance(_activeSubstances->at(0));
 
@@ -752,7 +746,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
         if (_drugs->at(i)->getActiveSubstance()->getSubstanceId().compare(dt->getActiveSubstanceId()) == 0) {
             if (_drugs->at(i)->getDrugModelId() != "ch.heig-vd.ezechiel.unknown") {
                 // Another check in pending request mode, as the dosage history is known before the model is choosen
-                if (checker.check(_drugs->at(i), _interpretation->getDrugResponseAnalysis()->getTreatment())){
+                if (checker.check(_drugs->at(i), _interpretation->getDrugResponseAnalysis()->getTreatment())) {
                     defaultRoutes.append(_drugs->at(i)->getAdme()->getDefaultIntake()->getRoute());
                     defaultAdmins.append(_drugs->at(i)->getAdme()->getDefaultIntake());
                     _drugModelsForCurrentSubstance->append(_drugs->at(i));
@@ -764,7 +758,11 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
 
     if (!foundDrugModel) {
 
-        QMessageBox::critical(nullptr, tr("Error"), tr("There is no drug model compatible with the current interpretation request. Tucuxi detected this active substance Id: %1. Maybe the elimination is not compatible.").arg(dt->getActiveSubstanceId()));
+        QMessageBox::critical(
+                nullptr,
+                tr("Error"),
+                tr("There is no drug model compatible with the current interpretation request. Tucuxi detected this active substance Id: %1. Maybe the elimination is not compatible.")
+                        .arg(dt->getActiveSubstanceId()));
         return;
     }
 
@@ -792,8 +790,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
 
     if (_drugModelsForCurrentSubstance->size() == 1) {
 
-        CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView, "setCurrentDrugModel",
-                                  Q_ARG(QVariant, QVariant::fromValue(0))));
+        CHECK_INVOKEMETHOD(
+                QMetaObject::invokeMethod(drugsView, "setCurrentDrugModel", Q_ARG(QVariant, QVariant::fromValue(0))));
         setCurrentDrugModel(_drugModelsForCurrentSubstance->at(0));
         _interpretation->getDrugResponseAnalysis()->setDrugModel(_drugModelsForCurrentSubstance->at(0));
 
@@ -802,7 +800,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
         checkMeasuresAgainstDrugModel();
 
         TargetList* targets = _interpretation->getDrugResponseAnalysis()->getTreatment()->getTargets();
-        TargetList* drugTargets            = drugModel->getTargets();
+        TargetList* drugTargets = drugModel->getTargets();
 
         targets->clear();
         for (int i = 0; i < drugTargets->size(); ++i) {
@@ -828,7 +826,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
 
         lastDosage = interpretationRequest->getTreatment()->getDosages()->lastDosage();
         if (lastDosage != nullptr) {
-            adjustmentTabController->setAdjustmentDateFromMaster(lastDosage->getEndTime().addMSecs(lastDosage->getInterval().mSecs()));
+            adjustmentTabController->setAdjustmentDateFromMaster(
+                    lastDosage->getEndTime().addMSecs(lastDosage->getInterval().mSecs()));
         }
         else {
             adjustmentTabController->setAdjustmentDateFromMaster(QDateTime::currentDateTime());
@@ -840,24 +839,24 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
         _chartDataController->start();
     }
     else {
-        CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView, "setCurrentDrugModel",
-                                  Q_ARG(QVariant, QVariant::fromValue(-1))));
-        drugTabController->setDrugInfo(findRealActiveSubstance( _privateActiveSubstances->at(0)));
+        CHECK_INVOKEMETHOD(
+                QMetaObject::invokeMethod(drugsView, "setCurrentDrugModel", Q_ARG(QVariant, QVariant::fromValue(-1))));
+        drugTabController->setDrugInfo(findRealActiveSubstance(_privateActiveSubstances->at(0)));
         //drugTabController->setDrugInfo(findRealActiveSubstance( _activeSubstances->at(0)));
     }
-
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::loadInterpretation(Interpretation *interpretation)
+void Tucuxi::Gui::GuiUtils::InterpretationController::loadInterpretation(Interpretation* interpretation)
 {
 
-    _chartDataController->dosageUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
+    _chartDataController->dosageUpdated(
+            AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
     // No need to prepare the interpretation, as we simply load it
 
 
 
-    DrugTreatment *dt = interpretation->getDrugResponseAnalysis()->getTreatment();
-    InterpretationRequest *interpretationRequest = interpretation->getRequest();
+    DrugTreatment* dt = interpretation->getDrugResponseAnalysis()->getTreatment();
+    InterpretationRequest* interpretationRequest = interpretation->getRequest();
     if (interpretationRequest != nullptr)
         interpretationRequest->setTreatment(dt);
 
@@ -867,7 +866,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::loadInterpretation(Interpr
 
     CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(patientsView, "reset"));
 
-//    _patients->clear();
+    //    _patients->clear();
     _patients->clearWithoutDeletion();
 
     // Here we only load the specific patient.
@@ -901,25 +900,25 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::loadInterpretation(Interpr
     // Try to set the active substance and the drugmodel directly here
     {
 
-        Tucuxi::Gui::Core::DrugModel *drugModel = _interpretation->getDrugResponseAnalysis()->getDrugModel();
-        Tucuxi::Gui::Core::ActiveSubstance *activeSubstance = drugModel->getActiveSubstance();
+        Tucuxi::Gui::Core::DrugModel* drugModel = _interpretation->getDrugResponseAnalysis()->getDrugModel();
+        Tucuxi::Gui::Core::ActiveSubstance* activeSubstance = drugModel->getActiveSubstance();
 
-        Tucuxi::Gui::Core::LightActiveSubstance *lightActiveSubstance = nullptr;
+        Tucuxi::Gui::Core::LightActiveSubstance* lightActiveSubstance = nullptr;
 
         int activeSubstanceIndex = 0;
         // Find the LightActiveSubstance
-        foreach (Tucuxi::Gui::Core::LightActiveSubstance *substance, _activeSubstances->getList()) {
+        foreach (Tucuxi::Gui::Core::LightActiveSubstance* substance, _activeSubstances->getList()) {
             if (substance->getSubstanceId() == activeSubstance->getSubstanceId()) {
                 lightActiveSubstance = substance;
                 break;
             }
-            activeSubstanceIndex ++;
+            activeSubstanceIndex++;
         }
         Q_ASSERT(lightActiveSubstance != nullptr);
         setCurrentActiveSubstance(lightActiveSubstance);
 
-        CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView, "setCurrentActiveSubstance",
-                                  Q_ARG(QVariant, QVariant::fromValue(activeSubstanceIndex))));
+        CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(
+                drugsView, "setCurrentActiveSubstance", Q_ARG(QVariant, QVariant::fromValue(activeSubstanceIndex))));
 
         // Do selection and checks, there is no choice about the active substance in pending request mode
 
@@ -938,7 +937,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::loadInterpretation(Interpr
                         if (_drugs->at(i)->getDrugModelId() == drugModel->getDrugModelId()) {
                             drugModelIndex = currentIndex;
                         }
-                        currentIndex ++;
+                        currentIndex++;
                     }
                 }
             }
@@ -949,24 +948,23 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::loadInterpretation(Interpr
         setCurrentDrugModel(drugModel);
 
 
-        CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView, "setCurrentDrugModel",
-                                  Q_ARG(QVariant, QVariant::fromValue(drugModelIndex))));
+        CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(
+                drugsView, "setCurrentDrugModel", Q_ARG(QVariant, QVariant::fromValue(drugModelIndex))));
 
         drugTabController->setDrugModelInfo(drugModel);
 
         {
-                covariateTabController->reset(drugModel->getCovariates());
+            covariateTabController->reset(drugModel->getCovariates());
 
-                // TODO: To be checked: Do we really need that?
-                dosagesView->setProperty("routes", QVariant::fromValue(drugModel->getAdme()->getIntakes()));
-       //         adjustmentsView->setProperty("routes", QVariant::fromValue(drug->getAdme()->getIntakes()));
+            // TODO: To be checked: Do we really need that?
+            dosagesView->setProperty("routes", QVariant::fromValue(drugModel->getAdme()->getIntakes()));
+            //         adjustmentsView->setProperty("routes", QVariant::fromValue(drug->getAdme()->getIntakes()));
 
-       //         adjustmentTabController->setAdjustmentDateFromMaster(QDateTime::currentDateTime());
+            //         adjustmentTabController->setAdjustmentDateFromMaster(QDateTime::currentDateTime());
         }
 
         flowController->drugChanged(currentIndex);
         flowController->evaluate();
-
     }
 
 
@@ -981,14 +979,16 @@ Tucuxi::Gui::GuiUtils::InterpretationController::~InterpretationController()
 }
 
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::setReportTabShow(QVariant vecin) {
+void Tucuxi::Gui::GuiUtils::InterpretationController::setReportTabShow(QVariant vecin)
+{
     auto* canvas = chartView->findChild<QObject*>("canvas");
     canvas->setProperty("reportshow", vecin);
     canvas->setProperty("show", vecin);
 }
 
 // TODO : This method should not be here
-void Tucuxi::Gui::GuiUtils::InterpretationController::resetReqState() {
+void Tucuxi::Gui::GuiUtils::InterpretationController::resetReqState()
+{
     CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(root, "resetReqState"));
 }
 
@@ -1019,73 +1019,74 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::resetReqState() {
 //}
 
 
-bool Tucuxi::Gui::GuiUtils::InterpretationController::exportReport(Report *report)
+bool Tucuxi::Gui::GuiUtils::InterpretationController::exportReport(Report* report)
 {
     Q_UNUSED(report);
-//    ReportExportToolFactory factory;
+    //    ReportExportToolFactory factory;
 
-//    // ToDo-MVC ///////////////////////////////////////////////////////////////
-//    // Replace the exportFileDialog and QMessageBox with QML components
-//    // ////////////////////////////////////////////////////////////////////////
+    //    // ToDo-MVC ///////////////////////////////////////////////////////////////
+    //    // Replace the exportFileDialog and QMessageBox with QML components
+    //    // ////////////////////////////////////////////////////////////////////////
 
-//    EXLOG(QtDebugMsg, NOEZERROR, "Exporting report");
-//    if (exportFileDialog == 0) {
-//        EXLOG(QtDebugMsg, NOEZERROR, "Making file dialog");
-//        exportFileDialog.reset(new PersistentFileDialog);
-//        exportFileDialog->setAcceptMode(QFileDialog::AcceptSave);
-//        exportFileDialog->setDirectory(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
-//        exportFileDialog->setWindowTitle(tr("Export Report"));
-//        exportFileDialog->setNameFilters(factory.supportedFilesTypes());
-//    }
-//    if (exportFileDialog->exec() == QFileDialog::Rejected)
-//        return false;
+    //    EXLOG(QtDebugMsg, NOEZERROR, "Exporting report");
+    //    if (exportFileDialog == 0) {
+    //        EXLOG(QtDebugMsg, NOEZERROR, "Making file dialog");
+    //        exportFileDialog.reset(new PersistentFileDialog);
+    //        exportFileDialog->setAcceptMode(QFileDialog::AcceptSave);
+    //        exportFileDialog->setDirectory(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
+    //        exportFileDialog->setWindowTitle(tr("Export Report"));
+    //        exportFileDialog->setNameFilters(factory.supportedFilesTypes());
+    //    }
+    //    if (exportFileDialog->exec() == QFileDialog::Rejected)
+    //        return false;
 
-//    QStringList selectedFiles = exportFileDialog->selectedFiles();
-//    if (selectedFiles.size() != 1) {
-//        QMessageBox::warning(0, tr("Invalid file"), tr("Please select the file format and a name for your file."));
-//        return false;
-//    }
+    //    QStringList selectedFiles = exportFileDialog->selectedFiles();
+    //    if (selectedFiles.size() != 1) {
+    //        QMessageBox::warning(0, tr("Invalid file"), tr("Please select the file format and a name for your file."));
+    //        return false;
+    //    }
 
-//    QScopedPointer<ReportExportTool> exportTool(factory.createFromFileType(exportFileDialog->selectedNameFilter()));
-//    if (exportTool.isNull()) {
-//        QMessageBox::warning(0, tr("Invalid file type"), tr("The report cannot be exported to the specified file format '%1'.").arg(exportFileDialog->selectedNameFilter()));
-//        return false;
-//    }
+    //    QScopedPointer<ReportExportTool> exportTool(factory.createFromFileType(exportFileDialog->selectedNameFilter()));
+    //    if (exportTool.isNull()) {
+    //        QMessageBox::warning(0, tr("Invalid file type"), tr("The report cannot be exported to the specified file format '%1'.").arg(exportFileDialog->selectedNameFilter()));
+    //        return false;
+    //    }
 
-//    QString selectedFile = selectedFiles.first();
-//    if (!selectedFile.endsWith(exportTool->extension()))
-//        selectedFile.append(exportTool->extension());
+    //    QString selectedFile = selectedFiles.first();
+    //    if (!selectedFile.endsWith(exportTool->extension()))
+    //        selectedFile.append(exportTool->extension());
 
-//    exportTool->setFilePath(selectedFile);
-//    exportTool->setReport(report);
-//    if (!exportTool->exportReport()) {
-//        QMessageBox::warning(0, tr("Exportation failed"), tr("An error occured while exporting the report to the file '%1'. Please make sure you have the appropriate rights and try again.").arg(selectedFile));
-//        return false;
-//    }
+    //    exportTool->setFilePath(selectedFile);
+    //    exportTool->setReport(report);
+    //    if (!exportTool->exportReport()) {
+    //        QMessageBox::warning(0, tr("Exportation failed"), tr("An error occured while exporting the report to the file '%1'. Please make sure you have the appropriate rights and try again.").arg(selectedFile));
+    //        return false;
+    //    }
     return true;
 }
 
 //TODO: doesnt work! Not implicitly convertable to QImage. image is invalid here
-void Tucuxi::Gui::GuiUtils::InterpretationController::publishReport(QImage image) {
+void Tucuxi::Gui::GuiUtils::InterpretationController::publishReport(QImage image)
+{
     Q_UNUSED(image);
-//    QScopedPointer<ReportBuilder> builder(new NewReportBuilder());
+    //    QScopedPointer<ReportBuilder> builder(new NewReportBuilder());
 
-//    EXLOG(QtMsgType::QtDebugMsg, NOEZERROR, "received image from chart")
-//    QList<CoreMeasure *> measures = _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->getList();
-//    if (measures.empty()) {
-//       EXLOG(QtMsgType::QtDebugMsg, NOEZERROR, "No measures so no report")
-//       return;
-//    }
+    //    EXLOG(QtMsgType::QtDebugMsg, NOEZERROR, "received image from chart")
+    //    QList<CoreMeasure *> measures = _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->getList();
+    //    if (measures.empty()) {
+    //       EXLOG(QtMsgType::QtDebugMsg, NOEZERROR, "No measures so no report")
+    //       return;
+    //    }
 
-//    Measure * measure = static_cast<Measure*>(measures.last());
-//    InterpretationBuilderModule ibuilda(interpretation, predictionspec, measure, this);
-//    builder->setModule(ibuilda.metaObject()->className(), &ibuilda);
-//    QScopedPointer<Report> report(builder->build());
-//    report->data()->setImage("chart.image", image);
-//    exportReport(report.data());
+    //    Measure * measure = static_cast<Measure*>(measures.last());
+    //    InterpretationBuilderModule ibuilda(interpretation, predictionspec, measure, this);
+    //    builder->setModule(ibuilda.metaObject()->className(), &ibuilda);
+    //    QScopedPointer<Report> report(builder->build());
+    //    report->data()->setImage("chart.image", image);
+    //    exportReport(report.data());
 }
 
-bool Tucuxi::Gui::GuiUtils::InterpretationController::printReport(Report *report)
+bool Tucuxi::Gui::GuiUtils::InterpretationController::printReport(Report* report)
 {
     Q_UNUSED(report);
     Q_UNIMPLEMENTED();
@@ -1097,7 +1098,7 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::printReport(Report *report
     return false;
 }
 
-bool Tucuxi::Gui::GuiUtils::InterpretationController::sendReport(Report *report)
+bool Tucuxi::Gui::GuiUtils::InterpretationController::sendReport(Report* report)
 {
     Q_UNUSED(report);
     Q_UNIMPLEMENTED();
@@ -1122,17 +1123,18 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::currentDomainChanged(int i
     Q_UNUSED(index);
 }
 
-QVariantHash Tucuxi::Gui::GuiUtils::InterpretationController::hashToJS(QVariant qlobj) {
+QVariantHash Tucuxi::Gui::GuiUtils::InterpretationController::hashToJS(QVariant qlobj)
+{
     Q_UNUSED(qlobj);
-   QVariantHash ret;
-//   QObject* qobj = qlobj.value<QObject*>();
-//   QList<QObject*> qobjs = qobj->property("objlist").value<QList<QObject*>>();
-   for (int i = 0; i < _drugs->size(); ++i) {
-       QString lala = QString("drugs%1").arg(i);
-       QObject * laobj = _drugs->objat(i);
-       ret.insert(lala, QVariant::fromValue(laobj));
-   }
-   return ret;
+    QVariantHash ret;
+    //   QObject* qobj = qlobj.value<QObject*>();
+    //   QList<QObject*> qobjs = qobj->property("objlist").value<QList<QObject*>>();
+    for (int i = 0; i < _drugs->size(); ++i) {
+        QString lala = QString("drugs%1").arg(i);
+        QObject* laobj = _drugs->objat(i);
+        ret.insert(lala, QVariant::fromValue(laobj));
+    }
+    return ret;
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::adjustmentDateUpdated()
@@ -1144,8 +1146,12 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::adjustmentDateUpdated()
         flowController->evaluate();
 
         _interpretation->getDrugResponseAnalysis()->getTreatment()->getAdjustments()->clear();
-        _interpretation->getAnalysis()->getChartData()->setRevPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
-        _interpretation->getAnalysis()->getChartData()->setAdjPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
+        _interpretation->getAnalysis()->getChartData()->setRevPred(
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(
+                        ABSTRACTREPO, chartData));
+        _interpretation->getAnalysis()->getChartData()->setAdjPred(
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(
+                        ABSTRACTREPO, chartData));
 
         _chartDataController->adjustmentSettingsUpdated();
     }
@@ -1157,8 +1163,12 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::adjustmentSettingsUpdated(
         flowController->evaluate();
 
         _interpretation->getDrugResponseAnalysis()->getTreatment()->getAdjustments()->clear();
-        _interpretation->getAnalysis()->getChartData()->setRevPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
-        _interpretation->getAnalysis()->getChartData()->setAdjPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
+        _interpretation->getAnalysis()->getChartData()->setRevPred(
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(
+                        ABSTRACTREPO, chartData));
+        _interpretation->getAnalysis()->getChartData()->setAdjPred(
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(
+                        ABSTRACTREPO, chartData));
 
         _chartDataController->adjustmentSettingsUpdated();
     }
@@ -1178,12 +1188,14 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::dosageUpdated(bool clearAd
     if (clearAdjustment) {
         if (_interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->size() == 0) {
             _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->clear();
-            _chartDataController->measureUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
+            _chartDataController->measureUpdated(
+                    AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
         }
         clearAdjustments();
         adjustmentTabController->onDosageUpdated();
     }
-    _chartDataController->dosageUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
+    _chartDataController->dosageUpdated(
+            AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::chartScaleChanged()
@@ -1200,8 +1212,10 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::evaluateFlow()
 void Tucuxi::Gui::GuiUtils::InterpretationController::clearAdjustments()
 {
     _interpretation->getDrugResponseAnalysis()->getTreatment()->getAdjustments()->clear();
-    _interpretation->getAnalysis()->getChartData()->setRevPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
-    _interpretation->getAnalysis()->getChartData()->setAdjPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
+    _interpretation->getAnalysis()->getChartData()->setRevPred(
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
+    _interpretation->getAnalysis()->getChartData()->setAdjPred(
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
     adjustmentTabController->reset();
 }
 
@@ -1210,7 +1224,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::measureUpdated()
     clearAdjustments();
     flowController->invalidateInterpretation();
     flowController->evaluate();
-    _chartDataController->measureUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
+    _chartDataController->measureUpdated(
+            AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::targetUpdated()
@@ -1226,15 +1241,17 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::covariateUpdated()
     clearAdjustments();
     flowController->invalidateInterpretation();
     flowController->evaluate();
-    _chartDataController->covariateUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
+    _chartDataController->covariateUpdated(
+            AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
 }
 
 
-Tucuxi::Gui::Core::ActiveSubstance *Tucuxi::Gui::GuiUtils::InterpretationController::findRealActiveSubstance(const LightActiveSubstance *activeSubstance)
+Tucuxi::Gui::Core::ActiveSubstance* Tucuxi::Gui::GuiUtils::InterpretationController::findRealActiveSubstance(
+        const LightActiveSubstance* activeSubstance)
 {
     for (int i = 0; i < _drugs->size(); ++i) {
         if (_drugs->at(i)->getActiveSubstance()->getSubstanceId().compare(activeSubstance->getSubstanceId()) == 0) {
-                return _drugs->at(i)->getActiveSubstance();
+            return _drugs->at(i)->getActiveSubstance();
         }
     }
     // That should never happen, as the active substance argument should be valid
@@ -1259,19 +1276,18 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchActiveSubstance(int 
 
 
     setCurrentActiveSubstance(activeSubstance);
-//    _currentActiveSubstance = activeSubstance;
+    //    _currentActiveSubstance = activeSubstance;
 
     QString newId = activeSubstance->getSubstanceId();
 
 
-    if (_interpretation->getInterpretationType() == Interpretation::InterpretationType::NoRequest)
-    {
+    if (_interpretation->getInterpretationType() == Interpretation::InterpretationType::NoRequest) {
         _interpretation->getDrugResponseAnalysis()->getTreatment()->setActiveSubstanceId(newId);
         _drugModelsForCurrentSubstance->clearWithoutDeletion();
 
         for (int i = 0; i < _drugs->size(); ++i) {
             if (_drugs->at(i)->getActiveSubstance()->getSubstanceId().compare(newId) == 0) {
-                    _drugModelsForCurrentSubstance->append(_drugs->at(i));
+                _drugModelsForCurrentSubstance->append(_drugs->at(i));
             }
         }
 
@@ -1283,29 +1299,33 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchActiveSubstance(int 
         }
         else {
             CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(drugsView, "clearDrugModelSelection"))
-                    _interpretation->getDrugResponseAnalysis()->setDrugModel(nullptr);
-                    _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->clear();
-                    _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->clear();
-                    _interpretation->getDrugResponseAnalysis()->getTreatment()->getTargets()->clear();
-                    _interpretation->getDrugResponseAnalysis()->getTreatment()->getAdjustments()->clear();
-                    _interpretation->getAnalysis()->getChartData()->setAdjPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
-                    _interpretation->getDrugResponseAnalysis()->getTreatment()->setPatient(_patients->at(0));
-                    _interpretation->getAnalysis()->getChartData()->getRevPred()->getAdjustments()->clear();
+            _interpretation->getDrugResponseAnalysis()->setDrugModel(nullptr);
+            _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->clear();
+            _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->clear();
+            _interpretation->getDrugResponseAnalysis()->getTreatment()->getTargets()->clear();
+            _interpretation->getDrugResponseAnalysis()->getTreatment()->getAdjustments()->clear();
+            _interpretation->getAnalysis()->getChartData()->setAdjPred(
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(
+                            ABSTRACTREPO, chartData));
+            _interpretation->getDrugResponseAnalysis()->getTreatment()->setPatient(_patients->at(0));
+            _interpretation->getAnalysis()->getChartData()->getRevPred()->getAdjustments()->clear();
 
-                    flowController->evaluate();
+            flowController->evaluate();
 
-                    // Just display the info about the active substance
+            // Just display the info about the active substance
             drugTabController->setDrugInfo(findRealActiveSubstance(activeSubstance));
         }
-
     }
-
 }
 
 //void InterpretationController::currentDrugChanged(int index)
 void Tucuxi::Gui::GuiUtils::InterpretationController::switchDrugModel(int index)
 {
-    Tucuxi::Gui::Core::DrugModel* drugModel = ((index == -1) || (_drugModelsForCurrentSubstance == nullptr)) ? nullptr : _drugModelsForCurrentSubstance->at(index);//(drugListProxyModel->mapToSource(drugListProxyModel->index(index, 0)).row());
+    Tucuxi::Gui::Core::DrugModel* drugModel =
+            ((index == -1) || (_drugModelsForCurrentSubstance == nullptr))
+                    ? nullptr
+                    : _drugModelsForCurrentSubstance->at(
+                            index); //(drugListProxyModel->mapToSource(drugListProxyModel->index(index, 0)).row());
 
     if (drugModel == nullptr) {
         return;
@@ -1357,14 +1377,16 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchDrugModel(int index)
         _interpretation->getAnalysis()->setWarning("");
 
         if (true) {
-//        if (_drugs->size() != 1) {
+            //        if (_drugs->size() != 1) {
             if (changingSubstance) {
                 treatment->getMeasures()->clear();
             }
             treatment->getDosages()->clear();
             treatment->getCovariates()->clear();
             treatment->getAdjustments()->clear();
-            _interpretation->getAnalysis()->getChartData()->setAdjPred(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(ABSTRACTREPO, chartData));
+            _interpretation->getAnalysis()->getChartData()->setAdjPred(
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PredictionResult>(
+                            ABSTRACTREPO, chartData));
             _interpretation->getDrugResponseAnalysis()->setDrugModel(drugModel);
 
             /**************************************
@@ -1377,24 +1399,57 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchDrugModel(int index)
             updateSexAndAgeCovariates();
 
             _interpretation->getAnalysis()->getChartData()->getRevPred()->getAdjustments()->clear();
-            _interpretation->getAnalysis()->getChartData()->getPopPred()->getPredictive()->getPredictionData()->getPoints()->clear();
-            _interpretation->getAnalysis()->getChartData()->getPopPred()->getPredictive()->getPercentileDataList()->clear();
-            _interpretation->getAnalysis()->getChartData()->getAprPred()->getPredictive()->getPredictionData()->getPoints()->clear();
-            _interpretation->getAnalysis()->getChartData()->getAprPred()->getPredictive()->getPercentileDataList()->clear();
-            _interpretation->getAnalysis()->getChartData()->getApoPred()->getPredictive()->getPredictionData()->getPoints()->clear();
-            _interpretation->getAnalysis()->getChartData()->getApoPred()->getPredictive()->getPercentileDataList()->clear();
-    //        if (interpretation->getAnalysis()->getChartData()->getRevPred()) {
-    //            interpretation->getAnalysis()->getChartData()->getRevPred()->deleteLater();
-    //        }
-    //        if (interpretation->getAnalysis()->getChartData()->getPopPred()) {
-    //            interpretation->getAnalysis()->getChartData()->getPopPred()->deleteLater();
-    //        }
-    //        if (interpretation->getAnalysis()->getChartData()->getApoPred()) {
-    //            interpretation->getAnalysis()->getChartData()->getApoPred()->deleteLater();
-    //        }
-    //        if (interpretation->getAnalysis()->getChartData()->getAprPred()) {
-    //            interpretation->getAnalysis()->getChartData()->getAprPred()->deleteLater();
-    //        }
+            _interpretation->getAnalysis()
+                    ->getChartData()
+                    ->getPopPred()
+                    ->getPredictive()
+                    ->getPredictionData()
+                    ->getPoints()
+                    ->clear();
+            _interpretation->getAnalysis()
+                    ->getChartData()
+                    ->getPopPred()
+                    ->getPredictive()
+                    ->getPercentileDataList()
+                    ->clear();
+            _interpretation->getAnalysis()
+                    ->getChartData()
+                    ->getAprPred()
+                    ->getPredictive()
+                    ->getPredictionData()
+                    ->getPoints()
+                    ->clear();
+            _interpretation->getAnalysis()
+                    ->getChartData()
+                    ->getAprPred()
+                    ->getPredictive()
+                    ->getPercentileDataList()
+                    ->clear();
+            _interpretation->getAnalysis()
+                    ->getChartData()
+                    ->getApoPred()
+                    ->getPredictive()
+                    ->getPredictionData()
+                    ->getPoints()
+                    ->clear();
+            _interpretation->getAnalysis()
+                    ->getChartData()
+                    ->getApoPred()
+                    ->getPredictive()
+                    ->getPercentileDataList()
+                    ->clear();
+            //        if (interpretation->getAnalysis()->getChartData()->getRevPred()) {
+            //            interpretation->getAnalysis()->getChartData()->getRevPred()->deleteLater();
+            //        }
+            //        if (interpretation->getAnalysis()->getChartData()->getPopPred()) {
+            //            interpretation->getAnalysis()->getChartData()->getPopPred()->deleteLater();
+            //        }
+            //        if (interpretation->getAnalysis()->getChartData()->getApoPred()) {
+            //            interpretation->getAnalysis()->getChartData()->getApoPred()->deleteLater();
+            //        }
+            //        if (interpretation->getAnalysis()->getChartData()->getAprPred()) {
+            //            interpretation->getAnalysis()->getChartData()->getAprPred()->deleteLater();
+            //        }
         }
 
         // ToDo-MVC ///////////////////////////////////////////////////////////////
@@ -1404,7 +1459,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchDrugModel(int index)
 
         if (drugModel) {
             TargetList* targets = _interpretation->getDrugResponseAnalysis()->getTreatment()->getTargets();
-            TargetList* drugTargets            = drugModel->getTargets();
+            TargetList* drugTargets = drugModel->getTargets();
 
             targets->clear();
             for (int i = 0; i < drugTargets->size(); ++i) {
@@ -1423,7 +1478,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchDrugModel(int index)
         flowController->drugChanged(index);
         flowController->evaluate();
 
-        _chartDataController->dosageUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed, false);
+        _chartDataController->dosageUpdated(
+                AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed, false);
 
         // To start a first dose proposition
         adjustmentSettingsUpdated();
@@ -1434,7 +1490,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchDrugModel(int index)
 
         _interpretation->getDrugResponseAnalysis()->setDrugModel(drugModel);
         TargetList* targets = _interpretation->getDrugResponseAnalysis()->getTreatment()->getTargets();
-        TargetList* drugTargets            = drugModel->getTargets();
+        TargetList* drugTargets = drugModel->getTargets();
 
         targets->clear();
         for (int i = 0; i < drugTargets->size(); ++i) {
@@ -1447,20 +1503,23 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchDrugModel(int index)
 
         updateSexAndAgeCovariates();
 
-        associateFormulationToRoute(_interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages(), drugModel->getAdme()->getIntakes());
+        associateFormulationToRoute(
+                _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages(),
+                drugModel->getAdme()->getIntakes());
 
         // TODO: To be checked: Do we really need that?
         dosagesView->setProperty("routes", QVariant::fromValue(drugModel->getAdme()->getIntakes()));
         adjustmentsView->setProperty("routes", QVariant::fromValue(drugModel->getAdme()->getIntakes()));
 
-        Dosage *lastDosage = nullptr;
+        Dosage* lastDosage = nullptr;
         if (_interpretation->getDrugResponseAnalysis()->getTreatment() != nullptr) {
             if (_interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages() != nullptr) {
                 lastDosage = _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->lastDosage();
             }
         }
         if (lastDosage != nullptr) {
-            adjustmentTabController->setAdjustmentDateFromMaster(lastDosage->getEndTime().addMSecs(lastDosage->getInterval().mSecs()));
+            adjustmentTabController->setAdjustmentDateFromMaster(
+                    lastDosage->getEndTime().addMSecs(lastDosage->getInterval().mSecs()));
         }
         else {
             adjustmentTabController->setAdjustmentDateFromMaster(QDateTime::currentDateTime());
@@ -1469,28 +1528,29 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::switchDrugModel(int index)
         flowController->drugChanged(index);
         flowController->evaluate();
 
-        _chartDataController->dosageUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed, true);
+        _chartDataController->dosageUpdated(
+                AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed, true);
     }
 
     checkMeasuresAgainstDrugModel();
-
 }
 
-bool Tucuxi::Gui::GuiUtils::InterpretationController::associateFormulationToRoute(DosageHistory *dosageHistory, DMAdminList *adminList)
+bool Tucuxi::Gui::GuiUtils::InterpretationController::associateFormulationToRoute(
+        DosageHistory* dosageHistory, DMAdminList* adminList)
 {
     for (int i = 0; i < dosageHistory->size(); i++) {
-        Tucuxi::Gui::Core::Admin *d = dosageHistory->at(i)->getRoute();
+        Tucuxi::Gui::Core::Admin* d = dosageHistory->at(i)->getRoute();
 
         bool found = false;
         for (int j = 0; j < adminList->size(); j++) {
-            Tucuxi::Gui::Core::DMAdmin *a = adminList->at(j);
+            Tucuxi::Gui::Core::DMAdmin* a = adminList->at(j);
 
             if (a->getAdministrationRoute() == d->getAdministrationRoute()) {
                 found = true;
                 d->setFormulationAndRoute(a->getFormulationAndRoute().getTreatmentFormulationAndRoute());
             }
 
-/*
+            /*
             if (a->getFormulationAndRoute().getAbsorptionModel() == Tucuxi::Core::AbsorptionModel::Infusion) {
                 if (d->getRoute() == Tucuxi::Gui::Core::Admin::Route::INFUSION) {
                     found = true;
@@ -1519,7 +1579,7 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::associateFormulationToRout
                 }
             }*/
         }
-/*
+        /*
         if (!found) {
             for (int j = 0; j < adminList->size(); j++) {
                 Tucuxi::Gui::Core::Admin *a = adminList->at(j);
@@ -1551,7 +1611,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::goToNextEvent()
 {
     QList<QDateTime> eventList = buildEventsList();
     QDateTime eventDate;
-    for (const auto & eDate : std::as_const(eventList)) {
+    for (const auto& eDate : std::as_const(eventList)) {
         if (eDate > _maxX) {
             eventDate = eDate;
             break;
@@ -1577,7 +1637,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::goToPreviousEvent()
     }
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::goToDate(const QDateTime &date)
+void Tucuxi::Gui::GuiUtils::InterpretationController::goToDate(const QDateTime& date)
 {
     if (date.isValid()) {
         setDateViewRange(date);
@@ -1588,7 +1648,7 @@ QList<QDateTime> Tucuxi::Gui::GuiUtils::InterpretationController::buildEventsLis
 {
     // We build the list of all events: dosage changes, covariate changes, measures, adjustment time
     QList<QDateTime> list;
-    DrugTreatment *drugTreatment = _interpretation->getDrugResponseAnalysis()->getTreatment();
+    DrugTreatment* drugTreatment = _interpretation->getDrugResponseAnalysis()->getTreatment();
     if (drugTreatment == nullptr) {
         return list;
     }
@@ -1615,7 +1675,8 @@ Q_INVOKABLE void Tucuxi::Gui::GuiUtils::InterpretationController::resetViewRange
 {
     updateInterpretationRange(EViewRangeUpdateContext::Start);
     flowController->evaluate();
-    _chartDataController->dosageUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
+    _chartDataController->dosageUpdated(
+            AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::shiftViewRange(double dX)
@@ -1629,15 +1690,15 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::zoomViewRange(double f)
     setViewRange(_minX, _minX.addSecs(d));
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::setDateViewRange(const QDateTime &date)
+void Tucuxi::Gui::GuiUtils::InterpretationController::setDateViewRange(const QDateTime& date)
 {
     qint64 currentRange = _minX.secsTo(_maxX);
-    QDateTime dMin = date.addSecs(- currentRange / 2);
+    QDateTime dMin = date.addSecs(-currentRange / 2);
     QDateTime dMax = date.addSecs(currentRange / 2);
     setViewRange(dMin, dMax);
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::setViewRange(const QDateTime &minX, const QDateTime &maxX)
+void Tucuxi::Gui::GuiUtils::InterpretationController::setViewRange(const QDateTime& minX, const QDateTime& maxX)
 {
     _userRequestedMinX = minX;
     _userRequestedMaxX = maxX;
@@ -1646,15 +1707,16 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setViewRange(const QDateTi
     if (minX.secsTo(maxX) < 3600)
         _userRequestedMaxX = minX.addSecs(3600);
 
-//    std::cout << "User view range resize from ";
-//    std::cout << minX.toLocalTime().toString().toLatin1().data();
-//    std::cout << " to ";
-//    std::cout << maxX.toLocalTime().toString().toLatin1().data();
-//    std::cout << std::endl;
+    //    std::cout << "User view range resize from ";
+    //    std::cout << minX.toLocalTime().toString().toLatin1().data();
+    //    std::cout << " to ";
+    //    std::cout << maxX.toLocalTime().toString().toLatin1().data();
+    //    std::cout << std::endl;
 
     if (updateInterpretationRange(EViewRangeUpdateContext::UserResize)) {
         flowController->evaluate();
-        _chartDataController->viewRangeUpdated(AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
+        _chartDataController->viewRangeUpdated(
+                AppGlobals::getInstance()->percentileCalculation() && shouldPercentilesBeComputed);
     }
     else {
         CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(chartView, "rePaint"));
@@ -1684,8 +1746,8 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::updateInterpretationRange(
     // 1. Get relevant dates for computing the start and end dates
 
     // Get dates of first and last doses
-    const QList<Dosage*> &dosages = _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->getList();
-    foreach (Dosage *dosage, dosages) {
+    const QList<Dosage*>& dosages = _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->getList();
+    foreach (Dosage* dosage, dosages) {
         if (dateOfFirstDose.isNull() || dateOfFirstDose > dosage->getApplied()) {
             dateOfFirstDose = dosage->getApplied();
         }
@@ -1699,8 +1761,9 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::updateInterpretationRange(
     hasDosage = dosages.size() > 0;
 
     // Get date of last measure
-    const QList<CoreMeasure*> &measures = _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->getList();
-    foreach (CoreMeasure *measure, measures) {
+    const QList<CoreMeasure*>& measures =
+            _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures()->getList();
+    foreach (CoreMeasure* measure, measures) {
         if (dateOfLastMeasure.isNull() || dateOfLastMeasure < measure->getMoment()) {
             dateOfLastMeasure = measure->getMoment();
         }
@@ -1711,82 +1774,81 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::updateInterpretationRange(
 
     // 2. Handle the different contexts
     switch (context) {
-        case EViewRangeUpdateContext::UserResize:
-        {
-            // Limit range computation to avoid memory problems
-            if (_userRequestedMinX.daysTo(_userRequestedMaxX) > NBCYCLES_VIEWRANGE_MAX*lastDoseInterval/24.0) {
-                return false;
-            }
+    case EViewRangeUpdateContext::UserResize: {
+        // Limit range computation to avoid memory problems
+        if (_userRequestedMinX.daysTo(_userRequestedMaxX) > NBCYCLES_VIEWRANGE_MAX * lastDoseInterval / 24.0) {
+            return false;
+        }
 
-            bool bShowPercBefore = shouldPercentilesBeComputed;
-            _minX = _userRequestedMinX;
-            _maxX = _userRequestedMaxX;
-            shouldPercentilesBeComputed = ((_minX.daysTo(_maxX) < NBCYCLES_TO_COMPUTE_PERCENTILES*lastDoseInterval/24.0));
-            bool bShowPercAfter = shouldPercentilesBeComputed;
-            if (!bShowPercBefore && bShowPercAfter) {
-                // Force recomputation!
-                break;
-            }
-
-            bool isOlderDataMissing = _minX < currentStartDate && (currentStartDate > (hasDosage ? dateOfFirstDose : dateOfAdjustment));
-            bool isNewerDataMissing = _maxX > currentEndDate;
-
-            // Do nothing if we already have all the requested data
-            if (!isOlderDataMissing && !isNewerDataMissing) {
-                return false;
-            }
+        bool bShowPercBefore = shouldPercentilesBeComputed;
+        _minX = _userRequestedMinX;
+        _maxX = _userRequestedMaxX;
+        shouldPercentilesBeComputed =
+                ((_minX.daysTo(_maxX) < NBCYCLES_TO_COMPUTE_PERCENTILES * lastDoseInterval / 24.0));
+        bool bShowPercAfter = shouldPercentilesBeComputed;
+        if (!bShowPercBefore && bShowPercAfter) {
+            // Force recomputation!
             break;
         }
-        case EViewRangeUpdateContext::AdjustmentDate:
-        {
-            // Recompute the view range only if the adjustment date is not part of it
-            if (dateOfAdjustment >= _minX && dateOfAdjustment <= _maxX) {
-                break;
-            }
-            // Intentional fall through...
-        }
-        case EViewRangeUpdateContext::Start:
-        case EViewRangeUpdateContext::Dosage:
-        {
-            // Check if we have at lease one dosage
-            if (hasDosage) {
-                _minX = dateOfFirstDose;
-                _maxX = dateOfLastDose;
-                if (measures.length() > 0 && dateOfLastMeasure > dateOfLastDose) {
-                    _maxX = dateOfLastMeasure;
-                }
-                _maxX = _maxX.addSecs(NBCYCLES_AFTER_LASTDOSE*lastDoseInterval*3600);
 
-                if (isAtSteadyState) {
-                    _minX = now.addSecs(-NBCYCLES_BEFORE_NOW*lastDoseInterval*3600);
-                    _maxX = now.addSecs(NBCYCLES_AFTER_NOW*lastDoseInterval*3600);
-                }
-                // Limit range to avoid too long computations
-                if (_minX.secsTo(_maxX) > NBCYCLES_MAX_FOR_INITIAL_COMPUTATION*lastDoseInterval*3600) {
-                    _minX = _maxX.addSecs(-NBCYCLES_MAX_FOR_INITIAL_COMPUTATION*lastDoseInterval*3600);
-                }
-            }
-            else {
-                // If no dosages, use the adjustment date
-                _minX = dateOfAdjustment;
-                _maxX = _minX.addDays(NBCYCLES_AFTER_LASTDOSE);
-            }
+        bool isOlderDataMissing =
+                _minX < currentStartDate && (currentStartDate > (hasDosage ? dateOfFirstDose : dateOfAdjustment));
+        bool isNewerDataMissing = _maxX > currentEndDate;
+
+        // Do nothing if we already have all the requested data
+        if (!isOlderDataMissing && !isNewerDataMissing) {
+            return false;
+        }
+        break;
+    }
+    case EViewRangeUpdateContext::AdjustmentDate: {
+        // Recompute the view range only if the adjustment date is not part of it
+        if (dateOfAdjustment >= _minX && dateOfAdjustment <= _maxX) {
             break;
         }
-        case EViewRangeUpdateContext::Adjustment:
-            break;
-        default:
-            break;
+        // Intentional fall through...
+    }
+    case EViewRangeUpdateContext::Start:
+    case EViewRangeUpdateContext::Dosage: {
+        // Check if we have at lease one dosage
+        if (hasDosage) {
+            _minX = dateOfFirstDose;
+            _maxX = dateOfLastDose;
+            if (measures.length() > 0 && dateOfLastMeasure > dateOfLastDose) {
+                _maxX = dateOfLastMeasure;
+            }
+            _maxX = _maxX.addSecs(NBCYCLES_AFTER_LASTDOSE * lastDoseInterval * 3600);
+
+            if (isAtSteadyState) {
+                _minX = now.addSecs(-NBCYCLES_BEFORE_NOW * lastDoseInterval * 3600);
+                _maxX = now.addSecs(NBCYCLES_AFTER_NOW * lastDoseInterval * 3600);
+            }
+            // Limit range to avoid too long computations
+            if (_minX.secsTo(_maxX) > NBCYCLES_MAX_FOR_INITIAL_COMPUTATION * lastDoseInterval * 3600) {
+                _minX = _maxX.addSecs(-NBCYCLES_MAX_FOR_INITIAL_COMPUTATION * lastDoseInterval * 3600);
+            }
+        }
+        else {
+            // If no dosages, use the adjustment date
+            _minX = dateOfAdjustment;
+            _maxX = _minX.addDays(NBCYCLES_AFTER_LASTDOSE);
+        }
+        break;
+    }
+    case EViewRangeUpdateContext::Adjustment:
+        break;
+    default:
+        break;
     }
 
     // 3. Compute more than what will be displayed so the user can zoom and
     // translate without launching a new computation each time
     double nSecs = _minX.secsTo(_maxX);
-    double margin = nSecs*COMPUTATION_MARGIN_FACTOR/2.0;
+    double margin = nSecs * COMPUTATION_MARGIN_FACTOR / 2.0;
     startDate = _minX.addSecs(-margin);
     endDate = _maxX.addSecs(margin);
 
-    shouldPercentilesBeComputed = ((_minX.daysTo(_maxX) < NBCYCLES_TO_COMPUTE_PERCENTILES*lastDoseInterval/24.0));
+    shouldPercentilesBeComputed = ((_minX.daysTo(_maxX) < NBCYCLES_TO_COMPUTE_PERCENTILES * lastDoseInterval / 24.0));
 
     // 4. Launch computation of new curves
     predictionspec->setStartDate(startDate);
@@ -1795,11 +1857,21 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::updateInterpretationRange(
 
     std::cout << "Launching computations (";
     switch (context) {
-        case EViewRangeUpdateContext::Start: std::cout << "Start"; break;
-        case EViewRangeUpdateContext::Dosage: std::cout << "Dosage"; break;
-        case EViewRangeUpdateContext::AdjustmentDate: std::cout << "AdjustmentDate"; break;
-        case EViewRangeUpdateContext::Adjustment: std::cout << "Adjustment"; break;
-        case EViewRangeUpdateContext::UserResize: std::cout << "UserResize"; break;
+    case EViewRangeUpdateContext::Start:
+        std::cout << "Start";
+        break;
+    case EViewRangeUpdateContext::Dosage:
+        std::cout << "Dosage";
+        break;
+    case EViewRangeUpdateContext::AdjustmentDate:
+        std::cout << "AdjustmentDate";
+        break;
+    case EViewRangeUpdateContext::Adjustment:
+        std::cout << "Adjustment";
+        break;
+    case EViewRangeUpdateContext::UserResize:
+        std::cout << "UserResize";
+        break;
     }
     std::cout << ") from ";
     std::cout << startDate.toLocalTime().toString().toLatin1().data();
@@ -1820,12 +1892,12 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::toggleValidation(int step)
     flowController->toggleValidation(StepType::convert(step));
 }
 
-Patient *Tucuxi::Gui::GuiUtils::InterpretationController::getCurrentPatient() const
+Patient* Tucuxi::Gui::GuiUtils::InterpretationController::getCurrentPatient() const
 {
     return _currentPatient;
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::setCurrentPatient(Patient *patient)
+void Tucuxi::Gui::GuiUtils::InterpretationController::setCurrentPatient(Patient* patient)
 {
     if (_currentPatient != patient) {
         _currentPatient = patient;
@@ -1835,56 +1907,60 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setCurrentPatient(Patient 
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::currentTabChanged(int index)
 {
-    if (StepType::isValid(index))
-    {
+    if (StepType::isValid(index)) {
         _graphInformationSelection->setCurrentTab(StepType::convert(index));
         _chartDataController->setCurrentTab(StepType::convert(index));
     }
 }
 
-PredictionSpec *Tucuxi::Gui::GuiUtils::InterpretationController::getPredictionSpec() const
+PredictionSpec* Tucuxi::Gui::GuiUtils::InterpretationController::getPredictionSpec() const
 {
     return predictionspec;
 }
 
-QDateTime Tucuxi::Gui::GuiUtils::InterpretationController::getLastDataTime(Interpretation *interpretation) const
+QDateTime Tucuxi::Gui::GuiUtils::InterpretationController::getLastDataTime(Interpretation* interpretation) const
 {
     QDateTime lastTime;
-    DrugTreatment *treatment = interpretation->getDrugResponseAnalysis()->getTreatment();
-    foreach (CoreMeasure * measure, treatment->getMeasures()->getList()) {
+    DrugTreatment* treatment = interpretation->getDrugResponseAnalysis()->getTreatment();
+    foreach (CoreMeasure* measure, treatment->getMeasures()->getList()) {
         if ((!lastTime.isValid()) || (measure->getMoment() > lastTime)) {
             lastTime = measure->getMoment();
         }
     }
-    foreach (PatientVariate * covariate, treatment->getCovariates()->getList()) {
+    foreach (PatientVariate* covariate, treatment->getCovariates()->getList()) {
         if ((!lastTime.isValid()) || (covariate->getDate() > lastTime)) {
             lastTime = covariate->getDate();
         }
     }
 
     return lastTime;
-
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::validateInterpretation(bool isValid)
 {
     if (isValid) {
         _interpretation->setValidateInterpretationTime(QDateTime::currentDateTime());
-        Duration processingTime(0, 0, _interpretation->getStartInterpretationTime().secsTo(_interpretation->getValidateInterpretationTime()));
-        Duration processingTimeFromData(0, 0, getLastDataTime(_interpretation).secsTo(_interpretation->getValidateInterpretationTime()));
+        Duration processingTime(
+                0,
+                0,
+                _interpretation->getStartInterpretationTime().secsTo(_interpretation->getValidateInterpretationTime()));
+        Duration processingTimeFromData(
+                0, 0, getLastDataTime(_interpretation).secsTo(_interpretation->getValidateInterpretationTime()));
 #ifndef CONFIG_DEMO
         if (AppGlobals::getInstance()->showProcessingTime()) {
             QMessageBox messageBox;
             messageBox.setWindowTitle("Processing time");
-            messageBox.setText(QString("Interpretation total processing time from last data was : <br/><b>%1</b> "
-                                                          "<br/><br/>Processing time from starting the interpretation was :  <br/><b>%2</b>"
-                                       "<br/><br/>Go to settings if you wish to disable this dialog.").arg(processingTimeFromData.toLongString(), processingTime.toLongString()));
+            messageBox.setText(
+                    QString("Interpretation total processing time from last data was : <br/><b>%1</b> "
+                            "<br/><br/>Processing time from starting the interpretation was :  <br/><b>%2</b>"
+                            "<br/><br/>Go to settings if you wish to disable this dialog.")
+                            .arg(processingTimeFromData.toLongString(), processingTime.toLongString()));
             messageBox.setTextFormat(Qt::TextFormat::RichText);
-            messageBox.setWindowModality(Qt::NonModal);     // make window non modal (allows interaction with other windows)
-            messageBox.show();                              // creates non modal window
+            messageBox.setWindowModality(Qt::NonModal); // make window non modal (allows interaction with other windows)
+            messageBox.show();                          // creates non modal window
             messageBox.exec();
-//        QMessageBox::information(0, "Processing time", QString("Interpretation total processing time from last data was : \n<b>%1</b> "
-//                                                               "\n\nProcessing time from starting the interpretation was :  \n<b>%2</b>").arg(processingTimeFromData.toLongString()).arg(processingTime.toLongString()));
+            //        QMessageBox::information(0, "Processing time", QString("Interpretation total processing time from last data was : \n<b>%1</b> "
+            //                                                               "\n\nProcessing time from starting the interpretation was :  \n<b>%2</b>").arg(processingTimeFromData.toLongString()).arg(processingTime.toLongString()));
         }
 #endif // CONFIG_DEMO
 
@@ -1906,9 +1982,9 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::updateSexAndAgeCovariates(
 {
     Person::GenderType gender = _currentPatient->person()->gender();
     double sex = 1.0;
-    if (gender == Person::GenderType::Female)       // enum : 0
+    if (gender == Person::GenderType::Female) // enum : 0
         sex = 0.0;
-    if (gender == Person::GenderType::Unknown)      // enum : 2
+    if (gender == Person::GenderType::Unknown) // enum : 2
         sex = 0.5;
 
     covariateTabController->setSinglePatientVariate("sex", sex);
@@ -1918,7 +1994,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::updateSexAndAgeCovariates(
         // TODO -> Check that this way of setting the date doesnt brake the core :S
         QDateTime realBirthdate(birthday, QTime(0, 0), QTimeZone(QTimeZone::LocalTime));
         covariateTabController->setBirthdate(realBirthdate);
-//    covariateTabController->setSinglePatientVariate("birthdate", realBirthdate.toMSecsSinceEpoch() / (qint64)1000);
+        //    covariateTabController->setSinglePatientVariate("birthdate", realBirthdate.toMSecsSinceEpoch() / (qint64)1000);
     }
     // Trigger a new calculation
     covariateUpdated();
@@ -1943,11 +2019,10 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::goToSaveInterpretation()
     QString dirPath;
 
     // Settings to keep track of the previous path
-    dirPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI,"interpretationDirPath", "").toString();
+    dirPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "interpretationDirPath", "").toString();
 
-    QString fileName = QFileDialog::getSaveFileName(QApplication::activeWindow(), tr("Save Request File"),
-                                                    dirPath,
-                                                    tr("Tucuxi Interpretation File (*.tui)"));
+    QString fileName = QFileDialog::getSaveFileName(
+            QApplication::activeWindow(), tr("Save Request File"), dirPath, tr("Tucuxi Interpretation File (*.tui)"));
     if (fileName.isEmpty())
         return;
 
@@ -1957,7 +2032,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::goToSaveInterpretation()
     //qInfo() << fileName;
 
     dirPath = QFileInfo(fileName).absoluteDir().absolutePath();
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI,"interpretationDirPath", dirPath);
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "interpretationDirPath", dirPath);
 
     saveInterpretation(fileName);
 
@@ -1967,11 +2042,11 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::goToSaveInterpretation()
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::saveInterpretation(const QString& fileName)
-    {
+{
 
 #ifndef CONFIG_DEMO
 
-//    InterpretationToRequestXmlExport exporter;
+    //    InterpretationToRequestXmlExport exporter;
     InterpretationXmlExport exporter;
     QString xml = exporter.toXml(getInterpretation());
     QFile interpretationFile(fileName);
@@ -1990,12 +2065,14 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::saveInterpretation(const Q
 }
 
 
-QString Tucuxi::Gui::GuiUtils::InterpretationController::handleFileChosen(const QString &urlString) {
+QString Tucuxi::Gui::GuiUtils::InterpretationController::handleFileChosen(const QString& urlString)
+{
     const QUrl url(urlString);
     QString fileName;
     if (url.isLocalFile()) {
         fileName = (QDir::toNativeSeparators(url.toLocalFile()));
-    } else {
+    }
+    else {
         fileName = (urlString);
     }
     if (!fileName.endsWith(".pdf")) {
@@ -2010,11 +2087,10 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::saveStatistics()
     QString dirPath;
 
     // Settings to keep track of the previous path
-    dirPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI,"statisticsDirPath", "").toString();
+    dirPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "statisticsDirPath", "").toString();
 
-    QString fileName = QFileDialog::getSaveFileName(QApplication::activeWindow(), tr("Save Stats File"),
-                                                    dirPath,
-                                                    tr("CSV (*.csv)"));
+    QString fileName = QFileDialog::getSaveFileName(
+            QApplication::activeWindow(), tr("Save Stats File"), dirPath, tr("CSV (*.csv)"));
     if (fileName.isEmpty())
         return;
 
@@ -2022,7 +2098,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::saveStatistics()
         fileName += ".csv";
 
     dirPath = QFileInfo(fileName).absoluteDir().absolutePath();
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI,"statisticsDirPath", dirPath);
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "statisticsDirPath", dirPath);
 
     ChartDataExporter exporter;
     QString content = exporter.exportData(_chartDataController->chartData, EXPORT_ALL);
@@ -2040,8 +2116,7 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::showStatistics(int what)
 {
     ChartDataHtmlExporter exporter;
     QString content = exporter.exportData(_chartDataController->chartData, what);
-    QMessageBox::information(nullptr,"Current statistics", content);
-
+    QMessageBox::information(nullptr, "Current statistics", content);
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::addPatient()
@@ -2079,14 +2154,16 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::removePatient(int index)
         return;
     }
 
-    if ((_interpretation != nullptr) && (_interpretation->getDrugResponseAnalysis()->getTreatment()->getPatient() == _patients->at(index)))
-    {
+    if ((_interpretation != nullptr)
+        && (_interpretation->getDrugResponseAnalysis()->getTreatment()->getPatient() == _patients->at(index))) {
         // Check if we can loose the work done
-        if (QMessageBox::warning(QApplication::activeWindow(),
-                                 tr("Be careful"),
-                                 tr("Are you sure you want to remove the patient? You will loose your current treatment analysis"),
-                                 QMessageBox::Yes,
-                                 QMessageBox::No) == QMessageBox::No) {
+        if (QMessageBox::warning(
+                    QApplication::activeWindow(),
+                    tr("Be careful"),
+                    tr("Are you sure you want to remove the patient? You will loose your current treatment analysis"),
+                    QMessageBox::Yes,
+                    QMessageBox::No)
+            == QMessageBox::No) {
             return;
         }
 
@@ -2105,7 +2182,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::removePatient(int index)
         interpretation->setStartInterpretationTime(QDateTime::currentDateTime());
 
         // Create a new treatment and assigns it to both objects
-        auto* newTreatment = CoreFactory::createEntity<DrugTreatment>(ABSTRACTREPO, _interpretation->getDrugResponseAnalysis());
+        auto* newTreatment =
+                CoreFactory::createEntity<DrugTreatment>(ABSTRACTREPO, _interpretation->getDrugResponseAnalysis());
 
         interpretation->getDrugResponseAnalysis()->setTreatment(newTreatment);
         interpretation->getRequest()->setTreatment(newTreatment);
@@ -2118,7 +2196,6 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::removePatient(int index)
 
         // Set it to the controller
         setNewInterpretation(interpretation, true);
-
     }
     _patients->remove(index);
     emit patientsChanged(_patients);
@@ -2148,10 +2225,10 @@ QString roundToString(double value)
     auto valueOne = toFixed(toFixed(value, 1) * 100.0, 0);
     auto valueTwo = toFixed(toFixed(value, 2) * 100.0, 0);
 
-    if (valueTwo == valueInt){
+    if (valueTwo == valueInt) {
         return QString("%1").arg(value, 0, 'f', 0);
     }
-    else if(valueTwo == valueOne){
+    else if (valueTwo == valueOne) {
         return QString("%1").arg(value, 0, 'f', 1);
     }
     return QString("%1").arg(value, 0, 'f', 2);
@@ -2170,7 +2247,9 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
     QJsonDocument doc;
     QJsonObject interpretation;
 
-    interpretation.insert("tucuxiVersion", QString("%1.%2").arg(GIT_REVISION).arg(QString::fromStdString(Tucuxi::Core::Version::getGitRevision())));
+    interpretation.insert(
+            "tucuxiVersion",
+            QString("%1.%2").arg(GIT_REVISION).arg(QString::fromStdString(Tucuxi::Core::Version::getGitRevision())));
 
     interpretation.insert("graphPath", "file://" + QApplication::applicationDirPath() + "/graph.png");
     interpretation.insert("validationDate", _interpretation->getValidateInterpretationTime().toString());
@@ -2216,19 +2295,26 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
 
     QJsonArray measures;
     auto ms = _interpretation->getDrugResponseAnalysis()->getTreatment()->getMeasures();
-    auto pointsAtMeasure = _interpretation->getAnalysis()->getChartData()->getApoPred()->getPredictive()->getPointsAtMeasures();
+    auto pointsAtMeasure =
+            _interpretation->getAnalysis()->getChartData()->getApoPred()->getPredictive()->getPointsAtMeasures();
     for (int i = 0; i < ms->size(); i++) {
         auto m = dynamic_cast<Measure*>(ms->at(i));
         QJsonObject measure;
         measure.insert("sampleId", m->sampleID());
         measure.insert("sampleDate", m->getMoment().toString(Qt::ISODate));
         measure.insert("analyteId", m->getAnalyteId());
-        measure.insert("sampleValue", QString("%1 %2").arg(m->getConcentration()->getDbvalue()).arg(unitStringModifier(m->getConcentration()->getUnitstring())));
+        measure.insert(
+                "sampleValue",
+                QString("%1 %2")
+                        .arg(m->getConcentration()->getDbvalue())
+                        .arg(unitStringModifier(m->getConcentration()->getUnitstring())));
         for (int i = 0; i < pointsAtMeasure->size(); i++) {
             if (pointsAtMeasure->at(i)->getTime() == (m->getMoment().toMSecsSinceEpoch() / 1000.0)) {
                 int val = static_cast<int>(pointsAtMeasure->at(i)->getValue() * 100.0);
                 double dbValue = static_cast<double>(val) / 100.0;
-                measure.insert("predictedValue", QString("%1 %2").arg(dbValue).arg(unitStringModifier(m->getConcentration()->getUnitstring())));
+                measure.insert(
+                        "predictedValue",
+                        QString("%1 %2").arg(dbValue).arg(unitStringModifier(m->getConcentration()->getUnitstring())));
             }
         }
         measures.insert(i, measure);
@@ -2236,7 +2322,9 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
     interpretation.insert("measures", measures);
 
 
-    interpretation.insert("drugName", _interpretation->getDrugResponseAnalysis()->getDrugModel()->getActiveSubstance()->getName()->value());
+    interpretation.insert(
+            "drugName",
+            _interpretation->getDrugResponseAnalysis()->getDrugModel()->getActiveSubstance()->getName()->value());
 
     QJsonObject patient;
     auto p = _interpretation->getDrugResponseAnalysis()->getTreatment()->getPatient();
@@ -2272,7 +2360,8 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
     mandator.insert("firstName", _interpretation->getRequest()->getPractician()->person()->firstname());
     mandator.insert("lastName", _interpretation->getRequest()->getPractician()->person()->name());
     mandator.insert("instituteName", _interpretation->getRequest()->getPractician()->institute()->name());
-    mandator.insert("instituteAddress", _interpretation->getRequest()->getPractician()->institute()->location()->address());
+    mandator.insert(
+            "instituteAddress", _interpretation->getRequest()->getPractician()->institute()->location()->address());
     //mandator.insert("phone", _interpretation->getRequest()->getPractician()->title());
 
     QJsonArray mandatorPhone;
@@ -2294,19 +2383,22 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
 
     interpretation.insert("analysis", analysis);
 
-    interpretation.insert("steadyStateMin",
-                          QString("%1 µg/l").arg(_interpretation->getAnalysis()->getChartData()->getInfo("steadyStateMin")));
-    interpretation.insert("steadyStateMax",
-                          QString("%1 µg/l").arg(_interpretation->getAnalysis()->getChartData()->getInfo("steadyStateMax")));
-    interpretation.insert("steadyStateAUC24",
-                          QString("%1 µg*h/l").arg(_interpretation->getAnalysis()->getChartData()->getInfo("steadyStateAUC24")));
+    interpretation.insert(
+            "steadyStateMin",
+            QString("%1 µg/l").arg(_interpretation->getAnalysis()->getChartData()->getInfo("steadyStateMin")));
+    interpretation.insert(
+            "steadyStateMax",
+            QString("%1 µg/l").arg(_interpretation->getAnalysis()->getChartData()->getInfo("steadyStateMax")));
+    interpretation.insert(
+            "steadyStateAUC24",
+            QString("%1 µg*h/l").arg(_interpretation->getAnalysis()->getChartData()->getInfo("steadyStateAUC24")));
 
     interpretation.insert("nextControl", _interpretation->getAnalysis()->getNextControl().toString(Qt::ISODate));
     interpretation.insert("validationDate", _interpretation->getValidateInterpretationTime().toString(Qt::ISODate));
     interpretation.insert("proposedDosage", _interpretation->getAnalysis()->getDosageDescription());
 
 
-    Dosage *lastDosage = _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->lastDosage();
+    Dosage* lastDosage = _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->lastDosage();
     if (lastDosage != nullptr) {
         interpretation.insert("currentInfusionTime", lastDosage->getTinf().toHours());
         interpretation.insert("currentRoute", lastDosage->getRoute()->getAdministrationRoute());
@@ -2328,7 +2420,7 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
     {
         QJsonArray adjustments;
         auto adjs = _interpretation->getDrugResponseAnalysis()->getTreatment()->getAdjustments();
-        for (auto const & adj : adjs->getList()) {
+        for (auto const& adj : adjs->getList()) {
             QJsonObject adjustment;
             adjustment.insert("dose", adj->getQuantity()->getDbvalue());
             adjustment.insert("doseUnit", adj->getQuantity()->unit().toString());
@@ -2346,7 +2438,11 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
     if (ds->size() > 0) {
         auto d = ds->at(ds->size() - 1);
         QJsonObject dosage;
-        interpretation.insert("lastDosage", QString("%1 %2").arg(d->getQuantity()->getDbvalue()).arg(unitStringModifier(d->getQuantity()->getUnitstring())));
+        interpretation.insert(
+                "lastDosage",
+                QString("%1 %2")
+                        .arg(d->getQuantity()->getDbvalue())
+                        .arg(unitStringModifier(d->getQuantity()->getUnitstring())));
         interpretation.insert("lastDosageDate", d->getApplied().toString(Qt::ISODate));
         interpretation.insert("lastDosageInterval", d->getInterval().toString());
     }
@@ -2361,18 +2457,18 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
     {
         // Wrong: Change 0 to the time of adjustment
         auto popPoints = chartData->getPopPred()->getPredictive()->getPredictionData()->getPoints();
-        Parameters *popParameters = nullptr;
+        Parameters* popParameters = nullptr;
         if (popPoints->size() > 0) {
             popParameters = popPoints->at(popPoints->size() - 1)->getPset()->getParameters();
         }
         auto aprPoints = chartData->getAprPred()->getPredictive()->getPredictionData()->getPoints();
-        Parameters *aprParameters = nullptr;
+        Parameters* aprParameters = nullptr;
         if (aprPoints->size() > 0) {
             aprParameters = aprPoints->at(aprPoints->size() - 1)->getPset()->getParameters();
         }
 
         auto apoPoints = chartData->getApoPred()->getPredictive()->getPredictionData()->getPoints();
-        Parameters *apoParameters = nullptr;
+        Parameters* apoParameters = nullptr;
         if (apoPoints->size() > 0) {
             apoParameters = apoPoints->at(apoPoints->size() - 1)->getPset()->getParameters();
         }
@@ -2381,7 +2477,8 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
                 QJsonObject param;
                 param.insert("id", popParameters->at(i)->getName());
                 QString unit = "";
-                const auto drugParams = _interpretation->getDrugResponseAnalysis()->getDrugModel()->getParameters()->getParameters();
+                const auto drugParams =
+                        _interpretation->getDrugResponseAnalysis()->getDrugModel()->getParameters()->getParameters();
                 for (int j = 0; j < drugParams->size(); j++) {
                     if (drugParams->at(j)->getName() == popParameters->at(i)->getName()) {
                         unit = unitStringModifier(drugParams->at(j)->getQuantity()->getUnitstring());
@@ -2411,15 +2508,13 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
     doc.setObject(interpretation);
     std::cout << qPrintable(QString::fromUtf8(doc.toJson())) << std::endl;
     return doc.toJson();
-
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::saveGraph()
 {
     QString dirPath;
-    QString fileName = QFileDialog::getSaveFileName(QApplication::activeWindow(), tr("Save Graph"),
-                                                    dirPath,
-                                                    tr("Image (*.png)"));
+    QString fileName =
+            QFileDialog::getSaveFileName(QApplication::activeWindow(), tr("Save Graph"), dirPath, tr("Image (*.png)"));
     if (fileName.isEmpty())
         return;
 
@@ -2427,7 +2522,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::saveGraph()
         fileName += ".png";
 
 
-    CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(chartView, "saveGraph", Q_ARG(QVariant, QVariant::fromValue(fileName))));
+    CHECK_INVOKEMETHOD(
+            QMetaObject::invokeMethod(chartView, "saveGraph", Q_ARG(QVariant, QVariant::fromValue(fileName))));
 }
 
 void Tucuxi::Gui::GuiUtils::InterpretationController::launchUpdate()
@@ -2435,16 +2531,17 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::launchUpdate()
     _chartDataController->launchCompute();
 }
 
-void Tucuxi::Gui::GuiUtils::InterpretationController::launchCdss(){
+void Tucuxi::Gui::GuiUtils::InterpretationController::launchCdss()
+{
     if (!QFileInfo::exists(QCoreApplication::applicationDirPath() + "/cdss-exec.ini")) {
         QMessageBox msgError;
         msgError.setText("File cdss-exec.ini is missing from the executable folder!");
         msgError.setIcon(QMessageBox::Critical);
         msgError.setWindowTitle("Error encountered exporting CDSS data");
         msgError.exec();
-    } else {
-        QSettings settingsFile(QCoreApplication::applicationDirPath() + "/cdss-exec.ini",
-                               QSettings::IniFormat);
+    }
+    else {
+        QSettings settingsFile(QCoreApplication::applicationDirPath() + "/cdss-exec.ini", QSettings::IniFormat);
         QString execPath = settingsFile.value("exec", "exec").toString();
         QString configPath = settingsFile.value("config", "config").toString();
         QString templatePath = settingsFile.value("template", "template").toString();
@@ -2464,8 +2561,12 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::launchCdss(){
 
         // Validate the paths in the configuration file.
         QList<QString> paramList({execPath, configPath, templatePath, tPath, languagePath});
-        QList<QString> paramExpl({"executable file path", "configuration file path",
-                    "templates directory path", "template directory path", "languages directory path"});
+        QList<QString> paramExpl(
+                {"executable file path",
+                 "configuration file path",
+                 "templates directory path",
+                 "template directory path",
+                 "languages directory path"});
 
         bool ok = true;
         for (size_t i = 0; i < paramList.size(); ++i) {
@@ -2488,13 +2589,9 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::launchCdss(){
         QString program = execPath;
         QStringList arguments;
         QProcess process;
-        arguments << "-d" << CORE->path(Tucuxi::Gui::Core::Core::PathType::Drugs2)
-                  << "-i" << _cdssTqfPath
-                  << "-c" << configPath
-                  << "-l" << languagePath
-                  << "-t" << templateName
-                  << "-p" << templatePath
-                  << "-o" << AppGlobals::getInstance()->getCDSSReportPath();
+        arguments << "-d" << CORE->path(Tucuxi::Gui::Core::Core::PathType::Drugs2) << "-i" << _cdssTqfPath << "-c"
+                  << configPath << "-l" << languagePath << "-t" << templateName << "-p" << templatePath << "-o"
+                  << AppGlobals::getInstance()->getCDSSReportPath();
 
         // Start the process with the given program and arguments
         process.start(program, arguments);
@@ -2519,7 +2616,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::launchCdss(){
                 msgError.setWindowTitle("Error encountered generating CDSS report");
                 msgError.exec();
             }
-        } else {
+        }
+        else {
             QMessageBox msgError;
             msgError.setText("Failed to start CDSS generation!");
             msgError.setIcon(QMessageBox::Critical);
@@ -2533,7 +2631,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::setRefreshButtonVisible(bo
 {
     if (visible) {
         CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(chartView, "showRefreshButton"));
-    } else {
+    }
+    else {
         CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(chartView, "hideRefreshButton"));
     }
 }
@@ -2542,9 +2641,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::exportCurrentData()
 {
     // Open a dialog window to choose where to save data
     QString dirPath;
-    QString fileName = QFileDialog::getSaveFileName(QApplication::activeWindow(), tr("Save Data"),
-                                                    dirPath,
-                                                    tr("tqf File (*.tqf)"));
+    QString fileName = QFileDialog::getSaveFileName(
+            QApplication::activeWindow(), tr("Save Data"), dirPath, tr("tqf File (*.tqf)"));
     // Create exporter
     DataXmlExport exporter;
     QString xml = exporter.toXml(getInterpretation());
@@ -2577,10 +2675,10 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::exportCdss()
         msgError.setIcon(QMessageBox::Critical);
         msgError.setWindowTitle("Error encountered exporting CDSS data");
         msgError.exec();
-    } else {
+    }
+    else {
         QString substanceId = getInterpretation()->getDrugResponseAnalysis()->getTreatment()->getActiveSubstanceId();
-        QSettings settingsFile(QCoreApplication::applicationDirPath() + "/cdss-config.ini",
-                               QSettings::IniFormat);
+        QSettings settingsFile(QCoreApplication::applicationDirPath() + "/cdss-config.ini", QSettings::IniFormat);
         QString drugId = settingsFile.value(substanceId, substanceId).toString();
         if (drugId == substanceId) {
             QMessageBox msgError;
@@ -2588,11 +2686,12 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::exportCdss()
             msgError.setIcon(QMessageBox::Critical);
             msgError.setWindowTitle("Error encountered exporting CDSS data");
             msgError.exec();
-        } else {
+        }
+        else {
             // Open a dialog window to choose where to save CDSS data
             QString dirPath = AppGlobals::getInstance()->getCDSSReportPath();
             QString fileName = QString("%1/%2_%3.tqf")
-                                    .arg(dirPath, drugId, QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss"));
+                                       .arg(dirPath, drugId, QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss"));
             // QString fileName = QFileDialog::getSaveFileName(QApplication::activeWindow(),
             //                                                 tr("Save Data"),
             //                                                 dirPath,
@@ -2650,14 +2749,15 @@ void InterpretationController::checkMeasuresAgainstDrugModel()
                 }
             }
             if (!alreadyHere) {
-                auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, measure->getUncastedValues());
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, measure->getUncastedValues());
                 uncasted->setField("analyteId");
                 uncasted->setText(measure->getAnalyteId());
-                uncasted->setComment("The analyte ID is not compatible with the selected drug model. The measure value will not be used for a posteriori computations.");
+                uncasted->setComment(
+                        "The analyte ID is not compatible with the selected drug model. The measure value will not be used for a posteriori computations.");
                 measure->getUncastedValues()->append(uncasted);
                 measure->setEnable(false);
             }
         }
     }
-
 }

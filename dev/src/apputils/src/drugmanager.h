@@ -24,16 +24,22 @@
 #define DRUGMANAGER_H
 
 //class Drug;
-namespace Tucuxi {namespace Gui{namespace Core{class ParameterSet;}}}
+namespace Tucuxi {
+namespace Gui {
+namespace Core {
+class ParameterSet;
+}
+} // namespace Gui
+} // namespace Tucuxi
 //class DrugXmlDescriptor;
 
 #include <QCoreApplication>
+#include <QDir>
 #include <QDomElement>
 #include <QMap>
-#include <QDir>
 
-#include "druglister.h"
 #include "core/utils/ezutils.h"
+#include "druglister.h"
 
 /** \ingroup core
  *  \brief Provides an interface to the drugs for the rest of the software.
@@ -71,7 +77,7 @@ namespace Tucuxi {
 
 namespace Gui {
 namespace Core {
-    class DrugModel;
+class DrugModel;
 }
 
 namespace AppUtils {
@@ -80,7 +86,6 @@ class DrugManager
     Q_DECLARE_TR_FUNCTIONS(DrugManager)
 
 public:
-
     //! Constructor.
     /** Constructor. The drugs descriptions will be build automatically.
      */
@@ -93,7 +98,7 @@ public:
      * @param drugId The ID of the drug.
      * @return True if it exists, otherwise false.
      */
-    bool exists(const QString &drugId);
+    bool exists(const QString& drugId);
 
     //! Scan a drug XML file.
     /** Scan a drug XML file, returning the corresponding drug XML descriptor. If an error occurred,
@@ -106,14 +111,14 @@ public:
      * @param filePath The path to the drug XML file.
      * @return A drug XML descriptor.
      */
-    const Tucuxi::Gui::Core::DrugXmlDescriptor *scanDrug(const QString &filePath);
+    const Tucuxi::Gui::Core::DrugXmlDescriptor* scanDrug(const QString& filePath);
 
 
     /** \brief Returns the descriptor of the given drug.
      * @param drugId The ID of the drug.
      * @return The corresponding descriptor.
      */
-    Tucuxi::Gui::Core::Descriptor description(const QString &drugId);
+    Tucuxi::Gui::Core::Descriptor description(const QString& drugId);
 
     /** \brief Returns the descriptors of all the drugs.
      * @return A list of the descriptors.
@@ -126,7 +131,7 @@ public:
      * @param drugId The drug ID.
      * @return The list of the corresponding model IDs.
      */
-    QList<QString> models(const QString &drugId);
+    QList<QString> models(const QString& drugId);
 
     //! Returns the drugs descriptions compatible with the given model ID.
     /** Returns the drugs descriptions compatible with the given model ID. A drug is compatible with a
@@ -134,31 +139,31 @@ public:
      * @param modelId The ID of the model.
      * @return The list of the corresponding drug descriptors.
      */
-    QList<Tucuxi::Gui::Core::Descriptor> descriptionsForModel(const QString &modelId);
+    QList<Tucuxi::Gui::Core::Descriptor> descriptionsForModel(const QString& modelId);
 
     /** \brief Returns the ATC of the given drug.
      * @param drugId The ID of the drug.
      * @return The corresponding ATC.
      */
-    QString atc(const QString &drugId);
+    QString atc(const QString& drugId);
 
     /** \brief Returns the drugs descriptions matching the given ATC.
      * @param atc The drug ATC.
      * @return The list of the corresponding drug descriptors.
      */
-    QList<Tucuxi::Gui::Core::Descriptor> descriptionsForAtc(const QString &atc);
+    QList<Tucuxi::Gui::Core::Descriptor> descriptionsForAtc(const QString& atc);
 
     /** \brief Returns the domain of the given drug.
      * @param drugId The ID of the drug.
      * @return The corresponding domain.
      */
-    QString domain(const QString &drugId);
+    QString domain(const QString& drugId);
 
     /** \brief Returns the study of the given drug.
      * @param drugId The ID of the drug.
      * @return The corresponding study.
      */
-    QString study(const QString &drugId);
+    QString study(const QString& drugId);
 
     //! Returns a drug.
     /** Returns a drug. The drug returned is const in order to prevent any class to modify the drug's
@@ -172,14 +177,14 @@ public:
      * @param drugId The drug ID.
      * @return The const pointer to the drug, or null if an error occured.
      */
-    Tucuxi::Gui::Core::DrugModel* drug(const QString &drugId);
+    Tucuxi::Gui::Core::DrugModel* drug(const QString& drugId);
 
     //! Remove a drug.
     /** Remove a drug from the drug manager. The drug will also be removed in the drug lister internal
      * object.
      * @param drugId The drug ID.
      */
-    void removeDrug(const QString &drugId);
+    void removeDrug(const QString& drugId);
 
     /** \brief Returns the list of the directories in which the drug manager will search for the drug xml
      * files.
@@ -193,7 +198,7 @@ public:
      * @param directory The directory to add.
      * @return Returns true if successfully added, otherwise returns false.
      */
-    bool addDirectory(const QDir &directory);
+    bool addDirectory(const QDir& directory);
 
     //! Removes a directory.
     /** Removes a directory from the search path. The drug manager will reset the current drugs descriptions
@@ -201,7 +206,7 @@ public:
      * @param directory The directory to remove.
      * @return Returns true if successfully removed, otherwise returns false.
      */
-    bool removeDirectory(const QDir &directory);
+    bool removeDirectory(const QDir& directory);
 
     /** \brief Returns the last error message.
      * @return The last error message.
@@ -225,12 +230,12 @@ public:
      * @return true if it was added, false if the drug model Id is already in the repo.
      *  It allows to avoid duplicates.
      */
-    bool tryToAddDrugModelToRepo(Tucuxi::Gui::Core::DrugModel *drugModel);
+    bool tryToAddDrugModelToRepo(Tucuxi::Gui::Core::DrugModel* drugModel);
 
 
 private:
     //The shared strings
-    static const char *const _IGNORING;
+    static const char* const _IGNORING;
 
 
     //Functions that parse data related to the population parameters
@@ -276,15 +281,14 @@ private:
     //The map of <Drug ATC, Drug descriptor>
     QMultiMap<QString, Tucuxi::Gui::Core::Descriptor> _atcToDrugDesc;
 
-    template < typename error >
-    inline void log(QtMsgType type, QString msg, const char * file, int line, const char * function)
+    template<typename error>
+    inline void log(QtMsgType type, QString msg, const char* file, int line, const char* function)
     {
         _error = QString("%1: %2\n").arg(error::report(), msg);
     }
-
 };
 
-} //namespace Core
+} // namespace AppUtils
 } // namespace Gui
 } //namespace Tucuxi
 #endif // DRUGMANAGER_H

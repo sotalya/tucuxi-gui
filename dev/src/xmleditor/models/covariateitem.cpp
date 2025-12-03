@@ -1,11 +1,9 @@
 #include "covariateitem.h"
+
 #include "covariateparser.h"
 
 //Constructor
-CovariateItem::CovariateItem(QDomElement node, DomItem *parent) : OuterItem(node, parent)
-{
-
-}
+CovariateItem::CovariateItem(QDomElement node, DomItem* parent) : OuterItem(node, parent) {}
 
 //Return the name of the covariate
 QString CovariateItem::name() const

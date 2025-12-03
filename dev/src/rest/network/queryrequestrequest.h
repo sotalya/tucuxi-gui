@@ -37,11 +37,11 @@ public:
     ~QueryRequestRequest() override;
 
 private:
-    static const char *const _PATH;
+    static const char* const _PATH;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // QUERYREQUESTREQUEST_H

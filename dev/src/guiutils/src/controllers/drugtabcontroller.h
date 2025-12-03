@@ -25,8 +25,8 @@
 
 #include <QObject>
 
-#include "core/utils/autoproperty.h"
 #include "abstractviewcontroller.h"
+#include "core/utils/autoproperty.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -36,9 +36,9 @@ namespace Core {
 class ActiveSubstance;
 class DrugModel;
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -51,16 +51,16 @@ class DrugTabController : public AbstractViewController
     STD_PROPERTY_DECL(QString, drugHtmlDescription, DrugHtmlDescription)
 
 public:
-    DrugTabController(QObject *parent = nullptr);
+    DrugTabController(QObject* parent = nullptr);
 
 public slots:
 
-    void setDrugInfo(Tucuxi::Gui::Core::ActiveSubstance *substance);
-    void setDrugModelInfo(Tucuxi::Gui::Core::DrugModel *drugModel);
+    void setDrugInfo(Tucuxi::Gui::Core::ActiveSubstance* substance);
+    void setDrugModelInfo(Tucuxi::Gui::Core::DrugModel* drugModel);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // DRUGTABCONTROLLER_H

@@ -24,8 +24,9 @@
 #define WEBSOCKETTRANSPORT_H
 
 #include <QObject>
-#include <QtWebSockets/QtWebSockets>
+
 #include <QtWebChannel/QWebChannelAbstractTransport>
+#include <QtWebSockets/QtWebSockets>
 
 namespace Tucuxi {
 namespace Gui {
@@ -35,20 +36,20 @@ class WebSocketTransport : public QWebChannelAbstractTransport
 {
     Q_OBJECT
 public:
-    explicit WebSocketTransport(QWebSocket *socket);
+    explicit WebSocketTransport(QWebSocket* socket);
     ~WebSocketTransport() override;
 
-    void sendMessage(const QJsonObject &message) Q_DECL_OVERRIDE;
+    void sendMessage(const QJsonObject& message) Q_DECL_OVERRIDE;
 
 private Q_SLOTS:
-    void textMessageReceived(const QString &message);
+    void textMessageReceived(const QString& message);
 
 private:
-    QWebSocket *m_socket;
+    QWebSocket* m_socket;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // WEBSOCKETTRANSPORT_H

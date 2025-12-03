@@ -50,20 +50,19 @@ class Patient : public Tucuxi::Gui::Core::CorePatient
     }
 
 public:
-    Q_INVOKABLE Patient(Tucuxi::Gui::Core::AbstractRepository *repository = nullptr, QObject *parent = nullptr);
-    Q_INVOKABLE Patient(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent = nullptr);
-
+    Q_INVOKABLE Patient(Tucuxi::Gui::Core::AbstractRepository* repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE Patient(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent = nullptr);
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Patient*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Patient*>)
 
 //QML_POINTERLIST_CLASS_DECL(PatientList, Patient)
 
-using SharedPatient = Tucuxi::Gui::Core::CorePatient *;
+using SharedPatient = Tucuxi::Gui::Core::CorePatient*;
 
 #endif // PATIENT_H

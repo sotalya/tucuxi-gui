@@ -23,34 +23,27 @@
 #include <QBuffer>
 
 #include "interpretationxmlexport.h"
+
+#include "admin/src/dal/practician.h"
+#include "core/dal/coremeasure.h"
+#include "core/dal/covariate.h"
+#include "core/dal/dosage.h"
+#include "core/dal/drug/adme.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/drugvariate.h"
+#include "core/dal/drug/parameters.h"
+#include "core/dal/drug/target.h"
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/drugtreatment.h"
+#include "core/dal/uncastedvalue.h"
+#include "dal/clinical.h"
 #include "dal/interpretation.h"
 #include "dal/interpretationanalysis.h"
 #include "dal/interpretationrequest.h"
 #include "dal/measure.h"
-#include "dal/clinical.h"
 #include "dal/patient.h"
-#include "dal/validationstatus.h"
 #include "dal/steptypes.h"
-
-#include "core/dal/covariate.h"
-#include "core/dal/drugtreatment.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/coremeasure.h"
-#include "core/dal/drug/parameters.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/dal/drugtreatment.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/coremeasure.h"
-#include "core/dal/drug/target.h"
-#include "core/dal/covariate.h"
-#include "core/dal/dosage.h"
-#include "core/dal/uncastedvalue.h"
-#include "core/dal/drug/adme.h"
-#include "core/dal/drug/drugvariate.h"
-#include "core/dal/drug/parameters.h"
-
-#include "admin/src/dal/practician.h"
+#include "dal/validationstatus.h"
 
 using namespace Tucuxi::Gui::Admin;
 
@@ -61,14 +54,17 @@ InterpretationXmlExport::InterpretationXmlExport() = default;
 QString interpretationTypeToString(Interpretation::InterpretationType t)
 {
     switch (t) {
-    case Interpretation::InterpretationType::FromRequest : return "fromRequest";
-    case Interpretation::InterpretationType::NoRequest : return "noRequest";
-    case Interpretation::InterpretationType::Undefined : return "undefined";
+    case Interpretation::InterpretationType::FromRequest:
+        return "fromRequest";
+    case Interpretation::InterpretationType::NoRequest:
+        return "noRequest";
+    case Interpretation::InterpretationType::Undefined:
+        return "undefined";
     }
     return "undefined";
 }
 
-QString InterpretationXmlExport::toXml(Interpretation *interpretation)
+QString InterpretationXmlExport::toXml(Interpretation* interpretation)
 {
     QByteArray byteArray;
     QBuffer buffer(&byteArray);
@@ -76,14 +72,14 @@ QString InterpretationXmlExport::toXml(Interpretation *interpretation)
 
     writer.setDevice(&buffer);
     writer.setAutoFormatting(true);
-    writer.writeStartDocument("1.0",false);
+    writer.writeStartDocument("1.0", false);
 
     QString namespaceUri = "http://www.w3.org/2001/XMLSchema-instance";
     writer.writeStartElement("interpretation");
-    writer.writeNamespace(namespaceUri,"xsi");
-    writer.writeAttribute("type","interpretation");
-    writer.writeAttribute("version","0.2");
-//    writer.writeAttribute(namespaceUri, "noNamespaceSchemaLocation", "eep.xsd");
+    writer.writeNamespace(namespaceUri, "xsi");
+    writer.writeAttribute("type", "interpretation");
+    writer.writeAttribute("version", "0.2");
+    //    writer.writeAttribute(namespaceUri, "noNamespaceSchemaLocation", "eep.xsd");
 
     bool ok = true;
 
@@ -98,13 +94,17 @@ QString InterpretationXmlExport::toXml(Interpretation *interpretation)
     writer.writeStartElement("adjustment");
     writer.writeTextElement("adjustmentDateIsSet", interpretation->getAdjustmentDateIsSet() ? "true" : "false");
     writer.writeTextElement("adjustmentDate", interpretation->getAdjustmentDate().toString(Qt::ISODate));
-    writer.writeTextElement("adjustmentWithLoadingDose", interpretation->getAdjustmentWithLoadingDose() ? "true" : "false");
-    writer.writeTextElement("adjustmentWithRestPeriod", interpretation->getAdjustmentWithRestPeriod() ? "true" : "false");
+    writer.writeTextElement(
+            "adjustmentWithLoadingDose", interpretation->getAdjustmentWithLoadingDose() ? "true" : "false");
+    writer.writeTextElement(
+            "adjustmentWithRestPeriod", interpretation->getAdjustmentWithRestPeriod() ? "true" : "false");
     writer.writeEndElement(); // adjustment
 
-    writer.writeTextElement("interpretationStartDate", interpretation->getStartInterpretationTime().toString(Qt::ISODate));
+    writer.writeTextElement(
+            "interpretationStartDate", interpretation->getStartInterpretationTime().toString(Qt::ISODate));
     if (interpretation->getValidateInterpretationTime().isValid())
-        writer.writeTextElement("interpretationValidationDate", interpretation->getValidateInterpretationTime().toString(Qt::ISODate));
+        writer.writeTextElement(
+                "interpretationValidationDate", interpretation->getValidateInterpretationTime().toString(Qt::ISODate));
 
     writer.writeEndElement(); // interpretation
 
@@ -115,7 +115,7 @@ QString InterpretationXmlExport::toXml(Interpretation *interpretation)
 
 
 
-bool InterpretationXmlExport::save(InterpretationAnalysis *analysis)
+bool InterpretationXmlExport::save(InterpretationAnalysis* analysis)
 {
     writer.writeStartElement("analysis");
 
@@ -157,7 +157,7 @@ bool InterpretationXmlExport::save(InterpretationAnalysis *analysis)
     return true;
 }
 
-bool InterpretationXmlExport::save(InterpretationRequest *request)
+bool InterpretationXmlExport::save(InterpretationRequest* request)
 {
     writer.writeStartElement("interpretationRequest");
     bool ok = true;
@@ -167,13 +167,12 @@ bool InterpretationXmlExport::save(InterpretationRequest *request)
     writer.writeEndElement(); // interpretationRequest
 
     return true;
-
 }
 
-bool InterpretationXmlExport::save(ClinicalSet *clinicals)
+bool InterpretationXmlExport::save(ClinicalSet* clinicals)
 {
     writer.writeStartElement("clinicals");
-    foreach (Clinical *clinical, *clinicals) {
+    foreach (Clinical* clinical, *clinicals) {
 
         // We do not save patient or patient_id. These fields could maybe be removed
 
@@ -187,10 +186,9 @@ bool InterpretationXmlExport::save(ClinicalSet *clinicals)
     writer.writeEndElement(); // clinicals
 
     return true;
-
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DrugResponseAnalysis *drugResponseAnalysis)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DrugResponseAnalysis* drugResponseAnalysis)
 {
     writer.writeStartElement("drugResponseAnalysis");
     bool ok = true;
@@ -205,7 +203,7 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DrugResponseAnalysis *drug
 }
 
 
-bool InterpretationXmlExport::save(Practician *practician, QString name)
+bool InterpretationXmlExport::save(Practician* practician, QString name)
 {
     writer.writeStartElement(name);
     writer.writeTextElement("personId", QString::number(practician->person_id()));
@@ -219,21 +217,29 @@ bool InterpretationXmlExport::save(Practician *practician, QString name)
     writer.writeEndElement(); // practician
 
     return true;
-
 }
 
 QString InterpretationXmlExport::stepToString(int step)
 {
-    switch(step) {
-    case StepType::Patient : return "patient";
-    case StepType::Drug : return "drug";
-    case StepType::Dosage : return "dosage";
-    case StepType::Covariate : return "covariate";
-    case StepType::Measure : return "measure";
-    case StepType::Target : return "target";
-    case StepType::Adjustment : return "adjustment";
-    case StepType::Validation : return "validation";
-    case StepType::Report : return "report";
+    switch (step) {
+    case StepType::Patient:
+        return "patient";
+    case StepType::Drug:
+        return "drug";
+    case StepType::Dosage:
+        return "dosage";
+    case StepType::Covariate:
+        return "covariate";
+    case StepType::Measure:
+        return "measure";
+    case StepType::Target:
+        return "target";
+    case StepType::Adjustment:
+        return "adjustment";
+    case StepType::Validation:
+        return "validation";
+    case StepType::Report:
+        return "report";
     }
 
     // TODO : Generate an error
@@ -242,20 +248,22 @@ QString InterpretationXmlExport::stepToString(int step)
 
 QString InterpretationXmlExport::toStringValidation(ValidationStatus::ValidationStatusType status)
 {
-    switch(status) {
-    case ValidationStatus::ValidationStatusType::UnValidated : return "unvalidated";
-    case ValidationStatus::ValidationStatusType::Validated : return "validated";
+    switch (status) {
+    case ValidationStatus::ValidationStatusType::UnValidated:
+        return "unvalidated";
+    case ValidationStatus::ValidationStatusType::Validated:
+        return "validated";
     }
 
     // TODO : Generate an error
     return "unknown";
 }
 
-bool InterpretationXmlExport::save(ValidationStatus *validationStatus)
+bool InterpretationXmlExport::save(ValidationStatus* validationStatus)
 {
     writer.writeStartElement("validationStatus");
 
-    for(auto step = StepType::first; step <= StepType::last; step ++) {
+    for (auto step = StepType::first; step <= StepType::last; step++) {
         writer.writeStartElement("stepStatus");
         writer.writeTextElement("step", stepToString(step));
         QString s = toStringValidation(validationStatus->getValidationStatus(StepType::convert(step)));
@@ -265,7 +273,6 @@ bool InterpretationXmlExport::save(ValidationStatus *validationStatus)
 
     writer.writeEndElement(); // validationStatus
     return false;
-
 }
 
 
@@ -275,7 +282,8 @@ QString InterpretationXmlExport::writeDate(QDateTime date)
     return date.toString(Qt::ISODate);
 }
 
-bool InterpretationXmlExport::saveIdentifiableAmount(const QString &tagName, Tucuxi::Gui::Core::IdentifiableAmount *amount)
+bool InterpretationXmlExport::saveIdentifiableAmount(
+        const QString& tagName, Tucuxi::Gui::Core::IdentifiableAmount* amount)
 {
     writer.writeStartElement(tagName);
     writer.writeTextElement("amountId", amount->getAmountId());
@@ -285,7 +293,7 @@ bool InterpretationXmlExport::saveIdentifiableAmount(const QString &tagName, Tuc
     return true;
 }
 
-bool InterpretationXmlExport::saveOperableAmount(const QString &tagName, Tucuxi::Gui::Core::OperableAmount *amount)
+bool InterpretationXmlExport::saveOperableAmount(const QString& tagName, Tucuxi::Gui::Core::OperableAmount* amount)
 {
     writer.writeStartElement(tagName);
     writer.writeTextElement("amountId", amount->getAmountId());
@@ -296,15 +304,16 @@ bool InterpretationXmlExport::saveOperableAmount(const QString &tagName, Tucuxi:
     return true;
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::OperationList *list)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::OperationList* list)
 {
     writer.writeStartElement("operations");
-    foreach(Tucuxi::Gui::Core::Operation *operation, list->getList()) {
+    foreach (Tucuxi::Gui::Core::Operation* operation, list->getList()) {
         writer.writeStartElement("operation");
-        writer.writeTextElement("type",
-                                 (operation->getType() == Tucuxi::Gui::Core::OperationType::HARDCODED) ? "Hardcoded" :
-                                                                                                      (operation->getType() == Tucuxi::Gui::Core::OperationType::IMPORTED) ? "Imported" :
-                                                                                                                                                                          "Noop");
+        writer.writeTextElement(
+                "type",
+                (operation->getType() == Tucuxi::Gui::Core::OperationType::HARDCODED)  ? "Hardcoded"
+                : (operation->getType() == Tucuxi::Gui::Core::OperationType::IMPORTED) ? "Imported"
+                                                                                       : "Noop");
         writer.writeTextElement("formula", operation->getFormula());
         writer.writeEndElement();
     }
@@ -313,13 +322,13 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::OperationList *list)
 }
 
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DrugTreatment *treatment)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DrugTreatment* treatment)
 {
     writer.writeStartElement("treatment");
 
     writer.writeTextElement("activeSubstanceId", treatment->getActiveSubstanceId());
     if (treatment->getPatient() != nullptr)
-        save(static_cast<Patient* >(treatment->getPatient()));
+        save(static_cast<Patient*>(treatment->getPatient()));
     save(treatment->getDosages());
     save(treatment->getCovariates());
     save(treatment->getMeasures());
@@ -329,7 +338,7 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DrugTreatment *treatment)
     return true;
 }
 
-bool InterpretationXmlExport::save(Patient *patient)
+bool InterpretationXmlExport::save(Patient* patient)
 {
     writer.writeStartElement("patient");
     writer.writeTextElement("personId", QString::number(patient->person_id()));
@@ -341,12 +350,12 @@ bool InterpretationXmlExport::save(Patient *patient)
 }
 
 
-bool InterpretationXmlExport::save(Person *person, QString name)
+bool InterpretationXmlExport::save(Person* person, QString name)
 {
     writer.writeStartElement("person");
     writer.writeTextElement("name", person->name());
     writer.writeTextElement("firstname", person->firstname());
-    if (name == "patient"){
+    if (name == "patient") {
         // Only save the birthday if it is valid
         if (person->birthday().isValid()) {
             writer.writeTextElement("birthday", person->birthday().toString(Qt::ISODate));
@@ -364,10 +373,10 @@ bool InterpretationXmlExport::save(Person *person, QString name)
     return true;
 }
 
-bool InterpretationXmlExport::save(PhoneList *list)
+bool InterpretationXmlExport::save(PhoneList* list)
 {
     writer.writeStartElement("phoneNumber");
-    foreach(Phone *phone, list->getList()) {
+    foreach (Phone* phone, list->getList()) {
         writer.writeTextElement("number", phone->getNumber());
     }
     writer.writeEndElement();
@@ -375,11 +384,11 @@ bool InterpretationXmlExport::save(PhoneList *list)
 }
 
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::CoreMeasureList *list)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::CoreMeasureList* list)
 {
     writer.writeStartElement("measures");
-    foreach (Tucuxi::Gui::Core::CoreMeasure *coreMeasure, list->getList()) {
-        auto* measure = dynamic_cast<Measure *>(coreMeasure);
+    foreach (Tucuxi::Gui::Core::CoreMeasure* coreMeasure, list->getList()) {
+        auto* measure = dynamic_cast<Measure*>(coreMeasure);
         // TODO : Do something in case it is not a measure?
         writer.writeStartElement("measure");
         writer.writeTextElement("analyteId", measure->getAnalyteId());
@@ -395,10 +404,10 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::CoreMeasureList *list)
     return true;
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::UncastedValueList *list)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::UncastedValueList* list)
 {
     writer.writeStartElement("uncastedValues");
-    foreach(Tucuxi::Gui::Core::UncastedValue *value, list->getList()) {
+    foreach (Tucuxi::Gui::Core::UncastedValue* value, list->getList()) {
         writer.writeStartElement("uncastedValue");
         writer.writeTextElement("field", value->getField());
         writer.writeTextElement("value", value->getText());
@@ -410,46 +419,48 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::UncastedValueList *list)
 
 
 
-QString toString(Tucuxi::Core::Formulation _formulation) {
+QString toString(Tucuxi::Core::Formulation _formulation)
+{
     static std::map<Tucuxi::Core::Formulation, std::string> map = {
-        {Tucuxi::Core::Formulation::Undefined, "undefined"},
-        {Tucuxi::Core::Formulation::ParenteralSolution,"parenteralSolution"},
-        {Tucuxi::Core::Formulation::OralSolution, "oralSolution"},
-        {Tucuxi::Core::Formulation::Test, "test"}
-    };
+            {Tucuxi::Core::Formulation::Undefined, "undefined"},
+            {Tucuxi::Core::Formulation::ParenteralSolution, "parenteralSolution"},
+            {Tucuxi::Core::Formulation::OralSolution, "oralSolution"},
+            {Tucuxi::Core::Formulation::Test, "test"}};
     return QString::fromStdString(map.at(_formulation));
 }
 
-QString toString(Tucuxi::Core::AdministrationRoute _admin) {
+QString toString(Tucuxi::Core::AdministrationRoute _admin)
+{
 
-    static std::map<Tucuxi::Core::AdministrationRoute, std::string> m =
-    {
-        {Tucuxi::Core::AdministrationRoute::Undefined, "undefined"},
-        {Tucuxi::Core::AdministrationRoute::Intramuscular, "intramuscular"},
-        {Tucuxi::Core::AdministrationRoute::IntravenousBolus, "intravenousBolus"},
-        {Tucuxi::Core::AdministrationRoute::IntravenousDrip, "intravenousDrip"},
-        {Tucuxi::Core::AdministrationRoute::Nasal, "nasal"},
-        {Tucuxi::Core::AdministrationRoute::Oral, "oral"},
-        {Tucuxi::Core::AdministrationRoute::Rectal, "rectal"},
-        {Tucuxi::Core::AdministrationRoute::Subcutaneous, "subcutaneous"},
-        {Tucuxi::Core::AdministrationRoute::Sublingual, "sublingual"},
-        {Tucuxi::Core::AdministrationRoute::Transdermal, "transdermal"},
-        {Tucuxi::Core::AdministrationRoute::Vaginal, "vaginal"}
-    };
+    static std::map<Tucuxi::Core::AdministrationRoute, std::string> m = {
+            {Tucuxi::Core::AdministrationRoute::Undefined, "undefined"},
+            {Tucuxi::Core::AdministrationRoute::Intramuscular, "intramuscular"},
+            {Tucuxi::Core::AdministrationRoute::IntravenousBolus, "intravenousBolus"},
+            {Tucuxi::Core::AdministrationRoute::IntravenousDrip, "intravenousDrip"},
+            {Tucuxi::Core::AdministrationRoute::Nasal, "nasal"},
+            {Tucuxi::Core::AdministrationRoute::Oral, "oral"},
+            {Tucuxi::Core::AdministrationRoute::Rectal, "rectal"},
+            {Tucuxi::Core::AdministrationRoute::Subcutaneous, "subcutaneous"},
+            {Tucuxi::Core::AdministrationRoute::Sublingual, "sublingual"},
+            {Tucuxi::Core::AdministrationRoute::Transdermal, "transdermal"},
+            {Tucuxi::Core::AdministrationRoute::Vaginal, "vaginal"}};
     return QString::fromStdString(m.at(_admin));
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::AdjustmentDosage *dosage, const QString &tagName)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::AdjustmentDosage* dosage, const QString& tagName)
 {
     writer.writeStartElement(tagName);
     writer.writeTextElement("type", dosage->getType());
     writer.writeTextElement("dbinterval", QString("%1").arg(dosage->getDbinterval()));
     writer.writeTextElement("dbtinf", QString("%1").arg(dosage->getDbtinf()));
-//    writer.writeTextElement("route", dosage->getRoute()->getLabel());
+    //    writer.writeTextElement("route", dosage->getRoute()->getLabel());
     writer.writeStartElement("formulationAndRoute");
     writer.writeTextElement("formulation", toString(dosage->getRoute()->getFormulationAndRoute().getFormulation()));
-    writer.writeTextElement("administrationName", QString::fromStdString(dosage->getRoute()->getFormulationAndRoute().getAdministrationName()));
-    writer.writeTextElement("administrationRoute", toString(dosage->getRoute()->getFormulationAndRoute().getAdministrationRoute()));
+    writer.writeTextElement(
+            "administrationName",
+            QString::fromStdString(dosage->getRoute()->getFormulationAndRoute().getAdministrationName()));
+    writer.writeTextElement(
+            "administrationRoute", toString(dosage->getRoute()->getFormulationAndRoute().getAdministrationRoute()));
     writer.writeEndElement();
     saveIdentifiableAmount("quantity", dosage->getQuantity());
     writer.writeTextElement("applied", writeDate(dosage->getApplied()));
@@ -461,7 +472,7 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::AdjustmentDosage *dosage, 
     return true;
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::Dosage *dosage, const QString &tagName)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::Dosage* dosage, const QString& tagName)
 {
     writer.writeStartElement(tagName);
     writer.writeTextElement("dbinterval", QString("%1").arg(dosage->getDbinterval()));
@@ -469,8 +480,11 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::Dosage *dosage, const QStr
     //    writer.writeTextElement("route", dosage->getRoute()->getLabel());
     writer.writeStartElement("formulationAndRoute");
     writer.writeTextElement("formulation", toString(dosage->getRoute()->getFormulationAndRoute().getFormulation()));
-    writer.writeTextElement("administrationName", QString::fromStdString(dosage->getRoute()->getFormulationAndRoute().getAdministrationName()));
-    writer.writeTextElement("administrationRoute", toString(dosage->getRoute()->getFormulationAndRoute().getAdministrationRoute()));
+    writer.writeTextElement(
+            "administrationName",
+            QString::fromStdString(dosage->getRoute()->getFormulationAndRoute().getAdministrationName()));
+    writer.writeTextElement(
+            "administrationRoute", toString(dosage->getRoute()->getFormulationAndRoute().getAdministrationRoute()));
     writer.writeEndElement();
     saveIdentifiableAmount("quantity", dosage->getQuantity());
     writer.writeTextElement("applied", writeDate(dosage->getApplied()));
@@ -484,10 +498,10 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::Dosage *dosage, const QStr
     return true;
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DosageHistory *history, const QString &tagName)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DosageHistory* history, const QString& tagName)
 {
     writer.writeStartElement(tagName);
-    foreach(Tucuxi::Gui::Core::Dosage *dosage, history->getList()) {
+    foreach (Tucuxi::Gui::Core::Dosage* dosage, history->getList()) {
         if (dynamic_cast<Tucuxi::Gui::Core::AdjustmentDosage*>(dosage))
             save(dynamic_cast<Tucuxi::Gui::Core::AdjustmentDosage*>(dosage));
         else
@@ -497,10 +511,10 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::DosageHistory *history, co
     return true;
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::PatientVariateList *list)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::PatientVariateList* list)
 {
     writer.writeStartElement("patientVariates");
-    foreach(Tucuxi::Gui::Core::PatientVariate *variate, list->getList()) {
+    foreach (Tucuxi::Gui::Core::PatientVariate* variate, list->getList()) {
         writer.writeStartElement("patientVariate");
         writer.writeTextElement("name", variate->getCovariateId());
         writer.writeTextElement("date", writeDate(variate->getDate()));
@@ -516,10 +530,10 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::PatientVariateList *list)
     return true;
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::TargetList *list)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::TargetList* list)
 {
     writer.writeStartElement("targets");
-    foreach(Tucuxi::Gui::Core::Target *target, list->getList()) {
+    foreach (Tucuxi::Gui::Core::Target* target, list->getList()) {
         writer.writeStartElement("target");
         writer.writeTextElement("method", target->getType()->getLabel());
         writer.writeStartElement("concentrations");
@@ -539,14 +553,14 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::TargetList *list)
     return true;
 }
 
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::ADME *adme)
+bool InterpretationXmlExport::save(Tucuxi::Gui::Core::ADME* adme)
 {
     writer.writeStartElement("adme");
     writer.writeTextElement("defaultIntake", adme->getDefaultIntake()->getLabel());
     writer.writeTextElement("distribution", adme->getDistribution());
     writer.writeTextElement("elimination", adme->getElimination());
     writer.writeStartElement("intakes");
-    foreach(Tucuxi::Gui::Core::DMAdmin *admin, adme->getIntakes()->getList()) {
+    foreach (Tucuxi::Gui::Core::DMAdmin* admin, adme->getIntakes()->getList()) {
         writer.writeTextElement("intake", admin->getLabel());
     }
     writer.writeEndElement();

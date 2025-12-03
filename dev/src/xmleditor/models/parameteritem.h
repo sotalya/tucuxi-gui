@@ -8,7 +8,6 @@ class ParameterItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the name (ID) of the parameter.
      * @return The name of the parameter.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private factory
-    ParameterItem(QDomElement node, DomItem *parent);
+    ParameterItem(QDomElement node, DomItem* parent);
 };
 
 #endif // PARAMETERITEM_H

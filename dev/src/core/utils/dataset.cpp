@@ -20,19 +20,18 @@
  */
 
 
-#include "core/utils/dataset.h"
-
-#include <QFile>
 #include <QByteArray>
+#include <QDebug>
+#include <QFile>
 #include <QList>
 #include <QVector>
-#include <QDebug>
+#include <iostream>
+
+#include "core/utils/dataset.h"
 
 #include "core/core.h"
-#include "core/utils/logging.h"
 #include "core/errors_core.h"
-
-#include <iostream>
+#include "core/utils/logging.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -40,20 +39,12 @@ namespace Core {
 
 
 
-DataSet::DataSet () :
-    _size(0)
-{
-}
+DataSet::DataSet() : _size(0) {}
 
-DataSet::DataSet(Unit unit) : _unit(unit), _size(0), data(0), stride(0), times(0)
-{
-}
+DataSet::DataSet(Unit unit) : _unit(unit), _size(0), data(0), stride(0), times(0) {}
 
 // Create the array, and set the unit and size
-DataSet::DataSet (uint size, Unit unit) : _unit(unit), _size(0), data(0), stride(0), times(0)
-
-{
-}
+DataSet::DataSet(uint size, Unit unit) : _unit(unit), _size(0), data(0), stride(0), times(0) {}
 
 DataSet::~DataSet() = default;
 
@@ -76,7 +67,7 @@ void DataSet::setTimes(const QDateTime startTime, const QDateTime endTime, const
     _dataList[0].setTimes(startTime, endTime, type);
 }
 
-void DataSet::setUnit(const Unit &unit)
+void DataSet::setUnit(const Unit& unit)
 {
     //Set the data set unit
     _unit = unit;
@@ -88,16 +79,19 @@ void DataSet::setUnit(const Unit &unit)
 
 //---------------------------- OPERATORS --------------------------
 
-QVector<double> DataSet::getData() const {
-   return data;
+QVector<double> DataSet::getData() const
+{
+    return data;
 }
 
-QVector<double> DataSet::getTimes() const {
-   return times;
+QVector<double> DataSet::getTimes() const
+{
+    return times;
 }
 
-QVector<int> DataSet::getAbsTimes() const {
-   return abstimes;
+QVector<int> DataSet::getAbsTimes() const
+{
+    return abstimes;
 }
 
 CycleData DataSet::cycleData(int pos) const
@@ -105,7 +99,7 @@ CycleData DataSet::cycleData(int pos) const
     return _dataList[pos];
 }
 
-CycleData &DataSet::cycleData(int pos)
+CycleData& DataSet::cycleData(int pos)
 {
     return _dataList[pos];
 }
@@ -131,8 +125,9 @@ void DataSet::append(CycleData& cycle)
         for (int i = 1; i < cycle.size(); ++i) {
             data.push_back(cycle.data()[i]);
         }
-    } else {
-        auto *_data = new double[cycle.size()];
+    }
+    else {
+        auto* _data = new double[cycle.size()];
         for (int i = 0; i < cycle.size(); ++i) {
             data.insert(data.end(), _data[i]);
         }
@@ -151,12 +146,12 @@ void DataSet::append(CycleData& cycle)
 
 void DataSet::append(QVector<CycleData>& cycles)
 {
-    for (auto & cycle : cycles) {
+    for (auto& cycle : cycles) {
         append(cycle);
     }
 }
 
-DataSet& DataSet::operator =(const DataSet& dset)
+DataSet& DataSet::operator=(const DataSet& dset)
 {
     this->data.clear();
     this->times.clear();
@@ -171,37 +166,23 @@ DataSet& DataSet::operator =(const DataSet& dset)
 //---------------------------- PRIVATE --------------------------
 
 CycleData::CycleData()
-    : _data(nullptr)
-    , _size(0)
-    , _startTime(QDateTime())
-    , _endTime(QDateTime())
-    , _peak(0.0)
-    , _peakTime(QDateTime())
-    , _type(COMPLETE)
+    : _data(nullptr), _size(0), _startTime(QDateTime()), _endTime(QDateTime()), _peak(0.0), _peakTime(QDateTime()),
+      _type(COMPLETE)
 {
 }
 
 // Use the = operator
-CycleData::CycleData(const CycleData &other)
-    : _data(nullptr)
-    , _startTime(QDateTime())
-    , _endTime(QDateTime())
-    , _peak(0.0)
-    , _peakTime(QDateTime())
-    , _type(COMPLETE)
+CycleData::CycleData(const CycleData& other)
+    : _data(nullptr), _startTime(QDateTime()), _endTime(QDateTime()), _peak(0.0), _peakTime(QDateTime()),
+      _type(COMPLETE)
 {
     *this = other;
 }
 
 // Create the array, and set the unit and size
-CycleData::CycleData (uint size, Unit unit) :
-    _size(size),
-    _unit(unit),
-    _startTime(QDateTime()),
-    _endTime(QDateTime()),
-    _peak(0.0),
-    _peakTime(QDateTime()),
-    _type(COMPLETE)
+CycleData::CycleData(uint size, Unit unit)
+    : _size(size), _unit(unit), _startTime(QDateTime()), _endTime(QDateTime()), _peak(0.0), _peakTime(QDateTime()),
+      _type(COMPLETE)
 {
     _data = new double[size];
 }
@@ -210,7 +191,7 @@ CycleData::CycleData (uint size, Unit unit) :
 CycleData::~CycleData() = default;
 
 //---------------------------- GETTERS ----------------------------
-double * CycleData::data() const
+double* CycleData::data() const
 {
     return _data;
 }
@@ -261,14 +242,14 @@ double CycleData::at(const uint pos) const
 void CycleData::set(const uint pos, const double value)
 {
     Q_ASSERT_X(pos < _size, "DataSet.set()", "Index out of range");
-//    detach();
+    //    detach();
     _data[pos] = value;
 }
 
 void CycleData::setTimes(const QDateTime startTime, const QDateTime endTime, const CycleType type)
 {
     _startTime = startTime;
-    _endTime   = endTime;
+    _endTime = endTime;
     _type = type;
 }
 
@@ -297,19 +278,19 @@ void CycleData::convert(Unit unit)
     Q_UNUSED(unit);
     Q_ASSERT(false);
 
-//    //Find out the multiplier
-//    double mul = _unit.multiplier(unit);
-//
-//    //Do the multiplication for the whole dataset
-//    for (uint i=0; i<_size; i++)
-//        _data[i] *= mul;
-//
-//    //Isn't this the simplest part?
-//    _unit = unit;
+    //    //Find out the multiplier
+    //    double mul = _unit.multiplier(unit);
+    //
+    //    //Do the multiplication for the whole dataset
+    //    for (uint i=0; i<_size; i++)
+    //        _data[i] *= mul;
+    //
+    //    //Isn't this the simplest part?
+    //    _unit = unit;
 }
 
 //Read each line and convert it to a double
-bool CycleData::read(const QString &file)
+bool CycleData::read(const QString& file)
 {
     //Open the file
     QFile f(file);
@@ -324,7 +305,7 @@ bool CycleData::read(const QString &file)
         bool ok = true;
         //Read and convert to double
         QByteArray line = f.readLine();
-        data.append(line.remove(line.size()-1,1).toDouble(&ok));
+        data.append(line.remove(line.size() - 1, 1).toDouble(&ok));
         //On error, quit
         if (!ok)
             return false;
@@ -332,14 +313,14 @@ bool CycleData::read(const QString &file)
     f.close();
 
     //Fill the data
-    for (uint i=0; i<_size; i++)
+    for (uint i = 0; i < _size; i++)
         _data[i] = data.at(i);
 
     return true;
 }
 
 //Write each data in the file
-bool CycleData::write(const QString &file) const
+bool CycleData::write(const QString& file) const
 {
     //Open the file
     QFile f(file);
@@ -347,7 +328,7 @@ bool CycleData::write(const QString &file) const
         return false;
 
     //Write each number in the file
-    for (uint i=0; i<_size; i++)
+    for (uint i = 0; i < _size; i++)
         f.write(QString("%1\n").arg(_data[i]).toLatin1());
     f.close();
 
@@ -357,15 +338,15 @@ bool CycleData::write(const QString &file) const
 //---------------------------- OPERATORS --------------------------
 
 //Copy the data if shared, and return the modifiable value
-double & CycleData::operator [](const uint &pos)
+double& CycleData::operator[](const uint& pos)
 {
     Q_ASSERT_X(pos < _size, "DataSet[]", "Index out of range");
-//    detach();
+    //    detach();
     return _data[pos];
 }
 
 //Increment the data user number
-CycleData & CycleData::operator =(const CycleData &other)
+CycleData& CycleData::operator=(const CycleData& other)
 {
     //Auto-assignement, just quit
     if (this == &other)
@@ -384,7 +365,7 @@ CycleData & CycleData::operator =(const CycleData &other)
 }
 
 //Create a new one combining the two
-CycleData CycleData::operator +(const CycleData &other)
+CycleData CycleData::operator+(const CycleData& other)
 {
     //Create the new
     CycleData result(_size + other._size, _unit);
@@ -395,9 +376,9 @@ CycleData CycleData::operator +(const CycleData &other)
         converted.convert(_unit);
 
     //Copy the first set values
-    memcpy(result._data,_data,sizeof(double)*_size);
+    memcpy(result._data, _data, sizeof(double) * _size);
     //Copy the second set of values
-    memcpy(result._data+_size,converted._data,sizeof(double)*converted._size);
+    memcpy(result._data + _size, converted._data, sizeof(double) * converted._size);
 
     return result;
 }
@@ -414,7 +395,7 @@ CycleData CycleData::operator +(const CycleData &other)
 //        _data[i] = copy[i];
 //}
 
-void CycleData::setUnit(const Unit &unit)
+void CycleData::setUnit(const Unit& unit)
 {
     _unit = unit;
 }
@@ -424,4 +405,3 @@ void CycleData::setUnit(const Unit &unit)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

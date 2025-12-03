@@ -33,29 +33,20 @@ namespace Core {
 
 //}
 
-Amount::Amount () : _value(-1.0)
-{
+Amount::Amount() : _value(-1.0) {}
 
-}
+Amount::Amount(Unit unit) : _value(-1.0), _unit(unit) {}
 
-Amount::Amount(Unit unit) : _value(-1.0), _unit(unit)
-{
-
-}
-
-Amount::Amount(double value, Unit unit) : _value(value), _unit(unit)
-{
-
-}
+Amount::Amount(double value, Unit unit) : _value(value), _unit(unit) {}
 
 //Use fromString
-Amount::Amount(const QString &str)
+Amount::Amount(const QString& str)
 {
     fromString(str);
 }
 
 //Convert the amount unit
-void Amount::convert(const Unit &unit)
+void Amount::convert(const Unit& unit)
 {
     double newValue = Unit::convertToUnit(value(), this->unit(), unit);
     this->setValue(newValue);
@@ -69,7 +60,7 @@ bool Amount::isValid()
 }
 
 //Use the multiplier between these two units
-double Amount::valueIn(const Unit &unit) const
+double Amount::valueIn(const Unit& unit) const
 {
     return Unit::convertToUnit(value(), this->unit(), unit);
 }
@@ -94,7 +85,7 @@ QString Amount::toString(int precision)
 }
 
 //Parse the number value, and give the rest to the Unit
-bool Amount::fromString(const QString &str)
+bool Amount::fromString(const QString& str)
 {
     bool ok = true;
 
@@ -115,77 +106,77 @@ bool Amount::fromString(const QString &str)
     return _unit.fromString(match.captured(2));
 }
 
-bool Amount::operator ==(const Amount &other) const
+bool Amount::operator==(const Amount& other) const
 {
     return (value() == other.value()) && (unit() == other.unit());
 }
 
-bool Amount::operator !=(const Amount &other) const
+bool Amount::operator!=(const Amount& other) const
 {
-    return !(*this==other);
+    return !(*this == other);
 }
 
-Amount Amount::operator +(const Amount &other) const
+Amount Amount::operator+(const Amount& other) const
 {
-    return Amount( other.valueIn(unit()) + value(), unit());
+    return Amount(other.valueIn(unit()) + value(), unit());
 }
 
-void Amount::operator +=(const Amount &other)
+void Amount::operator+=(const Amount& other)
 {
     setValue(value() + other.valueIn(unit()));
 }
 
-QString Amount::operator +(const QString &str) const
+QString Amount::operator+(const QString& str) const
 {
     return this->toString() + str;
 }
 
-Amount Amount::operator *(double d) const
+Amount Amount::operator*(double d) const
 {
-    return Amount( d * value(), unit());
+    return Amount(d * value(), unit());
 }
 
-Amount Amount::operator *(const Amount &other) const
+Amount Amount::operator*(const Amount& other) const
 {
-    return Amount( other.valueIn(unit()) * value(), unit());
+    return Amount(other.valueIn(unit()) * value(), unit());
 }
 
-Amount Amount::operator /(double d) const
+Amount Amount::operator/(double d) const
 {
-    return Amount( value() / d, unit());
+    return Amount(value() / d, unit());
 }
 
-Amount Amount::operator /(const Amount &other) const
+Amount Amount::operator/(const Amount& other) const
 {
-    return Amount( value() / other.valueIn(unit()), unit());
+    return Amount(value() / other.valueIn(unit()), unit());
 }
 
-Amount Amount::operator -(const Amount &other) const
+Amount Amount::operator-(const Amount& other) const
 {
-    return Amount( value() - other.valueIn(unit()), unit());
+    return Amount(value() - other.valueIn(unit()), unit());
 }
 
-void Amount::operator -=(const Amount &other)
+void Amount::operator-=(const Amount& other)
 {
     setValue(value() - other.valueIn(unit()));
 }
 
-bool Amount::operator <(const Amount &other) const
+bool Amount::operator<(const Amount& other) const
 {
     return value() < other.valueIn(unit());
 }
 
-bool Amount::operator >(const Amount &other) const
+bool Amount::operator>(const Amount& other) const
 {
     return value() > other.valueIn(unit());
 }
 
-bool Amount::operator >=(const Amount &other) const
+bool Amount::operator>=(const Amount& other) const
 {
     return value() >= other.valueIn(unit());
 }
 
-bool Amount::operator <=(const Amount &other) const
+bool Amount::operator<=(const Amount& other) const
 {
     return value() <= other.valueIn(unit());
 }

@@ -25,11 +25,11 @@
 
 #include <QCoreApplication>
 #include <QList>
-#include <QString>
 #include <QMetaType>
+#include <QString>
 
-#include "core/utils/ezutils.h"
 #include "core/utils/duration.h"
+#include "core/utils/ezutils.h"
 #include "core/utils/ezxmlreader.h"
 
 /** \ingroup core
@@ -118,8 +118,8 @@ class DefinitionManager
     Q_DECLARE_TR_FUNCTIONS(Definitions)
 
 public:
-    static const char *const _dateTimeFormat;
-    static const char *const _xmlDateTimeFormat;
+    static const char* const _dateTimeFormat;
+    static const char* const _xmlDateTimeFormat;
     //! Read the XML file and stored the data contained within.
     DefinitionManager();
 
@@ -168,13 +168,13 @@ public:
      * @param id The target ID.
      * @return The target type, or UnkownTarget if the ID is invalid.
      */
-    [[nodiscard]] int target(const QString &id) const;
+    [[nodiscard]] int target(const QString& id) const;
 
     /** \brief Returns true if the specified target type is valide.
      * @param id The target ID.
      * @return True is the target exists.
      */
-    [[nodiscard]] bool validateTarget(const QString &id) const;
+    [[nodiscard]] bool validateTarget(const QString& id) const;
 
     /** \brief Returns the list of global covariates.
      * @return The list of global covariates.
@@ -211,8 +211,14 @@ public:
      * @return Returns true if successfully registered, otherwise return false.
      * \sa Covariate
      */
-    bool registerCovariate(const QString &drugId, const QString &covariateId, const QString &covariateName,
-                           const QString &covariateDesc, const Unit &unit, const QMetaType::Type type, double value);
+    bool registerCovariate(
+            const QString& drugId,
+            const QString& covariateId,
+            const QString& covariateName,
+            const QString& covariateDesc,
+            const Unit& unit,
+            const QMetaType::Type type,
+            double value);
 
     //! Returns the list of descriptions of a specific group of covariates.
     /** A group of covariate is either specific to a drug, or the group of global covariates.
@@ -234,54 +240,54 @@ public:
      * @return The corresponding descriptor if found, and an empty one otherwise
      * \sa Covariate
      */
-    [[nodiscard]] Descriptor covariateDesc(const QString &id) const;
+    [[nodiscard]] Descriptor covariateDesc(const QString& id) const;
 
-    [[nodiscard]] Descriptor covariate(const QString &id) const;
+    [[nodiscard]] Descriptor covariate(const QString& id) const;
     /** Descriptor for a specific clinical.
      * @param id The covariate type
      * @return The corresponding descriptor if found, and an empty one otherwise
      * \sa Clinical
      */
-    [[nodiscard]] Descriptor clinical(const QString &id) const;
+    [[nodiscard]] Descriptor clinical(const QString& id) const;
     /** Does this covariate exists?
      * @param id The covariate ID to check
      * @return True if it exists, false otherwise
      * \sa Covariate
      */
-    [[nodiscard]] bool covariateExists(const QString &id) const;
+    [[nodiscard]] bool covariateExists(const QString& id) const;
     /** Is this covariate a duplicate of another covariate ?
      * @param id The covariate ID.
      * @param unit The covariate unit.
      * @param type The covariate type.
      * @return True if it exists with the same ID, unit and type, false otherwise.
      */
-    bool isDuplicate (const QString &covariateId, const Unit &unit, const QMetaType::Type type);
+    bool isDuplicate(const QString& covariateId, const Unit& unit, const QMetaType::Type type);
     /** Does this clinical exist?
      * @param type The covariate type to check
      * @return True if it exists, false otherwise
      * \sa Covariate
      */
-    [[nodiscard]] bool clinicalExists(const QString &id) const;
+    [[nodiscard]] bool clinicalExists(const QString& id) const;
     /** A covariate's unit.
      * @param id The covariate ID
      * @return The unit for the given covariate, or an invalid one otherwise
      * \sa Covariate
      */
-    [[nodiscard]] Unit covariateUnit(const QString &id) const;
+    [[nodiscard]] Unit covariateUnit(const QString& id) const;
     /** A covariate's data type.
      * A covariate may contains different kind of data (boolean, double, integer) and this function returns the corresponding data type given a covariate ID.
      * @param id The covariate ID
      * @return The given covariate type, or 0 if not found
      * \sa Covariate
      */
-    [[nodiscard]] QMetaType::Type covariateType(const QString &id) const;
+    [[nodiscard]] QMetaType::Type covariateType(const QString& id) const;
 
     /** A covariate's value.
      * @param id The covariate ID
      * @return The default value of the covariate, or -1.0 if not found
      * \sa Covariate
      */
-    [[nodiscard]] double covariateValue(const QString &id) const;
+    [[nodiscard]] double covariateValue(const QString& id) const;
 
     //! Returns a covariate default value.
     /** Returns a covariate default value for display puprose. The default value is either one of the
@@ -289,7 +295,7 @@ public:
      * @param id The covariate ID.
      * @return The covariate default value.
      */
-    [[nodiscard]] QString covariateDefaultValue(const QString &id) const;
+    [[nodiscard]] QString covariateDefaultValue(const QString& id) const;
 
     //! Returns a covariate list of possible values.
     /** Returns a covariate list of possible values. Those values are used to present the different
@@ -299,7 +305,7 @@ public:
      * @return The list of possible values, or an empty list if none are given.
      * \sa Covariate
      */
-    [[nodiscard]] QStringList covariateValuesList(const QString &id) const;
+    [[nodiscard]] QStringList covariateValuesList(const QString& id) const;
 
     /////////////////////////////////////////////////////////////
 
@@ -329,11 +335,11 @@ private:
     bool loadDefinitions();
 
     //Functions used to register the intakes, targets, covariates and intervals
-    bool registerIntakes(const EzTag *root);
-    bool registerTargets(const EzTag *root);
-    bool registerCovariates(const EzTag *root);
-    bool registerIntervals(const EzTag *root);
-    bool registerClinicals(const EzTag *root);
+    bool registerIntakes(const EzTag* root);
+    bool registerTargets(const EzTag* root);
+    bool registerCovariates(const EzTag* root);
+    bool registerIntervals(const EzTag* root);
+    bool registerClinicals(const EzTag* root);
 
     //Current language
     QString _language;
@@ -360,11 +366,11 @@ private:
     //Map of <Covariate ID, Covariate>
     QMap<QString, double> _covariatesValue;
     //Map of covariates descriptors
-    QMap<QString,Descriptor> _covariates;
+    QMap<QString, Descriptor> _covariates;
     //Map of covariates unit
-    QMap<QString,Unit> _covariatesUnit;
+    QMap<QString, Unit> _covariatesUnit;
     //Map of covariates type
-    QMap<QString,QMetaType::Type> _covariatesType;
+    QMap<QString, QMetaType::Type> _covariatesType;
     //Map of clinicals types
     QMap<QString, Descriptor> _clinicalsType;
     //////////////////////////////////////////////

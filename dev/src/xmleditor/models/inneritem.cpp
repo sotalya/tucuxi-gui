@@ -1,16 +1,10 @@
 #include "inneritem.h"
 
 //Constructor
-InnerItem::InnerItem(QDomElement node, DomItem *parent) : DomItem(node, parent)
-{
-
-}
+InnerItem::InnerItem(QDomElement node, DomItem* parent) : DomItem(node, parent) {}
 
 //Destructor
-InnerItem::~InnerItem()
-{
-
-}
+InnerItem::~InnerItem() {}
 
 //Initializes the item children
 void InnerItem::initChildrenImpl()
@@ -28,4 +22,3 @@ void InnerItem::initChildrenImpl()
         child = child.nextSiblingElement();
     }
 }
-

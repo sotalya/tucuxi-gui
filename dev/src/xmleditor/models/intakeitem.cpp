@@ -1,14 +1,12 @@
 #include "intakeitem.h"
+
 #include "core.h"
 #include "definitionmanager.h"
-#include "intakeparser.h"
 #include "intakeheadparser.h"
+#include "intakeparser.h"
 
 //Constructor
-IntakeItem::IntakeItem(QDomElement node, DomItem *parent) : InnerItem(node, parent)
-{
-
-}
+IntakeItem::IntakeItem(QDomElement node, DomItem* parent) : InnerItem(node, parent) {}
 
 //Returns the intake name
 QString IntakeItem::name() const
@@ -27,7 +25,7 @@ QString IntakeItem::name() const
 }
 
 //Returns an intake parser class name
- QByteArray IntakeItem::parserType() const
+QByteArray IntakeItem::parserType() const
 {
     return IntakeParser::staticMetaObject.className();
 }

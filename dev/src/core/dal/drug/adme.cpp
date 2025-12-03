@@ -20,13 +20,13 @@
  */
 
 
-#include "core/dal/drug/adme.h"
-
 #include <QObject>
 
-#include "core/definitionmanager.h"
+#include "core/dal/drug/adme.h"
+
 #include "core/core.h"
 #include "core/dal/drug/translatablestring.h"
+#include "core/definitionmanager.h"
 
 
 namespace Tucuxi {
@@ -53,11 +53,11 @@ AUTO_PROPERTY_IMPL(ADME, TranslatableString*, comments, Comments)
 
 bool ADME::isValid()
 {
-//    if (CORE->definitionManager()->validateIntake(_defaultIntake) && !_distribution.isEmpty() && !_elimination.isEmpty())
-//        return false;
-//    for(int i=0;i<_intakes.size();i++)
-//        if (CORE->definitionManager()->validateIntake(_intakes.at(i)) && !_distribution.isEmpty() && !_elimination.isEmpty())
-//            return false;
+    //    if (CORE->definitionManager()->validateIntake(_defaultIntake) && !_distribution.isEmpty() && !_elimination.isEmpty())
+    //        return false;
+    //    for(int i=0;i<_intakes.size();i++)
+    //        if (CORE->definitionManager()->validateIntake(_intakes.at(i)) && !_distribution.isEmpty() && !_elimination.isEmpty())
+    //            return false;
     return true;
 }
 
@@ -65,17 +65,37 @@ bool ADME::isValid()
 QString formulationAndRoutedescription(const Tucuxi::Core::DMFormulationAndRoute& _formulationAndRoute)
 {
     QString result;
-    switch(_formulationAndRoute.getAdministrationRoute()) {
-    case Tucuxi::Core::AdministrationRoute::Intramuscular : result = "Intramuscular"; break;
-    case Tucuxi::Core::AdministrationRoute::IntravenousBolus : result = "Intravenous bolus"; break;
-    case Tucuxi::Core::AdministrationRoute::IntravenousDrip : result = "Intravenous drip"; break;
-    case Tucuxi::Core::AdministrationRoute::Nasal : result = "Nasal"; break;
-    case Tucuxi::Core::AdministrationRoute::Oral : result = "Oral"; break;
-    case Tucuxi::Core::AdministrationRoute::Rectal : result = "Rectal"; break;
-    case Tucuxi::Core::AdministrationRoute::Subcutaneous : result = "Subcutaneous"; break;
-    case Tucuxi::Core::AdministrationRoute::Sublingual : result = "Sublingual"; break;
-    case Tucuxi::Core::AdministrationRoute::Transdermal : result = "Transdermal"; break;
-    default: result = "Undefined"; break;
+    switch (_formulationAndRoute.getAdministrationRoute()) {
+    case Tucuxi::Core::AdministrationRoute::Intramuscular:
+        result = "Intramuscular";
+        break;
+    case Tucuxi::Core::AdministrationRoute::IntravenousBolus:
+        result = "Intravenous bolus";
+        break;
+    case Tucuxi::Core::AdministrationRoute::IntravenousDrip:
+        result = "Intravenous drip";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Nasal:
+        result = "Nasal";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Oral:
+        result = "Oral";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Rectal:
+        result = "Rectal";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Subcutaneous:
+        result = "Subcutaneous";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Sublingual:
+        result = "Sublingual";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Transdermal:
+        result = "Transdermal";
+        break;
+    default:
+        result = "Undefined";
+        break;
     }
     return result;
 }
@@ -83,25 +103,46 @@ QString formulationAndRoutedescription(const Tucuxi::Core::DMFormulationAndRoute
 QString formulationAndRoutedescription(const Tucuxi::Core::FormulationAndRoute& _formulationAndRoute)
 {
     QString result;
-    switch(_formulationAndRoute.getAdministrationRoute()) {
-    case Tucuxi::Core::AdministrationRoute::Intramuscular : result = "Intramuscular"; break;
-    case Tucuxi::Core::AdministrationRoute::IntravenousBolus : result = "Intravenous bolus"; break;
-    case Tucuxi::Core::AdministrationRoute::IntravenousDrip : result = "Intravenous drip"; break;
-    case Tucuxi::Core::AdministrationRoute::Nasal : result = "Nasal"; break;
-    case Tucuxi::Core::AdministrationRoute::Oral : result = "Oral"; break;
-    case Tucuxi::Core::AdministrationRoute::Rectal : result = "Rectal"; break;
-    case Tucuxi::Core::AdministrationRoute::Subcutaneous : result = "Subcutaneous"; break;
-    case Tucuxi::Core::AdministrationRoute::Sublingual : result = "Sublingual"; break;
-    case Tucuxi::Core::AdministrationRoute::Transdermal : result = "Transdermal"; break;
-    default: result = "Undefined"; break;
+    switch (_formulationAndRoute.getAdministrationRoute()) {
+    case Tucuxi::Core::AdministrationRoute::Intramuscular:
+        result = "Intramuscular";
+        break;
+    case Tucuxi::Core::AdministrationRoute::IntravenousBolus:
+        result = "Intravenous bolus";
+        break;
+    case Tucuxi::Core::AdministrationRoute::IntravenousDrip:
+        result = "Intravenous drip";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Nasal:
+        result = "Nasal";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Oral:
+        result = "Oral";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Rectal:
+        result = "Rectal";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Subcutaneous:
+        result = "Subcutaneous";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Sublingual:
+        result = "Sublingual";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Transdermal:
+        result = "Transdermal";
+        break;
+    default:
+        result = "Undefined";
+        break;
     }
     return result;
 }
 
 
-void Admin::setFormulationAndRoute(Tucuxi::Core::FormulationAndRoute formulationAndRoute) {
+void Admin::setFormulationAndRoute(Tucuxi::Core::FormulationAndRoute formulationAndRoute)
+{
     _formulationAndRoute = formulationAndRoute;
-/*
+    /*
     // Here we update the route. Important for a correct display by the QML DialogTab
     switch (formulationAndRoute.getAbsorptionModel()) {
     case Tucuxi::Core::AbsorptionModel::Extravascular : {
@@ -124,24 +165,25 @@ void Admin::setFormulationAndRoute(Tucuxi::Core::FormulationAndRoute formulation
     setDescription(formulationAndRoutedescription(_formulationAndRoute));
 }
 
-void DMAdmin::setFormulationAndRoute(Tucuxi::Core::DMFormulationAndRoute formulationAndRoute) {
+void DMAdmin::setFormulationAndRoute(Tucuxi::Core::DMFormulationAndRoute formulationAndRoute)
+{
     _formulationAndRoute = formulationAndRoute;
 
     // Here we update the route. Important for a correct display by the QML DialogTab
     switch (formulationAndRoute.getAbsorptionModel()) {
-    case Tucuxi::Core::AbsorptionModel::Extravascular : {
+    case Tucuxi::Core::AbsorptionModel::Extravascular: {
         setRoute(DMAdmin::Route::EXTRA);
     } break;
-    case Tucuxi::Core::AbsorptionModel::ExtravascularLag : {
+    case Tucuxi::Core::AbsorptionModel::ExtravascularLag: {
         setRoute(DMAdmin::Route::EXTRALAG);
     } break;
-    case Tucuxi::Core::AbsorptionModel::Infusion : {
+    case Tucuxi::Core::AbsorptionModel::Infusion: {
         setRoute(DMAdmin::Route::INFUSION);
     } break;
-    case Tucuxi::Core::AbsorptionModel::Intravascular : {
+    case Tucuxi::Core::AbsorptionModel::Intravascular: {
         setRoute(DMAdmin::Route::BOLUS);
     } break;
-    case Tucuxi::Core::AbsorptionModel::Undefined : {
+    case Tucuxi::Core::AbsorptionModel::Undefined: {
         setRoute(DMAdmin::Route::UNVALID);
     }
     }

@@ -23,9 +23,10 @@
 #include <QStringList>
 
 #include "core/dal/drug/parameters.h"
+
+#include "core/core.h"
 #include "core/dal/drug/bsv.h"
 #include "core/dal/drug/errormodel.h"
-#include "core/core.h"
 #include "core/dal/drug/operation.h"
 #include "core/dal/drug/translatablestring.h"
 
@@ -54,11 +55,16 @@ AUTO_PROPERTY_IMPL(Parameter, OperationList*, operations, Operations)
 QString toString(ParameterType t)
 {
     switch (t) {
-    case POPULATION : return "Population";
-    case APRIORI : return "Apriori";
-    case APOSTERIORI : return "Aposteriori";
-    case MANUAL : return "Manual";
-    default : return "Should not be used";
+    case POPULATION:
+        return "Population";
+    case APRIORI:
+        return "Apriori";
+    case APOSTERIORI:
+        return "Aposteriori";
+    case MANUAL:
+        return "Manual";
+    default:
+        return "Should not be used";
     }
 }
 
@@ -81,32 +87,41 @@ ParameterType fromString(QString s)
 
 //--------------------- PARAMETER --------------------
 
-Parameter::Parameter(AbstractRepository *repository, QObject* parent) :
-    Entity(repository, parent),
-    _name(""),
-    _quantity(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _bsv(CoreFactory::createEntity<Bsv>(repository,this)),
-    _min(0),_max(0),_step(0),
-    _comments(CoreFactory::createEntity<TranslatableString>(repository,this)),
-    _operations(nullptr)
-{    _quantity->setValue(0);
+Parameter::Parameter(AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _name(""), _quantity(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _bsv(CoreFactory::createEntity<Bsv>(repository, this)), _min(0), _max(0), _step(0),
+      _comments(CoreFactory::createEntity<TranslatableString>(repository, this)), _operations(nullptr)
+{
+    _quantity->setValue(0);
     _quantity->setUnit(Unit());
 }
 
-Parameter::Parameter(AbstractRepository *repository, QObject* parent, QString pid, double value, double standard, double proportional, /*distribution::DistributionType distribution,*/ double min, double max, double step, Unit unit) :
-    Entity(repository, parent), _name(pid), _quantity(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _min(min), _max(max), _step(step) {
+Parameter::Parameter(
+        AbstractRepository* repository,
+        QObject* parent,
+        QString pid,
+        double value,
+        double standard,
+        double proportional,
+        /*distribution::DistributionType distribution,*/ double min,
+        double max,
+        double step,
+        Unit unit)
+    : Entity(repository, parent), _name(pid), _quantity(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _min(min), _max(max), _step(step)
+{
 
     _quantity->setValue(value);
     _quantity->setUnit(unit);
-    _bsv = CoreFactory::createEntity<Bsv>(repository,this);
+    _bsv = CoreFactory::createEntity<Bsv>(repository, this);
     _bsv->setStandard(standard);
     _bsv->setProportional(proportional);
 }
 
-Parameter::Parameter(AbstractRepository *repository, QObject* parent, SharedParameter _p) : Entity(repository, parent) {
+Parameter::Parameter(AbstractRepository* repository, QObject* parent, SharedParameter _p) : Entity(repository, parent)
+{
 
-    _bsv = CoreFactory::createEntity<Bsv>(repository,this);
+    _bsv = CoreFactory::createEntity<Bsv>(repository, this);
 
     setId(_p->id());
     setName(_p->getName());
@@ -141,9 +156,9 @@ bool Parameter::isVariable() const
 double Parameter::variance() const
 {
     if (_bsv->getStandard() != 0.0)
-        return _bsv->getStandard()*_bsv->getStandard();
+        return _bsv->getStandard() * _bsv->getStandard();
     if (_bsv->getProportional() != 0.0)
-        return _bsv->getProportional()*_bsv->getProportional();
+        return _bsv->getProportional() * _bsv->getProportional();
     return 0.0;
 }
 
@@ -162,23 +177,18 @@ QML_POINTERLIST_CLASS_IMPL(Parameters, Parameter)
 AUTO_PROPERTY_IMPL(ParameterSet, QDateTime, time, Time)
 AUTO_PROPERTY_IMPL(ParameterSet, Parameters*, parameters, Parameters)
 
-ParameterSet::ParameterSet(AbstractRepository *repository, QObject* parent)
-    : Entity(repository, parent),
-      _parameters(CoreFactory::createEntity<Parameters>(repository, this))
+ParameterSet::ParameterSet(AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _parameters(CoreFactory::createEntity<Parameters>(repository, this))
 {
 }
 
-ParameterSet::ParameterSet(ParameterType type, const QString &model) :
-    _type(type),
-    _model(model),
-    _parametersmap(*(new QMap<QString,SharedParameter>()))
+ParameterSet::ParameterSet(ParameterType type, const QString& model)
+    : _type(type), _model(model), _parametersmap(*(new QMap<QString, SharedParameter>()))
 {
 }
 
-ParameterSet::ParameterSet(AbstractRepository *repository, QObject* parent, ParameterSet* other) :
-    _type(other->_type),
-    _correlations(other->_correlations),
-    _model(other->_model)
+ParameterSet::ParameterSet(AbstractRepository* repository, QObject* parent, ParameterSet* other)
+    : _type(other->_type), _correlations(other->_correlations), _model(other->_model)
 {
     foreach (SharedParameter _p, other->_parametersmap) {
         // YTA : We should use a copy constructor here
@@ -210,12 +220,12 @@ QStringList ParameterSet::pids() const
     return _parametersmap.keys();
 }
 
-bool ParameterSet::contains(const QString &pid) const
+bool ParameterSet::contains(const QString& pid) const
 {
     return _parametersmap.contains(pid);
 }
 
-SharedParameter ParameterSet::get(const QString &pid) const
+SharedParameter ParameterSet::get(const QString& pid) const
 {
     return _parametersmap.value(pid);
 }
@@ -225,14 +235,14 @@ QString ParameterSet::model() const
     return _model;
 }
 
-void ParameterSet::setModel(const QString &model)
+void ParameterSet::setModel(const QString& model)
 {
     _model = model;
 }
 
-void ParameterSet::set(const SharedParameter &parameter)
+void ParameterSet::set(const SharedParameter& parameter)
 {
-    _parametersmap.insert(parameter->getName(),parameter);
+    _parametersmap.insert(parameter->getName(), parameter);
     _parameters->getList() = _parametersmap.values();
 }
 
@@ -267,7 +277,7 @@ int ParameterSet::size() const
 }
 
 //Adds a correlation to the parameters set
-bool ParameterSet::setCorrelation(QString param1, QString param2, const double &value)
+bool ParameterSet::setCorrelation(QString param1, QString param2, const double& value)
 {
     if (param1.isEmpty() || param2.isEmpty())
         return false;
@@ -289,13 +299,13 @@ double ParameterSet::correlation(QString param1, QString param2) const
         return _correlations.value(param2 + "__" + param1, 0.0);
 }
 
-void ParameterSet::copyCorrelationsFrom(ParameterSet &source)
+void ParameterSet::copyCorrelationsFrom(ParameterSet& source)
 {
     _correlations = source._correlations;
 }
 
 //Adds a correlation's comment set to the parameter set
-bool ParameterSet::setCorrelationComments(QString param1, QString param2, TranslatableString *comments)
+bool ParameterSet::setCorrelationComments(QString param1, QString param2, TranslatableString* comments)
 {
     if (param1.isEmpty() || param2.isEmpty())
         return false;
@@ -327,12 +337,12 @@ QStringList ParameterSet::correlationsKeys() const
     return _correlations.keys();
 }
 
-SharedParameter &ParameterSet::operator [](const QString &pid)
+SharedParameter& ParameterSet::operator[](const QString& pid)
 {
     return _parametersmap[pid];
 }
 
-const SharedParameter ParameterSet::operator [](const QString &pid) const
+const SharedParameter ParameterSet::operator[](const QString& pid) const
 {
     return _parametersmap[pid];
 }

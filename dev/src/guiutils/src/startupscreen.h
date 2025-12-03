@@ -24,8 +24,8 @@
 #define STARTUPSCREEN_H
 
 #include <QDialog>
-#include <QTextEdit>
 #include <QPushButton>
+#include <QTextEdit>
 
 namespace Tucuxi {
 namespace Gui {
@@ -35,20 +35,19 @@ class StartupScreen : public QDialog
 {
     Q_OBJECT
 public:
-    explicit StartupScreen(QWidget *parent = nullptr);
+    explicit StartupScreen(QWidget* parent = nullptr);
 
 protected:
-    QTextEdit *text;
-    QPushButton *buttonYes;
-    QPushButton *buttonNo;
+    QTextEdit* text;
+    QPushButton* buttonYes;
+    QPushButton* buttonNo;
 signals:
 
 public slots:
-
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // STARTUPSCREEN_H

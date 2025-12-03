@@ -39,7 +39,6 @@
 class TqfLogger
 {
 public:
-
     ///
     /// \brief Returns the only instance of TqfLogger
     /// \return The only instance of TqfLogger
@@ -51,7 +50,7 @@ public:
     /// \param path The path
     /// The folder shall exist, Tucuxi will not create it
     ///
-    void setPath(const QString &path);
+    void setPath(const QString& path);
 
     ///
     /// \brief Enables or not the logging
@@ -69,7 +68,6 @@ public:
     void log(const Tucuxi::Core::ComputingRequest& _request);
 
 private:
-
     /// Singleton pattern, so a private constructor
     TqfLogger() = default;
 

@@ -20,9 +20,9 @@
  */
 
 
-#include "core/drugxmldescriptor.h"
-
 #include <QFile>
+
+#include "core/drugxmldescriptor.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -31,22 +31,13 @@ namespace Core {
 
 
 //Default contructor
-DrugXmlDescriptor::DrugXmlDescriptor(const QString &drugId) : _drugId(drugId)
-{
-
-}
+DrugXmlDescriptor::DrugXmlDescriptor(const QString& drugId) : _drugId(drugId) {}
 
 //Check if the drug descriptor is valid
 bool DrugXmlDescriptor::isValid() const
 {
-    return !_drugId.isEmpty()          &&
-           !_atc.isEmpty()         &&
-           !_name.isEmpty()        &&
-           !_domain.isEmpty()      &&
-           !_study.isEmpty()       &&
-           !_description.isEmpty() &&
-           !_pkModelId.isEmpty()     &&
-           QFile::exists(_filePath);
+    return !_drugId.isEmpty() && !_atc.isEmpty() && !_name.isEmpty() && !_domain.isEmpty() && !_study.isEmpty()
+           && !_description.isEmpty() && !_pkModelId.isEmpty() && QFile::exists(_filePath);
 }
 
 //Returns the drug ID
@@ -62,7 +53,7 @@ QString DrugXmlDescriptor::file() const
 }
 
 //Sets the drug file path
-void DrugXmlDescriptor::setFile(const QString &filePath)
+void DrugXmlDescriptor::setFile(const QString& filePath)
 {
     _filePath = filePath;
 }
@@ -74,7 +65,7 @@ QString DrugXmlDescriptor::pkModelId() const
 }
 
 //Sets the drug model ID
-void DrugXmlDescriptor::setDrugModelId(const QString &modelId)
+void DrugXmlDescriptor::setDrugModelId(const QString& modelId)
 {
     _drugModelId = modelId;
 }
@@ -86,7 +77,7 @@ QString DrugXmlDescriptor::drugModelId() const
 }
 
 //Sets the Pk model ID
-void DrugXmlDescriptor::setPkModelId(const QString &modelId)
+void DrugXmlDescriptor::setPkModelId(const QString& modelId)
 {
     _pkModelId = modelId;
 }
@@ -98,7 +89,7 @@ QString DrugXmlDescriptor::atc() const
 }
 
 //Sets the drug ATC
-void DrugXmlDescriptor::setAtc(const QString &atc)
+void DrugXmlDescriptor::setAtc(const QString& atc)
 {
     _atc = atc;
 }
@@ -110,7 +101,7 @@ QString DrugXmlDescriptor::name() const
 }
 
 //Sets the drug name
-void DrugXmlDescriptor::setName(const QString &name)
+void DrugXmlDescriptor::setName(const QString& name)
 {
     _name = name;
 }
@@ -122,7 +113,7 @@ QString DrugXmlDescriptor::domainName() const
 }
 
 //Sets the domain name
-void DrugXmlDescriptor::setDomainName(const QString &domainName)
+void DrugXmlDescriptor::setDomainName(const QString& domainName)
 {
     _domain = domainName;
 }
@@ -134,7 +125,7 @@ QString DrugXmlDescriptor::studyName() const
 }
 
 //Sets the study name
-void DrugXmlDescriptor::setStudyName(const QString &studyName)
+void DrugXmlDescriptor::setStudyName(const QString& studyName)
 {
     _study = studyName;
 }
@@ -146,7 +137,7 @@ QString DrugXmlDescriptor::description() const
 }
 
 //Sets the drug description
-void DrugXmlDescriptor::setDescription(const QString &description)
+void DrugXmlDescriptor::setDescription(const QString& description)
 {
     _description = description;
 }
@@ -154,4 +145,3 @@ void DrugXmlDescriptor::setDescription(const QString &description)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

@@ -27,55 +27,50 @@ namespace Gui {
 namespace Rest {
 
 
-MessageContent::MessageContent() :
-    content(),
-    lists()
-{
-
-}
+MessageContent::MessageContent() : content(), lists() {}
 
 MessageContent::~MessageContent() = default;
 
-QString MessageContent::value(const QString &key, const QString &defaultValue) const
+QString MessageContent::value(const QString& key, const QString& defaultValue) const
 {
     return content.value(key, defaultValue);
 }
 
-bool MessageContent::isValueSet(const QString &key) const
+bool MessageContent::isValueSet(const QString& key) const
 {
     return content.contains(key);
 }
 
-void MessageContent::setValue(const QString &key, const QString &value)
+void MessageContent::setValue(const QString& key, const QString& value)
 {
     content.insert(key, value);
 }
 
-void MessageContent::removeValue(const QString &key)
+void MessageContent::removeValue(const QString& key)
 {
     content.remove(key);
 }
 
-QList<MessageContent> MessageContent::list(const QString &key) const
+QList<MessageContent> MessageContent::list(const QString& key) const
 {
     return lists.values(key);
 }
 
-int MessageContent::listCount(const QString &key) const
+int MessageContent::listCount(const QString& key) const
 {
     return lists.values(key).count();
 }
 
-void MessageContent::addToList(const QString &key, const MessageContent &item)
+void MessageContent::addToList(const QString& key, const MessageContent& item)
 {
     lists.insert(key, item);
 }
 
-void MessageContent::removeList(const QString &key)
+void MessageContent::removeList(const QString& key)
 {
     lists.remove(key);
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

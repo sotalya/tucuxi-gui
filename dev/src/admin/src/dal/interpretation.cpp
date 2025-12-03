@@ -22,23 +22,24 @@
 
 #include "admin/src/dal/interpretation.h"
 
-#include "interpretationrequest.h"
-#include "interpretationanalysis.h"
+#include "admin/src/dal/practician.h"
+#include "admin/src/dal/validationstatus.h"
 #include "core/corefactory.h"
 #include "core/dal/dosage.h"
 #include "core/dal/drugresponseanalysis.h"
-#include "admin/src/dal/validationstatus.h"
-#include "admin/src/dal/practician.h"
+#include "interpretationanalysis.h"
+#include "interpretationrequest.h"
 
 using namespace Tucuxi::Gui::Admin;
 
-Interpretation::Interpretation(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent), _intepretationType(InterpretationType::Undefined)
+Interpretation::Interpretation(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _intepretationType(InterpretationType::Undefined)
 {
     setId(-1);
     _request = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationRequest>(repository, this);
     _analysis = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationAnalysis>(repository, this);
-    _drugResponseAnalysis = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugResponseAnalysis>(repository, this);
+    _drugResponseAnalysis =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugResponseAnalysis>(repository, this);
     _analyst = Tucuxi::Gui::Core::CoreFactory::createEntity<Practician>(repository, this);
     _validationStatus = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidationStatus>(repository, this);
     _selectedAdjustment = nullptr;

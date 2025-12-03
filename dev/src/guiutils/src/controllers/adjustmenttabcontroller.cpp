@@ -21,29 +21,32 @@
 
 
 #include "adjustmenttabcontroller.h"
-#include "interpretationcontroller.h"
-#include "core/dal/dosage.h"
+
 #include "admin/src/dal/interpretation.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/drug/doses.h"
-#include "core/dal/drug/intervals.h"
-#include "core/dal/drug/infusions.h"
-#include "core/dal/predictionspec.h"
 #include "core/dal/chartdata.h"
-#include "core/dal/drugtreatment.h"
+#include "core/dal/dosage.h"
+#include "core/dal/drug/doses.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/infusions.h"
+#include "core/dal/drug/intervals.h"
 #include "core/dal/drug/standardtreatment.h"
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/drugtreatment.h"
+#include "core/dal/predictionspec.h"
+#include "interpretationcontroller.h"
 
 using namespace Tucuxi::Gui::GuiUtils;
 
-STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::AdjustmentTabController, Tucuxi::Gui::Core::DosageHistory*, adjustments, Adjustments)
-STD_PROPERTY_IMPL(Tucuxi::Gui::GuiUtils::AdjustmentTabController, bool, isManualAdjustmentDefined, IsManualAdjustmentDefined)
+STD_PROPERTY_IMPL(
+        Tucuxi::Gui::GuiUtils::AdjustmentTabController, Tucuxi::Gui::Core::DosageHistory*, adjustments, Adjustments)
+STD_PROPERTY_IMPL(
+        Tucuxi::Gui::GuiUtils::AdjustmentTabController, bool, isManualAdjustmentDefined, IsManualAdjustmentDefined)
 
 static const char* MANUAL = "Manual";
 static const char* SUGGESTED = "Suggested";
 
-Tucuxi::Gui::GuiUtils::AdjustmentTabController::AdjustmentTabController(QObject *parent) : AbstractViewController(parent),
-    _isManualAdjustmentDefined(false)
+Tucuxi::Gui::GuiUtils::AdjustmentTabController::AdjustmentTabController(QObject* parent)
+    : AbstractViewController(parent), _isManualAdjustmentDefined(false)
 {
     _adjustments = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO, this);
 }
@@ -57,9 +60,10 @@ QDateTime Tucuxi::Gui::GuiUtils::AdjustmentTabController::getAdjustmentDate() co
 void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setAdjustmentDate(QDateTime date)
 {
     // Round it at the minute
-    date = date.fromMSecsSinceEpoch(60000*(date.toMSecsSinceEpoch()/60000));
+    date = date.fromMSecsSinceEpoch(60000 * (date.toMSecsSinceEpoch() / 60000));
 
-    if (date == getAdjustmentDate()) return;
+    if (date == getAdjustmentDate())
+        return;
 
     masterController->getPredictionSpec()->setAdjustmentDate(date);
     masterController->getInterpretation()->setAdjustmentDate(date);
@@ -102,9 +106,10 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setAdjustmentWithRestPeriod
 void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setAdjustmentDateFromMaster(QDateTime date)
 {
     // Round it at the minute
-    date = date.fromMSecsSinceEpoch(60000*(date.toMSecsSinceEpoch()/60000));
+    date = date.fromMSecsSinceEpoch(60000 * (date.toMSecsSinceEpoch() / 60000));
 
-    if (date == getAdjustmentDate()) return;
+    if (date == getAdjustmentDate())
+        return;
 
     masterController->getPredictionSpec()->setAdjustmentDate(date);
     masterController->getInterpretation()->setAdjustmentDate(date);
@@ -115,7 +120,7 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setAdjustmentDateFromMaster
 void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setInitialAdjustmentDateFromMaster(QDateTime date)
 {
     // Round it at the minute
-    date = date.fromMSecsSinceEpoch(60000*(date.toMSecsSinceEpoch()/60000));
+    date = date.fromMSecsSinceEpoch(60000 * (date.toMSecsSinceEpoch() / 60000));
 
     masterController->getPredictionSpec()->setAdjustmentDate(date);
     masterController->getInterpretation()->setAdjustmentDate(date);
@@ -182,7 +187,8 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setDbTinf(int index, double
 
 void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setDbInterval(int index, double interval)
 {
-    if (!isIndexValid(index)) return;
+    if (!isIndexValid(index))
+        return;
 
     // We set the interval in hours
     Tucuxi::Gui::Core::Dosage* adjustment = _adjustments->at(index);
@@ -195,19 +201,20 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setDbInterval(int index, do
 
 void Tucuxi::Gui::GuiUtils::AdjustmentTabController::addAdjustment()
 {
-    auto *drugModel = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel();
+    auto* drugModel = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel();
 
-    auto* adjustment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::AdjustmentDosage>(ABSTRACTREPO, _adjustments);
+    auto* adjustment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::AdjustmentDosage>(
+            ABSTRACTREPO, _adjustments);
     adjustment->setApplied(getAdjustmentDate());
     adjustment->setEndTime(getAdjustmentDate().addDays(1));
-    adjustment->getRoute()->setFormulationAndRoute(drugModel->getAdme()->getDefaultIntake()->getFormulationAndRoute().getTreatmentFormulationAndRoute());
+    adjustment->getRoute()->setFormulationAndRoute(
+            drugModel->getAdme()->getDefaultIntake()->getFormulationAndRoute().getTreatmentFormulationAndRoute());
     adjustment->getRoute()->setDescription(drugModel->getAdme()->getDefaultIntake()->getDescription());
     adjustment->getQuantity()->setDbvalue(drugModel->getDoses()->getQuantity()->value());
     adjustment->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit("mg"));
     adjustment->setDbinterval(drugModel->getIntervals()->getQuantity()->value());
 
-    if (drugModel->getInfusions()->getQuantity()->value() > 0.0)
-    {
+    if (drugModel->getInfusions()->getQuantity()->value() > 0.0) {
         adjustment->setDbtinf(drugModel->getInfusions()->getQuantity()->value());
     }
 
@@ -240,11 +247,11 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::removeAdjustment(int index)
 
 void Tucuxi::Gui::GuiUtils::AdjustmentTabController::selectAdjustment(int index)
 {
-    Tucuxi::Gui::Core::Adjustments *adjustments = _chartData->getRevPred()->getAdjustments();
+    Tucuxi::Gui::Core::Adjustments* adjustments = _chartData->getRevPred()->getAdjustments();
     Q_ASSERT(adjustments->size() > index);
     if (adjustments->size() <= index) {
         return;
-    }    
+    }
 
 
     removeFromTreatement(SUGGESTED);
@@ -252,7 +259,8 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::selectAdjustment(int index)
     for (int i = 0; i < adjustments->at(index)->getDosageHistory()->size(); i++) {
         Tucuxi::Gui::Core::Dosage* suggestedAdjustment = adjustments->at(index)->getDosageHistory()->at(i);
 
-        auto* adjustment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::AdjustmentDosage>(ABSTRACTREPO, _adjustments);
+        auto* adjustment = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::AdjustmentDosage>(
+                ABSTRACTREPO, _adjustments);
         adjustment->setApplied(suggestedAdjustment->getApplied());
         adjustment->setEndTime(suggestedAdjustment->getEndTime());
         adjustment->getRoute()->setFormulationAndRoute(suggestedAdjustment->getRoute()->getFormulationAndRoute());
@@ -278,7 +286,7 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::forceRefresh()
     masterController->adjustmentUpdated();
 }
 
-void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setChartData(Tucuxi::Gui::Core::ChartData *chartData)
+void Tucuxi::Gui::GuiUtils::AdjustmentTabController::setChartData(Tucuxi::Gui::Core::ChartData* chartData)
 {
     _chartData = chartData;
 }
@@ -287,7 +295,8 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::onDosageUpdated()
 {
     // Check if we need to update the adjustment date
     QDateTime newAdjustmentDate;
-    Tucuxi::Gui::Core::DosageHistory* dosageHistory = masterController->getInterpretation()->getDrugResponseAnalysis()->getTreatment()->getDosages();
+    Tucuxi::Gui::Core::DosageHistory* dosageHistory =
+            masterController->getInterpretation()->getDrugResponseAnalysis()->getTreatment()->getDosages();
     if (dosageHistory->getNextIntake(QDateTime::currentDateTime(), newAdjustmentDate)) {
         setAdjustmentDate(newAdjustmentDate);
     }
@@ -305,26 +314,27 @@ bool Tucuxi::Gui::GuiUtils::AdjustmentTabController::isIndexValid(int index)
     return (index >= 0) && (index < _adjustments->size());
 }
 
-void Tucuxi::Gui::GuiUtils::AdjustmentTabController::removeFromTreatement(const QString &type)
+void Tucuxi::Gui::GuiUtils::AdjustmentTabController::removeFromTreatement(const QString& type)
 {
-    for (int i=0; i<_adjustments->size(); i++){
+    for (int i = 0; i < _adjustments->size(); i++) {
         if (static_cast<Tucuxi::Gui::Core::AdjustmentDosage*>(_adjustments->at(i))->getType() == type) {
             _adjustments->remove(i);
             if (i >= 0) {
-                i --;
+                i--;
             }
         }
     }
 }
 
-bool Tucuxi::Gui::GuiUtils::AdjustmentTabController::compareAdjustment(const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b)
+bool Tucuxi::Gui::GuiUtils::AdjustmentTabController::compareAdjustment(
+        const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b)
 {
     return (a->getApplied() < b->getApplied());
 }
 
-Tucuxi::Gui::Core::AdjustmentDosage* Tucuxi::Gui::GuiUtils::AdjustmentTabController::getAdjustment(const QString &type)
+Tucuxi::Gui::Core::AdjustmentDosage* Tucuxi::Gui::GuiUtils::AdjustmentTabController::getAdjustment(const QString& type)
 {
-    for (int i=0; i<_adjustments->size(); i++) {
+    for (int i = 0; i < _adjustments->size(); i++) {
         auto* adj = static_cast<Tucuxi::Gui::Core::AdjustmentDosage*>(_adjustments->at(i));
         if (adj->getType() == type) {
             return adj;
@@ -334,9 +344,10 @@ Tucuxi::Gui::Core::AdjustmentDosage* Tucuxi::Gui::GuiUtils::AdjustmentTabControl
 }
 
 
-Tucuxi::Gui::Core::AdjustmentDosage* Tucuxi::Gui::GuiUtils::AdjustmentTabController::getLastAdjustment(const QString &type)
+Tucuxi::Gui::Core::AdjustmentDosage* Tucuxi::Gui::GuiUtils::AdjustmentTabController::getLastAdjustment(
+        const QString& type)
 {
-    for (int i=_adjustments->size() - 1; i >= 0; i--) {
+    for (int i = _adjustments->size() - 1; i >= 0; i--) {
         auto* adj = static_cast<Tucuxi::Gui::Core::AdjustmentDosage*>(_adjustments->at(i));
         if (adj->getType() == type) {
             return adj;
@@ -346,7 +357,8 @@ Tucuxi::Gui::Core::AdjustmentDosage* Tucuxi::Gui::GuiUtils::AdjustmentTabControl
 }
 
 
-void Tucuxi::Gui::GuiUtils::AdjustmentTabController::adaptDates(const Tucuxi::Gui::Core::AdjustmentDosage *manual, Tucuxi::Gui::Core::AdjustmentDosage *suggested)
+void Tucuxi::Gui::GuiUtils::AdjustmentTabController::adaptDates(
+        const Tucuxi::Gui::Core::AdjustmentDosage* manual, Tucuxi::Gui::Core::AdjustmentDosage* suggested)
 {
     if (suggested != nullptr) {
         QDateTime appliedDate = suggested->getApplied();
@@ -354,7 +366,11 @@ void Tucuxi::Gui::GuiUtils::AdjustmentTabController::adaptDates(const Tucuxi::Gu
             appliedDate = manual->getEndTime();
         }
         suggested->setApplied(appliedDate);
-        if (!masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel()->getStandardTreatment()->getIsFixedDuration()) {
+        if (!masterController->getInterpretation()
+                     ->getDrugResponseAnalysis()
+                     ->getDrugModel()
+                     ->getStandardTreatment()
+                     ->getIsFixedDuration()) {
             suggested->setEndTime(appliedDate.addMonths(1));
         }
     }

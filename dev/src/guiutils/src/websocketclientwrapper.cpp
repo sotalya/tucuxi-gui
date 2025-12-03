@@ -20,9 +20,9 @@
  */
 
 
-#include "websocketclientwrapper.h"
-
 #include <QtWebSockets/QWebSocketServer>
+
+#include "websocketclientwrapper.h"
 
 #include "websockettransport.h"
 
@@ -43,12 +43,10 @@
 
 using namespace Tucuxi::Gui::GuiUtils;
 
-WebSocketClientWrapper::WebSocketClientWrapper(QWebSocketServer *server, QObject *parent)
-    : QObject(parent)
-    , m_server(server)
+WebSocketClientWrapper::WebSocketClientWrapper(QWebSocketServer* server, QObject* parent)
+    : QObject(parent), m_server(server)
 {
-    connect(server, &QWebSocketServer::newConnection,
-            this, &WebSocketClientWrapper::handleNewConnection);
+    connect(server, &QWebSocketServer::newConnection, this, &WebSocketClientWrapper::handleNewConnection);
 }
 
 /**

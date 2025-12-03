@@ -1,11 +1,9 @@
 #include "operationitem.h"
+
 #include "operationparser.h"
 
 //Constructor
-OperationItem::OperationItem(QDomElement node, DomItem *parent) : OuterItem(node, parent)
-{
-
-}
+OperationItem::OperationItem(QDomElement node, DomItem* parent) : OuterItem(node, parent) {}
 
 //Returns the name of the operation parameter
 QString OperationItem::name() const

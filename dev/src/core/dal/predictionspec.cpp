@@ -68,7 +68,7 @@ QString PredictionSpec::calculationTypeToString(CalculationType type)
     return typeStringMap.value(type, "UndefinedCalculation");
 }
 
-PredictionSpec::CalculationType PredictionSpec::stringToCalculationType(const QString &string)
+PredictionSpec::CalculationType PredictionSpec::stringToCalculationType(const QString& string)
 {
     checkMap();
     return typeStringMap.key(string, CalculationType::Undefined);
@@ -77,9 +77,3 @@ PredictionSpec::CalculationType PredictionSpec::stringToCalculationType(const QS
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-
-
-
-
-
-

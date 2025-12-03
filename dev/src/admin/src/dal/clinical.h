@@ -23,18 +23,16 @@
 #ifndef CLINICAL_H
 #define CLINICAL_H
 
-#include <QString>
-#include <QMetaType>
 #include <QDateTime>
 #include <QMetaType>
 #include <QObject>
+#include <QString>
 
-#include "core/utils/ezutils.h"
-#include "core/utils/units.h"
-
+#include "admin/src/dal/patient.h"
 #include "core/dal/entity.h"
 #include "core/utils/autoproperty.h"
-#include "admin/src/dal/patient.h"
+#include "core/utils/ezutils.h"
+#include "core/utils/units.h"
 
 //class Patient;
 
@@ -50,7 +48,8 @@ namespace Admin {
  * A clinical is a medical information about a patient.
  * Its identifier is unique along the whole software and in the local database.
  */
-class Clinical : public Tucuxi::Gui::Core::Entity {
+class Clinical : public Tucuxi::Gui::Core::Entity
+{
     Q_OBJECT
 
     ADMIN_ENTITY_UTILS(Clinical)
@@ -63,24 +62,44 @@ class Clinical : public Tucuxi::Gui::Core::Entity {
     AUTO_PROPERTY_DECL(int, patient_id, Patient_id)
 
 public:
+    Q_INVOKABLE Clinical(
+            Tucuxi::Gui::Core::AbstractRepository* repository,
+            QObject* parent = nullptr,
+            const QString& name = "",
+            const QDateTime& date = QDateTime());
+    Q_INVOKABLE Clinical(
+            Tucuxi::Gui::Core::AbstractRepository* repository,
+            QObject* parent,
+            const QString& name,
+            const QDateTime& date,
+            QString value);
 
-    Q_INVOKABLE Clinical(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent = nullptr, const QString &name = "", const QDateTime &date = QDateTime());
-    Q_INVOKABLE Clinical(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent, const QString &name, const QDateTime &date, QString value);
+    [[nodiscard]] QString description() const
+    {
+        return _description;
+    }
+    void setDescription(QString description)
+    {
+        _description = description;
+    }
 
-    [[nodiscard]] QString description() const {return _description;}
-    void setDescription(QString description) {_description = description;}
-
-    [[nodiscard]] Tucuxi::Gui::Core::Descriptor descriptor() const {return _descriptor;}
-    void setDescriptor(Tucuxi::Gui::Core::Descriptor descriptor) {_descriptor = descriptor;}
+    [[nodiscard]] Tucuxi::Gui::Core::Descriptor descriptor() const
+    {
+        return _descriptor;
+    }
+    void setDescriptor(Tucuxi::Gui::Core::Descriptor descriptor)
+    {
+        _descriptor = descriptor;
+    }
 
     [[nodiscard]] QString toString() const;
-    [[nodiscard]] bool isValid () const;
+    [[nodiscard]] bool isValid() const;
 
-    void operator= (QString value);
+    void operator=(QString value);
 
-    bool operator== (Clinical* ) const;
+    bool operator==(Clinical*) const;
 
-    bool operator!= (Clinical* ) const;
+    bool operator!=(Clinical*) const;
 
 signals:
     void descriptorChanged(Tucuxi::Gui::Core::Descriptor);
@@ -99,17 +118,17 @@ private:
  */
 class ClinicalSet : public QList<Clinical*>
 {
-public :
+public:
     ClinicalSet(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent) {}
     //! Find if a clinical is in the list, and return its place (or -1 if not found).
-    [[nodiscard]] int find (const QString &name) const;
+    [[nodiscard]] int find(const QString& name) const;
     //! Compare the two lists, item by item.
-    [[nodiscard]] bool operator== (const ClinicalSet &) const;
+    [[nodiscard]] bool operator==(const ClinicalSet&) const;
 };
-using SharedClinicalSet = ClinicalSet *;
-}
-}
-}
+using SharedClinicalSet = ClinicalSet*;
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Clinical*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Clinical*>)

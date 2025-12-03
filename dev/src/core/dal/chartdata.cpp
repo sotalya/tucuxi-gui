@@ -33,19 +33,17 @@ Q_AUTO_PROPERTY_IMPL(ChartData, PredictionResult*, apoPred, ApoPred)
 Q_AUTO_PROPERTY_IMPL(ChartData, PredictionResult*, revPred, RevPred)
 Q_AUTO_PROPERTY_IMPL(ChartData, PredictionResult*, adjPred, AdjPred)
 
-ChartData::ChartData(AbstractRepository *repository,QObject *parent)
-    : Entity(repository, parent),
-      _popPred(CoreFactory::createEntity<PredictionResult>(repository, this)),
+ChartData::ChartData(AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _popPred(CoreFactory::createEntity<PredictionResult>(repository, this)),
       _aprPred(CoreFactory::createEntity<PredictionResult>(repository, this)),
       _apoPred(CoreFactory::createEntity<PredictionResult>(repository, this)),
       _revPred(CoreFactory::createEntity<PredictionResult>(repository, this)),
       _adjPred(CoreFactory::createEntity<PredictionResult>(repository, this))
 {
-
 }
 
 void ChartData::initialize()
-{/*
+{ /*
     if (_popPred)
         _popPred->deleteLater();
     if (_aprPred)
@@ -62,9 +60,8 @@ void ChartData::initialize()
     _apoPred = CoreFactory::createEntity<PredictionResult>(_repository, this);
     _revPred = CoreFactory::createEntity<PredictionResult>(_repository, this);
     _adjPred = CoreFactory::createEntity<PredictionResult>(_repository, this);
-
 }
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi

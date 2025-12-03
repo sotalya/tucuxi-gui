@@ -23,10 +23,10 @@
 #ifndef PARTIALREQUEST_H
 #define PARTIALREQUEST_H
 
-#include "core/dal/entity.h"
+#include "admin/src/dal/measure.h"
 #include "admin/src/dal/patient.h"
 #include "admin/src/dal/practician.h"
-#include "admin/src/dal/measure.h"
+#include "core/dal/entity.h"
 #include "institute.h"
 
 Q_MOC_INCLUDE("core/dal/drug/drug.h")
@@ -35,10 +35,10 @@ Q_MOC_INCLUDE("core/dal/drug/drug.h")
 namespace Tucuxi {
 namespace Gui {
 namespace Core {
-    class ActiveSubstance;
+class ActiveSubstance;
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -59,14 +59,14 @@ class PartialRequest : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY(Measure*, sample)
 
 public:
-    Q_INVOKABLE PartialRequest(Tucuxi::Gui::Core::AbstractRepository *repository = nullptr, QObject *parent = nullptr);
-    Q_INVOKABLE PartialRequest(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent = nullptr);
-
+    Q_INVOKABLE PartialRequest(Tucuxi::Gui::Core::AbstractRepository* repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE PartialRequest(
+            Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent = nullptr);
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::PartialRequest*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::PartialRequest*>)
@@ -77,18 +77,19 @@ namespace Admin {
 
 class PartialRequestSet : public QList<Tucuxi::Gui::Admin::PartialRequest*>
 {
-public :
-    PartialRequestSet(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent = nullptr) {}
-    PartialRequestSet(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent, const PartialRequestSet* &other);
+public:
+    PartialRequestSet(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr) {}
+    PartialRequestSet(
+            Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent, const PartialRequestSet*& other);
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::PartialRequestSet*)
 
-using SharedPartialRequest = Tucuxi::Gui::Admin::PartialRequest *;
-using SharedPartialRequestSet = Tucuxi::Gui::Admin::PartialRequestSet *;
+using SharedPartialRequest = Tucuxi::Gui::Admin::PartialRequest*;
+using SharedPartialRequestSet = Tucuxi::Gui::Admin::PartialRequestSet*;
 
 #endif // PARTIALREQUEST_H

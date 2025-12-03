@@ -37,10 +37,13 @@ namespace math {
 class ProcessingAborter
 {
 public:
-    virtual bool shouldAbort() { return false;}
+    virtual bool shouldAbort()
+    {
+        return false;
+    }
 };
 
-}
-}
+} // namespace math
+} // namespace Tucuxi
 
 #endif // ABORTER_H

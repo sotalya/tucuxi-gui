@@ -43,10 +43,14 @@ class PersistentFileDialog : public QFileDialog
 
 public:
     //! Constructor.
-    PersistentFileDialog(QWidget *parent, Qt::WindowFlags flags);
+    PersistentFileDialog(QWidget* parent, Qt::WindowFlags flags);
 
     //! Constructor.
-    PersistentFileDialog(QWidget *parent = nullptr, const QString &caption = QString(), const QString &directory = QString(), const QString &filter = QString());
+    PersistentFileDialog(
+            QWidget* parent = nullptr,
+            const QString& caption = QString(),
+            const QString& directory = QString(),
+            const QString& filter = QString());
 
 public slots:
 
@@ -60,10 +64,10 @@ public slots:
 
 protected slots:
     //Save the current directory
-    void setCurrentDirectory(const QString &directory);
+    void setCurrentDirectory(const QString& directory);
 
     //Save the current file
-    void setCurrentFile(const QString &file);
+    void setCurrentFile(const QString& file);
 
 private:
     //Establish the internal connections
@@ -72,11 +76,10 @@ private:
     //The current directory and file
     QString _currentDirectory;
     QString _currentFile;
-
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // PERSISTENTFILEDIALOG_H

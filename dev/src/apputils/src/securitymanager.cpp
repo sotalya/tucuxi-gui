@@ -21,18 +21,19 @@
 
 
 #include "apputils/src/securitymanager.h"
+
 #include "core/core.h"
 //#include "dbinterface.h"
 //#include "core_errors.h"
 //#include "coremessagehandler.h"
-#include "core/interfaces/abstractrepository.h"
-#include "apputils/src/apputilsrepository.h"
-#include "core/utils/logging.h"
-#include "core/errors_core.h"
-
-#include <QVariant>
 #include <QRegularExpression>
 #include <QRegularExpressionValidator>
+#include <QVariant>
+
+#include "apputils/src/apputilsrepository.h"
+#include "core/errors_core.h"
+#include "core/interfaces/abstractrepository.h"
+#include "core/utils/logging.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -40,47 +41,53 @@ namespace Core {
 
 
 //The unique instance
-SecurityManager *SecurityManager::_instance = nullptr;
+SecurityManager* SecurityManager::_instance = nullptr;
 
 //The information texts
-const char *const SecurityManager::_INFORMATION_ENCRYPTION = QT_TR_NOOP_UTF8(
-            "<html><head/><body><p align=\"justify\">In Tucuxi, you have the possibility to "
-            "encrypt sensitive data such as personal information and medical records. Encryting "
-            "sensitive data may be useful as it restricts access to users with valid usernames and "
-            "passwords. If a malicious or unauthorized user were to obtain an encrypted database, "
-            "the data would still be well protected, and the user would be unable to retreive the "
-            "data without a valid username and password.</p><p align=\"justify\">If you decide to "
-            "encrypt your data, <span style=\" font-weight:600; color:#ff0000;\">be aware that if "
-            "you lose your username and/or password, the data in the database will be permanently "
-            "lost</span>. If you decide not to encrypt your data, you would be able to recover it, "
-            "but anyone else with access to the database would also. In either case, you still need "
-            "to provide a valid username and password to use Tucuxi.</p></body></html>");
+const char* const SecurityManager::_INFORMATION_ENCRYPTION =
+        QT_TR_NOOP_UTF8("<html><head/><body><p align=\"justify\">In Tucuxi, you have the possibility to "
+                        "encrypt sensitive data such as personal information and medical records. Encryting "
+                        "sensitive data may be useful as it restricts access to users with valid usernames and "
+                        "passwords. If a malicious or unauthorized user were to obtain an encrypted database, "
+                        "the data would still be well protected, and the user would be unable to retreive the "
+                        "data without a valid username and password.</p><p align=\"justify\">If you decide to "
+                        "encrypt your data, <span style=\" font-weight:600; color:#ff0000;\">be aware that if "
+                        "you lose your username and/or password, the data in the database will be permanently "
+                        "lost</span>. If you decide not to encrypt your data, you would be able to recover it, "
+                        "but anyone else with access to the database would also. In either case, you still need "
+                        "to provide a valid username and password to use Tucuxi.</p></body></html>");
 
 //The username error strings
-const char *const SecurityManager::_USERNAME_TOO_SHORT  = QT_TR_NOOP_UTF8("The username must contain at least %1 characters");
-const char *const SecurityManager::_USERNAME_DUPLICATED = QT_TR_NOOP_UTF8("The username already exists");
+const char* const SecurityManager::_USERNAME_TOO_SHORT =
+        QT_TR_NOOP_UTF8("The username must contain at least %1 characters");
+const char* const SecurityManager::_USERNAME_DUPLICATED = QT_TR_NOOP_UTF8("The username already exists");
 
 //The password error strings
-const char *const SecurityManager::_PASSWORD_TOO_SHORT  = QT_TR_NOOP_UTF8("The password must contain at least %1 characters");
-const char *const SecurityManager::_PASSWORD_UPPERCASE  = QT_TR_NOOP_UTF8("The password must contain at least %1 uppercase character");
-const char *const SecurityManager::_PASSWORD_LOWERCASE  = QT_TR_NOOP_UTF8("The password must contain at least %1 lowercase character");
-const char *const SecurityManager::_PASSWORD_NUMERIC    = QT_TR_NOOP_UTF8("The password must contain at least %1 numeric character");
-const char *const SecurityManager::_PASSWORD_USERNAME   = QT_TR_NOOP_UTF8("The password must be different than the username");
+const char* const SecurityManager::_PASSWORD_TOO_SHORT =
+        QT_TR_NOOP_UTF8("The password must contain at least %1 characters");
+const char* const SecurityManager::_PASSWORD_UPPERCASE =
+        QT_TR_NOOP_UTF8("The password must contain at least %1 uppercase character");
+const char* const SecurityManager::_PASSWORD_LOWERCASE =
+        QT_TR_NOOP_UTF8("The password must contain at least %1 lowercase character");
+const char* const SecurityManager::_PASSWORD_NUMERIC =
+        QT_TR_NOOP_UTF8("The password must contain at least %1 numeric character");
+const char* const SecurityManager::_PASSWORD_USERNAME =
+        QT_TR_NOOP_UTF8("The password must be different than the username");
 
 //The username minimums
-const int SecurityManager::_USERNAME_MIN_SIZE  = 3;
+const int SecurityManager::_USERNAME_MIN_SIZE = 3;
 
 //The password minimums
-const int SecurityManager::_PASSWORD_MIN_SIZE  = 8;
+const int SecurityManager::_PASSWORD_MIN_SIZE = 8;
 const int SecurityManager::_PASSWORD_MIN_UPPER = 1;
 const int SecurityManager::_PASSWORD_MIN_LOWER = 1;
-const int SecurityManager::_PASSWORD_MIN_NUM   = 1;
+const int SecurityManager::_PASSWORD_MIN_NUM = 1;
 
 //The username regular expression
-const char *const SecurityManager::_USERNAME_REG_EXP = "[a-zA-Z][a-zA-Z0-9_]*";
+const char* const SecurityManager::_USERNAME_REG_EXP = "[a-zA-Z][a-zA-Z0-9_]*";
 
 //Returns the unique instance
-SecurityManager &SecurityManager::instance()
+SecurityManager& SecurityManager::instance()
 {
     //Create the instance if necessary
     if (_instance == nullptr)
@@ -99,7 +106,7 @@ QString SecurityManager::information(SecurityManager::Information info)
 }
 
 //Validate a dug XML file
-bool SecurityManager::validateDrug(const QString &key)
+bool SecurityManager::validateDrug(const QString& key)
 {
     Q_UNUSED(key);
 
@@ -107,7 +114,7 @@ bool SecurityManager::validateDrug(const QString &key)
 }
 
 //Validates a username
-bool SecurityManager::validateUsername(const QString &username, QString &error)
+bool SecurityManager::validateUsername(const QString& username, QString& error)
 {
     //Check the username lenght
     if (username.size() < _USERNAME_MIN_SIZE) {
@@ -125,7 +132,7 @@ bool SecurityManager::validateUsername(const QString &username, QString &error)
 }
 
 //Validates a password
-bool SecurityManager::validatePassword(const QString &username, const QString &password, QString &error)
+bool SecurityManager::validatePassword(const QString& username, const QString& password, QString& error)
 {
     //Check the username lenght
     if (password.size() < _PASSWORD_MIN_SIZE) {
@@ -161,7 +168,7 @@ bool SecurityManager::validatePassword(const QString &username, const QString &p
 }
 
 //Check if a user's username is valid
-bool SecurityManager::isUnique(const User &user)
+bool SecurityManager::isUnique(const User& user)
 {
     //Check if the user is valid
     if (!user.isValid())
@@ -171,41 +178,41 @@ bool SecurityManager::isUnique(const User &user)
 }
 
 //Check if a username is unique
-bool SecurityManager::isUnique(const QString &username)
+bool SecurityManager::isUnique(const QString& username)
 {
     return !userExists(username);
 }
 
 //Returns a username reg exp validator
-QRegularExpressionValidator *SecurityManager::usernameValidator()
+QRegularExpressionValidator* SecurityManager::usernameValidator()
 {
     return new QRegularExpressionValidator(QRegularExpression(_USERNAME_REG_EXP));
 }
 
 //Authenticates a user
-bool SecurityManager::authenticate(const QString &username, const QString &password)
+bool SecurityManager::authenticate(const QString& username, const QString& password)
 {
     return true;
     //FIX!!!
-//    QString userKey;
+    //    QString userKey;
 
-//    //Get the userKey from database
-//    if (dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->getUserKey(username, userKey).error != NoError)
-//        return false;
+    //    //Get the userKey from database
+    //    if (dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->getUserKey(username, userKey).error != NoError)
+    //        return false;
 
-//    //Try to authenticate the user
-//    if (_crypter.login(username, password, userKey))
-//        if (APPUTILSREPO->getUser(username, _user).error == NoError)
-//            return true;
+    //    //Try to authenticate the user
+    //    if (_crypter.login(username, password, userKey))
+    //        if (APPUTILSREPO->getUser(username, _user).error == NoError)
+    //            return true;
 
-//    //Set an invalid user otherwise
-//    _user = User();
+    //    //Set an invalid user otherwise
+    //    _user = User();
 
-//    return false;
+    //    return false;
 }
 
 //Try to authenticate a user
-bool SecurityManager::tryAuthenticate(const QString &username, const QString &password)
+bool SecurityManager::tryAuthenticate(const QString& username, const QString& password)
 {
     QString userKey;
 
@@ -234,7 +241,7 @@ bool SecurityManager::isAdministrator() const
 }
 
 //Check if a user is an administrator
-bool SecurityManager::isAdministrator(const User &user) const
+bool SecurityManager::isAdministrator(const User& user) const
 {
     //Check if the user is valid
     if (!user.isValid())
@@ -244,7 +251,7 @@ bool SecurityManager::isAdministrator(const User &user) const
 }
 
 //Changes the current user password
-bool SecurityManager::changePassword(const QString &newPassword, const QString &oldPassword)
+bool SecurityManager::changePassword(const QString& newPassword, const QString& oldPassword)
 {
     //Check if current is authenticated
     if (!isAuthenticated())
@@ -261,7 +268,7 @@ bool SecurityManager::changePassword(const QString &newPassword, const QString &
 }
 
 //Change an existing user password.
-bool SecurityManager::changePassword(const QString &newPassword, const User &user)
+bool SecurityManager::changePassword(const QString& newPassword, const User& user)
 {
     //Check if the user is valid
     if (!user.isValid())
@@ -291,7 +298,7 @@ QList<User> SecurityManager::users() const
 
     //Get the users list
     //FIX!!!
-//    APPUTILSREPO->getUsersList(users);
+    //    APPUTILSREPO->getUsersList(users);
 
     return users;
 }
@@ -303,7 +310,7 @@ bool SecurityManager::hasUsers() const
 }
 
 //Adds a new user
-bool SecurityManager::addUser(const User &user, const QString &password)
+bool SecurityManager::addUser(const User& user, const QString& password)
 {
     //Add a new user if admin
     if (isAdministrator())
@@ -324,7 +331,7 @@ bool SecurityManager::addUser(const User &user, const QString &password)
 }
 
 //Edits an existing user
-bool SecurityManager::editUser(const User &user, const User &modified)
+bool SecurityManager::editUser(const User& user, const User& modified)
 {
     //Check if the users are valid
     if (!user.isValid() || !modified.isValid())
@@ -350,7 +357,7 @@ bool SecurityManager::editUser(const User &user, const User &modified)
 }
 
 //Removes an existing user
-bool SecurityManager::removeUser(const User &user)
+bool SecurityManager::removeUser(const User& user)
 {
     //Check if the user is valid
     if (!user.isValid())
@@ -368,7 +375,7 @@ bool SecurityManager::removeUser(const User &user)
 }
 
 //Encrypts a piece of information
-QVariant SecurityManager::encrypt(const QVariant &data)
+QVariant SecurityManager::encrypt(const QVariant& data)
 {
     //Check if the data is valid
     if (!data.isValid())
@@ -390,7 +397,7 @@ QVariant SecurityManager::encrypt(const QVariant &data)
 }
 
 //Decrypts a piece of information
-QVariant SecurityManager::decrypt(const QVariant &data)
+QVariant SecurityManager::decrypt(const QVariant& data)
 {
     //Check if the data is valid
     if (!data.isValid())
@@ -420,7 +427,10 @@ bool SecurityManager::isEncrypted() const
     Response response = APPUTILSREPO->isEncrypted(status);
 
     if (response.error != NoError)
-        LOG(QtCriticalMsg, Tucuxi::Gui::Core::DATAERROR, tr("Could not retrieve the database encryption status. The database returned the following error:\n%1").arg(response.message));
+        LOG(QtCriticalMsg,
+            Tucuxi::Gui::Core::DATAERROR,
+            tr("Could not retrieve the database encryption status. The database returned the following error:\n%1")
+                    .arg(response.message));
 
     //Return the encryption status
     return status;
@@ -440,14 +450,14 @@ void SecurityManager::cleanUp()
 }
 
 //Check a user existence
-bool SecurityManager::userExists(const QString &username)
+bool SecurityManager::userExists(const QString& username)
 {
     //Unused user provided to the database
     User unused;
 
     //FIX!!!
     return false;
-//    return dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->getUser(username, unused).error == NoError;
+    //    return dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->getUser(username, unused).error == NoError;
 }
 
 //Protected constructor
@@ -458,7 +468,7 @@ SecurityManager::SecurityManager()
 }
 
 //Private copy constructor
-SecurityManager::SecurityManager(const SecurityManager &other)
+SecurityManager::SecurityManager(const SecurityManager& other)
 {
     Q_UNUSED(other);
 }
@@ -467,7 +477,7 @@ SecurityManager::SecurityManager(const SecurityManager &other)
 SecurityManager::~SecurityManager() = default;
 
 //Private assignment operator
-SecurityManager &SecurityManager::operator =(const SecurityManager &other)
+SecurityManager& SecurityManager::operator=(const SecurityManager& other)
 {
     Q_UNUSED(other);
 
@@ -475,7 +485,7 @@ SecurityManager &SecurityManager::operator =(const SecurityManager &other)
 }
 
 //Create a new user
-bool SecurityManager::createUser(const User &user, const QString &password)
+bool SecurityManager::createUser(const User& user, const QString& password)
 {
     QString unused;
 
@@ -484,21 +494,21 @@ bool SecurityManager::createUser(const User &user, const QString &password)
         return false;
 
     //Add the user to the database
-//    if (dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->setUser(user).error != NoError)
-//        return false;
+    //    if (dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->setUser(user).error != NoError)
+    //        return false;
 
     //Create the user private key
     if (createUserKey(user, password))
         return true;
 
     //Delete the user in case of error
-//    dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->deleteUser(user.username());
+    //    dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->deleteUser(user.username());
 
     return false;
 }
 
 //Create a new private key
-bool SecurityManager::createUserKey(const User &user, const QString &password)
+bool SecurityManager::createUserKey(const User& user, const QString& password)
 {
     //Get the user new private key
     QString newKey = _crypter.createUser(user.username(), password);
@@ -509,9 +519,9 @@ bool SecurityManager::createUserKey(const User &user, const QString &password)
     //Set the user new private key
     //FIX!!!
     return false;
-//    return dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->setUserKey(user.username(), newKey).error == NoError;
+    //    return dynamic_cast<Tucuxi::EphemeralDB*>(ABSTRACTREPO)->setUserKey(user.username(), newKey).error == NoError;
 }
 
-}//namespace core
-}//namespace Gui
-}//namespace Tucuxi
+} // namespace Core
+} //namespace Gui
+} //namespace Tucuxi

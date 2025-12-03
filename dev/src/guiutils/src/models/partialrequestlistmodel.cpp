@@ -23,20 +23,17 @@
 #include <QtGlobal>
 //#include <QBrush>
 
-#include "partialrequestlistmodel.h"
-
-#include "admin/src/stdadminrepository.h"
+#include "admin/src/adminfactory.h"
+#include "admin/src/dal/measure.h"
 #include "admin/src/dal/patient.h"
 #include "admin/src/dal/person.h"
-#include "admin/src/dal/measure.h"
-#include "admin/src/adminfactory.h"
-
+#include "admin/src/stdadminrepository.h"
 #include "apputils/src/appcore.h"
 #include "apputils/src/drugmanager.h"
-
-#include "core/dal/drug/translatablestring.h"
 #include "core/dal/drug/drug.h"
+#include "core/dal/drug/translatablestring.h"
 #include "core/utils/ezutils.h"
+#include "partialrequestlistmodel.h"
 
 //#define TESTING_TABLE
 
@@ -45,10 +42,8 @@ using namespace Tucuxi::Gui::GuiUtils;
 
 static PartialRequestListModel* sCurrentModel;
 
-PartialRequestListModel::PartialRequestListModel(QObject *parent) :
-    QAbstractTableModel(parent),
-    _requests(),
-    _roleNames()
+PartialRequestListModel::PartialRequestListModel(QObject* parent)
+    : QAbstractTableModel(parent), _requests(), _roleNames()
 {
     init();
     sCurrentModel = this;
@@ -66,7 +61,7 @@ QHash<int, QByteArray> PartialRequestListModel::roleNames() const
     return _roleNames;
 }
 
-QVariant PartialRequestListModel::data(const QModelIndex &index, int role) const
+QVariant PartialRequestListModel::data(const QModelIndex& index, int role) const
 {
     if (!index.isValid())
         return QVariant();
@@ -132,10 +127,11 @@ QVariant PartialRequestListModel::data(const QModelIndex &index, int role) const
 #ifdef TESTING_TABLE
         return QString("%1, %2").arg(9).arg(index.row());
 #endif
-//        return _requests.at(index.row())->drug()->getName()->value();
+        //        return _requests.at(index.row())->drug()->getName()->value();
         if (_requests.at(index.row())->uncastedSourceSubstance().isEmpty())
             return _requests.at(index.row())->drug()->getName()->value();
-        else return QString("Unknown: ") + _requests.at(index.row())->uncastedSourceSubstance();
+        else
+            return QString("Unknown: ") + _requests.at(index.row())->uncastedSourceSubstance();
         break;
     case DrugIdRole:
 #ifdef TESTING_TABLE
@@ -160,21 +156,20 @@ QVariant PartialRequestListModel::data(const QModelIndex &index, int role) const
         break;
     }
 
-//    Q_ASSERT(false);
+    //    Q_ASSERT(false);
     return QVariant();
 }
 
-int PartialRequestListModel::rowCount(const QModelIndex &parent) const
+int PartialRequestListModel::rowCount(const QModelIndex& parent) const
 {
     Q_UNUSED(parent);
 #ifdef TESTING_TABLE
     return 10;
 #endif
     return _requests.count();
-
 }
 
-int PartialRequestListModel::columnCount(const QModelIndex &parent) const
+int PartialRequestListModel::columnCount(const QModelIndex& parent) const
 {
     Q_UNUSED(parent);
     return 7;
@@ -203,7 +198,7 @@ QVariant PartialRequestListModel::headerData(int section, Qt::Orientation orient
     return QVariant();
 }
 
-bool PartialRequestListModel::setData(const QModelIndex &index, const QVariant &value, int role)
+bool PartialRequestListModel::setData(const QModelIndex& index, const QVariant& value, int role)
 {
     Q_UNUSED(index);
     Q_UNUSED(value);
@@ -212,7 +207,7 @@ bool PartialRequestListModel::setData(const QModelIndex &index, const QVariant &
     return EXIT_FAILURE;
 }
 
-bool PartialRequestListModel::insertRows(int row, int count, const QModelIndex &parent)
+bool PartialRequestListModel::insertRows(int row, int count, const QModelIndex& parent)
 {
     Q_UNUSED(row);
     Q_UNUSED(count);
@@ -221,7 +216,7 @@ bool PartialRequestListModel::insertRows(int row, int count, const QModelIndex &
     return EXIT_FAILURE;
 }
 
-bool PartialRequestListModel::removeRows(int row, int count, const QModelIndex &parent)
+bool PartialRequestListModel::removeRows(int row, int count, const QModelIndex& parent)
 {
     Q_UNUSED(row);
     Q_UNUSED(count);
@@ -238,12 +233,12 @@ bool PartialRequestListModel::clearModel()
     return true;
 }
 
-QModelIndex PartialRequestListModel::index(int row, int column, const QModelIndex &parent) const
+QModelIndex PartialRequestListModel::index(int row, int column, const QModelIndex& parent) const
 {
     return hasIndex(row, column, parent) ? createIndex(row, column) : QModelIndex();
 }
 
-void PartialRequestListModel::setModelData(const QList<SharedPartialRequest> &requests)
+void PartialRequestListModel::setModelData(const QList<SharedPartialRequest>& requests)
 {
     beginResetModel();
     _requests = requests;
@@ -252,17 +247,17 @@ void PartialRequestListModel::setModelData(const QList<SharedPartialRequest> &re
 
 void PartialRequestListModel::init()
 {
-    _roleNames[RequestIdRole]   = "requestId";
+    _roleNames[RequestIdRole] = "requestId";
     _roleNames[RequestCpclRole] = "requestCpcl";
-    _roleNames[PatientIdRole]   = "patientId";
-    _roleNames[FirstNameRole]   = "patientFirstName";
-    _roleNames[LastNameRole]    = "patientLastName";
-    _roleNames[InstituteRole]   = "institute";
-    _roleNames[ValueRole]       = "sampleValue";
-    _roleNames[UnitRole]        = "sampleUnit";
-    _roleNames[DateRole]        = "sampleDate";
-    _roleNames[DrugRole]        = "drug";
-    _roleNames[DrugIdRole]      = "drugId";
-    _roleNames[ColorRole]       = "color";
-    _roleNames[AlarmRole]       = "alarm";
+    _roleNames[PatientIdRole] = "patientId";
+    _roleNames[FirstNameRole] = "patientFirstName";
+    _roleNames[LastNameRole] = "patientLastName";
+    _roleNames[InstituteRole] = "institute";
+    _roleNames[ValueRole] = "sampleValue";
+    _roleNames[UnitRole] = "sampleUnit";
+    _roleNames[DateRole] = "sampleDate";
+    _roleNames[DrugRole] = "drug";
+    _roleNames[DrugIdRole] = "drugId";
+    _roleNames[ColorRole] = "color";
+    _roleNames[AlarmRole] = "alarm";
 }

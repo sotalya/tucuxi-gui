@@ -1,8 +1,10 @@
 #include "emptyitemwidget.h"
+
 #include "ui_emptyitemwidget.h"
 
 //Default constructor
-EmptyItemWidget::EmptyItemWidget(QWidget *parent, Qt::WindowFlags f) : DomItemWidget(parent, f), ui(new Ui::EmptyItemWidget)
+EmptyItemWidget::EmptyItemWidget(QWidget* parent, Qt::WindowFlags f)
+    : DomItemWidget(parent, f), ui(new Ui::EmptyItemWidget)
 {
     ui->setupUi(this);
 }
@@ -20,13 +22,7 @@ bool EmptyItemWidget::setNodeImpl(QDomElement node)
 }
 
 //Does nothing
-void EmptyItemWidget::setData()
-{
-
-}
+void EmptyItemWidget::setData() {}
 
 //Does nothing
-void EmptyItemWidget::clearData()
-{
-
-}
+void EmptyItemWidget::clearData() {}

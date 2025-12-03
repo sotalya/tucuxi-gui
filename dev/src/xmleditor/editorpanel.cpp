@@ -1,11 +1,12 @@
 #include "editorpanel.h"
-#include "xmleditormessagehandler.h"
+
+#include "core_errors.h"
 #include "drugxmldescriptor.h"
 #include "ui_editorpanel.h"
-#include "core_errors.h"
+#include "xmleditormessagehandler.h"
 
 //Constructor
-EditorPanel::EditorPanel(QWidget *parent) : EzPanel(parent), _ui(new Ui::EditorPanel), _sharedMenu(0)
+EditorPanel::EditorPanel(QWidget* parent) : EzPanel(parent), _ui(new Ui::EditorPanel), _sharedMenu(0)
 {
     _ui->setupUi(this);
 
@@ -30,9 +31,12 @@ EditorPanel::EditorPanel(QWidget *parent) : EzPanel(parent), _ui(new Ui::EditorP
     _ui->mainLayout->setStretchFactor(_ui->stackedWidgets, 8);
 
     //Set up the signals
-    connect(_ui->drugView, SIGNAL(clicked(const QModelIndex &)), this, SLOT(drugSelected(const QModelIndex &)));
-    connect(_ui->drugView, SIGNAL(clicked(const QModelIndex &)), _ui->stackedWidgets, SLOT(setEmptyItemWidget()));
-    connect(_domSelection, SIGNAL(currentChanged(const QModelIndex &, const QModelIndex &)), this, SLOT(itemSelected(QModelIndex)));
+    connect(_ui->drugView, SIGNAL(clicked(const QModelIndex&)), this, SLOT(drugSelected(const QModelIndex&)));
+    connect(_ui->drugView, SIGNAL(clicked(const QModelIndex&)), _ui->stackedWidgets, SLOT(setEmptyItemWidget()));
+    connect(_domSelection,
+            SIGNAL(currentChanged(const QModelIndex&, const QModelIndex&)),
+            this,
+            SLOT(itemSelected(QModelIndex)));
 }
 
 //Destructor
@@ -42,7 +46,7 @@ EditorPanel::~EditorPanel()
 }
 
 //Returns the panel menus
-QMenu *EditorPanel::menus()
+QMenu* EditorPanel::menus()
 {
     return _sharedMenu;
 }
@@ -66,10 +70,7 @@ QString EditorPanel::description()
 }
 
 //Sets up the editor actions
-void EditorPanel::createActions()
-{
-
-}
+void EditorPanel::createActions() {}
 
 //Sets up the editor menus
 void EditorPanel::createMenus()
@@ -78,19 +79,16 @@ void EditorPanel::createMenus()
 }
 
 //Sets up the editor toolbar
-void EditorPanel::createToolbar()
-{
-
-}
+void EditorPanel::createToolbar() {}
 
 //Initializes the editor drugs list
 void EditorPanel::initDrugList()
 {
     //Populate the drugs model
-    foreach (DrugXmlDescriptor *drug, _engine.drugs()) {
+    foreach (DrugXmlDescriptor* drug, _engine.drugs()) {
 
         //Set up the drug item
-        QStandardItem *item = new QStandardItem(drug->name());
+        QStandardItem* item = new QStandardItem(drug->name());
         item->setData(drug->id(), Qt::UserRole);
         item->setData(drug->shortDesc(), Qt::ToolTipRole);
         item->setEditable(false);
@@ -114,7 +112,7 @@ void EditorPanel::initDrugView()
 }
 
 //Manages a drug selection change
-void EditorPanel::drugSelected(const QModelIndex &index)
+void EditorPanel::drugSelected(const QModelIndex& index)
 {
     //Check if the index is valid
     if (!index.isValid()) {
@@ -147,10 +145,10 @@ void EditorPanel::drugSelected(const QModelIndex &index)
 
 
 //Manages an item selection change of the current drug
-void EditorPanel::itemSelected(const QModelIndex &index)
+void EditorPanel::itemSelected(const QModelIndex& index)
 {
     if (!index.isValid())
         return;
 
-    _ui->stackedWidgets->setCurrentItemWidget(static_cast<DomItem *>(index.internalPointer()));
+    _ui->stackedWidgets->setCurrentItemWidget(static_cast<DomItem*>(index.internalPointer()));
 }

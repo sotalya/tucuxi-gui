@@ -34,7 +34,7 @@ class XmlMessage : public Message
     Q_OBJECT
 
 public:
-    explicit XmlMessage(QObject *parent = nullptr);
+    explicit XmlMessage(QObject* parent = nullptr);
     ~XmlMessage() Q_DECL_OVERRIDE = 0;
 
     void setData(QByteArray data) Q_DECL_OVERRIDE;
@@ -49,8 +49,8 @@ protected:
     QByteArray _data;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // XMLMESSAGE_H

@@ -51,13 +51,19 @@ public:
     static const int first = Enum::PopulationPrediction;
     static const int last = Enum::SelectedAdjustments;
     static const int size = last + 1;
-    inline static Enum convert(int value) { return static_cast<Enum>(value); }
-    inline static bool isValid(int value) { return (value >= 0 && value<size); }
+    inline static Enum convert(int value)
+    {
+        return static_cast<Enum>(value);
+    }
+    inline static bool isValid(int value)
+    {
+        return (value >= 0 && value < size);
+    }
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::CurveType::Enum)
 

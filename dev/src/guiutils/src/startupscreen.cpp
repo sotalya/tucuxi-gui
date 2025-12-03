@@ -20,13 +20,13 @@
  */
 
 
-#include "startupscreen.h"
-
-#include <QHBoxLayout>
-#include <QVBoxLayout>
-#include <QLabel>
 #include <QFile>
+#include <QHBoxLayout>
+#include <QLabel>
 #include <QTextStream>
+#include <QVBoxLayout>
+
+#include "startupscreen.h"
 
 #ifdef COMPILE_WITH_TUCUCORE
 #include "tucucore/version.h"
@@ -37,19 +37,10 @@
 // https://stackoverflow.com/questions/11697820/how-to-use-date-and-time-predefined-macros-in-as-two-integers-then-stri
 
 #define COMPUTE_BUILD_YEAR \
-    ( \
-        (__DATE__[ 7] - '0') * 1000 + \
-        (__DATE__[ 8] - '0') *  100 + \
-        (__DATE__[ 9] - '0') *   10 + \
-        (__DATE__[10] - '0') \
-    )
+    ((__DATE__[7] - '0') * 1000 + (__DATE__[8] - '0') * 100 + (__DATE__[9] - '0') * 10 + (__DATE__[10] - '0'))
 
 
-#define COMPUTE_BUILD_DAY \
-    ( \
-        ((__DATE__[4] >= '0') ? (__DATE__[4] - '0') * 10 : 0) + \
-        (__DATE__[5] - '0') \
-    )
+#define COMPUTE_BUILD_DAY (((__DATE__[4] >= '0') ? (__DATE__[4] - '0') * 10 : 0) + (__DATE__[5] - '0'))
 
 
 #define BUILD_MONTH_IS_JAN (__DATE__[0] == 'J' && __DATE__[1] == 'a' && __DATE__[2] == 'n')
@@ -66,27 +57,24 @@
 #define BUILD_MONTH_IS_DEC (__DATE__[0] == 'D')
 
 
-#define COMPUTE_BUILD_MONTH \
-    ( \
-        (BUILD_MONTH_IS_JAN) ?  1 : \
-        (BUILD_MONTH_IS_FEB) ?  2 : \
-        (BUILD_MONTH_IS_MAR) ?  3 : \
-        (BUILD_MONTH_IS_APR) ?  4 : \
-        (BUILD_MONTH_IS_MAY) ?  5 : \
-        (BUILD_MONTH_IS_JUN) ?  6 : \
-        (BUILD_MONTH_IS_JUL) ?  7 : \
-        (BUILD_MONTH_IS_AUG) ?  8 : \
-        (BUILD_MONTH_IS_SEP) ?  9 : \
-        (BUILD_MONTH_IS_OCT) ? 10 : \
-        (BUILD_MONTH_IS_NOV) ? 11 : \
-        (BUILD_MONTH_IS_DEC) ? 12 : \
-        /* error default */  99 \
-    )
+#define COMPUTE_BUILD_MONTH      \
+    ((BUILD_MONTH_IS_JAN)   ? 1  \
+     : (BUILD_MONTH_IS_FEB) ? 2  \
+     : (BUILD_MONTH_IS_MAR) ? 3  \
+     : (BUILD_MONTH_IS_APR) ? 4  \
+     : (BUILD_MONTH_IS_MAY) ? 5  \
+     : (BUILD_MONTH_IS_JUN) ? 6  \
+     : (BUILD_MONTH_IS_JUL) ? 7  \
+     : (BUILD_MONTH_IS_AUG) ? 8  \
+     : (BUILD_MONTH_IS_SEP) ? 9  \
+     : (BUILD_MONTH_IS_OCT) ? 10 \
+     : (BUILD_MONTH_IS_NOV) ? 11 \
+     : (BUILD_MONTH_IS_DEC) ? 12 \
+                            : /* error default */ 99)
 
 using namespace Tucuxi::Gui::GuiUtils;
 
-StartupScreen::StartupScreen(QWidget *parent) :
-    QDialog(parent)
+StartupScreen::StartupScreen(QWidget* parent) : QDialog(parent)
 {
 #ifdef CONFIG_DEMO
     QFile mFile(":/text/demo_startup_text.txt");
@@ -95,12 +83,12 @@ StartupScreen::StartupScreen(QWidget *parent) :
 #endif
     QString mText;
 
-    mText ="<style>p{line-height: 20px;}\
+    mText = "<style>p{line-height: 20px;}\
             li{ \
             margin: 10px 0; \
           }</style>";
 
-    if(!mFile.open(QFile::ReadOnly | QFile::Text)){
+    if (!mFile.open(QFile::ReadOnly | QFile::Text)) {
         mText = "Error with the startup screen";
     }
     else {
@@ -110,17 +98,20 @@ StartupScreen::StartupScreen(QWidget *parent) :
     }
 
     QString date = QString("%1.%2.%3").arg(COMPUTE_BUILD_DAY).arg(COMPUTE_BUILD_MONTH).arg(COMPUTE_BUILD_YEAR);
-    mText += QString("<p>This software was built on the %1 at %2 from : <br/>Gui Git revision %3 <br/>").arg(date).arg(__TIME__).arg(GIT_REVISION);
+    mText += QString("<p>This software was built on the %1 at %2 from : <br/>Gui Git revision %3 <br/>")
+                     .arg(date)
+                     .arg(__TIME__)
+                     .arg(GIT_REVISION);
 #ifdef COMPILE_WITH_TUCUCORE
     mText += QString("Tucucore Git revision %1").arg(QString::fromStdString(Tucuxi::Core::Version::getGitRevision()));
 #endif // COMPILE_WITH_TUCUCORE
     mText += QString("</p>");
 
-    auto *layout = new QVBoxLayout(this);
+    auto* layout = new QVBoxLayout(this);
     text = new QTextEdit(mText, this);
     text->setReadOnly(true);
 
-    auto *hLayout = new QHBoxLayout();
+    auto* hLayout = new QHBoxLayout();
     layout->addWidget(text);
     layout->addWidget(new QLabel(tr("Do you agree with the above restrictions?"), this));
     layout->addLayout(hLayout);

@@ -24,10 +24,11 @@
 #define PREDICTIVE_H
 
 #include <QObject>
-#include "predictiondata.h"
+
+#include "core/dal/entity.h"
 #include "core/utils/autoproperty.h"
 #include "percentilepair.h"
-#include "core/dal/entity.h"
+#include "predictiondata.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -43,7 +44,7 @@ class Predictive : public Entity
 
     AUTO_PROPERTY_DECL(FancyPoints*, pointsAtMeasures, PointsAtMeasures)
 public:
-    explicit Predictive(AbstractRepository *repository, QObject *parent = nullptr);
+    explicit Predictive(AbstractRepository* repository, QObject* parent = nullptr);
 
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
@@ -56,9 +57,9 @@ signals:
 public slots:
 };
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::Predictive*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Core::Predictive*>)

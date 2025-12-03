@@ -50,9 +50,9 @@ class ParameterSet;
 class OperationList;
 class IdentifiableAmount;
 class OperableAmount;
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -74,28 +74,27 @@ class DataXmlExport
 public:
     DataXmlExport();
 
-    QString toXml(Interpretation *interpretation);
-    QString toCdssXml(Interpretation *interpretation, QString substanceId, QString drugId);
+    QString toXml(Interpretation* interpretation);
+    QString toCdssXml(Interpretation* interpretation, QString substanceId, QString drugId);
 
 protected:
     QString writeDate(QDateTime date);
-    bool save(Tucuxi::Gui::Core::DrugResponseAnalysis *drugResponseAnalysis);
-    bool save(Tucuxi::Gui::Core::DrugTreatment *treatment);
-    bool save(Tucuxi::Gui::Core::PatientVariateList *list);
-    bool save(Tucuxi::Gui::Core::CoreMeasureList *list);
-    bool save(Tucuxi::Gui::Core::ActiveSubstance *substance);
-    bool save(Patient *patient);
-    bool save(Core::Dosage *dosage);
-    bool save(Tucuxi::Gui::Core::DosageHistory *history);
-    bool saveIdentifiableAmount(const QString &tagName, Tucuxi::Gui::Core::IdentifiableAmount *amount);
-    bool saveAdminData(Interpretation *interpretation);
+    bool save(Tucuxi::Gui::Core::DrugResponseAnalysis* drugResponseAnalysis);
+    bool save(Tucuxi::Gui::Core::DrugTreatment* treatment);
+    bool save(Tucuxi::Gui::Core::PatientVariateList* list);
+    bool save(Tucuxi::Gui::Core::CoreMeasureList* list);
+    bool save(Tucuxi::Gui::Core::ActiveSubstance* substance);
+    bool save(Patient* patient);
+    bool save(Core::Dosage* dosage);
+    bool save(Tucuxi::Gui::Core::DosageHistory* history);
+    bool saveIdentifiableAmount(const QString& tagName, Tucuxi::Gui::Core::IdentifiableAmount* amount);
+    bool saveAdminData(Interpretation* interpretation);
 
     QXmlStreamWriter writer;
-
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // DATAXMLEXPORT_H

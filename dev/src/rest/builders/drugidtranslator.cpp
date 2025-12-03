@@ -39,30 +39,30 @@ QString DummyDrugIdTranslator::restToInternalId(QString restId)
 
 ChuvDrugIdTranslator::ChuvDrugIdTranslator()
 {
-//    map.insert("AMIKP","ch.heig-vd.ezechiel.amikacin");
-    map.insert("AMIKP","ch.heig-vd.ezechiel.amikacin.adult_1CP");
-    map.insert("GNTP","ch.heig-vd.ezechiel.gentamicin_neonates");
-    map.insert("DIGO","ch.heig-vd.ezechiel.digoxin");
-    map.insert("TBR","ch.heig-vd.ezechiel.tobramycin");
+    //    map.insert("AMIKP","ch.heig-vd.ezechiel.amikacin");
+    map.insert("AMIKP", "ch.heig-vd.ezechiel.amikacin.adult_1CP");
+    map.insert("GNTP", "ch.heig-vd.ezechiel.gentamicin_neonates");
+    map.insert("DIGO", "ch.heig-vd.ezechiel.digoxin");
+    map.insert("TBR", "ch.heig-vd.ezechiel.tobramycin");
 
-//    map.insert("VANCP","ch.heig-vd.ezechiel.vancomycin.bolus");
-    map.insert("VANCR","ch.heig-vd.ezechiel.vancomycin.adult.1CP");
-    map.insert("VANC","ch.heig-vd.ezechiel.vancomycin.adult.1CP");
+    //    map.insert("VANCP","ch.heig-vd.ezechiel.vancomycin.bolus");
+    map.insert("VANCR", "ch.heig-vd.ezechiel.vancomycin.adult.1CP");
+    map.insert("VANC", "ch.heig-vd.ezechiel.vancomycin.adult.1CP");
 
     map.insert("VANCP", "ch.heig-vd.ezechiel.vancomycin.adult.1CP");
 
-    map.insert("Imatinib","ch.heig-vd.ezechiel.imatinib");
+    map.insert("Imatinib", "ch.heig-vd.ezechiel.imatinib");
 
     // Not really CHUV, for testing purpose now
-    map.insert("Atazanavir","ch.heig-vd.ezechiel.atazanavir");
+    map.insert("Atazanavir", "ch.heig-vd.ezechiel.atazanavir");
 }
 
 QString ChuvDrugIdTranslator::restToInternalId(QString restId)
 {
-    return map.value(restId,"ch.heig-vd.ezechiel.unknown");
+    return map.value(restId, "ch.heig-vd.ezechiel.unknown");
 }
 
-void ExternalDrugIdTranslator::setFileName(const QString &fileName)
+void ExternalDrugIdTranslator::setFileName(const QString& fileName)
 {
     m_fileName = fileName;
 }
@@ -73,7 +73,7 @@ QString ExternalDrugIdTranslator::restToInternalId(QString restId)
 
     // First try to have a look if the restId is a known Id
     QStringList allKeys = settingsFile.allKeys();
-    foreach(QString key, allKeys) {
+    foreach (QString key, allKeys) {
         if (settingsFile.value(key).toString().compare(restId) == 0)
             return restId;
     }
@@ -82,7 +82,6 @@ QString ExternalDrugIdTranslator::restToInternalId(QString restId)
     return settingsFile.value(restId, "ch.heig-vd.ezechiel.unknown").toString();
 }
 
-}
-}
-}
-
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

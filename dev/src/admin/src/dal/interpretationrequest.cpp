@@ -21,13 +21,13 @@
 
 
 #include "interpretationrequest.h"
-#include "admin/src/adminfactory.h"
-#include "core/corefactory.h"
 
-#include "core/dal/drugtreatment.h"
-#include "admin/src/dal/practician.h"
-#include "admin/src/dal/patient.h"
+#include "admin/src/adminfactory.h"
 #include "admin/src/dal/clinical.h"
+#include "admin/src/dal/patient.h"
+#include "admin/src/dal/practician.h"
+#include "core/corefactory.h"
+#include "core/dal/drugtreatment.h"
 
 using namespace Tucuxi::Gui::Admin;
 
@@ -44,8 +44,8 @@ AUTO_PROPERTY_IMPL(InterpretationRequest, QString, source, Source)
 AUTO_PROPERTY_IMPL(InterpretationRequest, ClinicalSet*, clinicals, Clinicals)
 
 
-InterpretationRequest::InterpretationRequest(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent)
+InterpretationRequest::InterpretationRequest(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent)
 {
     setId(-1);
     _patient = AdminFactory::createEntity<Patient>(repository, this);
@@ -54,8 +54,9 @@ InterpretationRequest::InterpretationRequest(Tucuxi::Gui::Core::AbstractReposito
     _clinicals = AdminFactory::createEntity<ClinicalSet>(repository, this);
 }
 
-InterpretationRequest::InterpretationRequest(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent) :
-    Entity(repository,id, parent)
+InterpretationRequest::InterpretationRequest(
+        Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
+    : Entity(repository, id, parent)
 {
     setId(id);
 }

@@ -23,8 +23,8 @@
 #ifndef REQUESTSCLIENT_H
 #define REQUESTSCLIENT_H
 
-#include <QObject>
 #include <QDateTime>
+#include <QObject>
 
 namespace Tucuxi {
 namespace Gui {
@@ -48,12 +48,11 @@ class RequestsClient : public QObject
     Q_OBJECT
 
 public:
-
     /**
      * @brief RequestsClient Empty constructor
      * @param parent The parent object
      */
-    explicit RequestsClient(QObject *parent = nullptr);
+    explicit RequestsClient(QObject* parent = nullptr);
 
     /**
      * @brief ~RequestsClient Empty destructor
@@ -74,9 +73,10 @@ public slots:
      * This function is non-blocking, the list being retrieved through the
      * emission of the requestListReady() signal.
      */
-    virtual void queryList(QDateTime from = QDateTime::currentDateTime().addYears(-10),
-                           QDateTime to = QDateTime::currentDateTime().addYears(10),
-                           bool state = true) = 0;
+    virtual void queryList(
+            QDateTime from = QDateTime::currentDateTime().addYears(-10),
+            QDateTime to = QDateTime::currentDateTime().addYears(10),
+            bool state = true) = 0;
 
     /**
      * @brief queryRequest Asks for a pending request
@@ -90,7 +90,7 @@ public slots:
      * This function is non-blocking, the request being retrieved through the
      * emission of the requestReady() signal.
      */
-    virtual void queryRequest(const QString &requestId, const QString &patientId, const QString &drugId) = 0;
+    virtual void queryRequest(const QString& requestId, const QString& patientId, const QString& drugId) = 0;
 
 signals:
 
@@ -112,11 +112,10 @@ signals:
      * wait for this signal to then update the model used by the requests list view.
      */
     void requestListReady(QList<PartialRequest*> requests);
-
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // REQUESTSCLIENT_H

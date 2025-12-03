@@ -35,7 +35,8 @@ namespace Core {
 
 class TranslatableString;
 
-enum OperationType {
+enum OperationType
+{
     //! Empty operation
     NOOP,
     //! The operation is hardcoded in the software. So use formulaIdList
@@ -58,11 +59,9 @@ class Operation : public Entity
     AUTO_PROPERTY_DECL(TranslatableString*, comments, Comments)
 
 protected:
-
-    Q_INVOKABLE explicit Operation(AbstractRepository *repository, QObject *parent = nullptr);
+    Q_INVOKABLE explicit Operation(AbstractRepository* repository, QObject* parent = nullptr);
 
 public:
-
 };
 
 

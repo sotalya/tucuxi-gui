@@ -23,6 +23,7 @@
 #include <QString>
 
 #include "core/utils/units.h"
+
 #include "core/core.h"
 
 namespace Tucuxi {
@@ -37,7 +38,7 @@ namespace Core {
 Unit::Unit() = default;
 
 //Copy constructor
-Unit::Unit(const Unit &other) : _unit(other._unit) {} // NOLINT
+Unit::Unit(const Unit& other) : _unit(other._unit) {} // NOLINT
 
 //Constructor from a string
 Unit::Unit(QString str)
@@ -93,19 +94,19 @@ double Unit::convertToUnit(double value, const Unit& initialUnit, const Unit& fi
     return Tucuxi::Common::UnitManager::convertToUnit(value, initialUnit.tucuUnit(), finalUnit.tucuUnit());
 }
 
-bool Unit::isCompatible(const Unit &unit1, const Unit &unit2)
+bool Unit::isCompatible(const Unit& unit1, const Unit& unit2)
 {
     return Tucuxi::Common::UnitManager::isCompatible(unit1.tucuUnit(), unit2.tucuUnit());
 }
 
 //Compare the two stored values
-bool Unit::operator ==(const Unit &other) const
+bool Unit::operator==(const Unit& other) const
 {
     return _unit == other._unit;
 }
 
 //Use the ==
-bool Unit::operator !=(const Unit &other) const
+bool Unit::operator!=(const Unit& other) const
 {
     return !(*this == other);
 }
@@ -113,4 +114,3 @@ bool Unit::operator !=(const Unit &other) const
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

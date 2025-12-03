@@ -21,45 +21,32 @@
 
 
 #include "person.h"
+
 #include "../adminfactory.h"
 #include "core/dal/uncastedvalue.h"
 
 using namespace Tucuxi::Gui::Admin;
 
-AUTO_PROPERTY_IMPL(Person, Tucuxi::Gui::Core::UncastedValueList *, uncastedValues, UncastedValues)
+AUTO_PROPERTY_IMPL(Person, Tucuxi::Gui::Core::UncastedValueList*, uncastedValues, UncastedValues)
 AUTO_PROPERTY_IMPL(Person, PhoneList*, phones, Phones)
 
-Person::Person(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Entity(repository,parent),
-    _location_id(-1),
-    _name(),
-    _firstname(),
-    _birthday(),
-    _location(),
-    _emails(),
-    _phones(AdminFactory::createEntity<PhoneList>(repository, this)),
-    _gender(GenderType::Male),
-    _uncastedValues(AdminFactory::createEntity<Tucuxi::Gui::Core::UncastedValueList>(repository, this))
-{    
-//    SharedLocation _loc = AdminFactory::createEntity<Location>(repository);
-//    setLocation(_loc.data());
-//    setLocation(0);
+Person::Person(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _location_id(-1), _name(), _firstname(), _birthday(), _location(), _emails(),
+      _phones(AdminFactory::createEntity<PhoneList>(repository, this)), _gender(GenderType::Male),
+      _uncastedValues(AdminFactory::createEntity<Tucuxi::Gui::Core::UncastedValueList>(repository, this))
+{
+    //    SharedLocation _loc = AdminFactory::createEntity<Location>(repository);
+    //    setLocation(_loc.data());
+    //    setLocation(0);
     _location = AdminFactory::createEntity<Location>(repository);
     // setPhones(QList<SharedPhone>());
     setEmails(QList<Email*>());
 }
 
-Person::Person(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent) :
-    Entity(repository,id, parent),
-    _location_id(-1),
-    _name(),
-    _firstname(),
-    _location(),
-    _birthday(),
-    _emails(),
-    _phones(AdminFactory::createEntity<PhoneList>(repository, this)),
-    _gender(GenderType::Male),
-    _uncastedValues(nullptr)
+Person::Person(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
+    : Entity(repository, id, parent), _location_id(-1), _name(), _firstname(), _location(), _birthday(), _emails(),
+      _phones(AdminFactory::createEntity<PhoneList>(repository, this)), _gender(GenderType::Male),
+      _uncastedValues(nullptr)
 {
     auto* _loc = AdminFactory::createEntity<Location>(repository);
     location(_loc);

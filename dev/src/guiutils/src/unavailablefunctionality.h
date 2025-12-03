@@ -34,8 +34,8 @@ public:
     static void displayMessage();
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // UNAVAILABLEFUNCTIONALITY_H

@@ -1,8 +1,9 @@
 #include "domitemwidgetfactory.h"
+
 #include "emptyitemwidget.h"
 
 //Returns a new DomItemWidget corresponding to the given the parser class name
-DomItemWidget *DomItemWidgetFactory::build(const QByteArray &parserClass, QWidget *parent)
+DomItemWidget* DomItemWidgetFactory::build(const QByteArray& parserClass, QWidget* parent)
 {
     //Get the constructorHelper() function corresponding to the given parser
     Constructor constructor = constructors().value(parserClass);
@@ -15,7 +16,7 @@ DomItemWidget *DomItemWidgetFactory::build(const QByteArray &parserClass, QWidge
 }
 
 //Returns the hash table containing the "Parser class name" / "DomItemWidget constructorHelper" pairs
-QHash<QByteArray, DomItemWidgetFactory::Constructor> &DomItemWidgetFactory::constructors()
+QHash<QByteArray, DomItemWidgetFactory::Constructor>& DomItemWidgetFactory::constructors()
 {
     static QHash<QByteArray, Constructor> instance;
     return instance;

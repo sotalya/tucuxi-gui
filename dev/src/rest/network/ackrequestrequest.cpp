@@ -26,15 +26,14 @@ namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
-const char *const AckRequestRequest::_PATH = "query";
+const char* const AckRequestRequest::_PATH = "query";
 
-AckRequestRequest::AckRequestRequest() :
-    MirthRequest()
+AckRequestRequest::AckRequestRequest() : MirthRequest()
 {
     updatePath(_PATH);
 }
 
 AckRequestRequest::~AckRequestRequest() = default;
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

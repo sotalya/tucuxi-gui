@@ -35,16 +35,16 @@ class AckListMessageBuilder : public XmlMessageBuilder
     Q_OBJECT
 
 public:
-    explicit AckListMessageBuilder(QObject *parent = nullptr);
+    explicit AckListMessageBuilder(QObject* parent = nullptr);
     ~AckListMessageBuilder() Q_DECL_OVERRIDE;
 
-    [[nodiscard]] Message *message() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message* message() const Q_DECL_OVERRIDE;
     [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 
 #endif // ACKLISTMESSAGEBUILDER_H

@@ -20,31 +20,30 @@
  */
 
 
-#include <QVariant>
 #include <QDateTime>
-
+#include <QVariant>
 
 #include "calculationcontroller.h"
 
+#include "apputils/src/calculationrequestlogger.h"
 #include "core/core.h"
 #include "core/corefactory.h"
 #include "core/corerepository.h"
-#include "core/interfaces/processinginterface.h"
-#include "core/interfaces/processingtraits.h"
-#include "core/dal/drugresponseanalysis.h"
 #include "core/dal/coremeasure.h"
+#include "core/dal/dosage.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/standardtreatment.h"
+#include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/prediction.h"
 #include "core/dal/predictionresult.h"
 #include "core/dal/predictionspec.h"
-#include "core/dal/dosage.h"
-#include "core/dal/drug/drug.h"
-#include "core/utils/logging.h"
+#include "core/interfaces/processinginterface.h"
+#include "core/interfaces/processingtraits.h"
 #include "core/utils/connect.h"
+#include "core/utils/logging.h"
 #include "errors_guiutils.h"
-#include "apputils/src/calculationrequestlogger.h"
 #include "guiutils/src/predictionspeccopier.h"
-#include "core/dal/drug/standardtreatment.h"
 
 
 constexpr int APRTIMEOUT = 20000;
@@ -56,26 +55,17 @@ using namespace Tucuxi;
 using namespace Gui::Core;
 using namespace Tucuxi::Gui::GuiUtils;
 
-CalculationController::CalculationController(QObject *parent)
-    : QObject(parent)
-{
-
-}
+CalculationController::CalculationController(QObject* parent) : QObject(parent) {}
 
 
-LocalCalculationController::LocalCalculationController(QObject *parent)
-    : CalculationController(parent),
-      popPercAborter(nullptr),
-      aprPercAborter(nullptr),
-      apoPercAborter(nullptr),
+LocalCalculationController::LocalCalculationController(QObject* parent)
+    : CalculationController(parent), popPercAborter(nullptr), aprPercAborter(nullptr), apoPercAborter(nullptr),
       adjPercAborter(nullptr)
 {
 }
 
-void LocalCalculationController::setAborters(PopPercAborter *pop,
-                                             AprPercAborter *apr,
-                                             ApoPercAborter *apo,
-                                             AdjPercAborter *adj)
+void LocalCalculationController::setAborters(
+        PopPercAborter* pop, AprPercAborter* apr, ApoPercAborter* apo, AdjPercAborter* adj)
 {
     popPercAborter = pop;
     aprPercAborter = apr;
@@ -91,16 +81,12 @@ void LocalCalculationController::computePopPred(PredictionSpec* prediction)
 
     DataSet dataSet;
     PopulationTraits parametersTraits;
-    PointsTraits pointsTraits(prediction->getStartDate(),
-                              prediction->getEndDate(),
-                              prediction->getNbPoints(),
-                              &parametersTraits);
+    PointsTraits pointsTraits(
+            prediction->getStartDate(), prediction->getEndDate(), prediction->getNbPoints(), &parametersTraits);
 
     auto* pred = CoreFactory::createEntity<PredictionResult>(ABSTRACTREPO);
 
-    CORE->getProcessingInterface()->points(prediction->getAnalysis(),
-                                           pointsTraits,
-                                           *pred);
+    CORE->getProcessingInterface()->points(prediction->getAnalysis(), pointsTraits, *pred);
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Ending typical patient prediction.");
     pred->moveToThread(qApp->thread());
@@ -108,7 +94,8 @@ void LocalCalculationController::computePopPred(PredictionSpec* prediction)
     emit engage();
 }
 
-void LocalCalculationController::preparePredResults(QVector<int> time, QVector<double> data, PredictionResult* pred) {
+void LocalCalculationController::preparePredResults(QVector<int> time, QVector<double> data, PredictionResult* pred)
+{
     auto* predictive = CoreFactory::createEntity<Predictive>(ABSTRACTREPO, pred);
     pred->setPredictive(predictive);
     auto* pdata = CoreFactory::createEntity<PredictionData>(ABSTRACTREPO, predictive);
@@ -131,11 +118,12 @@ void LocalCalculationController::computePopPerc(PredictionSpec* prediction)
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Running typical patient percentiles.");
 
     PopulationTraits parametersTraits;
-    PercentilesTraits percentilesTraits(prediction->getNbPoints(),
-                                        prediction->getPercentileList(),
-                                        prediction->getStartDate(),
-                                        prediction->getEndDate(),
-                                        &parametersTraits);
+    PercentilesTraits percentilesTraits(
+            prediction->getNbPoints(),
+            prediction->getPercentileList(),
+            prediction->getStartDate(),
+            prediction->getEndDate(),
+            &parametersTraits);
 
     percentilesTraits.clearCache = prediction->getClearCache();
     percentilesTraits.cacheId = 0;
@@ -144,10 +132,8 @@ void LocalCalculationController::computePopPerc(PredictionSpec* prediction)
 
     auto* pred = CoreFactory::createEntity<PredictionResult>(ABSTRACTREPO);
 
-    ProcessingResult result = CORE->getProcessingInterface()->percentiles(prediction->getAnalysis(),
-                                                percentilesTraits,
-                                                *pred,
-                                                popPercAborter);
+    ProcessingResult result = CORE->getProcessingInterface()->percentiles(
+            prediction->getAnalysis(), percentilesTraits, *pred, popPercAborter);
 
     if (result == ProcessingResult::Aborted) {
         emit popCalcFail();
@@ -166,23 +152,18 @@ void LocalCalculationController::computeAprPred(PredictionSpec* prediction)
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Running a priori prediction.");
 
     AprioriTraits parametersTraits;
-    PointsTraits pointsTraits(prediction->getStartDate(),
-                              prediction->getEndDate(),
-                              prediction->getNbPoints(),
-                              &parametersTraits);
+    PointsTraits pointsTraits(
+            prediction->getStartDate(), prediction->getEndDate(), prediction->getNbPoints(), &parametersTraits);
 
     auto* pred = CoreFactory::createEntity<PredictionResult>(ABSTRACTREPO);
 
-    CORE->getProcessingInterface()->points(prediction->getAnalysis(),
-                                           pointsTraits,
-                                           *pred);
+    CORE->getProcessingInterface()->points(prediction->getAnalysis(), pointsTraits, *pred);
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Ending a priori prediction.");
 
     pred->moveToThread(qApp->thread());
     emit aprPredComputed(pred);
     emit engage();
-
 }
 
 void LocalCalculationController::computeAprPerc(PredictionSpec* prediction)
@@ -192,11 +173,12 @@ void LocalCalculationController::computeAprPerc(PredictionSpec* prediction)
 
 
     AprioriTraits parametersTraits;
-    PercentilesTraits percentilesTraits(prediction->getNbPoints(),
-                                        prediction->getPercentileList(),
-                                        prediction->getStartDate(),
-                                        prediction->getEndDate(),
-                                        &parametersTraits);
+    PercentilesTraits percentilesTraits(
+            prediction->getNbPoints(),
+            prediction->getPercentileList(),
+            prediction->getStartDate(),
+            prediction->getEndDate(),
+            &parametersTraits);
 
     percentilesTraits.clearCache = prediction->getClearCache();
     percentilesTraits.cacheId = 1;
@@ -205,10 +187,8 @@ void LocalCalculationController::computeAprPerc(PredictionSpec* prediction)
 
     auto* pred = CoreFactory::createEntity<PredictionResult>(ABSTRACTREPO);
 
-    ProcessingResult result = CORE->getProcessingInterface()->percentiles(prediction->getAnalysis(),
-                                                percentilesTraits,
-                                                *pred,
-                                                aprPercAborter);
+    ProcessingResult result = CORE->getProcessingInterface()->percentiles(
+            prediction->getAnalysis(), percentilesTraits, *pred, aprPercAborter);
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Ending apriori percentiles.");
 
@@ -229,16 +209,12 @@ void LocalCalculationController::computeApoPred(PredictionSpec* prediction)
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Running a posteriori prediction.");
 
     ParamTraits* parametersTraits = new AposterioriTraits();
-    PointsTraits pointsTraits(prediction->getStartDate(),
-                              prediction->getEndDate(),
-                              prediction->getNbPoints(),
-                              parametersTraits);
+    PointsTraits pointsTraits(
+            prediction->getStartDate(), prediction->getEndDate(), prediction->getNbPoints(), parametersTraits);
 
     auto* pred = CoreFactory::createEntity<PredictionResult>(ABSTRACTREPO);
 
-    CORE->getProcessingInterface()->points(prediction->getAnalysis(),
-                                           pointsTraits,
-                                           *pred);
+    CORE->getProcessingInterface()->points(prediction->getAnalysis(), pointsTraits, *pred);
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Ending a posteriori prediction.");
 
@@ -246,7 +222,7 @@ void LocalCalculationController::computeApoPred(PredictionSpec* prediction)
     emit apoPredComputed(pred);
     emit engage();
 
-    delete(parametersTraits);
+    delete (parametersTraits);
 }
 
 void LocalCalculationController::computeApoPerc(PredictionSpec* prediction)
@@ -255,21 +231,20 @@ void LocalCalculationController::computeApoPerc(PredictionSpec* prediction)
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Running aposteriori percentiles.");
 
     AposterioriTraits parametersTraits;
-    PercentilesTraits percentilesTraits(prediction->getNbPoints(),
-                                        prediction->getPercentileList(),
-                                        prediction->getStartDate(),
-                                        prediction->getEndDate(),
-                                        &parametersTraits);
+    PercentilesTraits percentilesTraits(
+            prediction->getNbPoints(),
+            prediction->getPercentileList(),
+            prediction->getStartDate(),
+            prediction->getEndDate(),
+            &parametersTraits);
 
     percentilesTraits.clearCache = prediction->getClearCache();
     percentilesTraits.cacheId = 2;
 
     auto* pred = CoreFactory::createEntity<PredictionResult>(ABSTRACTREPO);
 
-    ProcessingResult result = CORE->getProcessingInterface()->calculateAposterioriPercentiles(prediction->getAnalysis(),
-                                                percentilesTraits,
-                                                *pred,
-                                                apoPercAborter);
+    ProcessingResult result = CORE->getProcessingInterface()->calculateAposterioriPercentiles(
+            prediction->getAnalysis(), percentilesTraits, *pred, apoPercAborter);
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Ending aposteriori percentiles.");
 
@@ -293,7 +268,8 @@ void LocalCalculationController::computeAdjPerc(PredictionSpec* prediction)
     ParamTraits* parametersTraits = nullptr;
     if (prediction->getAnalysis()->getTreatment()->getMeasures()->isEmpty()) {
         parametersTraits = new AprioriTraits(prediction->getAdjustmentDate());
-    } else {
+    }
+    else {
         parametersTraits = new AposterioriTraits(prediction->getAdjustmentDate());
     }
 
@@ -301,7 +277,7 @@ void LocalCalculationController::computeAdjPerc(PredictionSpec* prediction)
     //QDateTime start = prediction->getStartDate();
     QDateTime start = prediction->getAdjustmentDate();
     QDateTime end = prediction->getEndDate();
-/*
+    /*
  * That could happen, seems bad, but is handled by Tucucore
     if (end < start) {
         emit adjCalcFail();
@@ -309,7 +285,7 @@ void LocalCalculationController::computeAdjPerc(PredictionSpec* prediction)
         return;
     }
 */
-/*
+    /*
     ParamTraits* parametersTraits;
     if (prediction->getAnalysis()->getTreatment()->getMeasures()->isEmpty()) {
         parametersTraits = new AprioriTraits(prediction->getAdjustmentDate());
@@ -337,11 +313,8 @@ void LocalCalculationController::computeAdjPerc(PredictionSpec* prediction)
     }
     */
 
-    PercentilesTraits percentilesTraits(prediction->getNbPoints(),
-                                        prediction->getPercentileList(),
-                                        start,
-                                        end,
-                                        parametersTraits);
+    PercentilesTraits percentilesTraits(
+            prediction->getNbPoints(), prediction->getPercentileList(), start, end, parametersTraits);
 
     percentilesTraits.cacheId = 3;
 
@@ -349,15 +322,12 @@ void LocalCalculationController::computeAdjPerc(PredictionSpec* prediction)
 
     ProcessingResult result = ProcessingResult::Failure;
     if (prediction->getAnalysis()->getTreatment()->getMeasures()->isEmpty()) {
-        result = CORE->getProcessingInterface()->percentiles(prediction->getAnalysis(),
-                                                    percentilesTraits,
-                                                    *pred,
-                                                    adjPercAborter);
-    } else {
-        result = CORE->getProcessingInterface()->calculateAposterioriPercentiles(prediction->getAnalysis(),
-                                                    percentilesTraits,
-                                                    *pred,
-                                                    adjPercAborter);
+        result = CORE->getProcessingInterface()->percentiles(
+                prediction->getAnalysis(), percentilesTraits, *pred, adjPercAborter);
+    }
+    else {
+        result = CORE->getProcessingInterface()->calculateAposterioriPercentiles(
+                prediction->getAnalysis(), percentilesTraits, *pred, adjPercAborter);
     }
 
 
@@ -383,7 +353,8 @@ void LocalCalculationController::computeRevPred(PredictionSpec* prediction)
     ParamTraits* parametersTraits = nullptr;
     if (prediction->getAnalysis()->getTreatment()->getMeasures()->isEmpty()) {
         parametersTraits = new AprioriTraits();
-    } else {
+    }
+    else {
         parametersTraits = new AposterioriTraits();
     }
 
@@ -426,28 +397,27 @@ void LocalCalculationController::computeRevPred(PredictionSpec* prediction)
         endDate = endOfTreatment;
     }
 
-    ReverseTraits reverseTraits(prediction->getAdjustmentWithLoadingDose(),
-                                prediction->getAdjustmentWithRestPeriod(),
-                                prediction->getStartDate(),
-                                endDate,
-                                prediction->getAdjustmentDate(),
-                                endOfTreatment,
-                                prediction->getNbPoints(),
-                                parametersTraits);
+    ReverseTraits reverseTraits(
+            prediction->getAdjustmentWithLoadingDose(),
+            prediction->getAdjustmentWithRestPeriod(),
+            prediction->getStartDate(),
+            endDate,
+            prediction->getAdjustmentDate(),
+            endOfTreatment,
+            prediction->getNbPoints(),
+            parametersTraits);
 
     auto* pred = CoreFactory::createEntity<PredictionResult>(ABSTRACTREPO);
-    CORE->getProcessingInterface()->computeSuggestedAdjustments(prediction->getAnalysis(),
-                                            reverseTraits,
-                                            *pred);
+    CORE->getProcessingInterface()->computeSuggestedAdjustments(prediction->getAnalysis(), reverseTraits, *pred);
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Ending reverse prediction.");
 
     pred->moveToThread(qApp->thread());
     emit revPredComputed(pred);
 
-//    emit adjustmentsUpdated(adjustments);
+    //    emit adjustmentsUpdated(adjustments);
     emit engage();
-    delete(parametersTraits);
+    delete (parametersTraits);
 }
 
 // #include "apputils/src/predictionspecexporter.h"
@@ -470,7 +440,8 @@ void LocalCalculationController::computeAdjPred(PredictionSpec* prediction)
     ParamTraits* parametersTraits = nullptr;
     if (prediction->getAnalysis()->getTreatment()->getMeasures()->isEmpty()) {
         parametersTraits = new AprioriTraits(prediction->getAdjustmentDate());
-    } else {
+    }
+    else {
         parametersTraits = new AposterioriTraits(prediction->getAdjustmentDate());
     }
 
@@ -493,16 +464,11 @@ void LocalCalculationController::computeAdjPred(PredictionSpec* prediction)
     }
     */
 
-    PointsTraits pointsTraits(start,
-                              end,
-                              prediction->getNbPoints(),
-                              parametersTraits);
+    PointsTraits pointsTraits(start, end, prediction->getNbPoints(), parametersTraits);
 
     auto* pred = CoreFactory::createEntity<PredictionResult>(ABSTRACTREPO);
 
-    CORE->getProcessingInterface()->points(prediction->getAnalysis(),
-                                           pointsTraits,
-                                           *pred);
+    CORE->getProcessingInterface()->points(prediction->getAnalysis(), pointsTraits, *pred);
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::GuiUtils::NOEZERROR, "Ending a priori adjustment prediction.");
     pred->moveToThread(qApp->thread());
@@ -510,62 +476,75 @@ void LocalCalculationController::computeAdjPred(PredictionSpec* prediction)
     emit engage();
 }
 
-void LocalCalculationController::abortAll()
-{
-}
+void LocalCalculationController::abortAll() {}
 
-CalculationThread::CalculationThread(QObject *parent) : QThread(parent),
-    controller(nullptr), buffer(nullptr)
-{
+CalculationThread::CalculationThread(QObject* parent) : QThread(parent), controller(nullptr), buffer(nullptr) {}
 
-}
-
-void CalculationThread::setCalculationController(CalculationController *controller)
+void CalculationThread::setCalculationController(CalculationController* controller)
 {
     this->controller = controller;
 }
 
-void CalculationThread::setCalculationBuffer(CalculationBuffer *buffer)
+void CalculationThread::setCalculationBuffer(CalculationBuffer* buffer)
 {
     this->buffer = buffer;
 }
 
 void CalculationThread::run()
 {
-    Q_ASSERT(buffer!= nullptr);
+    Q_ASSERT(buffer != nullptr);
     Q_ASSERT(controller != nullptr);
 
-    CalculationRequestLogger *logger = CalculationRequestLogger::getInstance();
-    
+    CalculationRequestLogger* logger = CalculationRequestLogger::getInstance();
+
     setPriority(QThread::LowPriority); // So the GUI can be more responsive
 
     while (true) {
-        Tucuxi::Gui::Core::PredictionSpec *spec = nullptr;
+        Tucuxi::Gui::Core::PredictionSpec* spec = nullptr;
 
         CalculationBuffer::calculationType what = CalculationBuffer::calculationType::Quit;
         buffer->get(&spec, &what);
 
         logger->log(spec);
 
-        switch(what) {
-        case CalculationBuffer::PopPred : controller->computePopPred(spec); break;
-        case CalculationBuffer::PopPerc : controller->computePopPerc(spec); break;
-        case CalculationBuffer::AprPred : controller->computeAprPred(spec); break;
-        case CalculationBuffer::AprPerc : controller->computeAprPerc(spec); break;
-        case CalculationBuffer::ApoPred : controller->computeApoPred(spec); break;
-        case CalculationBuffer::ApoPerc : controller->computeApoPerc(spec); break;
-        case CalculationBuffer::RevPred : controller->computeRevPred(spec); break;
-        case CalculationBuffer::AdjPred : controller->computeAdjPred(spec); break;
-        case CalculationBuffer::AdjPerc : controller->computeAdjPerc(spec); break;
-        case CalculationBuffer::Quit    : return; // delete logger; return;
-        default: break;
+        switch (what) {
+        case CalculationBuffer::PopPred:
+            controller->computePopPred(spec);
+            break;
+        case CalculationBuffer::PopPerc:
+            controller->computePopPerc(spec);
+            break;
+        case CalculationBuffer::AprPred:
+            controller->computeAprPred(spec);
+            break;
+        case CalculationBuffer::AprPerc:
+            controller->computeAprPerc(spec);
+            break;
+        case CalculationBuffer::ApoPred:
+            controller->computeApoPred(spec);
+            break;
+        case CalculationBuffer::ApoPerc:
+            controller->computeApoPerc(spec);
+            break;
+        case CalculationBuffer::RevPred:
+            controller->computeRevPred(spec);
+            break;
+        case CalculationBuffer::AdjPred:
+            controller->computeAdjPred(spec);
+            break;
+        case CalculationBuffer::AdjPerc:
+            controller->computeAdjPerc(spec);
+            break;
+        case CalculationBuffer::Quit:
+            return; // delete logger; return;
+        default:
+            break;
         }
         delete spec;
     }
-
 }
 
-ThreadedCalculationController::ThreadedCalculationController(QObject *parent) : CalculationController(parent)
+ThreadedCalculationController::ThreadedCalculationController(QObject* parent) : CalculationController(parent)
 {
     // No parent, else moving to a thread don't work
     controller = new LocalCalculationController();
@@ -578,36 +557,100 @@ ThreadedCalculationController::ThreadedCalculationController(QObject *parent) : 
 
 
 
-    controller->setAborters(new PopPercAborter(buffer), new AprPercAborter(buffer), new ApoPercAborter(buffer), new AdjPercAborter(buffer));
+    controller->setAborters(
+            new PopPercAborter(buffer),
+            new AprPercAborter(buffer),
+            new ApoPercAborter(buffer),
+            new AdjPercAborter(buffer));
 
 
     CONNECT(controller, SIGNAL(disengage()), this, SIGNAL(disengage()));
     CONNECT(controller, SIGNAL(engage()), this, SIGNAL(engage()));
-    CONNECT(controller, SIGNAL(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(controller, SIGNAL(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(controller, SIGNAL(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(controller, SIGNAL(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(controller, SIGNAL(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(controller, SIGNAL(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(controller, SIGNAL(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(controller, SIGNAL(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(controller, SIGNAL(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)), buffer, SLOT(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)));
-    CONNECT(controller, SIGNAL(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)), buffer, SLOT(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(controller,
+            SIGNAL(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)),
+            buffer,
+            SLOT(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)));
+    CONNECT(controller,
+            SIGNAL(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)),
+            buffer,
+            SLOT(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
     CONNECT(controller, SIGNAL(popCalcFail()), this, SIGNAL(popCalcFail()));
     CONNECT(controller, SIGNAL(aprCalcFail()), this, SIGNAL(aprCalcFail()));
     CONNECT(controller, SIGNAL(apoCalcFail()), this, SIGNAL(apoCalcFail()));
     CONNECT(controller, SIGNAL(adjCalcFail()), this, SIGNAL(adjCalcFail()));
 
-    CONNECT(buffer, SIGNAL(sig_popPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(buffer, SIGNAL(sig_aprPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(buffer, SIGNAL(sig_apoPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(buffer, SIGNAL(sig_revPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(buffer, SIGNAL(sig_popPercUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(buffer, SIGNAL(sig_aprPercUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(buffer, SIGNAL(sig_apoPercUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(buffer, SIGNAL(sig_adjPercUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
-    CONNECT(buffer, SIGNAL(sig_adjustmentsUpdated(QList<Tucuxi::Gui::Core::Dosage*>)), this, SIGNAL(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)));
-    CONNECT(buffer, SIGNAL(sig_adjPredUpdated(Tucuxi::Gui::Core::PredictionResult*)), this, SIGNAL(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_popPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(popPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_aprPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(aprPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_apoPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(apoPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_revPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(revPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_popPercUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(popPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_aprPercUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(aprPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_apoPercUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(apoPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_adjPercUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(adjPercComputed(Tucuxi::Gui::Core::PredictionResult*)));
+    CONNECT(buffer,
+            SIGNAL(sig_adjustmentsUpdated(QList<Tucuxi::Gui::Core::Dosage*>)),
+            this,
+            SIGNAL(adjustmentsComputed(QList<Tucuxi::Gui::Core::Dosage*>)));
+    CONNECT(buffer,
+            SIGNAL(sig_adjPredUpdated(Tucuxi::Gui::Core::PredictionResult*)),
+            this,
+            SIGNAL(adjPredComputed(Tucuxi::Gui::Core::PredictionResult*)));
 
 //#ifndef COMPILE_WITH_TUCUCORE
 #if 0
@@ -724,17 +767,10 @@ void ThreadedCalculationController::terminateWorker()
 
 
 
-CalculationBuffer::CalculationBuffer(QObject *parent) : QObject(parent),
-    abortPopPerc(false),
-    abortAprPerc(false),
-    abortApoPerc(false),
-    abortAdjPerc(false),
-    runningPopPerc(false),
-    runningAprPerc(false),
-    runningApoPerc(false),
-    runningAdjPerc(false)
+CalculationBuffer::CalculationBuffer(QObject* parent)
+    : QObject(parent), abortPopPerc(false), abortAprPerc(false), abortApoPerc(false), abortAdjPerc(false),
+      runningPopPerc(false), runningAprPerc(false), runningApoPerc(false), runningAdjPerc(false)
 {
-
 }
 
 
@@ -854,7 +890,7 @@ void CalculationBuffer::removeFromList(calculationType type)
     bool removed = true;
     while (removed) {
         removed = false;
-        for(int i=0 ; i < list.size() ; i++)
+        for (int i = 0; i < list.size(); i++)
             if (list.at(i).type == type) {
                 list.removeAt(i);
                 removed = true;
@@ -863,66 +899,67 @@ void CalculationBuffer::removeFromList(calculationType type)
     }
 }
 
-void CalculationBuffer::push(PredictionSpec *spec, calculationType what)
+void CalculationBuffer::push(PredictionSpec* spec, calculationType what)
 {
     // We copy the entire object to be sure there is no race condition between the GUI thread
     // and the worker thread. Destruction of the specCopy should be done by the worker thread when
     // computation is finished
-    PredictionSpec *specCopy = PredictionSpecCopier().copy(spec);
+    PredictionSpec* specCopy = PredictionSpecCopier().copy(spec);
 
     QMutexLocker locker(&mutex);
 
     switch (what) {
-    case RevPred :  {
+    case RevPred: {
         removeFromList(RevPred);
 
     } break;
-    case AprPred : {
+    case AprPred: {
         removeFromList(AprPerc);
         if (runningAprPerc) {
             abortAprPerc = true;
         }
     } break;
-    case ApoPred : {
+    case ApoPred: {
         removeFromList(ApoPerc);
         if (runningApoPerc) {
             abortApoPerc = true;
         }
     } break;
-    case PopPred : {
+    case PopPred: {
         removeFromList(PopPerc);
         if (runningPopPerc) {
             abortPopPerc = true;
         }
     } break;
-    case AprPerc : {
+    case AprPerc: {
         removeFromList(AprPerc);
         if (runningAprPerc) {
             abortAprPerc = true;
         }
     } break;
-    case ApoPerc : {
+    case ApoPerc: {
         removeFromList(ApoPerc);
         if (runningApoPerc) {
             abortApoPerc = true;
         }
     } break;
-    case PopPerc : {
+    case PopPerc: {
         removeFromList(PopPerc);
         if (runningPopPerc) {
             abortPopPerc = true;
         }
     } break;
-    case AdjPred : {
+    case AdjPred: {
         removeFromList(AdjPred);
     } break;
-    case AdjPerc : {
+    case AdjPerc: {
         removeFromList(AdjPerc);
         if (runningAdjPerc) {
             abortAdjPerc = true;
         }
     } break;
-    default : break;
+    default:
+        break;
     }
 
     list.append({specCopy, what});
@@ -930,7 +967,7 @@ void CalculationBuffer::push(PredictionSpec *spec, calculationType what)
 }
 
 
-void CalculationBuffer::get(Tucuxi::Gui::Core::PredictionSpec **spec, calculationType *what)
+void CalculationBuffer::get(Tucuxi::Gui::Core::PredictionSpec** spec, calculationType* what)
 {
     QMutexLocker locker(&mutex);
     while (list.isEmpty())
@@ -939,12 +976,22 @@ void CalculationBuffer::get(Tucuxi::Gui::Core::PredictionSpec **spec, calculatio
     *spec = item.spec;
     *what = item.type;
     switch (*what) {
-    case Quit    : break;
-    case PopPerc : runningPopPerc = true; break;
-    case AprPerc : runningAprPerc = true; break;
-    case ApoPerc : runningApoPerc = true; break;
-    case AdjPerc : runningAdjPerc = true; break;
-    default : break;
+    case Quit:
+        break;
+    case PopPerc:
+        runningPopPerc = true;
+        break;
+    case AprPerc:
+        runningAprPerc = true;
+        break;
+    case ApoPerc:
+        runningApoPerc = true;
+        break;
+    case AdjPerc:
+        runningAdjPerc = true;
+        break;
+    default:
+        break;
     }
 
     list.removeFirst();

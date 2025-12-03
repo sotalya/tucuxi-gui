@@ -24,8 +24,9 @@
 #define PROCESSINGRESPONSE_H
 
 #include <QDataStream>
-#include "ezmathtypes.h"
+
 #include "dataset.h"
+#include "ezmathtypes.h"
 
 class ProcessingResponse
 {
@@ -39,11 +40,10 @@ public:
 
     Tucuxi::math::cxn_list_t data;
     Tucuxi::Gui::Core::DataSet dataset;
-
 };
 
-QDataStream &operator>>(QDataStream &, ProcessingResponse & );
-QDataStream &operator<<(QDataStream &, const ProcessingResponse & );
+QDataStream& operator>>(QDataStream&, ProcessingResponse&);
+QDataStream& operator<<(QDataStream&, const ProcessingResponse&);
 
 
 #endif // PROCESSINGRESPONSE_H

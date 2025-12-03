@@ -31,7 +31,8 @@ namespace Gui {
 namespace Core {
 
 
-enum ErrorCode {
+enum ErrorCode
+{
     //! Everything went ok
     NoError = 0x0,
     //! No backend was able to handle this request
@@ -48,8 +49,9 @@ enum ErrorCode {
 /** \ingroup database
    This object contains the error code (which can be NoError) and the database that responded.
   */
-struct Response {
-    Response() : error(NoError) { }
+struct Response
+{
+    Response() : error(NoError) {}
     Response(QString responder) : error(NoError), responder(responder) {}
     Response(QString responder, ErrorCode error) : error(error), responder(responder) {}
     //! Error code associated with the request
@@ -61,9 +63,10 @@ struct Response {
     QList<QObject*> results;
 
     template<typename T>
-    QList<T> castresults() {
+    QList<T> castresults()
+    {
         QList<T> ret;
-        foreach(QObject* qobjstar, results) {
+        foreach (QObject* qobjstar, results) {
             ret.append(qobject_cast<T>(qobjstar));
         }
         return ret;

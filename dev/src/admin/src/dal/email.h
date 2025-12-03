@@ -30,7 +30,8 @@ namespace Tucuxi {
 namespace Gui {
 namespace Admin {
 
-enum class EmailType {
+enum class EmailType
+{
     Private,
     Professional,
     Unknown
@@ -43,15 +44,13 @@ class Email : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY_DECL(EmailType, type, Type)
 
 public:
-
-
-    Q_INVOKABLE Email(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
-    Q_INVOKABLE Email(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent = nullptr);
+    Q_INVOKABLE Email(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
+    Q_INVOKABLE Email(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent = nullptr);
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_OPAQUE_POINTER(Tucuxi::Gui::Admin::Email*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Email*>)

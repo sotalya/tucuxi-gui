@@ -20,10 +20,11 @@
  */
 
 
-#include <QDateTime>
 #include <QDataStream>
+#include <QDateTime>
 
 #include "tcpclient.h"
+
 #include "tcpcommands.h"
 
 TcpClient::TcpClient()
@@ -35,9 +36,8 @@ bool TcpClient::initialize()
 {
     socket = new QTcpSocket(this);
     int timeout = 5000; // 5 seconds
-    socket->connectToHost("localhost",DEFAULTPORT);
-    if (socket->waitForConnected(timeout))
-    {
+    socket->connectToHost("localhost", DEFAULTPORT);
+    if (socket->waitForConnected(timeout)) {
         return true;
     }
     return false;
@@ -49,11 +49,12 @@ void TcpClient::close()
     socket->deleteLater();
 }
 
-void TcpClient::sendMeasure(const QString &firstName,
-                            const QString &lastName,
-                            const QString &medicId,
-                            const QDateTime t,
-                            qreal concentration)
+void TcpClient::sendMeasure(
+        const QString& firstName,
+        const QString& lastName,
+        const QString& medicId,
+        const QDateTime t,
+        qreal concentration)
 {
     PREPAREBLOCK(COMMAND_NEWMEASURE);
     out << firstName;
@@ -65,12 +66,13 @@ void TcpClient::sendMeasure(const QString &firstName,
     SENDBLOCK(socket);
 }
 
-void TcpClient::sendDose(const QString &firstName,
-                         const QString &lastName,
-                         const QString &medicId,
-                         const QDateTime t,
-                         qreal dose,
-                         qreal interval)
+void TcpClient::sendDose(
+        const QString& firstName,
+        const QString& lastName,
+        const QString& medicId,
+        const QDateTime t,
+        qreal dose,
+        qreal interval)
 {
     PREPAREBLOCK(COMMAND_NEWDOSE);
     out << firstName;

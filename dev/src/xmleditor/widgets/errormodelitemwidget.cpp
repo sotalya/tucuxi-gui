@@ -1,14 +1,15 @@
-#include "errormodelitemwidget.h"
-#include "ui_errormodelitemwidget.h"
-
 #include <limits>
 
-ErrorModelItemWidget::ErrorModelItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::ErrorModelItemWidget)
+#include "errormodelitemwidget.h"
+
+#include "ui_errormodelitemwidget.h"
+
+ErrorModelItemWidget::ErrorModelItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::ErrorModelItemWidget)
 {
     ui->setupUi(this);
 
-    ui->additiveBox->setMaximum((double)std::numeric_limits<int>::max());
-    ui->proportionalBox->setMaximum((double)std::numeric_limits<int>::max());
+    ui->additiveBox->setMaximum(( double )std::numeric_limits<int>::max());
+    ui->proportionalBox->setMaximum(( double )std::numeric_limits<int>::max());
 }
 
 ErrorModelItemWidget::~ErrorModelItemWidget()

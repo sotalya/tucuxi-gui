@@ -24,8 +24,8 @@
 
 using namespace Tucuxi::Gui::Admin;
 
-ValidationStatus::ValidationStatus(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent) :
-    Tucuxi::Gui::Core::Entity(repository, parent)
+ValidationStatus::ValidationStatus(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Tucuxi::Gui::Core::Entity(repository, parent)
 {
     _dataStatus.fill(DataStatusType::InvalidData, StepType::size);
     _validationStatus.fill(ValidationStatusType::UnValidated, StepType::size);
@@ -41,7 +41,7 @@ ValidationStatus::StatusType ValidationStatus::getStatus(StepType::Enum step) co
     if (_dataStatus[step] == DataStatusType::InvalidData)
         return StatusType::Invalid;
     return StatusType::Valid;
-/*
+    /*
     if (_dataStatus[step] == DataStatusType::InvalidData)
         return StatusType::Invalid;
     if (_validationStatus[step] == ValidationStatusType::UnValidated)
@@ -66,11 +66,11 @@ void ValidationStatus::setDataStatus(StepType::Enum step, DataStatusType type)
 
     // If we have invalid data, then the validation status is reset
     switch (type) {
-    case DataStatusType::InvalidData : {
+    case DataStatusType::InvalidData: {
         _dataStatus[step] = DataStatusType::InvalidData;
         _validationStatus[step] = ValidationStatusType::UnValidated;
     } break;
-    case DataStatusType::ValidData : {
+    case DataStatusType::ValidData: {
         _dataStatus[step] = DataStatusType::ValidData;
     }
     }
@@ -84,8 +84,8 @@ void ValidationStatus::setValidationStatus(StepType::Enum step, ValidationStatus
 void ValidationStatus::validate(StepType::Enum step)
 {
     // Depending on the politics we could restrict validation when data is valid
-//    if (_dataStatus[step] == DataStatusType::ValidData)
-        _validationStatus[step] = ValidationStatusType::Validated;
+    //    if (_dataStatus[step] == DataStatusType::ValidData)
+    _validationStatus[step] = ValidationStatusType::Validated;
 }
 
 void ValidationStatus::toggleValidation(StepType::Enum step)
@@ -116,9 +116,9 @@ void ValidationStatus::setEnable(StepType::Enum step, bool type)
     _enable[step] = type;
 }
 
-void ValidationStatus::copyFrom(ValidationStatus *other)
+void ValidationStatus::copyFrom(ValidationStatus* other)
 {
-    for (int i=StepType::first; i<=StepType::last; i++) {
+    for (int i = StepType::first; i <= StepType::last; i++) {
         StepType::Enum stepType = StepType::convert(i);
         _dataStatus[i] = other->getDataStatus(stepType);
         _validationStatus[i] = other->getValidationStatus(stepType);
@@ -126,13 +126,16 @@ void ValidationStatus::copyFrom(ValidationStatus *other)
     }
 }
 
-bool ValidationStatus::operator==(const ValidationStatus &other)
+bool ValidationStatus::operator==(const ValidationStatus& other)
 {
-    for (int i=StepType::first; i<=StepType::last; i++) {
+    for (int i = StepType::first; i <= StepType::last; i++) {
         StepType::Enum stepType = StepType::convert(i);
-        if (getStatus(stepType) != other.getStatus(stepType)) { return false; }
-        if (_enable[i] != other.getEnable(stepType)) { return false; }
+        if (getStatus(stepType) != other.getStatus(stepType)) {
+            return false;
+        }
+        if (_enable[i] != other.getEnable(stepType)) {
+            return false;
+        }
     }
     return true;
 }
-

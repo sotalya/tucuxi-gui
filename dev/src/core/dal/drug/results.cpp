@@ -33,8 +33,3 @@ AUTO_PROPERTY_IMPL(Results, double, factor, Factor)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-
-
-
-
-

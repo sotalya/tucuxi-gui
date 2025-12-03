@@ -76,15 +76,16 @@ class UncastedValue : public Tucuxi::Gui::Core::Entity
 
     Q_SIGNAL void isPartiallyCastedChanged(bool);
 
-    bool isPartiallyCasted() { return _status == UncastedStatus::PartiallyCasted;}
+    bool isPartiallyCasted()
+    {
+        return _status == UncastedStatus::PartiallyCasted;
+    }
 
 protected:
-
-    Q_INVOKABLE UncastedValue(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
+    Q_INVOKABLE UncastedValue(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
 
 public:
     bool isValid() Q_DECL_OVERRIDE;
-
 };
 
 QML_POINTERLIST_CLASS_DECL(UncastedValueList, UncastedValue)

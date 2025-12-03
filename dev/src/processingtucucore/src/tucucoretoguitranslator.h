@@ -26,13 +26,13 @@
 #include <QDateTime>
 #include <QString>
 
-#include "core/dal/drug/adme.h"
-
 #include "tucucommon/datetime.h"
 #include "tucucommon/translatablestring.h"
 
 #include "tucucore/definitions.h"
 #include "tucucore/drugmodel/targetdefinition.h"
+
+#include "core/dal/drug/adme.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -74,33 +74,43 @@ public:
     TucucoreToGuiTranslator();
 
 
-    QDateTime buildDateTime(const Tucuxi::Common::DateTime &date);
+    QDateTime buildDateTime(const Tucuxi::Common::DateTime& date);
 
     bool buildTargetEvaluation(
-            const Tucuxi::Core::TargetEvaluationResult *target,
-            Tucuxi::Gui::Core::TargetEvaluationResult *newTarget);
+            const Tucuxi::Core::TargetEvaluationResult* target, Tucuxi::Gui::Core::TargetEvaluationResult* newTarget);
 
-    bool buildDosageHistory(const Tucuxi::Core::DosageHistory & dosageHistory,
-                                                      Tucuxi::Gui::Core::DosageHistory *newHistory);
+    bool buildDosageHistory(
+            const Tucuxi::Core::DosageHistory& dosageHistory, Tucuxi::Gui::Core::DosageHistory* newHistory);
 
     // Tucuxi::Gui::Core::DMAdmin::Route translateFormulationAndRoute(const Tucuxi::Core::FormulationAndRoute& _formulationAndRoute);
     Core::DMAdmin::Route translateAbsorptionModel(Tucuxi::Core::AbsorptionModel _absorptionModel);
 
     QString description(const Tucuxi::Core::FormulationAndRoute& _formulationAndRoute);
 
-    Tucuxi::Gui::Core::DrugModel* buildLightDrugModel(const Tucuxi::Core::DrugModel *drugModel, const QString filePath);
+    Tucuxi::Gui::Core::DrugModel* buildLightDrugModel(const Tucuxi::Core::DrugModel* drugModel, const QString filePath);
 
-    Tucuxi::Gui::Core::OperableAmount *translateMic(const Tucuxi::Core::SubTargetDefinition &subTarget, Tucuxi::Common::TucuUnit micUnit,
-                                                 Tucuxi::Common::TucuUnit newUnit, Tucuxi::Gui::Core::Target *newTarget);
-    Tucuxi::Gui::Core::OperableAmount *translate(const Tucuxi::Core::SubTargetDefinition &subTarget, Tucuxi::Core::TargetDefinition *target, Tucuxi::Gui::Core::Target *newTarget);
-    Tucuxi::Gui::Core::OperableAmount *translateTime(const Tucuxi::Core::SubTargetDefinition &subTarget, Tucuxi::Core::TargetDefinition *target, Tucuxi::Gui::Core::Target *newTarget);
-    Tucuxi::Gui::Core::TargetMethod *translate(Tucuxi::Core::TargetType targetType, Tucuxi::Gui::Core::Target *newTarget);
+    Tucuxi::Gui::Core::OperableAmount* translateMic(
+            const Tucuxi::Core::SubTargetDefinition& subTarget,
+            Tucuxi::Common::TucuUnit micUnit,
+            Tucuxi::Common::TucuUnit newUnit,
+            Tucuxi::Gui::Core::Target* newTarget);
+    Tucuxi::Gui::Core::OperableAmount* translate(
+            const Tucuxi::Core::SubTargetDefinition& subTarget,
+            Tucuxi::Core::TargetDefinition* target,
+            Tucuxi::Gui::Core::Target* newTarget);
+    Tucuxi::Gui::Core::OperableAmount* translateTime(
+            const Tucuxi::Core::SubTargetDefinition& subTarget,
+            Tucuxi::Core::TargetDefinition* target,
+            Tucuxi::Gui::Core::Target* newTarget);
+    Tucuxi::Gui::Core::TargetMethod* translate(
+            Tucuxi::Core::TargetType targetType, Tucuxi::Gui::Core::Target* newTarget);
 
-    Tucuxi::Gui::Core::TranslatableString *translate(const Tucuxi::Common::TranslatableString &str, Tucuxi::Gui::Core::Entity *parent);
+    Tucuxi::Gui::Core::TranslatableString* translate(
+            const Tucuxi::Common::TranslatableString& str, Tucuxi::Gui::Core::Entity* parent);
 };
 
-}
-}
-}
+} // namespace Processing
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // TUCUCORETOGUITRANSLATOR_H

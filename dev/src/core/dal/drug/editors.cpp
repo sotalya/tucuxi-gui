@@ -27,14 +27,14 @@ namespace Gui {
 namespace Core {
 
 
-AUTO_PROPERTY_IMPL(Editor,QString,name,Name)
-AUTO_PROPERTY_IMPL(Editor,QString, institution,Institution)
-AUTO_PROPERTY_IMPL(Editor,QString, email, Email)
-AUTO_PROPERTY_IMPL(Editor,QDateTime,date,Date)
+AUTO_PROPERTY_IMPL(Editor, QString, name, Name)
+AUTO_PROPERTY_IMPL(Editor, QString, institution, Institution)
+AUTO_PROPERTY_IMPL(Editor, QString, email, Email)
+AUTO_PROPERTY_IMPL(Editor, QDateTime, date, Date)
 
-AUTO_PROPERTY_IMPL(Editor,TranslatableString*,comments,Comments)
+AUTO_PROPERTY_IMPL(Editor, TranslatableString*, comments, Comments)
 
-QML_POINTERLIST_CLASS_IMPL(EditorList,Editor)
+QML_POINTERLIST_CLASS_IMPL(EditorList, Editor)
 
 /*
 // Because an EditorSet is not an Entity but a QList we need to delete manually the objects
@@ -52,6 +52,3 @@ EditorSet::~EditorSet()
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-
-
-

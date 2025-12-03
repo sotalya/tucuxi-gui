@@ -23,11 +23,11 @@
 #ifndef UNITS_H
 #define UNITS_H
 
-#include <QString>
 #include <QChar>
-#include <QMetaType>
-#include <QStringList>
 #include <QHash>
+#include <QMetaType>
+#include <QString>
+#include <QStringList>
 
 #include "tucucommon/unit.h"
 
@@ -55,12 +55,11 @@ class Unit
 {
 
 public:
-
     //! Create an invalid unit.
     Unit();
 
     //! Copy constructor.
-    Unit(const Unit &other);
+    Unit(const Unit& other);
 
     /** \brief Create a unit from a string.
      * @param str String from which to create the unit.
@@ -89,10 +88,10 @@ public:
     [[nodiscard]] bool isValid() const;
 
     //! Simple comparison.
-    bool operator== (const Unit & other) const;
+    bool operator==(const Unit& other) const;
 
     //! Simple comparison.
-    bool operator!= (const Unit & other) const;
+    bool operator!=(const Unit& other) const;
 
     //! Returns the core TucuUnit object
     /**
@@ -111,7 +110,7 @@ public:
      *
      * The initialUnit and finalUnit shall be compatible.
      */
-    static double convertToUnit(double value, const Unit &initialUnit, const Unit &finalUnit);
+    static double convertToUnit(double value, const Unit& initialUnit, const Unit& finalUnit);
 
     //! Checks if two units are compatible
     /**
@@ -119,12 +118,10 @@ public:
      * @param unit2 Second unit
      * @return true if the units are compatible, false else
      */
-    static bool isCompatible(const Unit &unit1, const Unit &unit2);
+    static bool isCompatible(const Unit& unit1, const Unit& unit2);
 
 private:
-
     Tucuxi::Common::TucuUnit _unit;
-
 };
 
 } // namespace Core

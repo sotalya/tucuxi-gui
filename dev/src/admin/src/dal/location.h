@@ -42,8 +42,8 @@ class Location : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY(QString, country)
 
 public:
-    Q_INVOKABLE Location(Tucuxi::Gui::Core::AbstractRepository *repository = nullptr, QObject *parent = nullptr);
-    Q_INVOKABLE Location(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent = nullptr);
+    Q_INVOKABLE Location(Tucuxi::Gui::Core::AbstractRepository* repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE Location(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent = nullptr);
 
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
@@ -53,9 +53,9 @@ public:
     [[nodiscard]] QVariant toQVariant() const;
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Location*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Location*>)

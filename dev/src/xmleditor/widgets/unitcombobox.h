@@ -7,16 +7,15 @@ class UnitComboBox : public QComboBox
 {
 
 public:
-
     /** \brief Default constructor.
      * @param parent An optional parent widget.
      */
-    UnitComboBox(QWidget *parent = 0);
+    UnitComboBox(QWidget* parent = 0);
 
     /** \brief Sets the current unit, if any, as the current item.
      * @param unit The current unit.
      */
-    void setCurrentUnit(const QString &unit);
+    void setCurrentUnit(const QString& unit);
 
     //! Cleans the combobox, removing any custom units.
     void clean();

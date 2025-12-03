@@ -8,7 +8,6 @@ class CovariateItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the name of the covariate.
      * @return The name of the covariate.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private constructor
-    CovariateItem(QDomElement node, DomItem *parent);
+    CovariateItem(QDomElement node, DomItem* parent);
 };
 
 #endif // COVARIATEITEM_H

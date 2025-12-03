@@ -33,8 +33,10 @@ class AbstractRepository
 public:
     AbstractRepository() = default;
     virtual ~AbstractRepository() = default;
-    virtual void sa() { return ;}
-
+    virtual void sa()
+    {
+        return;
+    }
 };
 
 } // namespace Core

@@ -28,7 +28,8 @@ AppMode* AppMode::m_instance = nullptr;
 
 
 
-bool AppMode::isDemo(){
+bool AppMode::isDemo()
+{
 #ifdef CONFIG_DEMO
     return true;
 #else
@@ -36,14 +37,17 @@ bool AppMode::isDemo(){
 #endif
 }
 
-bool AppMode::isEducational(){
+bool AppMode::isEducational()
+{
     return false;
 }
 
-bool AppMode::isInstitutional(){
+bool AppMode::isInstitutional()
+{
     return false;
 }
 
-bool AppMode::isPractice(){
+bool AppMode::isPractice()
+{
     return false;
 }

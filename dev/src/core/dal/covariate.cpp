@@ -25,9 +25,9 @@
 #include "core/dal/covariate.h"
 
 #include "core/core.h"
-#include "core/definitionmanager.h"
 #include "core/corefactory.h"
 #include "core/dal/uncastedvalue.h"
+#include "core/definitionmanager.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -44,9 +44,10 @@ AUTO_PROPERTY_IMPL(PatientVariate, bool, forced, Forced)
 AUTO_PROPERTY_IMPL(PatientVariate, UncastedValueList*, uncastedValues, UncastedValues)
 
 //Contructor
-PatientVariate::PatientVariate(AbstractRepository *repository, QObject* parent, const QString &name, const QDateTime &date) :
-    Entity(repository, parent), _date(date), _name(name), _type(QMetaType::Int), _forced(false),
-    _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
+PatientVariate::PatientVariate(
+        AbstractRepository* repository, QObject* parent, const QString& name, const QDateTime& date)
+    : Entity(repository, parent), _date(date), _name(name), _type(QMetaType::Int), _forced(false),
+      _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
 {
     setId(-1);
     _quantity = Tucuxi::Gui::Core::CoreFactory::createEntity<OperableAmount>(repository, this);
@@ -54,9 +55,10 @@ PatientVariate::PatientVariate(AbstractRepository *repository, QObject* parent, 
 }
 
 //Constructor
-PatientVariate::PatientVariate(AbstractRepository *repository, QObject* parent, const QString& name, const QDateTime &date, double value) :
-    Entity(repository, parent), _name(name), _date(date), _forced(true),
-    _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
+PatientVariate::PatientVariate(
+        AbstractRepository* repository, QObject* parent, const QString& name, const QDateTime& date, double value)
+    : Entity(repository, parent), _name(name), _date(date), _forced(true),
+      _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
 {
     // YJE: This code is just not working :-( To be cleaned up...
     // _valid = CORE->definitionManager()->covariateExists(name);
@@ -91,8 +93,8 @@ bool PatientVariate::setName(const QString name)
 //Returns a string description of the covariate
 QString PatientVariate::toString() const
 {
-//    if (!isValid())
-//        return QString("Invalid covariate");
+    //    if (!isValid())
+    //        return QString("Invalid covariate");
 
     if (getQuantity()->unit().toString().isEmpty())
         return QString("%1: %2").arg(getCovariateId()).arg(_quantity->value());
@@ -104,7 +106,7 @@ QString PatientVariate::toString() const
 bool PatientVariate::isValid() const
 {
     return true;
-//    return _valid; // YJE: This code is just not working :-( To be cleaned up...
+    //    return _valid; // YJE: This code is just not working :-( To be cleaned up...
 }
 
 //Assigns the value of the covariate
@@ -114,16 +116,14 @@ void PatientVariate::operator=(double value)
 }
 
 //Compares the covariate with another
-bool PatientVariate::operator ==(const PatientVariate &other) const
+bool PatientVariate::operator==(const PatientVariate& other) const
 {
-    return _id == other._id &&
-            _date == other._date &&
-            _quantity->value() == other.getQuantity()->value() &&
-            _valid == other._valid;
+    return _id == other._id && _date == other._date && _quantity->value() == other.getQuantity()->value()
+           && _valid == other._valid;
 }
 
 //Compares the covariate with another
-bool PatientVariate::operator !=(const PatientVariate &other) const
+bool PatientVariate::operator!=(const PatientVariate& other) const
 {
     return !(*this == other);
 }
@@ -133,4 +133,3 @@ QML_POINTERLIST_CLASS_IMPL(PatientVariateList, PatientVariate)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

@@ -34,34 +34,33 @@ class NetworkAccessManager : public QNetworkAccessManager
     Q_OBJECT
 
 public:
-
-    enum class ManagerType {
+    enum class ManagerType
+    {
         Default,
         Unique
     };
 
     static void setType(ManagerType _type);
 
-    static NetworkAccessManager &getInstance();
-//public slots:
-//    void sslErrors(QNetworkReply *reply, const QList<QSslError> &errors);
+    static NetworkAccessManager& getInstance();
+    //public slots:
+    //    void sslErrors(QNetworkReply *reply, const QList<QSslError> &errors);
 
     // Sets a unique Ca certificate. No other one previously recorded would be used
-    void setUniqueDefaultCaCertificate(const QString &fileName);
+    void setUniqueDefaultCaCertificate(const QString& fileName);
 
 private:
-    explicit NetworkAccessManager(QObject *parent = nullptr);
+    explicit NetworkAccessManager(QObject* parent = nullptr);
     ~NetworkAccessManager() override;
 
-    void addDefaultCaCertificate(const QString &fileName);
+    void addDefaultCaCertificate(const QString& fileName);
 
-    static ManagerType sm_type;  // NOLINT(readability-identifier-naming)
-
+    static ManagerType sm_type; // NOLINT(readability-identifier-naming)
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 
 #endif // NETWORKACCESSMANAGER_H

@@ -21,32 +21,29 @@
 
 
 #include "flowcontroller.h"
+
 #include "admin/src/dal/interpretation.h"
 #include "admin/src/dal/interpretationrequest.h"
-#include "core/dal/drugtreatment.h"
 #include "admin/src/dal/validationstatus.h"
-#include "core/dal/dosage.h"
-#include "core/dal/drug/target.h"
-#include "core/dal/covariate.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/dal/drug/drugvariate.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/coremeasure.h"
-#include "core/utils/connect.h"
-#include "core/dal/uncastedvalue.h"
-
-#include "guiutils/src/controllers/interpretationcontroller.h"
-
 #include "core/core.h"
+#include "core/dal/coremeasure.h"
+#include "core/dal/covariate.h"
+#include "core/dal/dosage.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/drugvariate.h"
+#include "core/dal/drug/target.h"
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/drugtreatment.h"
+#include "core/dal/uncastedvalue.h"
+#include "core/utils/connect.h"
+#include "guiutils/src/controllers/interpretationcontroller.h"
 
 using namespace Tucuxi::Gui::Admin;
 using namespace Tucuxi::Gui::GuiUtils;
 
 using StatusType = ValidationStatus::StatusType;
 
-FlowController::FlowController(QObject *parent) :
-    QObject(parent),
-    interpretation(nullptr)
+FlowController::FlowController(QObject* parent) : QObject(parent), interpretation(nullptr)
 {
     initialize();
     interpretationController = dynamic_cast<InterpretationController*>(parent);
@@ -59,16 +56,16 @@ FlowController::~FlowController()
 
 void FlowController::initialize()
 {
-    currentStatus = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidationStatus>(ABSTRACTREPO,this);
-    oldStatus = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidationStatus>(ABSTRACTREPO,this);
+    currentStatus = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidationStatus>(ABSTRACTREPO, this);
+    oldStatus = Tucuxi::Gui::Core::CoreFactory::createEntity<ValidationStatus>(ABSTRACTREPO, this);
 }
 
-void FlowController::setFlowView(QObject *flowView)
+void FlowController::setFlowView(QObject* flowView)
 {
     this->flowView = flowView;
 }
 
-void FlowController::setInterpretation(Interpretation *interpretation)
+void FlowController::setInterpretation(Interpretation* interpretation)
 {
     this->interpretation = interpretation;
     this->currentStatus = interpretation->getValidationStatus();
@@ -76,21 +73,21 @@ void FlowController::setInterpretation(Interpretation *interpretation)
 
 void FlowController::propagateStatus(DataStatusType s, StepType::Enum from)
 {
-    for(int i = int(from); i <= StepType::last; i++) {
+    for (int i = int(from); i <= StepType::last; i++) {
         currentStatus->setDataStatus(StepType::convert(i), s);
     }
 }
 
 void FlowController::propagateUnvalidate(StepType::Enum from)
 {
-    for(int i = int(from); i <= StepType::last; i++) {
+    for (int i = int(from); i <= StepType::last; i++) {
         currentStatus->setValidationStatus(StepType::convert(i), ValidationStatusType::UnValidated);
     }
 }
 
 void FlowController::propagateEnable(bool s, StepType::Enum from)
 {
-    for(int i = int(from); i <= StepType::last; i++) {
+    for (int i = int(from); i <= StepType::last; i++) {
         currentStatus->setEnable(StepType::convert(i), s);
     }
 }
@@ -119,16 +116,16 @@ void FlowController::patientChanged(int index)
     invalidateInterpretation();
     propagateUnvalidate(StepType::Patient);
     start();
-    if (index==-1) {
+    if (index == -1) {
         currentStatus->setDataStatus(StepType::Patient, DataStatusType::InvalidData);
-//        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Set patientTab to status invalid"))
+        //        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Set patientTab to status invalid"))
     }
     else {
         currentStatus->setDataStatus(StepType::Patient, DataStatusType::ValidData);
         if (!interpretationController->isFlowRequest()) {
             currentStatus->setValidationStatus(StepType::Patient, ValidationStatusType::Validated);
         }
-//        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Set patientTab to status valid"))
+        //        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Set patientTab to status valid"))
     }
     end();
 }
@@ -138,16 +135,16 @@ void FlowController::drugChanged(int index)
     invalidateInterpretation();
     propagateUnvalidate(StepType::Drug);
     start();
-    if (index==-1) {
+    if (index == -1) {
         currentStatus->setDataStatus(StepType::Drug, DataStatusType::InvalidData);
-//        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Set drugTab to status invalid"))
+        //        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Set drugTab to status invalid"))
     }
     else if (currentStatus->getDataStatus(StepType::Patient) == DataStatusType::ValidData) {
         currentStatus->setDataStatus(StepType::Drug, DataStatusType::ValidData);
         if (!interpretationController->isFlowRequest()) {
             currentStatus->setValidationStatus(StepType::Drug, ValidationStatusType::Validated);
         }
-//        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Set drugTab to status valid"))
+        //        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Set drugTab to status valid"))
     }
     end();
 }
@@ -158,7 +155,7 @@ void FlowController::generateEnables()
 
     // Patient
     if (currentStatus->getDataStatus(StepType::Patient) != DataStatusType::ValidData) {
-//        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Propagate disable drug"))
+        //        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Propagate disable drug"))
         propagateEnable(false, StepType::Drug);
         return;
     }
@@ -166,31 +163,32 @@ void FlowController::generateEnables()
     // Drug
     currentStatus->setEnable(StepType::Drug, true);
     if (currentStatus->getDataStatus(StepType::Drug) != DataStatusType::ValidData) {
-//        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Propagate disable dosage"))
+        //        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Propagate disable dosage"))
         propagateEnable(false, StepType::Dosage);
         return;
     }
 
     // Dosage
     currentStatus->setEnable(StepType::Dosage, true);
-//    EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Enable dosageTab"))
+    //    EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Enable dosageTab"))
 
     // Covariates
     if (!interpretation->getDrugResponseAnalysis()->getDrugModel()->getCovariates()->isEmpty()) {
         currentStatus->setEnable(StepType::Covariate, true);
-//        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Enable covariateTab"))
-    } else {
+        //        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Enable covariateTab"))
+    }
+    else {
         currentStatus->setEnable(StepType::Covariate, false);
-//        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Disable covariateTab"))
+        //        EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Disable covariateTab"))
     }
 
     // Measures
     currentStatus->setEnable(StepType::Measure, drugTreatment->getDosages()->size() > 0);
-//    EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Enable measureTab"))
+    //    EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Enable measureTab"))
 
     // Target
     currentStatus->setEnable(StepType::Target, true);
-//    EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Enable targetTab"))
+    //    EXLOG(QtDebugMsg, Tucuxi::guiutils::NOEZERROR, tr("Enable targetTab"))
 
     // Adjustment
     bool isDosageValid = true; //(currentStatus->getStatus(StepType::Dosage) == DataStatusType::ValidData);
@@ -232,10 +230,10 @@ void FlowController::generateStatuses()
     // Dosages
     if (drugTreatment->getDosages() != nullptr) {
         bool isValid = drugTreatment->getDosages()->isValid();
-        for(int i = 0; i < drugTreatment->getDosages()->size(); i++) {
-            Tucuxi::Gui::Core::Dosage *dosage = drugTreatment->getDosages()->at(i);
-            for(int j=0; j < dosage->getUncastedValues()->size(); j++) {
-                Tucuxi::Gui::Core::UncastedValue *value = dosage->getUncastedValues()->at(j);
+        for (int i = 0; i < drugTreatment->getDosages()->size(); i++) {
+            Tucuxi::Gui::Core::Dosage* dosage = drugTreatment->getDosages()->at(i);
+            for (int j = 0; j < dosage->getUncastedValues()->size(); j++) {
+                Tucuxi::Gui::Core::UncastedValue* value = dosage->getUncastedValues()->at(j);
                 if (value->getStatus() != Tucuxi::Gui::Core::UncastedStatus::Casted) {
                     if (!value->getValidated()) {
                         isValid = false;
@@ -244,7 +242,8 @@ void FlowController::generateStatuses()
             }
         }
 
-        currentStatus->setDataStatus(StepType::Dosage, isValid ? DataStatusType::ValidData : DataStatusType::InvalidData);
+        currentStatus->setDataStatus(
+                StepType::Dosage, isValid ? DataStatusType::ValidData : DataStatusType::InvalidData);
         if (!isValid) {
             propagateUnvalidate(StepType::Dosage);
         }
@@ -259,39 +258,42 @@ void FlowController::generateStatuses()
     if (drugModel->getCovariates()) {
         bool hasDrugCovariates = !drugModel->getCovariates()->isEmpty();
         bool areDrugCovariatesOk = (!hasDrugCovariates || drugModel->getCovariates()->isValid());
-        bool arePatientCovariatesOk = (drugTreatment->getCovariates() != nullptr && drugTreatment->getCovariates()->isValid());
+        bool arePatientCovariatesOk =
+                (drugTreatment->getCovariates() != nullptr && drugTreatment->getCovariates()->isValid());
         bool isDosageOk = currentStatus->getValidationStatus(StepType::Dosage);
-//        std::cout << "Dosage status : " << (isDosageOk ? "OK" : "NOK") << std::endl;
+        //        std::cout << "Dosage status : " << (isDosageOk ? "OK" : "NOK") << std::endl;
         bool isValid = (areDrugCovariatesOk && arePatientCovariatesOk && isDosageOk);
-        currentStatus->setDataStatus(StepType::Covariate, isValid ? DataStatusType::ValidData : DataStatusType::InvalidData);
+        currentStatus->setDataStatus(
+                StepType::Covariate, isValid ? DataStatusType::ValidData : DataStatusType::InvalidData);
         isValid = false;
-//        if (isValid) {
-//            // Set validated as soon as we have at least one patient variable for each drug variable
-//            QSet<QString> drugVariateIds;
-//            for (Tucuxi::Gui::Core::DrugVariate *variate: drugModel->getCovariates()->getList()) {
-//                if ((!variate->getAutomatic()) && (variate->getCovariateId() != "birthdate")) {
-//                    drugVariateIds.insert(variate->getCovariateId());
-//                }
-//            }
-//            bool isOk = true;
-//            for (Tucuxi::Gui::Core::PatientVariate *variate: drugTreatment->getCovariates()->getList()) {
-//                if (drugVariateIds.contains(variate->getCovariateId())) {
-//                    drugVariateIds.remove(variate->getCovariateId());
-//                }
-//                else {
-//                    // No real reason to invalidate in that case
-//                    // isOk = false;
-//                }
-//            }
-//            isOk &= drugVariateIds.size() == 0;
-//            currentStatus->setValidationStatus(StepType::Covariate, isOk ? ValidationStatus::Validated : ValidationStatus::UnValidated);
-//        }
+        //        if (isValid) {
+        //            // Set validated as soon as we have at least one patient variable for each drug variable
+        //            QSet<QString> drugVariateIds;
+        //            for (Tucuxi::Gui::Core::DrugVariate *variate: drugModel->getCovariates()->getList()) {
+        //                if ((!variate->getAutomatic()) && (variate->getCovariateId() != "birthdate")) {
+        //                    drugVariateIds.insert(variate->getCovariateId());
+        //                }
+        //            }
+        //            bool isOk = true;
+        //            for (Tucuxi::Gui::Core::PatientVariate *variate: drugTreatment->getCovariates()->getList()) {
+        //                if (drugVariateIds.contains(variate->getCovariateId())) {
+        //                    drugVariateIds.remove(variate->getCovariateId());
+        //                }
+        //                else {
+        //                    // No real reason to invalidate in that case
+        //                    // isOk = false;
+        //                }
+        //            }
+        //            isOk &= drugVariateIds.size() == 0;
+        //            currentStatus->setValidationStatus(StepType::Covariate, isOk ? ValidationStatus::Validated : ValidationStatus::UnValidated);
+        //        }
     }
 
     // Measures
     if (drugTreatment->getMeasures() != nullptr) {
         bool isValid = !drugTreatment->getMeasures()->isEmpty();
-        currentStatus->setDataStatus(StepType::Measure, isValid ? DataStatusType::ValidData : DataStatusType::InvalidData);
+        currentStatus->setDataStatus(
+                StepType::Measure, isValid ? DataStatusType::ValidData : DataStatusType::InvalidData);
         if (isValid && !interpretationController->isFlowRequest()) {
             currentStatus->setValidationStatus(StepType::Measure, ValidationStatus::Validated);
         }
@@ -300,15 +302,17 @@ void FlowController::generateStatuses()
     // Targets
     if (drugModel->getTargets() != nullptr) {
         bool isValid = !drugTreatment->getTargets()->isEmpty() && drugModel->getTargets()->isValid();
-        currentStatus->setDataStatus(StepType::Target, isValid ? DataStatusType::ValidData : DataStatusType::InvalidData);
+        currentStatus->setDataStatus(
+                StepType::Target, isValid ? DataStatusType::ValidData : DataStatusType::InvalidData);
         if (isValid && !interpretationController->isFlowRequest()) {
             currentStatus->setValidationStatus(StepType::Target, ValidationStatus::Validated);
         }
     }
 
     // Adjustments
-    Tucuxi::Gui::Core::DosageHistory *adjustments = drugTreatment->getAdjustments();
-    ValidationStatusType adjValidated = currentStatus->getValidationStatus(StepType::Adjustment); // ValidationStatus::UnValidated;
+    Tucuxi::Gui::Core::DosageHistory* adjustments = drugTreatment->getAdjustments();
+    ValidationStatusType adjValidated =
+            currentStatus->getValidationStatus(StepType::Adjustment); // ValidationStatus::UnValidated;
     if (adjustments != nullptr) {
         if (adjustments->isValid()) {
             propagateStatus(DataStatusType::ValidData, StepType::Adjustment);
@@ -317,15 +321,19 @@ void FlowController::generateStatuses()
             }
         }
         else {
-        //    propagateStatus(DataStatusType::InvalidData, StepType::Adjustment);
+            //    propagateStatus(DataStatusType::InvalidData, StepType::Adjustment);
         }
     }
     currentStatus->setValidationStatus(StepType::Adjustment, adjValidated);
 
-    currentStatus->setValidationStatus(StepType::Validation, _isInterpretationValidated ? ValidationStatusType::Validated : ValidationStatusType::UnValidated);
-    currentStatus->setValidationStatus(StepType::Report, _isInterpretationValidated ? ValidationStatusType::Validated : ValidationStatusType::UnValidated);
+    currentStatus->setValidationStatus(
+            StepType::Validation,
+            _isInterpretationValidated ? ValidationStatusType::Validated : ValidationStatusType::UnValidated);
+    currentStatus->setValidationStatus(
+            StepType::Report,
+            _isInterpretationValidated ? ValidationStatusType::Validated : ValidationStatusType::UnValidated);
 
-/*
+    /*
     if (interpretation->getAnalysis()->getChartData()) {
         if (interpretation->getAnalysis()->getChartData()) {
             if (interpretation->getAnalysis()->getChartData()->getRevPred()) {
@@ -347,7 +355,7 @@ void FlowController::generateStatuses()
 void FlowController::start()
 {
     oldStatus->copyFrom(currentStatus);
-/* YJ Not necessary as it is already done in copyFrom...
+    /* YJ Not necessary as it is already done in copyFrom...
     for(int i = StepType::first; i <= StepType::last; i++) {
         oldStatus->setEnable(StepType::convert(i), currentStatus->getEnable(StepType::convert(i)));
     }
@@ -357,8 +365,8 @@ void FlowController::start()
 void FlowController::end()
 {
     if (!(currentStatus == oldStatus)) {
-        CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(flowView,     "setStatus",
-                                                     Q_ARG(QVariant, QVariant::fromValue(currentStatus))));
+        CHECK_INVOKEMETHOD(
+                QMetaObject::invokeMethod(flowView, "setStatus", Q_ARG(QVariant, QVariant::fromValue(currentStatus))));
     }
 }
 
@@ -378,16 +386,16 @@ void FlowController::startNewInterpretation()
     propagateStatus(DataStatusType::InvalidData, StepType::convert(StepType::first));
     propagateUnvalidate(StepType::convert(StepType::first));
 
-    CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(flowView,     "setStatus",
-                                                 Q_ARG(QVariant, QVariant::fromValue(currentStatus))));
+    CHECK_INVOKEMETHOD(
+            QMetaObject::invokeMethod(flowView, "setStatus", Q_ARG(QVariant, QVariant::fromValue(currentStatus))));
 }
 
 void FlowController::loadInterpretation()
 {
     currentStatus->setEnable(StepType::Patient, true);
 
-    CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(flowView,     "setStatus",
-                                                 Q_ARG(QVariant, QVariant::fromValue(currentStatus))));
+    CHECK_INVOKEMETHOD(
+            QMetaObject::invokeMethod(flowView, "setStatus", Q_ARG(QVariant, QVariant::fromValue(currentStatus))));
 
     evaluate();
 }

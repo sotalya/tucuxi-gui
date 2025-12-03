@@ -33,7 +33,7 @@
 
 ProcessingFactory::ProcessingFactory() = default;
 
-Tucuxi::Gui::Core::ProcessingInterface *ProcessingFactory::createProcessing()
+Tucuxi::Gui::Core::ProcessingInterface* ProcessingFactory::createProcessing()
 {
 #ifdef COMPILE_WITH_TUCUCORE
 #ifdef COMPILE_WITH_COMPARATOR
@@ -47,7 +47,7 @@ Tucuxi::Gui::Core::ProcessingInterface *ProcessingFactory::createProcessing()
 }
 
 
-Tucuxi::Gui::Core::ProcessingInterface *ProcessingFactory::createProcessing(std::string what)
+Tucuxi::Gui::Core::ProcessingInterface* ProcessingFactory::createProcessing(std::string what)
 {
     if (what == "comparator") {
 #ifdef COMPILE_WITH_TUCUCORE
@@ -69,6 +69,6 @@ Tucuxi::Gui::Core::ProcessingInterface *ProcessingFactory::createProcessing(std:
     }
     else if (what == "ezechiel") {
         return nullptr;
-//        return new ProcessingMath();
+        //        return new ProcessingMath();
     }
 }

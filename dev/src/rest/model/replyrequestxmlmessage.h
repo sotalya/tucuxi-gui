@@ -34,7 +34,7 @@ class ReplyRequestXmlMessage : public IngoingXmlMessage
     Q_OBJECT
 
 public:
-    explicit ReplyRequestXmlMessage(QObject *parent = nullptr);
+    explicit ReplyRequestXmlMessage(QObject* parent = nullptr);
     ~ReplyRequestXmlMessage() Q_DECL_OVERRIDE;
 
 protected:
@@ -42,11 +42,11 @@ protected:
     [[nodiscard]] QString messageType() const Q_DECL_OVERRIDE;
 
 private:
-    static const char *const _MESSAGE_TYPE;
+    static const char* const _MESSAGE_TYPE;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // REPLYREQUESTXMLMESSAGE_H

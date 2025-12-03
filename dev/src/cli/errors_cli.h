@@ -24,14 +24,14 @@
 #define CLIERRORS
 
 #include <QDebug>
+
 #include "core/utils/logging.h"
 
 namespace Tucuxi {
 namespace cli {
 
-EZERROR(CLI, NOEZERROR,"There is no error.")
+EZERROR(CLI, NOEZERROR, "There is no error.")
 
-}//namespace cli
-}//namespace Tucuxi
+} //namespace cli
+} //namespace Tucuxi
 #endif // CLIERRORS
-

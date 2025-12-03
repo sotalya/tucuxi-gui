@@ -23,11 +23,11 @@
 #ifndef CONVERT_H
 #define CONVERT_H
 
-#include "core/utils/duration.h"
-
 #include <QCoreApplication>
 #include <QString>
 #include <QVariant>
+
+#include "core/utils/duration.h"
 
 // Time format
 #define TIME_FORMAT "h'h'm"
@@ -52,37 +52,37 @@ class Convert
 {
     Q_DECLARE_TR_FUNCTIONS(Convert)
 public:
-   Convert();
+    Convert();
 
-   //! \brief Convert a QVariant to a string
-   /** For the QVariant::Type types, just call QVariant.toString.
+    //! \brief Convert a QVariant to a string
+    /** For the QVariant::Type types, just call QVariant.toString.
       For the custom types, use the appropriate function.
       @param type The QVariant::Type, or a custom type
       @param value The QVariant to convert
       @return A string representing the QVariant, or an empty string if something went wrong
      */
-   static QString toString (int type, QVariant value);
+    static QString toString(int type, QVariant value);
 
-   //! \brief Convert a QVariant to a string
-   /** The same as toString(int,QVariant), but the type is automatically deduced from the QVariant.
+    //! \brief Convert a QVariant to a string
+    /** The same as toString(int,QVariant), but the type is automatically deduced from the QVariant.
       @param value The QVariant to convert
       @return A string representing the QVariant, or an empty string if something went wrong
      */
-   static QString toString (QVariant value);
+    static QString toString(QVariant value);
 
-   //! \brief Convert a string to a QVariant
-   /** Use the specific given type.
+    //! \brief Convert a string to a QVariant
+    /** Use the specific given type.
       If something went wrong, return an empty QVariant.
       Internally, all the custom types are handled.
       @param type The QVariant::Type, or a custom type
       @param str String to retrieve data from
       @return A valid QVariant in the specified type, or an empty QVariant if something went wrong
      */
-   static QVariant fromString (int type, QString str);
+    static QVariant fromString(int type, QString str);
 
 private:
-   //Definition of the custom type ID
-   int durationType;
+    //Definition of the custom type ID
+    int durationType;
 };
 
 } // namespace Core

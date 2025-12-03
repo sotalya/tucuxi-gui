@@ -1,12 +1,10 @@
 #include "dispositionitem.h"
-#include "dispositionparser.h"
+
 #include "dispositionheadparser.h"
+#include "dispositionparser.h"
 
 //Constructor
-DispositionItem::DispositionItem(QDomElement node, DomItem *parent) : InnerItem(node, parent)
-{
-
-}
+DispositionItem::DispositionItem(QDomElement node, DomItem* parent) : InnerItem(node, parent) {}
 
 //Returns the disposition name
 QString DispositionItem::name() const

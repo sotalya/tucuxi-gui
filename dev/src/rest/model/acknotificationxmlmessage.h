@@ -35,7 +35,7 @@ class AckNotificationXmlMessage : public IngoingXmlMessage
     Q_OBJECT
 
 public:
-    explicit AckNotificationXmlMessage(QObject *parent = nullptr);
+    explicit AckNotificationXmlMessage(QObject* parent = nullptr);
     ~AckNotificationXmlMessage() Q_DECL_OVERRIDE;
 
 protected:
@@ -43,11 +43,11 @@ protected:
     [[nodiscard]] QString messageType() const Q_DECL_OVERRIDE;
 
 private:
-    static const char *const _MESSAGE_TYPE;
+    static const char* const _MESSAGE_TYPE;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // ACKNOTIFICATIONXMLMESSAGE_H

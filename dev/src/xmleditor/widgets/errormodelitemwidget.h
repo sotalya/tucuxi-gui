@@ -5,23 +5,23 @@
 #include "errormodelparser.h"
 
 namespace Ui {
-    class ErrorModelItemWidget;
+class ErrorModelItemWidget;
 }
 
 class ErrorModelItemWidget : public DomItemWidget
 {
     Q_OBJECT
-    
+
 public:
-    explicit ErrorModelItemWidget(QWidget *parent = 0);
+    explicit ErrorModelItemWidget(QWidget* parent = 0);
     ~ErrorModelItemWidget();
-    
+
 private:
     bool setNodeImpl(QDomElement node);
     void setData();
     void clearData();
 
-    Ui::ErrorModelItemWidget *ui;
+    Ui::ErrorModelItemWidget* ui;
     ErrorModelParser _parser;
 };
 

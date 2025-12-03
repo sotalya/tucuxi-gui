@@ -23,8 +23,8 @@
 #ifndef RESULTS_H
 #define RESULTS_H
 
-#include "core/utils/units.h"
 #include "core/dal/entity.h"
+#include "core/utils/units.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -41,10 +41,14 @@ class Results : public Entity
     AUTO_PROPERTY_DECL(double, factor, Factor)
 
 protected:
-
-    Q_INVOKABLE explicit Results(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent), _factor(-1.0) {}
-    Q_INVOKABLE Results(AbstractRepository *repository, QObject *parent, const Unit &unit, double factor) : Entity(repository, parent), _unit(unit), _factor(factor) {}
-
+    Q_INVOKABLE explicit Results(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _factor(-1.0)
+    {
+    }
+    Q_INVOKABLE Results(AbstractRepository* repository, QObject* parent, const Unit& unit, double factor)
+        : Entity(repository, parent), _unit(unit), _factor(factor)
+    {
+    }
 };
 
 typedef Results* SharedResults;

@@ -23,17 +23,17 @@
 #ifndef MODEL_H
 #define MODEL_H
 
-#include <QString>
 #include <QList>
+#include <QString>
 
-#include "core/interfaces/optionable.h"
-#include "core/dal/drug/parameters.h"
 #include "core/dal/dosage.h"
+#include "core/dal/drug/parameters.h"
 #include "core/dal/residual.h"
-#include "core/utils/ezutils.h"
-#include "core/utils/version.h"
+#include "core/interfaces/optionable.h"
 #include "core/utils/dataset.h"
 #include "core/utils/duration.h"
+#include "core/utils/ezutils.h"
+#include "core/utils/version.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -72,14 +72,32 @@ class DrugModelEngine : public Optionable
     Q_PROPERTY(QString name READ name WRITE setName)
 
 public:
-    [[nodiscard]] int id() const { return _id; }
-    void setId(const int &id) {_id = id;}
+    [[nodiscard]] int id() const
+    {
+        return _id;
+    }
+    void setId(const int& id)
+    {
+        _id = id;
+    }
 
-    [[nodiscard]] QString name() const { return _name; }
-    void setName(const QString &name) {_name = name;}
+    [[nodiscard]] QString name() const
+    {
+        return _name;
+    }
+    void setName(const QString& name)
+    {
+        _name = name;
+    }
 
-    QString version() {return _version.toString();}
-    void setVersion(const QString &version) {_version.fromString(version);}
+    QString version()
+    {
+        return _version.toString();
+    }
+    void setVersion(const QString& version)
+    {
+        _version.fromString(version);
+    }
 
     //! Virtual destructor of the interface.
     ~DrugModelEngine() override = default;
@@ -89,21 +107,21 @@ public:
      * @return A new model cloned from this one
      */
 
-//    DrugModelEngine* clone ();
+    //    DrugModelEngine* clone ();
 
     /** Returns the model priority level.
      * When there is more than one model available for a given drug, the priority level
      * will be used to determine which one will be used as the default engine when creating
      * or editing a curve. The lower the number is, the higher the priority is.
      */
-    int priority ();
+    int priority();
 
 protected:
     QString _errors;
     virtual DrugModelEngine* doClone() = 0;
     int _priority;
 
-private:    
+private:
     Version _version;
     QString _name;
     int _id;

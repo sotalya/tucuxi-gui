@@ -23,23 +23,19 @@
 #include <QMessageBox>
 
 #include "interpretationrequestbuilder.h"
-#include "drugidtranslator.h"
-#include "routetranslator.h"
-#include "formulationandroutetranslator.h"
-
 
 #include "admin/src/adminfactory.h"
-
 #include "apputils/src/apputilsfactory.h"
 #include "apputils/src/apputilsrepository.h"
-
-
 #include "core/core.h"
 #include "core/corefactory.h"
+#include "core/dal/drug/target.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/uncastedvalue.h"
 #include "covariateidtranslator.h"
-#include "core/dal/drug/target.h"
+#include "drugidtranslator.h"
+#include "formulationandroutetranslator.h"
+#include "routetranslator.h"
 
 using namespace Tucuxi::Gui::Admin;
 
@@ -49,8 +45,7 @@ namespace Rest {
 
 
 //InterpretationRequestBuilder::InterpretationRequestBuilder(const MessageContent &content) :
-InterpretationRequestBuilder::InterpretationRequestBuilder(const QDomDocument &content) :
-    content(content)
+InterpretationRequestBuilder::InterpretationRequestBuilder(const QDomDocument& content) : content(content)
 {
     //Get the control ID
     //    content.setValue("controlId", doc.documentElement().attributeNode("controlId").value());
@@ -59,7 +54,6 @@ InterpretationRequestBuilder::InterpretationRequestBuilder(const QDomDocument &c
     //Get request data
     //    content.setValue("request.id",    datasetNode.firstChildElement("requestId").firstChild().toText().data());
     //    content.setValue("request.state", datasetNode.firstChildElement("requestState").firstChild().toText().data());
-
 }
 
 
@@ -72,9 +66,8 @@ InterpretationRequest* InterpretationRequestBuilder::buildInterpretationRequest(
     //ToDo: set the practician when added to DAL object
     //ToDo: set the clinicals when added to DAL object
 
-    auto *interpretationRequest
-        = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationRequest>(ABSTRACTREPO);
-    Tucuxi::Gui::Core::DrugTreatment *treatment = interpretationRequest->getTreatment();
+    auto* interpretationRequest = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationRequest>(ABSTRACTREPO);
+    Tucuxi::Gui::Core::DrugTreatment* treatment = interpretationRequest->getTreatment();
     treatment->setParent(interpretationRequest);
     //Prediction patient
     treatment->setPatient(buildPatient("patient"));
@@ -82,7 +75,9 @@ InterpretationRequest* InterpretationRequestBuilder::buildInterpretationRequest(
     //Prediction drug
     QString activeSubstanceId = buildDrug("drug");
     if (activeSubstanceId.isEmpty()) {
-        EXLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, QObject::tr("Drug not found, cannot build interpretationRequest for analysis."));
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::NOEZERROR,
+              QObject::tr("Drug not found, cannot build interpretationRequest for analysis."));
         return nullptr;
     }
 
@@ -98,7 +93,7 @@ InterpretationRequest* InterpretationRequestBuilder::buildInterpretationRequest(
     treatment->getMeasures()->setParent(treatment);
 
     //Prediction covariates
-    Tucuxi::Gui::Core::PatientVariateList * covariates = buildCovariates("covariates", treatment->getPatient());
+    Tucuxi::Gui::Core::PatientVariateList* covariates = buildCovariates("covariates", treatment->getPatient());
     treatment->setCovariates(covariates);
 
     interpretationRequest->setClinicals(buildClinical("clinicals"));
@@ -113,16 +108,16 @@ InterpretationRequest* InterpretationRequestBuilder::buildInterpretationRequest(
 }
 
 
-QString InterpretationRequestBuilder::buildDrug(const QString &rootKey)
+QString InterpretationRequestBuilder::buildDrug(const QString& rootKey)
 {
 
     // Currently we use the Chuv drug ID translator.
     // However in the future an XML file for translating it would be more flexible
     //DrugIdTranslator *translator = new ChuvDrugIdTranslator();
 #ifdef CONFIG_DEMO
-    DummyDrugIdTranslator *translator = new DummyDrugIdTranslator();
+    DummyDrugIdTranslator* translator = new DummyDrugIdTranslator();
 #else
-    auto *translator = new ExternalDrugIdTranslator();
+    auto* translator = new ExternalDrugIdTranslator();
     translator->setFileName(QCoreApplication::applicationDirPath() + "/drugidtranslations.ini");
 #endif // CONFIG_DEMO
     QString restDrugId = datasetNode.firstChildElement("drug").firstChildElement("drugId").firstChild().toText().data();
@@ -131,58 +126,58 @@ QString InterpretationRequestBuilder::buildDrug(const QString &rootKey)
 
 
     delete translator;
-    if (drugId.isEmpty())
-    {
-        EXLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, QObject::tr("The drug corresponding to ID %1 is not available").arg(restDrugId));
+    if (drugId.isEmpty()) {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::NOEZERROR,
+              QObject::tr("The drug corresponding to ID %1 is not available").arg(restDrugId));
         return "";
     }
 
-    QList<Tucuxi::Gui::Core::DrugModel *> list;
+    QList<Tucuxi::Gui::Core::DrugModel*> list;
     APPUTILSREPO->getDrugsList(list);
     bool valid = false;
-    foreach(Tucuxi::Gui::Core::DrugModel *drugModel, list) {
+    foreach (Tucuxi::Gui::Core::DrugModel* drugModel, list) {
         if (drugModel->getActiveSubstance()->getSubstanceId() == drugId)
             valid = true;
     }
     if (!valid) {
-        EXLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, QObject::tr("Drug not found, cannot build drug for analysis."));
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::NOEZERROR,
+              QObject::tr("Drug not found, cannot build drug for analysis."));
         return "";
     }
 
     return drugId;
 }
 
-Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(const QString &rootKey)
+Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(const QString& rootKey)
 {
     //ToDo: check critical info and build, or store incomplete data
     //ToDo: check how to deal with dosage end date
 
-    auto *dosages = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(
-        ABSTRACTREPO);
+    auto* dosages = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO);
 
     //Get dosages data
     QDomElement dosageNode = datasetNode.firstChildElement("dosages").firstChildElement("dosage");
     while (!dosageNode.isNull()) {
-        auto *dosage
-            = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO,
-                                                                                      dosages);
+        auto* dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
 
         //Dosage data
-        auto *admin
-            = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO,
-                                                                                     dosage);
+        auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
 
         QString restRoute = dosageNode.firstChildElement("intake").firstChild().toText().data();
 
         QString drugId = buildDrug("drug");
 
-//        FormulationAndRouteTranslator *translatorFormulationAndRoute = new ChuvFormulationAndRouteTranslator();
-        auto *translatorFormulationAndRoute = new ExternalFormulationAndRouteTranslator();
-        translatorFormulationAndRoute->setFileName(QCoreApplication::applicationDirPath() + "/formulationandroutetranslations.ini");
+        //        FormulationAndRouteTranslator *translatorFormulationAndRoute = new ChuvFormulationAndRouteTranslator();
+        auto* translatorFormulationAndRoute = new ExternalFormulationAndRouteTranslator();
+        translatorFormulationAndRoute->setFileName(
+                QCoreApplication::applicationDirPath() + "/formulationandroutetranslations.ini");
 
-        Tucuxi::Core::FormulationAndRoute formulationAndRoute = translatorFormulationAndRoute->restToInternalFormulationAndRoute(drugId, restRoute);
+        Tucuxi::Core::FormulationAndRoute formulationAndRoute =
+                translatorFormulationAndRoute->restToInternalFormulationAndRoute(drugId, restRoute);
         delete translatorFormulationAndRoute;
-/*
+        /*
         switch (formulationAndRoute.getAbsorptionModel()) {
         case Tucuxi::Core::AbsorptionModel::Extravascular: admin->setRoute(Tucuxi::Gui::Core::DMAdmin::EXTRA); break;
         case Tucuxi::Core::AbsorptionModel::ExtravascularLag: admin->setRoute(Tucuxi::Gui::Core::DMAdmin::EXTRALAG); break;
@@ -199,7 +194,10 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
         } break;
         }
 */
-        Tucuxi::Core::FormulationAndRoute dmf(formulationAndRoute.getFormulation(),formulationAndRoute.getAdministrationRoute(), formulationAndRoute.getAdministrationName());
+        Tucuxi::Core::FormulationAndRoute dmf(
+                formulationAndRoute.getFormulation(),
+                formulationAndRoute.getAdministrationRoute(),
+                formulationAndRoute.getAdministrationName());
 
         admin->setFormulationAndRoute(dmf);
         dosage->setRoute(admin);
@@ -210,10 +208,13 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
             QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
             if (appl.isValid()) {
                 dosage->setApplied(appl);
-            } else {
-                EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The applied date: %1 was not parsed into a valid QDateTime").arg(dateString));
-                auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+            }
+            else {
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The applied date: %1 was not parsed into a valid QDateTime").arg(dateString));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, dosage->getUncastedValues());
                 uncasted->setField("startDate");
                 uncasted->setText(dateString);
                 uncasted->setComment("The start time was not parsed into a valid date.");
@@ -225,10 +226,13 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
             QDateTime endt = QDateTime::fromString(dateString, Qt::ISODate);
             if (endt.isValid()) {
                 dosage->setEndTime(endt);
-            } else {
-                EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The endtime date: %1 was not parsed into a valid QDateTime").arg(dateString));
-                auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+            }
+            else {
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The endtime date: %1 was not parsed into a valid QDateTime").arg(dateString));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, dosage->getUncastedValues());
                 uncasted->setField("lastDate");
                 uncasted->setText(dateString);
                 uncasted->setComment("The end time was not parsed into a valid date.");
@@ -236,15 +240,19 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
             }
         }
 
-        if (dosage->getEndTime() < dosage->getApplied())
-        {
+        if (dosage->getEndTime() < dosage->getApplied()) {
 
-            EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The endtime date: %1 is earlier than starttime %2").arg(dosage->getEndTime().toString()).arg(dosage->getApplied().toString()));
-            auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+            EXLOG(QtWarningMsg,
+                  Tucuxi::Gui::Core::DATAERROR,
+                  QObject::tr("The endtime date: %1 is earlier than starttime %2")
+                          .arg(dosage->getEndTime().toString())
+                          .arg(dosage->getApplied().toString()));
+            auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                    ABSTRACTREPO, dosage->getUncastedValues());
             uncasted->setField("End time");
             uncasted->setText(dosage->getEndTime().toString());
-            uncasted->setComment(QString("Dosage end time prior to apply time. Using a fake end time 3 days after start"));
+            uncasted->setComment(
+                    QString("Dosage end time prior to apply time. Using a fake end time 3 days after start"));
             dosage->setEndTime(dosage->getApplied().addDays(3));
             dosage->getUncastedValues()->append(uncasted);
         }
@@ -252,7 +260,8 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
         //Dosage value
         {
             bool ok = true;
-            QString valueString = dosageNode.firstChildElement("dose").firstChildElement("value").firstChild().toText().data();
+            QString valueString =
+                    dosageNode.firstChildElement("dose").firstChildElement("value").firstChild().toText().data();
             double value = valueString.toDouble(&ok);
             if (ok)
                 dosage->getQuantity()->setValue(value);
@@ -264,18 +273,21 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
                 std::string dose, unit;
                 std::string doseUnit = valueString.toStdString();
 
-                for (int i = 0; i < valueString.length(); i++)
-                {
+                for (int i = 0; i < valueString.length(); i++) {
                     if (isdigit(doseUnit[i]))
                         dose.push_back(doseUnit[i]);
-                    else if ((doseUnit[i]) >= 'a' && doseUnit[i] <= 'z') /*|| (doseUnit[i] >= 'A' && doseUnit[i] >= 'Z'))*/
+                    else if (
+                            (doseUnit[i]) >= 'a'
+                            && doseUnit[i] <= 'z') /*|| (doseUnit[i] >= 'A' && doseUnit[i] >= 'Z'))*/
                         unit.push_back(doseUnit[i]);
                 }
 
                 std::cout << "Dose [unit] : " << dose << " [" << unit << "]" << std::endl;
 
                 if (dose != "")
-                    dosage->getQuantity()->setValue(QString::fromStdString(dose).toDouble() /*+ 1*/);   // Runs Ok (adding 1 to check if change is effective)
+                    dosage->getQuantity()->setValue(
+                            QString::fromStdString(dose)
+                                    .toDouble() /*+ 1*/); // Runs Ok (adding 1 to check if change is effective)
 
                 if (unit != "") {
                     QString QUnit = QString::fromStdString(unit);
@@ -293,40 +305,42 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
                 }
 
                 if (dosage->getQuantity()->getUnitstring().toStdString() == "") {
-
                 }
 
-                std::cout << "Dosage : " << dosage->getQuantity()->getUnitstring().toStdString() << std::endl;    // Actually gets kg
+                std::cout << "Dosage : " << dosage->getQuantity()->getUnitstring().toStdString()
+                          << std::endl; // Actually gets kg
 
 
 
                 /***************************************************************/
 
-                EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
-                auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, dosage->getUncastedValues());
                 uncasted->setField("dose value");
                 uncasted->setText(valueString);
-//                uncasted->setComment("Please fill yourself the dosage");
+                //                uncasted->setComment("Please fill yourself the dosage");
                 uncasted->setComment("Please check dosage value and unit");
                 dosage->getUncastedValues()->append(uncasted);
-
-
             }
         }
 
         {
-            /**************************************************
+                /**************************************************
              * TODO: Generated Uncasted values if required. Not yet ready to handle that correctly
              *************************************************/
-            //            dosage->getQuantity()->setUnit(dosageNode.firstChildElement("dose").firstChildElement("unit").firstChild().toText().data());
+                //            dosage->getQuantity()->setUnit(dosageNode.firstChildElement("dose").firstChildElement("unit").firstChild().toText().data());
         }
 
         //Dosage interval
         {
             bool ok = true;
-            QString valueString = dosageNode.firstChildElement("interval").firstChildElement("value").firstChild().toText().data();
-            QString unit = dosageNode.firstChildElement("interval").firstChildElement("unit").firstChild().toText().data();
+            QString valueString =
+                    dosageNode.firstChildElement("interval").firstChildElement("value").firstChild().toText().data();
+            QString unit =
+                    dosageNode.firstChildElement("interval").firstChildElement("unit").firstChild().toText().data();
             int value = valueString.toInt(&ok);
             if (ok) {
                 if (unit == "h") {
@@ -336,23 +350,22 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
                     dosage->setInterval(Tucuxi::Gui::Core::Duration(24 * value));
                 }
                 else if ((unit == "m") || (unit == "min")) {
-                    dosage->setInterval(Tucuxi::Gui::Core::Duration(((double) (value))/60));
+                    dosage->setInterval(Tucuxi::Gui::Core::Duration((( double )(value)) / 60));
                 }
                 else if ((value >= 1) && (value <= 4)) {
                     dosage->setInterval(Tucuxi::Gui::Core::Duration(24 / value));
-                    auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                        Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, dosage->getUncastedValues());
                     uncasted->setField("interval value");
                     uncasted->setText(valueString);
                     uncasted->setStatus(Tucuxi::Gui::Core::UncastedStatus::PartiallyCasted);
                     uncasted->setComment("Assuming the interval indicates the number of doses per day");
                     dosage->getUncastedValues()->append(uncasted);
-
                 }
                 else {
                     dosage->setInterval(Tucuxi::Gui::Core::Duration(value));
-                    auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                        Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, dosage->getUncastedValues());
                     uncasted->setField("interval value");
                     uncasted->setText(valueString);
                     uncasted->setStatus(Tucuxi::Gui::Core::UncastedStatus::PartiallyCasted);
@@ -372,9 +385,11 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
                     dosage->setInterval(Tucuxi::Gui::Core::Duration(h, m, s));
                 }
                 else {
-                    EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The interval time: %1 was not parsed into a valid double").arg(valueString));
-                    auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                        Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+                    EXLOG(QtWarningMsg,
+                          Tucuxi::Gui::Core::DATAERROR,
+                          QObject::tr("The interval time: %1 was not parsed into a valid double").arg(valueString));
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, dosage->getUncastedValues());
                     uncasted->setField("interval value");
                     uncasted->setText(valueString);
                     uncasted->setComment("Please fill yourself the dosage interval");
@@ -382,9 +397,11 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
                 }
             }
             else {
-                EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The interval time: %1 was not parsed into a valid double").arg(valueString));
-                auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The interval time: %1 was not parsed into a valid double").arg(valueString));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, dosage->getUncastedValues());
                 uncasted->setField("interval value");
                 uncasted->setText(valueString);
                 uncasted->setComment("Please fill yourself the dosage interval");
@@ -393,11 +410,13 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
         }
 
         //Dosage infusion time, only do it in case of infusion
-        if (dosage->getRoute()->getFormulationAndRoute().getAdministrationRoute() == Tucuxi::Core::AdministrationRoute::IntravenousDrip)
-        {
+        if (dosage->getRoute()->getFormulationAndRoute().getAdministrationRoute()
+            == Tucuxi::Core::AdministrationRoute::IntravenousDrip) {
             bool ok = true;
-            QString valueString = dosageNode.firstChildElement("infusion").firstChildElement("value").firstChild().toText().data();
-            QString unit = dosageNode.firstChildElement("infusion").firstChildElement("unit").firstChild().toText().data();
+            QString valueString =
+                    dosageNode.firstChildElement("infusion").firstChildElement("value").firstChild().toText().data();
+            QString unit =
+                    dosageNode.firstChildElement("infusion").firstChildElement("unit").firstChild().toText().data();
             int value = valueString.toInt(&ok);
             if (!ok) {
                 double dValue = valueString.toDouble(&ok);
@@ -420,9 +439,9 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
                     dosage->setTinf(Tucuxi::Gui::Core::Duration(0, value));
                 }
                 else {
-                    dosage->setTinf(Tucuxi::Gui::Core::Duration(0,value));
-                    auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                        Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+                    dosage->setTinf(Tucuxi::Gui::Core::Duration(0, value));
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, dosage->getUncastedValues());
                     uncasted->setField("infusion time value");
                     uncasted->setText(valueString);
                     uncasted->setStatus(Tucuxi::Gui::Core::UncastedStatus::PartiallyCasted);
@@ -432,10 +451,12 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
             }
             else {
                 // Set 60 minutes by default
-                dosage->setTinf(Tucuxi::Gui::Core::Duration(0,60));
-                EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The infusion time: %1 was not parsed into a valid double").arg(valueString));
-                auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+                dosage->setTinf(Tucuxi::Gui::Core::Duration(0, 60));
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The infusion time: %1 was not parsed into a valid double").arg(valueString));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, dosage->getUncastedValues());
                 uncasted->setField("infusion value");
                 uncasted->setText(valueString);
                 uncasted->setComment("Assuming 1 hour, but please fill yourself the dosage infusion time");
@@ -454,7 +475,8 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
     return dosages;
 }
 
-Tucuxi::Gui::Core::PatientVariateList * InterpretationRequestBuilder::buildCovariates(const QString &rootKey, const SharedPatient patient)
+Tucuxi::Gui::Core::PatientVariateList* InterpretationRequestBuilder::buildCovariates(
+        const QString& rootKey, const SharedPatient patient)
 {
     //ToDo: check critical info and build, or store incomplete data
     //ToDo: set the covariate type based on the drug data
@@ -464,18 +486,17 @@ Tucuxi::Gui::Core::PatientVariateList * InterpretationRequestBuilder::buildCovar
     ExternalCovariateIdTranslator covariateIdTranslator;
     covariateIdTranslator.setFileName(QCoreApplication::applicationDirPath() + "/covariateidtranslations.ini");
 
-    auto *covariates = Tucuxi::Gui::Core::CoreFactory::createEntity<
-        Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, patient);
+    auto* covariates =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, patient);
 
     //Get covariates data
     QDomElement covariateNode = datasetNode.firstChildElement("covariates").firstChildElement("covariate");
     while (!covariateNode.isNull()) {
-        auto *covariate
-            = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(
-                ABSTRACTREPO);
+        auto* covariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
 
         //Covariate data
-        QString covariateId = covariateIdTranslator.restToInternalId(covariateNode.firstChildElement("name").firstChild().toText().data());
+        QString covariateId = covariateIdTranslator.restToInternalId(
+                covariateNode.firstChildElement("name").firstChild().toText().data());
         covariate->setCovariateId(covariateId);
 
 
@@ -484,10 +505,13 @@ Tucuxi::Gui::Core::PatientVariateList * InterpretationRequestBuilder::buildCovar
         QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
         if (date.isValid()) {
             covariate->setDate(date);
-        } else {
-            EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
-            auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, covariate->getUncastedValues());
+        }
+        else {
+            EXLOG(QtWarningMsg,
+                  Tucuxi::Gui::Core::DATAERROR,
+                  QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
+            auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                    ABSTRACTREPO, covariate->getUncastedValues());
             uncasted->setField("date");
             uncasted->setText(dateString);
             covariate->getUncastedValues()->append(uncasted);
@@ -497,7 +521,8 @@ Tucuxi::Gui::Core::PatientVariateList * InterpretationRequestBuilder::buildCovar
         //Covariate value
         {
             bool ok = true;
-            QString valueString = covariateNode.firstChildElement("value").firstChildElement("value").firstChild().toText().data();
+            QString valueString =
+                    covariateNode.firstChildElement("value").firstChildElement("value").firstChild().toText().data();
 
             /************************************************************
              * TODO: Check that. It uses int, but could be double I guess
@@ -506,9 +531,11 @@ Tucuxi::Gui::Core::PatientVariateList * InterpretationRequestBuilder::buildCovar
             if (ok)
                 covariate->getQuantity()->setValue(value);
             else {
-                EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
-                auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, covariate->getUncastedValues());
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, covariate->getUncastedValues());
                 uncasted->setField("covariate value");
                 uncasted->setText(valueString);
                 covariate->getUncastedValues()->append(uncasted);
@@ -518,7 +545,8 @@ Tucuxi::Gui::Core::PatientVariateList * InterpretationRequestBuilder::buildCovar
         /********************************************************************
          * TODO: The unit should be checked. Not yet ready to be implemented.
          ********************************************************************/
-        covariate->getQuantity()->setUnit(covariateNode.firstChildElement("value").firstChildElement("unit").firstChild().toText().data());
+        covariate->getQuantity()->setUnit(
+                covariateNode.firstChildElement("value").firstChildElement("unit").firstChild().toText().data());
 
         /************************************************************
          * TODO: Check that. It uses int, but could be double I guess.
@@ -558,18 +586,19 @@ bool InterpretationRequestBuilder::buildClinicals(const QString &rootKey, Interp
 }
 */
 
-ClinicalSet* InterpretationRequestBuilder::buildClinical(const QString &rootKey)
+ClinicalSet* InterpretationRequestBuilder::buildClinical(const QString& rootKey)
 {
-    auto *clinicals = AdminFactory::createEntity<ClinicalSet>(ABSTRACTREPO);
+    auto* clinicals = AdminFactory::createEntity<ClinicalSet>(ABSTRACTREPO);
 
     //Get clinicals data
     QDomElement clinicalNode = datasetNode.firstChildElement("clinicals").firstChildElement("clinical");
     while (!clinicalNode.isNull()) {
-        auto *clinical = AdminFactory::createEntity<Clinical>(ABSTRACTREPO);
+        auto* clinical = AdminFactory::createEntity<Clinical>(ABSTRACTREPO);
 
         //Covariate data
         clinical->setName(clinicalNode.firstChildElement("name").firstChild().toText().data());
-        clinical->setDate(QDateTime::fromString(clinicalNode.firstChildElement("date").firstChild().toText().data(), Qt::ISODate));
+        clinical->setDate(QDateTime::fromString(
+                clinicalNode.firstChildElement("date").firstChild().toText().data(), Qt::ISODate));
         clinical->setValue(clinicalNode.firstChildElement("value").firstChild().toText().data());
         clinical->setComment(clinicalNode.firstChildElement("comment").firstChild().toText().data());
 
@@ -579,7 +608,7 @@ ClinicalSet* InterpretationRequestBuilder::buildClinical(const QString &rootKey)
     return clinicals;
 }
 
-SharedPatient InterpretationRequestBuilder::buildPatient(const QString &rootKey)
+SharedPatient InterpretationRequestBuilder::buildPatient(const QString& rootKey)
 {
     //ToDo: check critical info and build, or store incomplete data
     //ToDo: add the patient institute when added to DAL object
@@ -589,22 +618,29 @@ SharedPatient InterpretationRequestBuilder::buildPatient(const QString &rootKey)
     auto patientNode = datasetNode.firstChildElement("patient");
 
     //Patient data
-    auto *patient = static_cast<Patient *>(shpatient);
+    auto* patient = static_cast<Patient*>(shpatient);
     patient->externalId(patientNode.firstChildElement("patientId").firstChild().toText().data());
     patient->stayNumber(patientNode.firstChildElement("stayNumber").firstChild().toText().data());
-    patient->person()->firstname(patientNode.firstChildElement("name").firstChildElement("firstName").firstChild().toText().data());
-    patient->person()->name(patientNode.firstChildElement("name").firstChildElement("lastName").firstChild().toText().data());
-    patient->person()->gender(patientNode.firstChildElement("gender").firstChild().toText().data() == "male" ? Person::Male : Person::Female);
+    patient->person()->firstname(
+            patientNode.firstChildElement("name").firstChildElement("firstName").firstChild().toText().data());
+    patient->person()->name(
+            patientNode.firstChildElement("name").firstChildElement("lastName").firstChild().toText().data());
+    patient->person()->gender(
+            patientNode.firstChildElement("gender").firstChild().toText().data() == "male" ? Person::Male
+                                                                                           : Person::Female);
 
     //date
     QString dateString = patientNode.firstChildElement("birthdate").firstChild().toText().data();
     QDate date = QDateTime::fromString(dateString, Qt::ISODate).date();
     if (date.isValid()) {
         patient->person()->birthday(date);
-    } else {
-        EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
-        auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, patient->person()->getUncastedValues());
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, patient->person()->getUncastedValues());
         uncasted->setField("birthdate");
         uncasted->setText(dateString);
         patient->person()->getUncastedValues()->append(uncasted);
@@ -612,11 +648,16 @@ SharedPatient InterpretationRequestBuilder::buildPatient(const QString &rootKey)
 
 
     //Patient contact
-    patient->person()->location()->address(patientNode.firstChildElement("contact").firstChildElement("address").firstChild().toText().data());
-    patient->person()->location()->postcode(patientNode.firstChildElement("contact").firstChildElement("postcode").firstChild().toText().data());
-    patient->person()->location()->city(patientNode.firstChildElement("contact").firstChildElement("city").firstChild().toText().data());
-    patient->person()->location()->state(patientNode.firstChildElement("contact").firstChildElement("state").firstChild().toText().data());
-    patient->person()->location()->country(patientNode.firstChildElement("contact").firstChildElement("country").firstChild().toText().data());
+    patient->person()->location()->address(
+            patientNode.firstChildElement("contact").firstChildElement("address").firstChild().toText().data());
+    patient->person()->location()->postcode(
+            patientNode.firstChildElement("contact").firstChildElement("postcode").firstChild().toText().data());
+    patient->person()->location()->city(
+            patientNode.firstChildElement("contact").firstChildElement("city").firstChild().toText().data());
+    patient->person()->location()->state(
+            patientNode.firstChildElement("contact").firstChildElement("state").firstChild().toText().data());
+    patient->person()->location()->country(
+            patientNode.firstChildElement("contact").firstChildElement("country").firstChild().toText().data());
 
     //Patient phones
     patient->person()->setPhones(buildPhoneList(rootKey, ""));
@@ -629,7 +670,7 @@ SharedPatient InterpretationRequestBuilder::buildPatient(const QString &rootKey)
     return shpatient;
 }
 
-SharedPractician InterpretationRequestBuilder::buildPractician(const QString &rootKey)
+SharedPractician InterpretationRequestBuilder::buildPractician(const QString& rootKey)
 {
     //ToDo: check critical info and build, or store incomplete data
 
@@ -640,20 +681,26 @@ SharedPractician InterpretationRequestBuilder::buildPractician(const QString &ro
     //Practician data
     practician->externalId(mandatorNode.firstChildElement("practicianId").firstChild().toText().data());
     practician->title(mandatorNode.firstChildElement("title").firstChild().toText().data());
-    practician->person()->firstname(mandatorNode.firstChildElement("name").firstChildElement("firstName").firstChild().toText().data());
-    practician->person()->name(mandatorNode.firstChildElement("name").firstChildElement("lastName").firstChild().toText().data());
-    practician->person()->gender(mandatorNode.firstChildElement("gender").firstChild().toText().data() == "male" ? Person::Male : Person::Female);
+    practician->person()->firstname(
+            mandatorNode.firstChildElement("name").firstChildElement("firstName").firstChild().toText().data());
+    practician->person()->name(
+            mandatorNode.firstChildElement("name").firstChildElement("lastName").firstChild().toText().data());
+    practician->person()->gender(
+            mandatorNode.firstChildElement("gender").firstChild().toText().data() == "male" ? Person::Male
+                                                                                            : Person::Female);
 
     //date
     QString dateString = mandatorNode.firstChildElement("birthdate").firstChild().toText().data();
     QDate date = QDateTime::fromString(dateString, Qt::ISODate).date();
     if (date.isValid()) {
         practician->person()->birthday(date);
-    } else {
-        EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The date: %1 was not parsed into a valid QDate").arg(dateString));
-        auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO,
-                                              practician->person()->getUncastedValues());
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The date: %1 was not parsed into a valid QDate").arg(dateString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, practician->person()->getUncastedValues());
         uncasted->setField("birthdate");
         uncasted->setText(dateString);
         practician->person()->getUncastedValues()->append(uncasted);
@@ -661,11 +708,16 @@ SharedPractician InterpretationRequestBuilder::buildPractician(const QString &ro
 
 
     //Practician contact
-    practician->person()->location()->address(mandatorNode.firstChildElement("contact").firstChildElement("address").firstChild().toText().data());
-    practician->person()->location()->postcode(mandatorNode.firstChildElement("contact").firstChildElement("postcode").firstChild().toText().data());
-    practician->person()->location()->city(mandatorNode.firstChildElement("contact").firstChildElement("city").firstChild().toText().data());
-    practician->person()->location()->state(mandatorNode.firstChildElement("contact").firstChildElement("state").firstChild().toText().data());
-    practician->person()->location()->country(mandatorNode.firstChildElement("contact").firstChildElement("country").firstChild().toText().data());
+    practician->person()->location()->address(
+            mandatorNode.firstChildElement("contact").firstChildElement("address").firstChild().toText().data());
+    practician->person()->location()->postcode(
+            mandatorNode.firstChildElement("contact").firstChildElement("postcode").firstChild().toText().data());
+    practician->person()->location()->city(
+            mandatorNode.firstChildElement("contact").firstChildElement("city").firstChild().toText().data());
+    practician->person()->location()->state(
+            mandatorNode.firstChildElement("contact").firstChildElement("state").firstChild().toText().data());
+    practician->person()->location()->country(
+            mandatorNode.firstChildElement("contact").firstChildElement("country").firstChild().toText().data());
 
     //Practician phones
     practician->person()->setPhones(buildPhoneList(rootKey, ""));
@@ -681,22 +733,56 @@ SharedPractician InterpretationRequestBuilder::buildPractician(const QString &ro
     return practician;
 }
 
-SharedInstitute InterpretationRequestBuilder::buildInstitute(const QString &rootKey)
+SharedInstitute InterpretationRequestBuilder::buildInstitute(const QString& rootKey)
 {
     //ToDo: check critical info and build, or store incomplete data
 
     auto institute = AdminFactory::createEntity<Institute>(ABSTRACTREPO);
 
     //Institute data
-    institute->externalId(datasetNode.firstChildElement(rootKey).firstChildElement("institute").firstChildElement("instituteId").firstChild().toText().data());
-    institute->name(datasetNode.firstChildElement(rootKey).firstChildElement("institute").firstChildElement("name").firstChild().toText().data());
+    institute->externalId(datasetNode.firstChildElement(rootKey)
+                                  .firstChildElement("institute")
+                                  .firstChildElement("instituteId")
+                                  .firstChild()
+                                  .toText()
+                                  .data());
+    institute->name(datasetNode.firstChildElement(rootKey)
+                            .firstChildElement("institute")
+                            .firstChildElement("name")
+                            .firstChild()
+                            .toText()
+                            .data());
 
     //Institute contact
-    institute->location()->address(datasetNode.firstChildElement(rootKey).firstChildElement("institute").firstChildElement("contact").firstChildElement("address").firstChild().toText().data());
+    institute->location()->address(datasetNode.firstChildElement(rootKey)
+                                           .firstChildElement("institute")
+                                           .firstChildElement("contact")
+                                           .firstChildElement("address")
+                                           .firstChild()
+                                           .toText()
+                                           .data());
     //    institute->location()->postcode(content.value(rootKey + ".contact.postcode"));
-    institute->location()->city(datasetNode.firstChildElement(rootKey).firstChildElement("institute").firstChildElement("contact").firstChildElement("city").firstChild().toText().data());
-    institute->location()->state(datasetNode.firstChildElement(rootKey).firstChildElement("institute").firstChildElement("contact").firstChildElement("state").firstChild().toText().data());
-    institute->location()->country(datasetNode.firstChildElement(rootKey).firstChildElement("institute").firstChildElement("contact").firstChildElement("country").firstChild().toText().data());
+    institute->location()->city(datasetNode.firstChildElement(rootKey)
+                                        .firstChildElement("institute")
+                                        .firstChildElement("contact")
+                                        .firstChildElement("city")
+                                        .firstChild()
+                                        .toText()
+                                        .data());
+    institute->location()->state(datasetNode.firstChildElement(rootKey)
+                                         .firstChildElement("institute")
+                                         .firstChildElement("contact")
+                                         .firstChildElement("state")
+                                         .firstChild()
+                                         .toText()
+                                         .data());
+    institute->location()->country(datasetNode.firstChildElement(rootKey)
+                                           .firstChildElement("institute")
+                                           .firstChildElement("contact")
+                                           .firstChildElement("country")
+                                           .firstChild()
+                                           .toText()
+                                           .data());
 
     //Institute phones
     institute->setPhones(buildPhones(rootKey, "institute"));
@@ -709,21 +795,22 @@ SharedInstitute InterpretationRequestBuilder::buildInstitute(const QString &root
     return institute;
 }
 
-Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(const QString &rootKey, const SharedPatient patient, const QString &activeSubstance)
+Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(
+        const QString& rootKey, const SharedPatient patient, const QString& activeSubstance)
 {
     //ToDo: check critical info and build, or store incomplete data
     //ToDo: add multiple concentrations when DAL object supports it
 
     //Get samples data
-    auto *measures = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(
-        ABSTRACTREPO);
+    auto* measures = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO);
     QDomElement sampleNode = datasetNode.firstChildElement("samples").firstChildElement("sample");
     while (!sampleNode.isNull()) {
 
         // We iterate over the concentrations to build a Measure for each concentration
-        QDomElement concentrationNode = sampleNode.firstChildElement("concentrations").firstChildElement("concentration");
+        QDomElement concentrationNode =
+                sampleNode.firstChildElement("concentrations").firstChildElement("concentration");
         while (!concentrationNode.isNull()) {
-            auto *measure = AdminFactory::createEntity<Measure>(ABSTRACTREPO, measures);
+            auto* measure = AdminFactory::createEntity<Measure>(ABSTRACTREPO, measures);
 
             //Measure data
             measure->sampleID(sampleNode.firstChildElement("id").firstChild().toText().data());
@@ -735,11 +822,13 @@ Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(c
                 QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
                 if (date.isValid()) {
                     measure->setMoment(date);
-                } else {
-                    EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
-                    auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                        Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO,
-                                                          measure->getUncastedValues());
+                }
+                else {
+                    EXLOG(QtWarningMsg,
+                          Tucuxi::Gui::Core::DATAERROR,
+                          QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, measure->getUncastedValues());
                     uncasted->setField("sampleDate");
                     uncasted->setText(dateString);
                     measure->getUncastedValues()->append(uncasted);
@@ -753,11 +842,13 @@ Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(c
                 QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
                 if (date.isValid()) {
                     measure->arrivalDate(date);
-                } else {
-                    EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
-                    auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                        Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO,
-                                                          measure->getUncastedValues());
+                }
+                else {
+                    EXLOG(QtWarningMsg,
+                          Tucuxi::Gui::Core::DATAERROR,
+                          QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, measure->getUncastedValues());
                     uncasted->setField("arrivalDate");
                     uncasted->setText(dateString);
                     measure->getUncastedValues()->append(uncasted);
@@ -765,8 +856,8 @@ Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(c
                 }
             }
 
-            auto *amt = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, measure);
+            auto* amt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+                    ABSTRACTREPO, measure);
 
             //Concentration value
             {
@@ -776,13 +867,15 @@ Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(c
                 if (ok)
                     amt->setValue(value);
                 else {
-                    EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
-                    auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                        Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO,
-                                                          measure->getUncastedValues());
+                    EXLOG(QtWarningMsg,
+                          Tucuxi::Gui::Core::DATAERROR,
+                          QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, measure->getUncastedValues());
                     uncasted->setField("concentration value");
                     uncasted->setText(valueString);
-                    uncasted->setComment(QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
+                    uncasted->setComment(
+                            QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
                     measure->getUncastedValues()->append(uncasted);
                     measure->setEnable(false);
                 }
@@ -792,24 +885,25 @@ Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(c
             {
 
 #ifdef CONFIG_DEMO
-                DummyDrugIdTranslator *translator = new DummyDrugIdTranslator();
+                DummyDrugIdTranslator* translator = new DummyDrugIdTranslator();
 #else
-                auto *translator = new ExternalDrugIdTranslator();
+                auto* translator = new ExternalDrugIdTranslator();
                 translator->setFileName(QCoreApplication::applicationDirPath() + "/drugidtranslations.ini");
 #endif // CONFIG_DEMO
                 QString restDrugId = concentrationNode.firstChildElement("analyte").firstChild().toText().data();
                 QString drugId = translator->restToInternalId(restDrugId);
 
                 delete translator;
-                if (drugId.isEmpty())
-                {
-                    EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The drug corresponding to ID %1 is not available").arg(restDrugId));
-                    auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                        Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO,
-                                                          measure->getUncastedValues());
+                if (drugId.isEmpty()) {
+                    EXLOG(QtWarningMsg,
+                          Tucuxi::Gui::Core::DATAERROR,
+                          QObject::tr("The drug corresponding to ID %1 is not available").arg(restDrugId));
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, measure->getUncastedValues());
                     uncasted->setField("analyte");
                     uncasted->setText(restDrugId);
-                    uncasted->setComment(QObject::tr("The drug corresponding to ID %1 is not available").arg(restDrugId));
+                    uncasted->setComment(
+                            QObject::tr("The drug corresponding to ID %1 is not available").arg(restDrugId));
                     measure->getUncastedValues()->append(uncasted);
                     measure->setEnable(false);
                 }
@@ -822,9 +916,11 @@ Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(c
                 amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
             }
             else {
-                EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
-                auto *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, measure->getUncastedValues());
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, measure->getUncastedValues());
                 uncasted->setField("unit value");
                 uncasted->setText(sUnit);
                 uncasted->setComment(QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
@@ -846,15 +942,23 @@ Tucuxi::Gui::Core::CoreMeasureList* InterpretationRequestBuilder::buildSamples(c
     return measures;
 }
 
-QList<SharedPhone> InterpretationRequestBuilder::buildPhones(const QString &rootKey, const QString &rootKey2)
+QList<SharedPhone> InterpretationRequestBuilder::buildPhones(const QString& rootKey, const QString& rootKey2)
 {
     QList<SharedPhone> phones;
 
     QDomElement patientPhoneNode;
     if (rootKey2 != "") {
-        patientPhoneNode = datasetNode.firstChildElement(rootKey).firstChildElement(rootKey2).firstChildElement("contact").firstChildElement("phones").firstChildElement("phone");
-    } else {
-        patientPhoneNode = datasetNode.firstChildElement(rootKey).firstChildElement("contact").firstChildElement("phones").firstChildElement("phone");
+        patientPhoneNode = datasetNode.firstChildElement(rootKey)
+                                   .firstChildElement(rootKey2)
+                                   .firstChildElement("contact")
+                                   .firstChildElement("phones")
+                                   .firstChildElement("phone");
+    }
+    else {
+        patientPhoneNode = datasetNode.firstChildElement(rootKey)
+                                   .firstChildElement("contact")
+                                   .firstChildElement("phones")
+                                   .firstChildElement("phone");
     }
     //Get patient phones
     while (!patientPhoneNode.isNull()) {
@@ -876,15 +980,23 @@ QList<SharedPhone> InterpretationRequestBuilder::buildPhones(const QString &root
 }
 
 
-PhoneList *InterpretationRequestBuilder::buildPhoneList(const QString &rootKey, const QString &rootKey2)
+PhoneList* InterpretationRequestBuilder::buildPhoneList(const QString& rootKey, const QString& rootKey2)
 {
-    auto *phones = AdminFactory::createEntity<PhoneList>(ABSTRACTREPO);
+    auto* phones = AdminFactory::createEntity<PhoneList>(ABSTRACTREPO);
 
     QDomElement patientPhoneNode;
     if (rootKey2 != "") {
-        patientPhoneNode = datasetNode.firstChildElement(rootKey).firstChildElement(rootKey2).firstChildElement("contact").firstChildElement("phones").firstChildElement("phone");
-    } else {
-        patientPhoneNode = datasetNode.firstChildElement(rootKey).firstChildElement("contact").firstChildElement("phones").firstChildElement("phone");
+        patientPhoneNode = datasetNode.firstChildElement(rootKey)
+                                   .firstChildElement(rootKey2)
+                                   .firstChildElement("contact")
+                                   .firstChildElement("phones")
+                                   .firstChildElement("phone");
+    }
+    else {
+        patientPhoneNode = datasetNode.firstChildElement(rootKey)
+                                   .firstChildElement("contact")
+                                   .firstChildElement("phones")
+                                   .firstChildElement("phone");
     }
     //Get patient phones
     while (!patientPhoneNode.isNull()) {
@@ -905,19 +1017,27 @@ PhoneList *InterpretationRequestBuilder::buildPhoneList(const QString &rootKey, 
     return phones;
 }
 
-QList<Email*> InterpretationRequestBuilder::buildEmails(const QString &rootKey, const QString &rootKey2)
+QList<Email*> InterpretationRequestBuilder::buildEmails(const QString& rootKey, const QString& rootKey2)
 {
     QList<Email*> emails;
 
     //Get patient emails
     QDomElement patientEmailNode;
     if (rootKey2 != "") {
-        patientEmailNode = datasetNode.firstChildElement(rootKey).firstChildElement(rootKey2).firstChildElement("contact").firstChildElement("emails").firstChildElement("email");
-    } else {
-        patientEmailNode = datasetNode.firstChildElement(rootKey).firstChildElement("contact").firstChildElement("emails").firstChildElement("email");
+        patientEmailNode = datasetNode.firstChildElement(rootKey)
+                                   .firstChildElement(rootKey2)
+                                   .firstChildElement("contact")
+                                   .firstChildElement("emails")
+                                   .firstChildElement("email");
+    }
+    else {
+        patientEmailNode = datasetNode.firstChildElement(rootKey)
+                                   .firstChildElement("contact")
+                                   .firstChildElement("emails")
+                                   .firstChildElement("email");
     }
     while (!patientEmailNode.isNull()) {
-        auto *email = AdminFactory::createEntity<Email>(ABSTRACTREPO);
+        auto* email = AdminFactory::createEntity<Email>(ABSTRACTREPO);
         if (patientEmailNode.hasAttribute("type")) {
             email->setEmail(patientEmailNode.firstChild().toText().data());
             email->setType(toEmailType(patientEmailNode.attributeNode("type").value()));
@@ -934,7 +1054,7 @@ QList<Email*> InterpretationRequestBuilder::buildEmails(const QString &rootKey, 
 }
 
 
-PhoneType InterpretationRequestBuilder::toPhoneType(const QString &type)
+PhoneType InterpretationRequestBuilder::toPhoneType(const QString& type)
 {
     if (type == "work")
         return PhoneType::Professional;
@@ -946,7 +1066,7 @@ PhoneType InterpretationRequestBuilder::toPhoneType(const QString &type)
     return PhoneType::UnknownPhoneType;
 }
 
-EmailType InterpretationRequestBuilder::toEmailType(const QString &type)
+EmailType InterpretationRequestBuilder::toEmailType(const QString& type)
 {
     if (type == "work")
         return EmailType::Professional;
@@ -958,6 +1078,6 @@ EmailType InterpretationRequestBuilder::toEmailType(const QString &type)
     return EmailType::Unknown;
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

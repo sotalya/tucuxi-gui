@@ -23,38 +23,57 @@
 #ifndef PREDICTIONDATA_H
 #define PREDICTIONDATA_H
 
+#include <QObject>
 #include <cmath>
 
-#include <QObject>
-#include "core/utils/autoproperty.h"
-#include "core/dal/entity.h"
 #include "core/dal/drug/parameters.h"
+#include "core/dal/entity.h"
+#include "core/utils/autoproperty.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
 
-class Point {
+class Point
+{
 public:
-    Point(double _t, double _v) {time = _t; value = _v;}
+    Point(double _t, double _v)
+    {
+        time = _t;
+        value = _v;
+    }
     Point() = default;
-    bool operator==(const Point& pt) {
-       if (time == pt.time && value == pt.value) {
-           return true;
-       }
-       return false;
+    bool operator==(const Point& pt)
+    {
+        if (time == pt.time && value == pt.value) {
+            return true;
+        }
+        return false;
     }
 
-    inline void setTime(double _t) {time = _t;}
-    inline void setValue(double _v) {value = _v;}
+    inline void setTime(double _t)
+    {
+        time = _t;
+    }
+    inline void setValue(double _v)
+    {
+        value = _v;
+    }
 
-    inline double getTime() {return time;}
-    inline double getValue() {return value;}
+    inline double getTime()
+    {
+        return time;
+    }
+    inline double getValue()
+    {
+        return value;
+    }
+
 private:
     double time;
     double value;
-} ;
+};
 
 VALUELIST_CLASS_DECL(Points, Point)
 
@@ -66,21 +85,21 @@ class FancyPoint : public Entity
     AUTO_PROPERTY_DECL(double, value, Value)
     AUTO_PROPERTY_DECL(ParameterSet*, pset, Pset)
 public:
-    explicit FancyPoint(AbstractRepository *repository,QObject *parent = nullptr);
+    explicit FancyPoint(AbstractRepository* repository, QObject* parent = nullptr);
 
-//    bool operator==(const FancyPoint& pt) {
-//       if (_time == pt.time && _value == pt.value) {
-//           return true;
-//       }
-//       return false;
-//    }
+    //    bool operator==(const FancyPoint& pt) {
+    //       if (_time == pt.time && _value == pt.value) {
+    //           return true;
+    //       }
+    //       return false;
+    //    }
 };
 
 QML_POINTERLIST_CLASS_DECL(FancyPoints, FancyPoint)
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::Point)
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::Points*)
 
@@ -94,8 +113,19 @@ namespace Core {
 
 struct CycleStatistics
 {
-    CycleStatistics(double _cycleStart, double _duration, double _mean, double _auc, double _auc24, double _cumulativeAuc, double _trough, double _peak) :
-        cycleStart(_cycleStart), duration(_duration), mean(_mean), auc(_auc), auc24(_auc24), cumulativeAuc(_cumulativeAuc), trough(_trough), peak(_peak) {}
+    CycleStatistics(
+            double _cycleStart,
+            double _duration,
+            double _mean,
+            double _auc,
+            double _auc24,
+            double _cumulativeAuc,
+            double _trough,
+            double _peak)
+        : cycleStart(_cycleStart), duration(_duration), mean(_mean), auc(_auc), auc24(_auc24),
+          cumulativeAuc(_cumulativeAuc), trough(_trough), peak(_peak)
+    {
+    }
     double cycleStart;
     double duration;
     double mean;
@@ -132,80 +162,90 @@ class PredictionData : public Entity
     Q_PROPERTY(IntList peaks READ getPeaks NOTIFY peaksChanged)
     Q_PROPERTY(IntList troughs READ getTroughs NOTIFY troughsChanged)
 public:
-    explicit PredictionData(AbstractRepository *repository,QObject *parent = nullptr);
+    explicit PredictionData(AbstractRepository* repository, QObject* parent = nullptr);
 
-    void addStats(double _cycleStart, double _duration, double _mean, double _auc, double _cumulativeAuc, double _trough, double _peak)
+    void addStats(
+            double _cycleStart,
+            double _duration,
+            double _mean,
+            double _auc,
+            double _cumulativeAuc,
+            double _trough,
+            double _peak)
     {
-        m_stats.emplace_back(_cycleStart,
-                             _duration,
-                             _mean,
-                             _auc,
-                             _auc / _duration * 24.0,
-                             _cumulativeAuc,
-                             _trough,
-                             _peak);
+        m_stats.emplace_back(
+                _cycleStart, _duration, _mean, _auc, _auc / _duration * 24.0, _cumulativeAuc, _trough, _peak);
     }
 
-    Q_INVOKABLE double meanAt(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE double meanAt(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
             return pStats->mean;
         }
         return 0.0;
     }
 
-    Q_INVOKABLE double aucAt(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE double aucAt(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
             return pStats->auc;
         }
         return 0.0;
     }
 
-    Q_INVOKABLE double auc24At(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE double auc24At(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
-            return pStats->auc / pStats->duration * 24.0;;
+            return pStats->auc / pStats->duration * 24.0;
+            ;
         }
         return 0.0;
     }
 
-    Q_INVOKABLE double cumulativeAucAt(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE double cumulativeAucAt(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
             return pStats->cumulativeAuc;
         }
         return 0.0;
     }
 
-    Q_INVOKABLE double troughAt(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE double troughAt(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
             return pStats->trough;
         }
         return 0.0;
     }
 
-    Q_INVOKABLE double peakAt(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE double peakAt(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
             return pStats->peak;
         }
         return 0.0;
     }
 
-    Q_INVOKABLE int timeAfterDose(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE int timeAfterDose(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
             double hours = (timeAt(index) - pStats->cycleStart) / 3600.0;
-            hours = (hours*10)/10;
-            return floor(hours*2+0.5)/2;
+            hours = (hours * 10) / 10;
+            return floor(hours * 2 + 0.5) / 2;
         }
         return 0.0;
     }
 
-    Q_INVOKABLE int hoursAfterDose(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE int hoursAfterDose(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
             double hours = (timeAt(index) - pStats->cycleStart) / 3600.0;
             int roundedHours = static_cast<int>(hours);
@@ -214,8 +254,9 @@ public:
         return 0;
     }
 
-    Q_INVOKABLE int minutesAfterDose(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE int minutesAfterDose(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
             double minutes = (timeAt(index) - pStats->cycleStart) / 60.0;
             int roundedMinutes = static_cast<int>(minutes);
@@ -224,31 +265,44 @@ public:
         return 0.0;
     }
 
-    Q_INVOKABLE double cycleDuration(const int index) {
-        const CycleStatistics *pStats = getStats(index);
+    Q_INVOKABLE double cycleDuration(const int index)
+    {
+        const CycleStatistics* pStats = getStats(index);
         if (nullptr != pStats) {
-            return floor(pStats->duration*2+0.5)/2;
+            return floor(pStats->duration * 2 + 0.5) / 2;
         }
         return 0.0;
     }
 
-    Q_INVOKABLE IntList getTroughs() { return _troughs; }
-    Q_INVOKABLE IntList getPeaks() { return _peaks; }
+    Q_INVOKABLE IntList getTroughs()
+    {
+        return _troughs;
+    }
+    Q_INVOKABLE IntList getPeaks()
+    {
+        return _peaks;
+    }
 
-    Q_INVOKABLE double timeAt(const int index) {
+    Q_INVOKABLE double timeAt(const int index)
+    {
         if (index > 0 && index < _points->size()) {
             return _points->at(index)->getTime();
         }
         return 0.0;
     }
 
-    Q_INVOKABLE double valueAt(const int index) {
+    Q_INVOKABLE double valueAt(const int index)
+    {
         return _points->at(index)->getValue();
     }
 
-    [[nodiscard]] Q_INVOKABLE int nbPoints() const { return _points->size(); }
+    [[nodiscard]] Q_INVOKABLE int nbPoints() const
+    {
+        return _points->size();
+    }
 
-    Q_INVOKABLE QList<double> times () {
+    Q_INVOKABLE QList<double> times()
+    {
         QList<double> _t;
         for (int i = 0; i < _points->size(); ++i) {
             _t.append(_points->at(i)->getTime());
@@ -256,7 +310,8 @@ public:
         return _t;
     }
 
-    Q_INVOKABLE QList<double> values () {
+    Q_INVOKABLE QList<double> values()
+    {
         QList<double> _v;
         for (int i = 0; i < _points->size(); ++i) {
             _v.append(_points->at(i)->getValue());
@@ -264,7 +319,10 @@ public:
         return _v;
     }
 
-    bool isValid() override { return !_points->isEmpty(); }
+    bool isValid() override
+    {
+        return !_points->isEmpty();
+    }
 
     void addMeasureValue(QDateTime _time, double _measureValue, double _predictedValue)
     {
@@ -276,15 +334,19 @@ public:
         return m_measureValues;
     }
 
-    [[nodiscard]] int getNbCycles() const { return m_stats.size(); }
+    [[nodiscard]] int getNbCycles() const
+    {
+        return m_stats.size();
+    }
 
-    [[nodiscard]] const CycleStatistics &getCycleStatistics(int index) const
+    [[nodiscard]] const CycleStatistics& getCycleStatistics(int index) const
     {
         return m_stats[index];
     }
 
 private:
-    const CycleStatistics* getStats(const int index) {
+    const CycleStatistics* getStats(const int index)
+    {
         auto it = m_stats.begin();
         auto prev = m_stats.end();
         double time = timeAt(index);
@@ -322,9 +384,9 @@ private:
     std::vector<MeasureValues> m_measureValues;
 };
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::PredictionData*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Core::PredictionData*>)
 #endif // PREDICTIONDATA_H

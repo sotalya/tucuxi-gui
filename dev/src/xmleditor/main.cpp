@@ -1,11 +1,10 @@
-#include "xmleditormessagehandler.h"
-#include "editorpanel.h"
-#include "core.h"
-#include "config.h"
-
+#include <QApplication>
 #include <signal.h>
 
-#include <QApplication>
+#include "config.h"
+#include "core.h"
+#include "editorpanel.h"
+#include "xmleditormessagehandler.h"
 
 #define LANGUAGE "language"
 
@@ -21,14 +20,14 @@
  */
 
 //Local functions declarations
-XmlEditorMessageHandler *initMsgHandler(int verbosity);
+XmlEditorMessageHandler* initMsgHandler(int verbosity);
 void initConfig();
 void initPaths();
 void initLanguages();
 void signalHandler(int interruptId);
 
 //Application main function
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     //Initialize the application
     QApplication app(argc, argv);
@@ -44,7 +43,7 @@ int main(int argc, char *argv[])
     ///////////////////////////////////////////////////////////////
 
     //Initialize the message handler
-    XmlEditorMessageHandler *msgHandler = initMsgHandler(verbosity);
+    XmlEditorMessageHandler* msgHandler = initMsgHandler(verbosity);
 
     //Catch the interruption signals
     signal(SIGABRT, signalHandler);
@@ -80,10 +79,11 @@ int main(int argc, char *argv[])
 }
 
 //Initializes the messages handler
-XmlEditorMessageHandler *initMsgHandler(int verbosity) {
+XmlEditorMessageHandler* initMsgHandler(int verbosity)
+{
 
     //Create a new XDE message handler
-    XmlEditorMessageHandler *msgHandler = new XmlEditorMessageHandler();
+    XmlEditorMessageHandler* msgHandler = new XmlEditorMessageHandler();
 
     //Assign it to the Core
     CORE->setMessageHandler(msgHandler);
@@ -95,14 +95,21 @@ XmlEditorMessageHandler *initMsgHandler(int verbosity) {
     switch (verbosity) {
     case 0:
         msgHandler->setConsoleOutput(XmlEditorMessageHandler::COLOR | XmlEditorMessageHandler::ERRORS);
-        msgHandler->setLogOutput(XmlEditorMessageHandler::HTMLCOLOR | XmlEditorMessageHandler::ERRORS | XmlEditorMessageHandler::WARNINGS);
+        msgHandler->setLogOutput(
+                XmlEditorMessageHandler::HTMLCOLOR | XmlEditorMessageHandler::ERRORS
+                | XmlEditorMessageHandler::WARNINGS);
         break;
     case 1:
-        msgHandler->setConsoleOutput(XmlEditorMessageHandler::COLOR | XmlEditorMessageHandler::ERRORS | XmlEditorMessageHandler::WARNINGS);
-        msgHandler->setLogOutput(XmlEditorMessageHandler::HTMLCOLOR | XmlEditorMessageHandler::ERRORS | XmlEditorMessageHandler::WARNINGS | XmlEditorMessageHandler::DEBUGS | XmlEditorMessageHandler::GENERIC | XmlEditorMessageHandler::TRACE);
+        msgHandler->setConsoleOutput(
+                XmlEditorMessageHandler::COLOR | XmlEditorMessageHandler::ERRORS | XmlEditorMessageHandler::WARNINGS);
+        msgHandler->setLogOutput(
+                XmlEditorMessageHandler::HTMLCOLOR | XmlEditorMessageHandler::ERRORS | XmlEditorMessageHandler::WARNINGS
+                | XmlEditorMessageHandler::DEBUGS | XmlEditorMessageHandler::GENERIC | XmlEditorMessageHandler::TRACE);
         break;
     case 2:
-        msgHandler->setConsoleOutput(XmlEditorMessageHandler::COLOR | XmlEditorMessageHandler::ERRORS | XmlEditorMessageHandler::WARNINGS | XmlEditorMessageHandler::DEBUGS | XmlEditorMessageHandler::GENERIC | XmlEditorMessageHandler::TRACE);
+        msgHandler->setConsoleOutput(
+                XmlEditorMessageHandler::COLOR | XmlEditorMessageHandler::ERRORS | XmlEditorMessageHandler::WARNINGS
+                | XmlEditorMessageHandler::DEBUGS | XmlEditorMessageHandler::GENERIC | XmlEditorMessageHandler::TRACE);
         msgHandler->setLogOutput(XmlEditorMessageHandler::HTMLCOLOR | XmlEditorMessageHandler::ALL);
         break;
     case 3:
@@ -115,7 +122,8 @@ XmlEditorMessageHandler *initMsgHandler(int verbosity) {
 }
 
 //Initializes the configuration
-void initConfig() {
+void initConfig()
+{
 
     // ToDo ///////////////////////////////////////////////////////
     // Unset temporary configuration when in beta or release build,
@@ -133,7 +141,8 @@ void initConfig() {
 }
 
 //Initializes the paths
-void initPaths() {
+void initPaths()
+{
 
     // ToDo ///////////////////////////////////////////////////////
     // When done with config refactor, check if this is still needed
@@ -152,7 +161,8 @@ void initPaths() {
 }
 
 //Initializes the languages
-void initLanguages() {
+void initLanguages()
+{
 
     //Get the last used language from the config
     QString language = CONFIG->getString(LANGUAGE);
@@ -167,6 +177,7 @@ void initLanguages() {
 }
 
 //Manages the interruption signals
-void signalHandler(int interruptId) {
+void signalHandler(int interruptId)
+{
     STRACE("sig handler", QObject::tr("Interrupted by signal %1").arg(interruptId));
 }

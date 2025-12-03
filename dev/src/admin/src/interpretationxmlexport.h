@@ -46,9 +46,9 @@ class ADME;
 class OperationList;
 class IdentifiableAmount;
 class OperableAmount;
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -69,43 +69,41 @@ class InterpretationXmlExport
 public:
     InterpretationXmlExport();
 
-    QString toXml(Interpretation *interpretation);
+    QString toXml(Interpretation* interpretation);
     QString stepToString(int step);
     QString toStringValidation(ValidationStatus::ValidationStatusType status);
 
 protected:
+    bool save(InterpretationAnalysis* analysis);
+    bool save(InterpretationRequest* request);
+    bool save(Tucuxi::Gui::Core::DrugResponseAnalysis* drugResponseAnalysis);
+    bool save(Tucuxi::Gui::Core::DrugTreatment* drugResponseAnalysis);
+    bool save(Practician* practician, QString name);
+    bool save(ValidationStatus* validationStatus);
+    bool save(Patient* patient);
+    bool save(Person* person, QString name);
+    bool save(ClinicalSet* clinicals);
+    bool save(PhoneList* list);
+    bool save(Tucuxi::Gui::Core::Dosage* dosage, const QString& tagName = "dosage");
+    bool save(Tucuxi::Gui::Core::AdjustmentDosage* dosage, const QString& tagName = "dosage");
+    bool save(Tucuxi::Gui::Core::DosageHistory* history, const QString& tagName = "dosageHistory");
+    bool save(Tucuxi::Gui::Core::PatientVariateList* list);
+    bool save(Tucuxi::Gui::Core::TargetList* list);
+    bool save(Tucuxi::Gui::Core::CoreMeasureList* list);
+    bool save(Tucuxi::Gui::Core::UncastedValueList* list);
+    bool save(Tucuxi::Gui::Core::ADME* adme);
+    bool save(Tucuxi::Gui::Core::OperationList* list);
 
-    bool save(InterpretationAnalysis *analysis);
-    bool save(InterpretationRequest *request);
-    bool save(Tucuxi::Gui::Core::DrugResponseAnalysis *drugResponseAnalysis);
-    bool save(Tucuxi::Gui::Core::DrugTreatment *drugResponseAnalysis);
-    bool save(Practician *practician, QString name);
-    bool save(ValidationStatus *validationStatus);
-    bool save(Patient *patient);
-    bool save(Person *person, QString name);
-    bool save(ClinicalSet *clinicals);
-    bool save(PhoneList *list);
-    bool save(Tucuxi::Gui::Core::Dosage *dosage, const QString &tagName = "dosage");
-    bool save(Tucuxi::Gui::Core::AdjustmentDosage *dosage, const QString &tagName = "dosage");
-    bool save(Tucuxi::Gui::Core::DosageHistory *history, const QString &tagName = "dosageHistory");
-    bool save(Tucuxi::Gui::Core::PatientVariateList *list);
-    bool save(Tucuxi::Gui::Core::TargetList *list);
-    bool save(Tucuxi::Gui::Core::CoreMeasureList *list);
-    bool save(Tucuxi::Gui::Core::UncastedValueList *list);
-    bool save(Tucuxi::Gui::Core::ADME *adme);
-    bool save(Tucuxi::Gui::Core::OperationList *list);
-
-    bool saveIdentifiableAmount(const QString &tagName, Tucuxi::Gui::Core::IdentifiableAmount *amount);
-    bool saveOperableAmount(const QString &tagName, Tucuxi::Gui::Core::OperableAmount *amount);
+    bool saveIdentifiableAmount(const QString& tagName, Tucuxi::Gui::Core::IdentifiableAmount* amount);
+    bool saveOperableAmount(const QString& tagName, Tucuxi::Gui::Core::OperableAmount* amount);
 
     QString writeDate(QDateTime date);
 
     QXmlStreamWriter writer;
-
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // INTERPRETATIONXMLEXPORT_H

@@ -21,11 +21,10 @@
 
 
 #include "restconfigdialog.h"
+
 #include "ui_restconfigdialog.h"
 
-RestConfigDialog::RestConfigDialog(QWidget *parent) :
-    QDialog(parent),
-    ui(new Ui::RestConfigDialog)
+RestConfigDialog::RestConfigDialog(QWidget* parent) : QDialog(parent), ui(new Ui::RestConfigDialog)
 {
     ui->setupUi(this);
 }

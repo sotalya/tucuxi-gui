@@ -21,11 +21,11 @@
 
 
 
-#include "tqflogger.h"
-
 #include <QDateTime>
 #include <QFileInfo>
 #include <QMutexLocker>
+
+#include "tqflogger.h"
 
 
 TqfLogger* TqfLogger::getInstance()
@@ -34,7 +34,7 @@ TqfLogger* TqfLogger::getInstance()
     return tqfLogger;
 }
 
-void TqfLogger::setPath(const QString &path)
+void TqfLogger::setPath(const QString& path)
 {
     this->path = path;
     currentPath = path + "/";
@@ -53,7 +53,8 @@ void TqfLogger::log(const Tucuxi::Core::ComputingRequest& _request)
     if (!enabled)
         return;
     QDateTime currentTime = QDateTime::currentDateTime();
-    QString baseFileName = QString("%1ComputingRequest_%2").arg(currentPath, currentTime.toString("yyyy_MM_dd_hh_mm_ss"));
+    QString baseFileName =
+            QString("%1ComputingRequest_%2").arg(currentPath, currentTime.toString("yyyy_MM_dd_hh_mm_ss"));
     QString fileName = baseFileName + ".tqf";
     int i = 1;
     while (QFileInfo::exists(fileName)) {

@@ -21,6 +21,7 @@
 
 
 #include "core/dal/coremeasure.h"
+
 #include "core/dal/uncastedvalue.h"
 
 namespace Tucuxi {
@@ -35,29 +36,29 @@ AUTO_PROPERTY_IMPL(CoreMeasure, UncastedValueList*, uncastedValues, UncastedValu
 AUTO_PROPERTY_IMPL(CoreMeasure, bool, enable, Enable)
 
 
-CoreMeasure::CoreMeasure(AbstractRepository *repository, QObject* parent) :
-    Entity(repository, parent),
-    _concentration(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
-    _moment(QDateTime::currentDateTime()),
-    _enable(true),
-    _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
+CoreMeasure::CoreMeasure(AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _concentration(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
+      _moment(QDateTime::currentDateTime()), _enable(true),
+      _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
 {
     this->setId(-1);
     _concentration->setValue(0);
     _concentration->setUnit(Unit("mg/l"));
 }
 
-CoreMeasure::CoreMeasure(AbstractRepository *repository, QDateTime moment, IdentifiableAmount* amount, QString analyteId, bool enable, ident dbid) :
-    Entity(repository),
-    _concentration(amount),
-    _moment(moment),
-    _analyteId(analyteId),
-    _enable(enable)
+CoreMeasure::CoreMeasure(
+        AbstractRepository* repository,
+        QDateTime moment,
+        IdentifiableAmount* amount,
+        QString analyteId,
+        bool enable,
+        ident dbid)
+    : Entity(repository), _concentration(amount), _moment(moment), _analyteId(analyteId), _enable(enable)
 {
     this->setId(dbid);
 }
 
-void CoreMeasure::convert(const Unit &unit)
+void CoreMeasure::convert(const Unit& unit)
 {
     getConcentration()->convert(unit);
 }
@@ -67,17 +68,15 @@ void CoreMeasure::convert(const Unit &unit)
 //    return _moment.isValid() && getConcentration()->isValid() && !getAnalyteId().isEmpty();
 //}
 
-bool CoreMeasure::operator ==(CoreMeasure* other)
+bool CoreMeasure::operator==(CoreMeasure* other)
 {
-    return (_moment == other->getMoment() &&
-            getConcentration() == other->getConcentration() &&
-            getAnalyteId() == other->getAnalyteId()
-            );
+    return (_moment == other->getMoment() && getConcentration() == other->getConcentration()
+            && getAnalyteId() == other->getAnalyteId());
 }
 
-bool CoreMeasure::operator !=(CoreMeasure* other)
+bool CoreMeasure::operator!=(CoreMeasure* other)
 {
-    return !(*this==other);
+    return !(*this == other);
 }
 
 //CoreMeasureSet::CoreMeasureSet(AbstractRepository *repository, QObject* parent, const CoreMeasureSet*& other)

@@ -36,8 +36,9 @@ private:
     AppMode() = default;
 
 public:
-    static AppMode* getInstance(){
-        if (m_instance == nullptr){
+    static AppMode* getInstance()
+    {
+        if (m_instance == nullptr) {
             m_instance = new AppMode();
         }
         return m_instance;
@@ -46,11 +47,10 @@ public:
     Q_INVOKABLE bool isEducational();
     Q_INVOKABLE bool isInstitutional();
     Q_INVOKABLE bool isPractice();
-
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // APPMODE_H

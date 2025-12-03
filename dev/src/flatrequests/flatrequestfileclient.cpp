@@ -19,21 +19,20 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <qmessagebox.h>
-#include <QProcess>
-#include <QDir>
-#include <QSettings>
 #include <QCoreApplication>
+#include <QDir>
+#include <QProcess>
+#include <QSettings>
+#include <qmessagebox.h>
 
 #include "flatrequestfileclient.h"
+
 #include "flatrequestparameters.h"
 // #include "LoginDialog.h"
 
 using namespace Tucuxi::Gui::FlatRequest;
 
-FlatRequestFileClient::FlatRequestFileClient(QObject *parent) : FlatRequestsClientProcessing(parent)
-{
-}
+FlatRequestFileClient::FlatRequestFileClient(QObject* parent) : FlatRequestsClientProcessing(parent) {}
 
 FlatRequestFileClient::~FlatRequestFileClient() = default;
 
@@ -56,7 +55,10 @@ void FlatRequestFileClient::constructFileFromDB()
 
     // Display a warning and return if config file don't exist
     if (!QFile::exists(configFilename)) {
-        QMessageBox::warning(nullptr, "Error while loading configuration file", "The flatrequest .ini configuration file could not be loaded");
+        QMessageBox::warning(
+                nullptr,
+                "Error while loading configuration file",
+                "The flatrequest .ini configuration file could not be loaded");
         return;
     }
 
@@ -85,7 +87,7 @@ void FlatRequestFileClient::constructFileFromDB()
     m_listFileName = "import.xml";
 }
 
-void FlatRequestFileClient::setListFile(const QString &fileName)
+void FlatRequestFileClient::setListFile(const QString& fileName)
 {
     m_listFileName = fileName;
 }
@@ -95,7 +97,7 @@ void FlatRequestFileClient::queryList(QDateTime from, QDateTime to, bool state)
     FlatRequestParameters* flatRequestParam = FlatRequestParameters::getInstance();
 
     // If no file is already set then construc a file from a DB request
-    if(m_listFileName.isEmpty()) {
+    if (m_listFileName.isEmpty()) {
         constructFileFromDB();
     }
 
@@ -112,7 +114,7 @@ void FlatRequestFileClient::queryList(QDateTime from, QDateTime to, bool state)
     analyzeList(response, controlId);
 }
 
-void FlatRequestFileClient::queryRequest(const QString &requestId, const QString &patientId, const QString &drugId)
+void FlatRequestFileClient::queryRequest(const QString& requestId, const QString& patientId, const QString& drugId)
 {
 
     QFile reqFile(m_listFileName);

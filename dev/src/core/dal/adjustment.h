@@ -25,11 +25,12 @@
 
 #include <QObject>
 #include <QString>
+
+#include "core/dal/dosage.h"
+#include "core/dal/drug/target.h"
+#include "core/dal/entity.h"
 #include "core/utils/autoproperty.h"
 #include "predictive.h"
-#include "core/dal/dosage.h"
-#include "core/dal/entity.h"
-#include "core/dal/drug/target.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -62,7 +63,7 @@ public:
     [[nodiscard]] Q_INVOKABLE QString toHtml() const;
 
 public:
-    explicit TargetEvaluationResult(AbstractRepository *repository, QObject *parent = nullptr);
+    explicit TargetEvaluationResult(AbstractRepository* repository, QObject* parent = nullptr);
 };
 
 QML_POINTERLIST_CLASS_DECL(TargetEvaluationResults, TargetEvaluationResult)
@@ -78,22 +79,23 @@ class Adjustment : public Predictive
     AUTO_PROPERTY_DECL(TargetEvaluationResults*, targetEvaluationResults, TargetEvaluationResults)
 
 public:
-    explicit Adjustment(AbstractRepository *repository, QObject *parent = nullptr);
+    explicit Adjustment(AbstractRepository* repository, QObject* parent = nullptr);
 
     bool isValid() override
     {
         if (getDosageHistory()->isValid() && getPredictionData()->isValid()) {
             return true;
-        } else {
+        }
+        else {
             return false;
         }
     }
 };
 
 QML_POINTERLIST_CLASS_DECL(Adjustments, Adjustment)
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::TargetEvaluationResult*)
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::TargetEvaluationResults*)

@@ -48,10 +48,10 @@ DECLARE_DRUG_TAG(Distribution, distribution, Distribution)
 DECLARE_DRUG_TAG(Elimination, elimination, Elimination)
 
 //Half-life tags
-DECLARE_DRUG_TAG(Halflife, halflife, Half-life)
+DECLARE_DRUG_TAG(Halflife, halflife, Half - life)
 DECLARE_DRUG_TAG(HalflifeUnit, unit, Unit)
 DECLARE_DRUG_TAG(HalflifeValue, value, Value)
-DECLARE_DRUG_TAG(HalflifeMultiplier, multiplier, Steady-state multiplier)
+DECLARE_DRUG_TAG(HalflifeMultiplier, multiplier, Steady - state multiplier)
 
 //Conversions tags
 DECLARE_DRUG_TAG(Conversions, conversions, Conversions)

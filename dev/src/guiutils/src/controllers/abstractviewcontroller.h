@@ -37,17 +37,16 @@ class AbstractViewController : public QObject
     Q_OBJECT
 
 public:
-    explicit AbstractViewController(QObject *parent = nullptr);
+    explicit AbstractViewController(QObject* parent = nullptr);
 
-    virtual void setMasterController(InterpretationController *controller);
+    virtual void setMasterController(InterpretationController* controller);
 
 protected:
-
-    InterpretationController *masterController;
+    InterpretationController* masterController;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // ABSTRACTVIEWCONTROLLER_H

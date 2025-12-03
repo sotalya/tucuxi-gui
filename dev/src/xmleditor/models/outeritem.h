@@ -7,12 +7,11 @@ class OuterItem : public DomItem
 {
 
 public:
-
     /** \brief Constructor.
      * @param node The node of the item.
      * @param parent The parent of the item.
      */
-    OuterItem(QDomElement node, DomItem *parent);
+    OuterItem(QDomElement node, DomItem* parent);
 
     //! Pure virtual destructor.
     ~OuterItem() = 0;

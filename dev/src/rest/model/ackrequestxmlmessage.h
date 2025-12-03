@@ -34,7 +34,7 @@ class AckRequestXmlMessage : public OutgoingXmlMessage
     Q_OBJECT
 
 public:
-    explicit AckRequestXmlMessage(QObject *parent = nullptr);
+    explicit AckRequestXmlMessage(QObject* parent = nullptr);
     ~AckRequestXmlMessage() override;
 
 protected:
@@ -42,11 +42,11 @@ protected:
     [[nodiscard]] QString messageType() const Q_DECL_OVERRIDE;
 
 private:
-    static const char *const _MESSAGE_TYPE;
+    static const char* const _MESSAGE_TYPE;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // ACKREQUESTXMLMESSAGE_H

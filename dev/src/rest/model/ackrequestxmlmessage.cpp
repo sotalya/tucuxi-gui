@@ -21,19 +21,16 @@
 
 
 #include "ackrequestxmlmessage.h"
+
 #include "core/utils/xmlvalidator.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
-const char *const AckRequestXmlMessage::_MESSAGE_TYPE = "ACK_REQUEST";
+const char* const AckRequestXmlMessage::_MESSAGE_TYPE = "ACK_REQUEST";
 
-AckRequestXmlMessage::AckRequestXmlMessage(QObject *parent) :
-    OutgoingXmlMessage(parent)
-{
-
-}
+AckRequestXmlMessage::AckRequestXmlMessage(QObject* parent) : OutgoingXmlMessage(parent) {}
 
 AckRequestXmlMessage::~AckRequestXmlMessage() = default;
 
@@ -47,6 +44,6 @@ QString AckRequestXmlMessage::messageType() const
     return _MESSAGE_TYPE;
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

@@ -23,27 +23,27 @@
 #ifndef CURVEMODEL_H
 #define CURVEMODEL_H
 
-#include <QObject>
-#include <QMap>
-#include <QList>
-#include <QString>
 #include <QFlags>
+#include <QList>
+#include <QMap>
+#include <QObject>
+#include <QString>
 
-#include "dbobjects.h"
-#include "ezutils.h"
-#include "units.h"
-#include "../dal/percentile.h"
+#include "../dal/clinical.h"
+#include "../dal/covariate.h"
 #include "../dal/dosage.h"
 #include "../dal/measure.h"
-#include "../dal/target.h"
-#include "duration.h"
-#include "dataset.h"
-#include "../dal/covariate.h"
-#include "../dal/clinical.h"
 #include "../dal/parameters.h"
-#include "../dal/residual.h"
 #include "../dal/patient.h"
+#include "../dal/percentile.h"
+#include "../dal/residual.h"
+#include "../dal/target.h"
+#include "dataset.h"
+#include "dbobjects.h"
 #include "drugmodel.h"
+#include "duration.h"
+#include "ezutils.h"
+#include "units.h"
 
 
 namespace Tucuxi {
@@ -138,11 +138,11 @@ class CurveModel : public QObject
     Q_OBJECT
 
 public:
-
     //! This enum define the possible types of curve or prediction.
-    enum CurveType {
-        Continous,  //! A continuous curve is a curve that starts with an intial dosage (the first take) and an initial concentration of 0.
-        Partial     //! A partial curve is a curve that starts directly at steady state given an initial dosage and observation date or measure.
+    enum CurveType
+    {
+        Continous, //! A continuous curve is a curve that starts with an intial dosage (the first take) and an initial concentration of 0.
+        Partial //! A partial curve is a curve that starts directly at steady state given an initial dosage and observation date or measure.
     };
 
     /** \brief Returns a translated string for a given curve type.
@@ -155,20 +155,20 @@ public:
     /** Constructor.
      * Initialise some internal object (DrugInfo, DrugModel, etc).
      */
-    CurveModel(QObject *parent = 0);
+    CurveModel(QObject* parent = 0);
 
     /** Error string.
      * If an error occured, the specific error string can be fetched here.
      * @return The last error string, or an empty string if none
      */
-    QString errorString () const;
+    QString errorString() const;
 
     /** Clone this curve.
      * All the internal data will be saved, but the big internal objects are created anew.
      * The model/engines are cloned with their options.
      * @return A clone of this curve in a new object
      */
-    CurveModel* clone () const;
+    CurveModel* clone() const;
 
     //-------------- DB STUFF ----------------
 
@@ -191,15 +191,15 @@ public:
     /** The curve's database ID.
      * @return The database ID assigned to this curve, or invalid_ident if not already saved
      */
-    ident id () const;
+    ident id() const;
 
     //-------------- GETTERS ----------------
 
     //! Has this curve beeing modified since the last save?
-    bool isModified () const;
+    bool isModified() const;
 
     //! Has this curve being saved to the database?
-    bool isSaved () const;
+    bool isSaved() const;
 
     //! Export the curve points.
     /** Export the curve points for a given range and interval between points. The first vector will
@@ -213,44 +213,64 @@ public:
      * @return A vector containing one vector for each set of data requested, or an empty vector if
      * an error occured.
      */
-    QVector< QVector<double> > exportPoints(const Duration &from, const Duration &to, const Duration &interval, const PercentileList &percentiles, bool time = true);
+    QVector<QVector<double> > exportPoints(
+            const Duration& from,
+            const Duration& to,
+            const Duration& interval,
+            const PercentileList& percentiles,
+            bool time = true);
 
     //! Export the curve points.
     /** This is an overloaded function using dates instead of duration for the exportation range.
      */
-    QVector< QVector<double> > exportPoints(const QDateTime &from, const QDateTime &to, const Duration &interval, const PercentileList &percentiles, bool time = true);
+    QVector<QVector<double> > exportPoints(
+            const QDateTime& from,
+            const QDateTime& to,
+            const Duration& interval,
+            const PercentileList& percentiles,
+            bool time = true);
 
     //! Export the curve points.
     /** This is an overloaded function using a number of points instead of an interval between each
      * points.
      */
-    QVector< QVector<double> > exportPoints(const Duration &from, const Duration &to, int nbPoints, const PercentileList &percentiles, bool time = true);
+    QVector<QVector<double> > exportPoints(
+            const Duration& from,
+            const Duration& to,
+            int nbPoints,
+            const PercentileList& percentiles,
+            bool time = true);
 
     //! Export the curve points.
     /** This is an overloaded function using dates instead of duration for the exportation range, and
      * a number of points instead of an interval between each points.
      */
-    QVector< QVector<double> > exportPoints(const QDateTime &from, const QDateTime &to, int nbPoints, const PercentileList &percentiles, bool time = true);
+    QVector<QVector<double> > exportPoints(
+            const QDateTime& from,
+            const QDateTime& to,
+            int nbPoints,
+            const PercentileList& percentiles,
+            bool time = true);
 
     /** Current model.
      * @return The currently used model, or 0 if not set
      */
-    DrugModel* model () const;
+    DrugModel* model() const;
 
     /** Current post engine.
      * @return The currently used post engine, or 0 if not set
      */
-    PostEngine* postEngine () const;
+    PostEngine* postEngine() const;
 
     /** Current percentile engine.
      * @return The currently used percentile engine, or 0 if not set
      */
-    PercentileEngine* percentileEngine () const;
+    PercentileEngine* percentileEngine() const;
 
     /** Current reverse engine.
      * @return The currently used reverse engine, or 0 if not set
      */
-    ReverseEngine* reverseEngine () const;
+    ReverseEngine* reverseEngine() const;
 
     /** Current drug.
      * @return The currently used drug, or an empty Descriptor if not set
@@ -287,13 +307,13 @@ public:
      * @param to End of the interval relative to the first take.
      * @return A list of measure contained in the specified interval.
      */
-    QList<SharedMeasure> measures (const Duration &from, const Duration &to) const;
+    QList<SharedMeasure> measures(const Duration& from, const Duration& to) const;
 
     /** Returns the list of measures.
      * A complete list of the measures of the current curve. The measures taking place before the first take are ignored.
      * @return The list of measures.
      */
-    QList<SharedMeasure> measures () const;
+    QList<SharedMeasure> measures() const;
 
     //! Get the previous measure.
     /** Get the measure that comes right before the given duration, or an invalid measure
@@ -301,7 +321,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The previous measure, or an invalid measure if there is none.
      */
-    SharedMeasure previousMeasure(const Duration &duration) const;
+    SharedMeasure previousMeasure(const Duration& duration) const;
 
     //! Get the previous measure.
     /** Get the measure that comes right before the given date, or an invalid measure if
@@ -309,7 +329,7 @@ public:
      * @param date The date.
      * @return The previous measure, or an invalid measure if there is none.
      */
-    SharedMeasure previousMeasure(const QDateTime &date) const;
+    SharedMeasure previousMeasure(const QDateTime& date) const;
 
     //! Returns the application time of the previous measure.
     /** This function returns the time, or duration from the first take, of the measure
@@ -319,7 +339,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The duration from the first take to the previous measure change.
      */
-    Duration previousMeasureTime(const Duration &duration) const;
+    Duration previousMeasureTime(const Duration& duration) const;
 
     //! Returns the application time of the previous measure.
     /** This function returns the time, or duration from the first take, of the measure
@@ -329,13 +349,13 @@ public:
      * @param date The date.
      * @return The duration from the first take to the previous measure change.
      */
-    Duration previousMeasureTime(const QDateTime &date) const;
+    Duration previousMeasureTime(const QDateTime& date) const;
 
     /** Applied covariates.
      * This list contains only the used covariates, the ones before the curve's first take are not here.
      * @return The list of covariates
      */
-    QList<PatientVariateSet*> covariates () const;
+    QList<PatientVariateSet*> covariates() const;
 
     //! Returns the covariates set currently used.
     /** Returns the covariates set currently used at the given duration. The duration must
@@ -344,7 +364,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The covariates set currently used.
      */
-    PatientVariateSet* currentCovariates(const Duration &duration) const;
+    PatientVariateSet* currentCovariates(const Duration& duration) const;
 
     //! Returns the covariates set currently used.
     /** Returns the covariates set currently used at the given date. If the duration is negative,
@@ -352,7 +372,7 @@ public:
      * @param date The date.
      * @return The covariates set currently used.
      */
-    PatientVariateSet* currentCovariates(const QDateTime &date) const;
+    PatientVariateSet* currentCovariates(const QDateTime& date) const;
 
     //! Returns the time of the covariates set currently used.
     /** Returns the time, or duration from the first take, of the covariates set currently
@@ -362,14 +382,14 @@ public:
      * @param duration The duration relative to the first take.
      * @return The time of the covariates set currently in use.
      */
-    Duration currentCovariatesTime(const Duration &duration) const;
+    Duration currentCovariatesTime(const Duration& duration) const;
 
     /** Set of clinicals matching a given time
      * This function returns the clinicals set coming at or right before the given time.
      * @param time The given time
      * @return The corresponding set of clinicals
      */
-    ClinicalSet clinicals(const Duration &time) const;
+    ClinicalSet clinicals(const Duration& time) const;
 
     /** Set of parameters applied at a given time.
      * At each covariate change, a new set of parameters is calculated.
@@ -378,7 +398,7 @@ public:
      * @param type The parameter type wanted, if not specified, uses the currently used parameter type
      * \sa parameterType setParameterType
      */
-    ParameterSet* parameters(const Duration &time, ParameterType type = LAST_PT);
+    ParameterSet* parameters(const Duration& time, ParameterType type = LAST_PT);
 
     /** Set of parameters applied at a given date.
      * At each covariate change, a new set of parameters is calculated.
@@ -387,7 +407,7 @@ public:
      * @param type The parameter type wanted, if not specified, uses the currently used parameter type
      * \sa parameterType setParameterType
      */
-    ParameterSet* parameters(const QDateTime &date, ParameterType type = LAST_PT);
+    ParameterSet* parameters(const QDateTime& date, ParameterType type = LAST_PT);
 
     //! Returns a subset of parameters sets.
     /** Returns a subset of parameters sets of the given type. The subset corresponds to the
@@ -398,7 +418,7 @@ public:
      * @param type The type of the parameters.
      * @return The subset of parameters sets, or an empty map if an error occured.
      */
-    QMap<Duration, ParameterSet*> parameters(const Duration &start, const Duration &end, ParameterType type);
+    QMap<Duration, ParameterSet*> parameters(const Duration& start, const Duration& end, ParameterType type);
 
     /** \brief Returns the translated curve's type.
      * @return The translated curve type.
@@ -421,33 +441,33 @@ public:
      * @return The current parameter type
      * \sa setParameterType
      */
-    ParameterType parameterType () const;
+    ParameterType parameterType() const;
 
     /** First drug take.
      * @return The current first drug take if set, or an invalid date if not
      * \sa setFirstTake
      */
-    QDateTime firstTake () const;
+    QDateTime firstTake() const;
 
     /** The curve name.
      * This name is used nowhere, but is saved and loaded in the database.
      * @return The current curve name
      * \sa setName
      */
-    QString name () const;
+    QString name() const;
 
     /** List of target currently in use.
      * These are loaded in the drug descriptor XML, and used when asking for some propositions.
      * @return The current list of target
      */
-    QList<Target*> targets () const;
+    QList<Target*> targets() const;
 
     /** Time of the next change.
      * A change is a dosage or a parameter change (triggered by a covariate change).
      * @param time From where the change is searched
      * \sa previousChange
      */
-    Duration nextChange (const Duration &time) const;
+    Duration nextChange(const Duration& time) const;
 
     /** Time of the next covariate change.
      * Time from the first take to the next covariate change that takes place right after the given time.
@@ -457,7 +477,7 @@ public:
      * @return The duration from the first take to the next covariate change, or an empty duration if there is none
      * \sa nextChange
      */
-    Duration nextCovariateChange (const Duration &time, bool current = false) const;
+    Duration nextCovariateChange(const Duration& time, bool current = false) const;
 
     /** Time of the next measure change.
     * Time from the first take to the measure that takes place right after the given time.
@@ -467,21 +487,21 @@ public:
     * @return The duration from the first take to the next measure, or an empty duration if there is none.
     * \sa nextChange
     */
-    Duration nextMeasureChange (const Duration &time, bool current = false) const;
+    Duration nextMeasureChange(const Duration& time, bool current = false) const;
 
     //! Returns the time of the next day.
     /** Returns the time of the next day, relative to the first take.
      * @param time The time from where the next day is searched.
      * @return The next day time.
      */
-    Duration nextDayTime(const Duration &time) const;
+    Duration nextDayTime(const Duration& time) const;
 
     //! Returns the time of the current day.
     /** Returns the time of the current day, relative to the first take.
      * @param time The time from where the current day is searched.
      * @return The current day time.
      */
-    Duration currentDayTime(const Duration &time) const;
+    Duration currentDayTime(const Duration& time) const;
 
     /** Time of the previous change.
      * A change is a dosage or a parameter change (triggered by a covariate change).
@@ -489,7 +509,7 @@ public:
      * @return The duration from the first take to the previous change
      * \sa nextChange
      */
-    Duration previousChange (const Duration &time) const;
+    Duration previousChange(const Duration& time) const;
 
     /** Time of the previous covariate change.
      * Time from the first take to the previous covariate change that takes place right before or at the given time.
@@ -497,7 +517,7 @@ public:
      * @return The duration from the first take to the previous covariate change
      * \sa previousChange
      */
-    Duration prevCovariateChange (const Duration &time) const;
+    Duration prevCovariateChange(const Duration& time) const;
 
     //! Returns the time of the last significant change.
     /** Returns the time of the last significant change made to the curve. The last change time corresponds to the
@@ -524,14 +544,14 @@ public:
      * @param time The duration from where to look for the next cycle begining.
      * @return The duration of the next cycle begining.
      */
-    Duration nextCycle (const Duration &time) const;
+    Duration nextCycle(const Duration& time) const;
 
     /** Returns the time of the next cycle begining.
      * If the provided duration does already match the begining of a cycle, the functions returns that same duration.
      * @param date The date from which to look for the next cycle begining.
      * @return The duration of the next cycle begining.
      */
-    Duration nextCycle (const QDateTime &date) const;
+    Duration nextCycle(const QDateTime& date) const;
 
     /** Returns the time of the previous cycle begining.
      * If the provided duration does already match the begining of a cycle, the functions returns that same duration.
@@ -539,7 +559,7 @@ public:
      * @param dosage An optional temporary dosage used by the reverse engines.
      * @return The duration of the previous cycle begining.
      */
-    Duration prevCycle (const Duration &time, const SharedDosage &dosage = SharedDosage(new Dosage())) const;
+    Duration prevCycle(const Duration& time, const SharedDosage& dosage = SharedDosage(new Dosage())) const;
 
     /** Returns the time of the previous cycle begining.
      * If the provided duration does already match the begining of a cycle, the functions returns that same duration.
@@ -547,7 +567,7 @@ public:
      * @param dosage An optional temporary dosage used by the reverse engines.
      * @return The duration of the previous cycle begining.
      */
-    Duration prevCycle (const QDateTime &date, const SharedDosage &dosage = SharedDosage(new Dosage())) const;
+    Duration prevCycle(const QDateTime& date, const SharedDosage& dosage = SharedDosage(new Dosage())) const;
 
     /** Returns true if a postnatal age is a covariate.
      * @return True if there is a postnatal age covariate (the name being "pna")
@@ -584,7 +604,7 @@ public:
      * @param second The second dosage.
      * @return Returns true if the two dosages are identical.
      */
-    static bool isIdentical(const SharedDosage &first, const SharedDosage &second);
+    static bool isIdentical(const SharedDosage& first, const SharedDosage& second);
 
     //! Add a new dosage.
     /** Add a new dosage to the curve. If the dosage is not different than the previous
@@ -597,7 +617,7 @@ public:
      * @return True if the dosage was successfully added, and false if the dosage was
      * invalid, ignored or if an error occured.
      */
-    bool addDosage(const SharedDosage &dosage);
+    bool addDosage(const SharedDosage& dosage);
 
     //! Remove a dosage.
     /** Remove an existing dosage from the curve. If the dosage is different from
@@ -608,7 +628,7 @@ public:
      * @param dosage The dosage to be removed.
      * @return True if the dosage was successfully removed, otherwise false.
      */
-    bool removeDosage(const SharedDosage &dosage);
+    bool removeDosage(const SharedDosage& dosage);
 
     //! Modify a dosage.
     /** Modify an existing dosage. If the dosage specified in the initial parameter
@@ -621,7 +641,7 @@ public:
      * @param modified The modified dosage.
      * @return True if the dosage was successfully edited, otherwise false.
      */
-    bool modifyDosage(const SharedDosage &initial, const SharedDosage &modified);
+    bool modifyDosage(const SharedDosage& initial, const SharedDosage& modified);
 
     //! Sets the dosages of this curve.
     /** This function will set the dosages of this curve. The previous dosages will be
@@ -633,7 +653,7 @@ public:
      * @return Returns true if the dosages were successfully added to the curve, otherwise
      * returns false.
      */
-    bool setDosages(const QList<SharedDosage> &dosages);
+    bool setDosages(const QList<SharedDosage>& dosages);
 
     //! Returns the dosages list.
     /** This function returns all the dosages tied to this curve.
@@ -647,7 +667,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The dosage applied at the given time.
      */
-    SharedDosage dosage(const Duration &duration) const;
+    SharedDosage dosage(const Duration& duration) const;
 
     //! Returns the dosage applied at the given date.
     /** This function returns the dosage applied at the given date, or an invalid dosage
@@ -655,7 +675,7 @@ public:
      * @param duration The date.
      * @return The dosage applied at the given date.
      */
-    SharedDosage dosage(const QDateTime &date) const;
+    SharedDosage dosage(const QDateTime& date) const;
 
     //! Returns the dosage currently used at the given duration.
     /** This function returns the dosage applied at or right before the given duration.
@@ -665,7 +685,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The dosage currently in use.
      */
-    SharedDosage currentDosage(const Duration &duration) const;
+    SharedDosage currentDosage(const Duration& duration) const;
 
     //! Returns the dosage currently used at the given date.
     /** This function returns the dosage applied at or right before the given date. It
@@ -674,7 +694,7 @@ public:
      * @param date The date.
      * @return The dosage currently in use.
      */
-    SharedDosage currentDosage(const QDateTime &date) const;
+    SharedDosage currentDosage(const QDateTime& date) const;
 
     //! Returns the application time of the dosage currently used at the given duration.
     /** This function returns the time, or duration from the first take, of the dosage
@@ -685,7 +705,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The application time of the dosage currently in use.
      */
-    Duration currentDosageTime(const Duration &duration) const;
+    Duration currentDosageTime(const Duration& duration) const;
 
     //! Returns the application time of the dosage currently used at the given date.
     /** This function returns the time, or duration from the first take, of the dosage
@@ -696,7 +716,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The dosage currently in use.
      */
-    Duration currentDosageTime(const QDateTime &date) const;
+    Duration currentDosageTime(const QDateTime& date) const;
 
     //! Get the next dosage.
     /** Get the dosage that comes right after the given duration, or an invalid dosage
@@ -704,7 +724,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The next dosage, or an invalid dosage if there is none.
      */
-    SharedDosage nextDosage(const Duration &duration) const;
+    SharedDosage nextDosage(const Duration& duration) const;
 
     //! Get the next dosage.
     /** Get the dosage that comes right after the given date, or an invalid dosage if
@@ -712,7 +732,7 @@ public:
      * @param date The date.
      * @return The next dosage, or an invalid dosage if there is none.
      */
-    SharedDosage nextDosage(const QDateTime &date) const;
+    SharedDosage nextDosage(const QDateTime& date) const;
 
     //! Returns the application time of the next dosage.
     /** This function returns the time, or duration from the first take, of the dosage
@@ -722,7 +742,7 @@ public:
      * @return The duration from the first take to the next dosage change, or an empty
      * duration if there is none.
      */
-    Duration nextDosageTime(const Duration &duration) const;
+    Duration nextDosageTime(const Duration& duration) const;
 
     //! Returns the application time of the next dosage.
     /** This function returns the time, or duration from the first take, of the dosage
@@ -732,7 +752,7 @@ public:
      * @return The duration from the first take to the next dosage change, or an empty
      * duration if there is none.
      */
-    Duration nextDosageTime(const QDateTime &date) const;
+    Duration nextDosageTime(const QDateTime& date) const;
 
     //! Get the previous dosage.
     /** Get the dosage that comes right before the given duration, or an invalid dosage
@@ -740,7 +760,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The previous dosage, or an invalid dosage if there is none.
      */
-    SharedDosage previousDosage(const Duration &duration) const;
+    SharedDosage previousDosage(const Duration& duration) const;
 
     //! Get the previous dosage.
     /** Get the dosage that comes right before the given date, or an invalid dosage if
@@ -748,7 +768,7 @@ public:
      * @param date The date.
      * @return The previous dosage, or an invalid dosage if there is none.
      */
-    SharedDosage previousDosage(const QDateTime &date) const;
+    SharedDosage previousDosage(const QDateTime& date) const;
 
     //! Returns the application time of the previous dosage.
     /** This function returns the time, or duration from the first take, of the dosage
@@ -758,7 +778,7 @@ public:
      * @param duration The duration relative to the first take.
      * @return The duration from the first take to the previous dosage change.
      */
-    Duration previousDosageTime(const Duration &duration) const;
+    Duration previousDosageTime(const Duration& duration) const;
 
     //! Returns the application time of the previous dosage.
     /** This function returns the time, or duration from the first take, of the dosage
@@ -768,7 +788,7 @@ public:
      * @param date The date.
      * @return The duration from the first take to the previous dosage change.
      */
-    Duration previousDosageTime(const QDateTime &date) const;
+    Duration previousDosageTime(const QDateTime& date) const;
 
     //! Returns the last dosage.
     /** Returns the last dosage, or an invalid dosage if there is none.
@@ -788,7 +808,7 @@ public:
      * @param dosage The dosage to check.
      * @return Returns true if the dosage is a duplicate, otherwise returns false.
      */
-    bool isDuplicate(const SharedDosage &dosage) const;
+    bool isDuplicate(const SharedDosage& dosage) const;
 
     //! Checks if the dosage is a duplicate of the next dosage.
     /** This function checks if the dosage passed to the function is a duplicate of the
@@ -799,7 +819,7 @@ public:
      * @param dosage The dosage to check.
      * @return Returns true if the next dosage is identical, otherwise returns false.
      */
-    bool isNextIdentical(const SharedDosage &dosage) const;
+    bool isNextIdentical(const SharedDosage& dosage) const;
 
     //! Checks if the dosage is a duplicate of the previous dosage.
     /** This function checks if the dosage passed to the function is a duplicate of the
@@ -810,7 +830,7 @@ public:
      * @param dosage The dosage to check.
      * @return Returns true if the previous dosage is identical, otherwise returns false.
      */
-    bool isPreviousIdentical(const SharedDosage &dosage) const;
+    bool isPreviousIdentical(const SharedDosage& dosage) const;
 
 public slots:
 
@@ -833,12 +853,13 @@ public slots:
      * @return The set of points calculated, or an empty set if something went wrong
      * \sa point percentiles errorString
      */
-    DataSet points ( const Duration &start,
-                     const Duration &stop,
-                     uint points,
-                     ParameterType type,
-                     const SharedDosage &dosage = SharedDosage(new Dosage()),
-                     bool uniform = false);
+    DataSet points(
+            const Duration& start,
+            const Duration& stop,
+            uint points,
+            ParameterType type,
+            const SharedDosage& dosage = SharedDosage(new Dosage()),
+            bool uniform = false);
 
     /** Predict an unique point.
      * Simple helper for the points() function.
@@ -848,9 +869,7 @@ public slots:
      * @return The point calculated, or an empty one if something went wrong
      * \sa points percentiles errorString
      */
-    Amount point ( const Duration &moment,
-                   ParameterType type,
-                   const SharedDosage &dosage = SharedDosage(new Dosage()) );
+    Amount point(const Duration& moment, ParameterType type, const SharedDosage& dosage = SharedDosage(new Dosage()));
 
     /** Returns the peak amount in a given interval.
      * @param time The time of the peak relative to the given start.
@@ -860,11 +879,7 @@ public slots:
      * @param type The parameter type to use for the calculation.
      * @return The peak, or an empty amount if something went wrong.
      */
-    Amount peak ( Duration &peakTime,
-                  const Duration &start,
-                  const Duration &stop,
-                  uint points,
-                  ParameterType type );
+    Amount peak(Duration& peakTime, const Duration& start, const Duration& stop, uint points, ParameterType type);
 
     /** Calculate some percentile.
      * A list of percentile is used instead of a single value to optimise the background calculation for some \ref peengines
@@ -876,12 +891,13 @@ public slots:
      * @return The percentiles calculated in the form <percentile value, percentile points>, or an empty map if something went wrong
      * \sa points point errorString
      */
-    QMap<int,DataSet> percentiles ( const QList<int> &values,
-                                    const Duration &start,
-                                    const Duration &stop,
-                                    uint points,
-                                    ParameterType type,
-                                    bool uniform = false);
+    QMap<int, DataSet> percentiles(
+            const QList<int>& values,
+            const Duration& start,
+            const Duration& stop,
+            uint points,
+            ParameterType type,
+            bool uniform = false);
 
     /** Calculate the best dosage.
      * This function uses a \ref reengines to calculate this map of dosage.
@@ -897,10 +913,8 @@ public slots:
      * @return A map of the best dosages found, each with their score, or an empty map if something went wrong
      * \sa targets Definitions::intervals DrugModel::dosages
      */
-    QMap<int,SharedDosage> reverseDosages (const Duration &start,
-                                     ParameterType type,
-                                     int nbIntakes,
-                                     const QList<Target*> targets = QList<Target*>());
+    QMap<int, SharedDosage> reverseDosages(
+            const Duration& start, ParameterType type, int nbIntakes, const QList<Target*> targets = QList<Target*>());
 
     /** Half-life of the drug.
      *
@@ -927,9 +941,8 @@ public slots:
      * @return The half life following the given parameters
      * \sa steadyState
      */
-    Duration halfLife ( const Duration &start,
-                        ParameterType type,
-                        const SharedDosage &dosage = SharedDosage(new Dosage()) );
+    Duration halfLife(
+            const Duration& start, ParameterType type, const SharedDosage& dosage = SharedDosage(new Dosage()));
 
     /** Time of the steady state.
      * The steady state is the duration from the first take at which the curve is considered to be stable
@@ -945,7 +958,8 @@ public slots:
      *
      * \sa halfLife
      */
-    Duration steadyState(const Duration &start, ParameterType type, const SharedDosage &dosage = SharedDosage(new Dosage()));
+    Duration steadyState(
+            const Duration& start, ParameterType type, const SharedDosage& dosage = SharedDosage(new Dosage()));
 
     //-------------- SETTERS ----------------
 
@@ -963,7 +977,7 @@ public slots:
      * @return True if everything went fine, false otherwise
      * \sa drug errorString
      */
-    bool setDrug(const QString &drug);
+    bool setDrug(const QString& drug);
 
     /** Set the patient.
      * All cache will be cleared, and the covariates/measures will be re-loaded.
@@ -984,7 +998,7 @@ public slots:
      * @param firstTake The date of the first drug take
      * \sa firstTake
      */
-    void setFirstTake (const QDateTime &firstTake);
+    void setFirstTake(const QDateTime& firstTake);
 
     /** Set the model ID.
      * The model will be loaded in the \ref PluginsManager
@@ -994,7 +1008,7 @@ public slots:
      * @return True if everything went fine, false otherwise
      * \sa model setModel(Model) errorString
      */
-    bool setModel(const QString &model);
+    bool setModel(const QString& model);
 
     /** Set the model.
      * This model will be directly used.
@@ -1003,7 +1017,7 @@ public slots:
      * @param model The model to use
      * \sa model setModel(QString)
      */
-    void setModel(DrugModel *model);
+    void setModel(DrugModel* model);
 
     /** Set the percentile engine ID.
      * The percentile engine will be loaded in the \ref PluginsManager
@@ -1012,7 +1026,7 @@ public slots:
      * @return True if everything went fine, false otherwise
      * \sa percentileEngine setPercentileEngine(PercentileEngine) errorString
      */
-    bool setPercentileEngine (const QString &pe);
+    bool setPercentileEngine(const QString& pe);
 
     /** Set the percentile engine.
      * This percentile engine will be directly used.
@@ -1021,7 +1035,7 @@ public slots:
      * @param engine The percentile engine to use
      * \sa percentileEngine setPercentileEngine(QString)
      */
-    void setPercentileEngine (PercentileEngine *engine);
+    void setPercentileEngine(PercentileEngine* engine);
 
     /** Set the post engine ID.
      * The post engine will be loaded in the \ref PluginsManager
@@ -1031,7 +1045,7 @@ public slots:
      * @return True if everything went fine, false otherwise
      * \sa postEngine setPostEngine(PostEngine) errorString
      */
-    bool setPostEngine (const QString &po);
+    bool setPostEngine(const QString& po);
 
     /** Set the post engine.
      * This post engine will be directly used.
@@ -1040,7 +1054,7 @@ public slots:
      * @param engine The post engine to use
      * \sa postEngine setPostEngine(QString)
      */
-    void setPostEngine (PostEngine *engine);
+    void setPostEngine(PostEngine* engine);
 
     /** Set the reverse engine ID.
      * The reverse engine will be loaded in the \ref PluginsManager
@@ -1049,7 +1063,7 @@ public slots:
      * @return True if everything went fine, false otherwise
      * \sa reverseEngine setReverseEngine(ReverseEngine) errorString
      */
-    bool setReverseEngine (const QString &re);
+    bool setReverseEngine(const QString& re);
 
     /** Set the reverse engine.
      * This reverse engine will be directly used.
@@ -1057,7 +1071,7 @@ public slots:
      * @param engine The reverse engine to use
      * \sa reverseEngine setReverseEngine(QString)
      */
-    void setReverseEngine (ReverseEngine *engine);
+    void setReverseEngine(ReverseEngine* engine);
 
     /** Set the parameters.
      * This function allow to set a QMap of parameters sets and their associated duration.
@@ -1067,7 +1081,7 @@ public slots:
      * @param type The type of these parameters
      * \sa parameters setParameters
      */
-    void setParameters (const QMap<Duration, ParameterSet*> &parameters, ParameterType type);
+    void setParameters(const QMap<Duration, ParameterSet*>& parameters, ParameterType type);
 
     /** Set the parameters.
      * This function allows to set a parameter set.
@@ -1079,21 +1093,21 @@ public slots:
      * @param duration The duration from which the cache will be reseted
      * \sa parameters setParameters
      */
-    void setParameters (const ParameterSet* parameters, ParameterType type, Duration start = Duration());
+    void setParameters(const ParameterSet* parameters, ParameterType type, Duration start = Duration());
 
     /** Set the curve name.
      * This value is only informative, it's not used anywhere.
      * @param name The curve new name
      * \sa name
      */
-    void setName (const QString &name);
+    void setName(const QString& name);
 
     /** Set the current parameter type.
      * This value is not used for calculation, only for... well, I didn't know where else to put it.
      * @param pType The new parameter type
      * \sa parameterType
      */
-    void setParameterType (ParameterType pType);
+    void setParameterType(ParameterType pType);
 
     //-------------- EVENTS ----------------
 
@@ -1102,21 +1116,21 @@ public slots:
      * If they changed, this function must be called for them to be reloaded.
      * \sa measureChanged
      */
-    void covariatesChanged ();
+    void covariatesChanged();
 
     /** The clinicals have changed.
      * As the clinicals resides in the database and are not curve-dependant, they are not stored internally.
      * If they changed, this function must be called for them to be reloaded.
      * \sa measureChanged
      */
-    void clinicalsChanged ();
+    void clinicalsChanged();
 
     /** The measures have changed.
      * As for the covariates, the measures are not in stored internally, but in the database as they are patient-dependant but not curve-dependant.
      * If they changed, this function must be called for them to be reloaded.
      * \sa covariatesChanged
      */
-    void measuresChanged ();
+    void measuresChanged();
 
     //-------------- TESTS ----------------
 
@@ -1125,7 +1139,7 @@ public slots:
      * Althought this should have no consequence on the result, this function should not be used for things other than test or internal use.
      * @param time The time from which the cache must be resetted
      */
-    void resetCache (const Duration &time = Duration());
+    void resetCache(const Duration& time = Duration());
 
 signals:
 
@@ -1217,7 +1231,7 @@ signals:
      * This signal is emitted when the name of the curve has been modified.
      * @param name The curve's name
      */
-    void nameChanged(const QString &name);
+    void nameChanged(const QString& name);
 
     /** The curve's patient has changed.
      * This signal is emitted when the patient associated to this curve has changed.
@@ -1229,36 +1243,36 @@ signals:
      * This signal is emitted when the drug associated to this curve has changed.
      * @param drugId The drug ID
      */
-    void drugChanged(const QString &drugId);
+    void drugChanged(const QString& drugId);
 
     /** The curve's model has changed.
      * This signal is emitted when the curve model has changed.
      * @param modelId The model ID
      */
-    void modelChanged(const QString &modelId);
+    void modelChanged(const QString& modelId);
 
     /** The curve's percentile engine has changed.
      * This signal is emitted when the curve percentile engine has changed.
      * @param engineId The engine ID
      */
-    void percentileEngineChanged(const QString &engineId);
+    void percentileEngineChanged(const QString& engineId);
 
     /** The curve's post engine has changed.
      * This signal is emitted when the curve post engine has changed.
      * @param engineId The engine ID
      */
-    void postEngineChanged(const QString &engineId);
+    void postEngineChanged(const QString& engineId);
 
     /** The curve's reverse engine has changed.
      * This signal is emitted when the curve reverse engine has changed.
      * @param engineId The engine ID
      */
-    void reverseEngineChanged(const QString &engineId);
+    void reverseEngineChanged(const QString& engineId);
 
 private slots:
 
     //Used to fetch the emitted error
-    void setError (QString str);
+    void setError(QString str);
 
     //Called when the curve was modified
     void setModified();
@@ -1268,12 +1282,13 @@ private slots:
 
 private:
     //The settings names
-    static const char *const _stgSteadyStateTolerance;
-    static const char *const _stgSteadyStateDuration;
+    static const char* const _stgSteadyStateTolerance;
+    static const char* const _stgSteadyStateDuration;
 
     //-------------- TYPES --------------
 
-    enum ObjectType {
+    enum ObjectType
+    {
         MODEL,
         REVERSE,
         PO,
@@ -1282,21 +1297,22 @@ private:
 
     //-------------- CALCULATIONS -------------
 
-    DataSet calculate (const Duration &start,
-                       const Duration &stop,
-                       uint points,
-                       ParameterType type,
-                       bool cacheMode = false,
-                       const SharedDosage &dosage = SharedDosage(new Dosage()),
-                       bool uniform = false);
+    DataSet calculate(
+            const Duration& start,
+            const Duration& stop,
+            uint points,
+            ParameterType type,
+            bool cacheMode = false,
+            const SharedDosage& dosage = SharedDosage(new Dosage()),
+            bool uniform = false);
 
-    void calculateCache (ParameterType type, const Duration &until);
+    void calculateCache(ParameterType type, const Duration& until);
 
-    void calculateInitialResidual(const ParameterType &type, bool uniform = false);
+    void calculateInitialResidual(const ParameterType& type, bool uniform = false);
 
-    void calculateParameters (ParameterType type, const Duration &until);
-    void calculateAprioriParam(const Duration &until);
-    void calculateAposterioriParam(const Duration &until);
+    void calculateParameters(ParameterType type, const Duration& until);
+    void calculateAprioriParam(const Duration& until);
+    void calculateAposterioriParam(const Duration& until);
 
     //-------------- ENGINE HELPERS -----------
 
@@ -1316,25 +1332,26 @@ private:
 
     //-------------- UTILITIES ----------------
 
-    ParameterSet* parametersAtTime (const Duration &time, ParameterType type) const;
+    ParameterSet* parametersAtTime(const Duration& time, ParameterType type) const;
 
-    SharedDosage dosageAtTime (const Duration &time, const SharedDosage defaultDosage = SharedDosage(new Dosage())) const;
+    SharedDosage dosageAtTime(
+            const Duration& time, const SharedDosage defaultDosage = SharedDosage(new Dosage())) const;
 
-    void updateDosages(const QDateTime &newDate);
+    void updateDosages(const QDateTime& newDate);
 
-    Duration lastResidual (const Duration &time, ParameterType type) const;
+    Duration lastResidual(const Duration& time, ParameterType type) const;
 
-    Duration lastCovariates (const Duration &time) const;
+    Duration lastCovariates(const Duration& time) const;
 
-    void resetCache (ParameterType type, const Duration &time = Duration());
+    void resetCache(ParameterType type, const Duration& time = Duration());
 
-    bool checkObjects (ObjectType toCheck);
+    bool checkObjects(ObjectType toCheck);
 
-    bool isPnaValid(const Duration &dayToTest);
+    bool isPnaValid(const Duration& dayToTest);
 
     void invalidatePostEngine();
 
-    uint uniformPoints(uint points, const Duration &start, const Duration &stop) const;
+    uint uniformPoints(uint points, const Duration& start, const Duration& stop) const;
 
     //-------------- DATA ---------------------
 
@@ -1360,10 +1377,10 @@ private:
     QString _drugId;
 
     //The curve properties
-    DrugModel *_model;
-    PercentileEngine *_pe;
-    PostEngine *_po;
-    ReverseEngine *_re;
+    DrugModel* _model;
+    PercentileEngine* _pe;
+    PostEngine* _po;
+    ReverseEngine* _re;
     SharedPatient _patient;
     QString _name;
     ParameterType _pType;
@@ -1374,14 +1391,14 @@ private:
     ident _id;
     bool _modified;
     bool _poInvalidated;
-    
+
     //The steady state tolerance
-	double _tolerance;
+    double _tolerance;
 
     //The steady state maximum duration
     Duration _maxDuration;
 
-	//Last model that asked for the Pna field
+    //Last model that asked for the Pna field
     QString _lastModelThatAskedForPna;
 
     //Last answered value by the function withPna()

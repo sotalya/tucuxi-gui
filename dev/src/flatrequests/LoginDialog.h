@@ -34,18 +34,18 @@ class LoginDialog : public QDialog
     Q_OBJECT
 
 public:
-    explicit LoginDialog(QWidget *parent = nullptr);
+    explicit LoginDialog(QWidget* parent = nullptr);
 
     [[nodiscard]] QString getUsername() const;
     [[nodiscard]] QString getPassword() const;
 
 private:
-    QLineEdit *usernameEdit;
-    QLineEdit *passwordEdit;
+    QLineEdit* usernameEdit;
+    QLineEdit* passwordEdit;
 };
 
-}
-}
-}
+} // namespace FlatRequest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // LOGINDIALOG_H

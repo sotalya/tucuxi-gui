@@ -20,8 +20,9 @@
  */
 
 
-#include "formulationandroutetranslator.h"
 #include <QSettings>
+
+#include "formulationandroutetranslator.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -29,15 +30,13 @@ namespace Rest {
 
 Tucuxi::Core::Formulation extractFormulation(QString s)
 {
-    static std::map<std::string, Tucuxi::Core::Formulation> m =
-    {
-        {"undefined", Tucuxi::Core::Formulation::Undefined},
-        {"parenteral solution", Tucuxi::Core::Formulation::ParenteralSolution},
-        {"oral solution", Tucuxi::Core::Formulation::OralSolution},
-        {"parenteralSolution", Tucuxi::Core::Formulation::ParenteralSolution},
-        {"oralSolution", Tucuxi::Core::Formulation::OralSolution},
-        {"test", Tucuxi::Core::Formulation::Test}
-    };
+    static std::map<std::string, Tucuxi::Core::Formulation> m = {
+            {"undefined", Tucuxi::Core::Formulation::Undefined},
+            {"parenteral solution", Tucuxi::Core::Formulation::ParenteralSolution},
+            {"oral solution", Tucuxi::Core::Formulation::OralSolution},
+            {"parenteralSolution", Tucuxi::Core::Formulation::ParenteralSolution},
+            {"oralSolution", Tucuxi::Core::Formulation::OralSolution},
+            {"test", Tucuxi::Core::Formulation::Test}};
 
     auto it = m.find(s.toStdString());
     if (it != m.end()) {
@@ -48,20 +47,18 @@ Tucuxi::Core::Formulation extractFormulation(QString s)
 
 Tucuxi::Core::AdministrationRoute extractAdministrationRoute(QString s)
 {
-    static std::map<std::string, Tucuxi::Core::AdministrationRoute> m =
-    {
-        {"undefined", Tucuxi::Core::AdministrationRoute::Undefined},
-        {"intramuscular", Tucuxi::Core::AdministrationRoute::Intramuscular},
-        {"intravenousBolus", Tucuxi::Core::AdministrationRoute::IntravenousBolus},
-        {"intravenousDrip", Tucuxi::Core::AdministrationRoute::IntravenousDrip},
-        {"nasal", Tucuxi::Core::AdministrationRoute::Nasal},
-        {"oral", Tucuxi::Core::AdministrationRoute::Oral},
-        {"rectal", Tucuxi::Core::AdministrationRoute::Rectal},
-        {"subcutaneous", Tucuxi::Core::AdministrationRoute::Subcutaneous},
-        {"sublingual", Tucuxi::Core::AdministrationRoute::Sublingual},
-        {"transdermal", Tucuxi::Core::AdministrationRoute::Transdermal},
-        {"vaginal", Tucuxi::Core::AdministrationRoute::Vaginal}
-    };
+    static std::map<std::string, Tucuxi::Core::AdministrationRoute> m = {
+            {"undefined", Tucuxi::Core::AdministrationRoute::Undefined},
+            {"intramuscular", Tucuxi::Core::AdministrationRoute::Intramuscular},
+            {"intravenousBolus", Tucuxi::Core::AdministrationRoute::IntravenousBolus},
+            {"intravenousDrip", Tucuxi::Core::AdministrationRoute::IntravenousDrip},
+            {"nasal", Tucuxi::Core::AdministrationRoute::Nasal},
+            {"oral", Tucuxi::Core::AdministrationRoute::Oral},
+            {"rectal", Tucuxi::Core::AdministrationRoute::Rectal},
+            {"subcutaneous", Tucuxi::Core::AdministrationRoute::Subcutaneous},
+            {"sublingual", Tucuxi::Core::AdministrationRoute::Sublingual},
+            {"transdermal", Tucuxi::Core::AdministrationRoute::Transdermal},
+            {"vaginal", Tucuxi::Core::AdministrationRoute::Vaginal}};
 
     auto it = m.find(s.toStdString());
     if (it != m.end()) {
@@ -73,14 +70,12 @@ Tucuxi::Core::AdministrationRoute extractAdministrationRoute(QString s)
 Tucuxi::Core::AbsorptionModel extractAbsorptionModel(QString s)
 {
 
-    static std::map<std::string, Tucuxi::Core::AbsorptionModel> m =
-    {
-        {"undefined", Tucuxi::Core::AbsorptionModel::Undefined},
-        {"bolus", Tucuxi::Core::AbsorptionModel::Intravascular},
-        {"extra", Tucuxi::Core::AbsorptionModel::Extravascular},
-        {"extra.lag", Tucuxi::Core::AbsorptionModel::ExtravascularLag},
-        {"infusion", Tucuxi::Core::AbsorptionModel::Infusion}
-    };
+    static std::map<std::string, Tucuxi::Core::AbsorptionModel> m = {
+            {"undefined", Tucuxi::Core::AbsorptionModel::Undefined},
+            {"bolus", Tucuxi::Core::AbsorptionModel::Intravascular},
+            {"extra", Tucuxi::Core::AbsorptionModel::Extravascular},
+            {"extra.lag", Tucuxi::Core::AbsorptionModel::ExtravascularLag},
+            {"infusion", Tucuxi::Core::AbsorptionModel::Infusion}};
 
     auto it = m.find(s.toStdString());
     if (it != m.end()) {
@@ -94,9 +89,7 @@ ChuvFormulationAndRouteTranslator::ChuvFormulationAndRouteTranslator()
 {
     {
         Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                Tucuxi::Core::Formulation::ParenteralSolution,
-                Tucuxi::Core::AdministrationRoute::IntravenousDrip,
-                "");
+                Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::IntravenousDrip, "");
 
         mapIntake.insert("i.v.", formulationAndRoute);
         map.insert("cefepime", mapIntake);
@@ -104,9 +97,7 @@ ChuvFormulationAndRouteTranslator::ChuvFormulationAndRouteTranslator()
 
     {
         Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                Tucuxi::Core::Formulation::ParenteralSolution,
-                Tucuxi::Core::AdministrationRoute::Oral,
-                "");
+                Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::Oral, "");
 
         mapIntake.insert("p.o", formulationAndRoute);
         map.insert("tacrolimus", mapIntake);
@@ -114,9 +105,7 @@ ChuvFormulationAndRouteTranslator::ChuvFormulationAndRouteTranslator()
 
     {
         Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                Tucuxi::Core::Formulation::ParenteralSolution,
-                Tucuxi::Core::AdministrationRoute::IntravenousDrip,
-                "");
+                Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::IntravenousDrip, "");
 
         mapIntake.insert("injection iv", formulationAndRoute);
         map.insert("vancomycin", mapIntake);
@@ -124,9 +113,7 @@ ChuvFormulationAndRouteTranslator::ChuvFormulationAndRouteTranslator()
 
     {
         Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                Tucuxi::Core::Formulation::ParenteralSolution,
-                Tucuxi::Core::AdministrationRoute::IntravenousDrip,
-                "");
+                Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::IntravenousDrip, "");
 
         mapIntake.insert("i.v.", formulationAndRoute);
         map.insert("vancomycin", mapIntake);
@@ -134,32 +121,30 @@ ChuvFormulationAndRouteTranslator::ChuvFormulationAndRouteTranslator()
 
     {
         Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                Tucuxi::Core::Formulation::ParenteralSolution,
-                Tucuxi::Core::AdministrationRoute::IntravenousDrip,
-                "");
+                Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::IntravenousDrip, "");
 
         mapIntake.insert("manque", formulationAndRoute);
         map.insert("vancomycin", mapIntake);
     }
 }
 
-Tucuxi::Core::FormulationAndRoute ChuvFormulationAndRouteTranslator::restToInternalFormulationAndRoute(QString drugId, QString intake)
+Tucuxi::Core::FormulationAndRoute ChuvFormulationAndRouteTranslator::restToInternalFormulationAndRoute(
+        QString drugId, QString intake)
 {
     Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                Tucuxi::Core::Formulation::Undefined,
-                Tucuxi::Core::AdministrationRoute::Undefined,
-                "");
+            Tucuxi::Core::Formulation::Undefined, Tucuxi::Core::AdministrationRoute::Undefined, "");
 
     mapIntake = map.value(drugId);
     return mapIntake.value(intake, formulationAndRoute);
 }
 
-void ExternalFormulationAndRouteTranslator::setFileName(const QString &fileName)
+void ExternalFormulationAndRouteTranslator::setFileName(const QString& fileName)
 {
     m_fileName = fileName;
 }
 
-Tucuxi::Core::FormulationAndRoute ExternalFormulationAndRouteTranslator::restToInternalFormulationAndRoute(QString drugId, QString intake)
+Tucuxi::Core::FormulationAndRoute ExternalFormulationAndRouteTranslator::restToInternalFormulationAndRoute(
+        QString drugId, QString intake)
 {
     QSettings settingsFile(m_fileName, QSettings::IniFormat);
 
@@ -172,7 +157,7 @@ Tucuxi::Core::FormulationAndRoute ExternalFormulationAndRouteTranslator::restToI
 
     QStringList childKeys = settingsFile.childKeys();
 
-    foreach (const QString &childKey, childKeys) {
+    foreach (const QString& childKey, childKeys) {
         if (childKey == "formulation")
             formulation = extractFormulation(settingsFile.value(childKey).toString());
         else if (childKey == "administrationName")
@@ -189,6 +174,6 @@ Tucuxi::Core::FormulationAndRoute ExternalFormulationAndRouteTranslator::restToI
     return {formulation, administrationRoute, administrationName};
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

@@ -1,7 +1,9 @@
 #include "dispositionheaditemwidget.h"
+
 #include "ui_dispositionheaditemwidget.h"
 
-DispositionHeadItemWidget::DispositionHeadItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::DispositionHeadItemWidget)
+DispositionHeadItemWidget::DispositionHeadItemWidget(QWidget* parent)
+    : DomItemWidget(parent), ui(new Ui::DispositionHeadItemWidget)
 {
     ui->setupUi(this);
 }

@@ -24,8 +24,8 @@
 #define PRACTICIAN_H
 
 #include "core/dal/entity.h"
-#include "person.h"
 #include "institute.h"
+#include "person.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -48,17 +48,16 @@ class Practician : public Tucuxi::Gui::Core::Entity
         return true;
     }
 
-//    void copyTo(Practician *other);
+    //    void copyTo(Practician *other);
 
 public:
-    Q_INVOKABLE Practician(Tucuxi::Gui::Core::AbstractRepository *repository = nullptr, QObject *parent = nullptr);
-    Q_INVOKABLE Practician(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent = nullptr);
-
+    Q_INVOKABLE Practician(Tucuxi::Gui::Core::AbstractRepository* repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE Practician(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent = nullptr);
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Practician*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Practician*>)
@@ -69,18 +68,18 @@ namespace Admin {
 
 class PracticianSet : public QList<Practician*>
 {
-public :
-    PracticianSet(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent = nullptr) {}
-    PracticianSet(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent, const PracticianSet* &other);
+public:
+    PracticianSet(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr) {}
+    PracticianSet(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent, const PracticianSet*& other);
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::PracticianSet*)
 
-using SharedPractician = Tucuxi::Gui::Admin::Practician *;
-using SharedPracticianSet = Tucuxi::Gui::Admin::PracticianSet *;
+using SharedPractician = Tucuxi::Gui::Admin::Practician*;
+using SharedPracticianSet = Tucuxi::Gui::Admin::PracticianSet*;
 
 #endif // PRACTICIAN_H

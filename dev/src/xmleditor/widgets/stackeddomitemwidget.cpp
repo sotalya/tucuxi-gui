@@ -1,24 +1,25 @@
 #include "stackeddomitemwidget.h"
-#include "domitemwidgetfactory.h"
-#include "domitemwidget.h"
-#include "domitem.h"
-#include "emptyitemwidget.h"
-#include "drugheaditemwidget.h"
-#include "dispositionheaditemwidget.h"
-#include "intakeheaditemwidget.h"
+
 #include "comethheaditemwidget.h"
-#include "dosageitemwidget.h"
-#include "intervalsitemwidget.h"
-#include "targetitemwidget.h"
-#include "errormodelitemwidget.h"
-#include "parameteritemwidget.h"
+#include "commentitemwidget.h"
 #include "correlationitemwidget.h"
 #include "covariateitemwidget.h"
+#include "dispositionheaditemwidget.h"
+#include "domitem.h"
+#include "domitemwidget.h"
+#include "domitemwidgetfactory.h"
+#include "dosageitemwidget.h"
+#include "drugheaditemwidget.h"
+#include "emptyitemwidget.h"
+#include "errormodelitemwidget.h"
+#include "intakeheaditemwidget.h"
+#include "intervalsitemwidget.h"
 #include "operationitemwidget.h"
-#include "commentitemwidget.h"
+#include "parameteritemwidget.h"
+#include "targetitemwidget.h"
 
 //Default constructor
-StackedDomItemWidget::StackedDomItemWidget(QWidget *parent) : QStackedWidget(parent)
+StackedDomItemWidget::StackedDomItemWidget(QWidget* parent) : QStackedWidget(parent)
 {
     //Register the item widgets
     DomItemWidgetFactory::registerClass<DrugHeadItemWidget>(DrugHeadParser::staticMetaObject.className());
@@ -40,10 +41,10 @@ StackedDomItemWidget::StackedDomItemWidget(QWidget *parent) : QStackedWidget(par
 }
 
 //Set the current item widget
-void StackedDomItemWidget::setCurrentItemWidget(DomItem *item)
+void StackedDomItemWidget::setCurrentItemWidget(DomItem* item)
 {
     //Get the widget corresponding to this item
-    DomItemWidget *widget = _parserToWidget.value(item->parserType());
+    DomItemWidget* widget = _parserToWidget.value(item->parserType());
 
     //Create it and add it if it doesn't exist
     if (widget == 0) {

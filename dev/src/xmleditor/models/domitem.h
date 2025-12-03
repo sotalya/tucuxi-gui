@@ -1,20 +1,19 @@
 #ifndef DOMITEM_H
 #define DOMITEM_H
 
-#include "tag.h"
-
 #include <QDomElement>
+
+#include "tag.h"
 
 class DomItem
 {
 
 public:
-
     /** \brief Constructor.
      * @param node The node of the item.
      * @param parent The parent of the item.
      */
-    DomItem(QDomElement node, DomItem *parent);
+    DomItem(QDomElement node, DomItem* parent);
 
     /** \brief Destructor.
      * The destructor will destruct the children of the item.
@@ -48,7 +47,7 @@ public:
      * @param child A pointer to one of the item children.
      * @return The corresponding child's row, or -1 if the child cannot be found.
      */
-    int childRow(DomItem *child) const;
+    int childRow(DomItem* child) const;
 
     /** \brief Returns the item's number of children.
      * @return The number of children.
@@ -58,13 +57,13 @@ public:
     /** \brief Returns a pointer to the item's parent.
      * @return A pointer to the parent, or 0 if the item is top-level.
      */
-    DomItem *parent() const;
+    DomItem* parent() const;
 
     /** \brief Returns a pointer to a child of the item.
      * @param row The child's row.
      * @return A pointer to the child, or 0 if there is no child at the given row.
      */
-    DomItem *child(int row);
+    DomItem* child(int row);
 
     /** \brief Removes one of the item's children.
      * @param row The child's row.
@@ -102,10 +101,10 @@ private:
     QDomElement _node;
 
     //Parent item
-    DomItem *_parent;
+    DomItem* _parent;
 
     //Children items
-    QList<DomItem *> _children;
+    QList<DomItem*> _children;
 
     //Children initializer
     bool _initialized;

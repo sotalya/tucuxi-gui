@@ -23,11 +23,11 @@
 #ifndef DOSES_H
 #define DOSES_H
 
-#include "core/utils/duration.h"
-#include "core/utils/units.h"
+#include "core/dal/drug/adme.h"
 #include "core/dal/drug/operableamount.h"
 #include "core/dal/entity.h"
-#include "core/dal/drug/adme.h"
+#include "core/utils/duration.h"
+#include "core/utils/units.h"
 
 Q_MOC_INCLUDE("core/dal/drug/translatablestring.h")
 
@@ -48,23 +48,22 @@ class ValidDose : public Entity
 
 
 protected:
-
-    Q_INVOKABLE explicit ValidDose(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent),
-        _route(CoreFactory::createEntity<Admin>(repository, this)),
-        _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)) {
+    Q_INVOKABLE explicit ValidDose(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _route(CoreFactory::createEntity<Admin>(repository, this)),
+          _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this))
+    {
         _quantity->setValue(0);
         _quantity->setUnit(Unit(""));
     }
-    Q_INVOKABLE ValidDose(AbstractRepository *repository, const double &dose, const QString &unit)
-        : Entity(repository),
-        _route(CoreFactory::createEntity<Admin>(repository, this)),
-          _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)) {
+    Q_INVOKABLE ValidDose(AbstractRepository* repository, const double& dose, const QString& unit)
+        : Entity(repository), _route(CoreFactory::createEntity<Admin>(repository, this)),
+          _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this))
+    {
         _quantity->setValue(dose);
         _quantity->setUnit(unit);
     }
 
 public:
-
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
         return true;
@@ -89,28 +88,35 @@ class ValidDoses : public Entity, public QList<ValidDose*>
     AUTO_PROPERTY_DECL(IdentifiableAmount*, toDose, ToDose)
     AUTO_PROPERTY_DECL(IdentifiableAmount*, stepDose, StepDose)
 
-    AUTO_PROPERTY_DECL(TranslatableString*, comments,Comments)
+    AUTO_PROPERTY_DECL(TranslatableString*, comments, Comments)
 
     AUTO_PROPERTY_DECL(QList<double>, dosesList, DosesList)
 
 
 public:
-
-
-    explicit ValidDoses(AbstractRepository *repository, QObject *parent = nullptr) :
-        Entity(repository, parent),
-        _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
-        _anyDose(false),
-        _fromDose(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
-        _toDose(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
-        _stepDose(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
-        _comments(nullptr)
+    explicit ValidDoses(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
+          _anyDose(false), _fromDose(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
+          _toDose(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
+          _stepDose(CoreFactory::createEntity<IdentifiableAmount>(repository, this)), _comments(nullptr)
     {
         _quantity->setValue(0);
         _quantity->setUnit(Unit(""));
     }
-    ValidDoses(AbstractRepository *repository, QObject *parent, const QList<double> &doses, const Unit &unit, double value, bool any, double from, double to, double step, int _drug_id)
-        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)), _anyDose(any) {
+    ValidDoses(
+            AbstractRepository* repository,
+            QObject* parent,
+            const QList<double>& doses,
+            const Unit& unit,
+            double value,
+            bool any,
+            double from,
+            double to,
+            double step,
+            int _drug_id)
+        : Entity(repository, parent), _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
+          _anyDose(any)
+    {
         _quantity->setValue(value);
         _quantity->setUnit(unit);
         _toDose = CoreFactory::createEntity<IdentifiableAmount>(repository, this);
@@ -122,7 +128,7 @@ public:
         _stepDose = CoreFactory::createEntity<IdentifiableAmount>(repository, this);
         _stepDose->setValue(step);
         _stepDose->setUnit(unit);
-        foreach( double _d, doses) {
+        foreach (double _d, doses) {
             auto* _vd = CoreFactory::createEntity<ValidDose>(repository);
             _vd->getQuantity()->setDbvalue(_d);
             _vd->getQuantity()->setUnit(Unit(unit.toString()));
@@ -138,7 +144,8 @@ public:
     /** \brief Construct and returns the drug's supported doses amounts.
      * @return The doses amounts.
      */
-    [[nodiscard]] QList<Amount*> amounts() const {
+    [[nodiscard]] QList<Amount*> amounts() const
+    {
         QList<Amount*> amounts;
 
         //Check the doses unit
@@ -153,17 +160,17 @@ public:
         return amounts;
     }
 
-  [[nodiscard]] Q_INVOKABLE  QList<double> doses() const {
+    [[nodiscard]] Q_INVOKABLE QList<double> doses() const
+    {
         QList<double> _doses;
 
-         for (auto dose : *this)
-             _doses.append(dose->getQuantity()->value());
+        for (auto dose : *this)
+            _doses.append(dose->getQuantity()->value());
 
-         return _doses;
+        return _doses;
     }
-
 };
-QML_POINTERLIST_CLASS_DECL(DoseList,ValidDose)
+QML_POINTERLIST_CLASS_DECL(DoseList, ValidDose)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi

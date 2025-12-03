@@ -23,8 +23,8 @@
 #ifndef DRUGIDTRANSLATOR_H
 #define DRUGIDTRANSLATOR_H
 
-#include <QString>
 #include <QMap>
+#include <QString>
 
 namespace Tucuxi {
 namespace Gui {
@@ -56,7 +56,7 @@ public:
     QString restToInternalId(QString restId) override;
 
 private:
-    QMap<QString,QString> map;
+    QMap<QString, QString> map;
 };
 
 class ExternalDrugIdTranslator : public DrugIdTranslator
@@ -64,7 +64,7 @@ class ExternalDrugIdTranslator : public DrugIdTranslator
 public:
     ExternalDrugIdTranslator() = default;
 
-    void setFileName(const QString &fileName);
+    void setFileName(const QString& fileName);
 
     QString restToInternalId(QString restId) override;
 
@@ -72,9 +72,9 @@ private:
     QString m_fileName;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 
 #endif // DRUGIDTRANSLATOR_H

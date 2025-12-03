@@ -23,14 +23,13 @@
 #ifndef DRUGS2MANAGER_H
 #define DRUGS2MANAGER_H
 
-#include <vector>
-#include <string>
-
 #include <QDir>
+#include <string>
+#include <vector>
 
 #ifdef CONFIG_SIGN
-#include "tucusign/signvalidator.h"
 #include "tucusign/signparser.h"
+#include "tucusign/signvalidator.h"
 #endif // CONFIG_SIGN
 
 namespace Tucuxi {
@@ -41,8 +40,8 @@ namespace Core {
 class DrugModel;
 
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Core {
@@ -50,7 +49,7 @@ namespace Core {
 class DrugModel;
 
 }
-}
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -59,16 +58,15 @@ namespace Processing {
 class Drugs2Manager
 {
 public:
-
-    static Drugs2Manager *getInstance();
+    static Drugs2Manager* getInstance();
 
     void buildAllDrugModels(std::string dirName);
 
-    [[nodiscard]] const std::vector<Tucuxi::Core::DrugModel *> & getAllTucucoreDrugModels() const;
+    [[nodiscard]] const std::vector<Tucuxi::Core::DrugModel*>& getAllTucucoreDrugModels() const;
 
-    [[nodiscard]] const std::vector<Tucuxi::Gui::Core::DrugModel *> & getAllGuiDrugModels() const;
+    [[nodiscard]] const std::vector<Tucuxi::Gui::Core::DrugModel*>& getAllGuiDrugModels() const;
 
-    [[nodiscard]] Tucuxi::Core::DrugModel *getTucucoreById(std::string id) const;
+    [[nodiscard]] Tucuxi::Core::DrugModel* getTucucoreById(std::string id) const;
 
 #ifdef CONFIG_SIGN
     Tucuxi::Sign::Signer /*bool*/ checkSign(std::string fileName);
@@ -78,26 +76,25 @@ public:
     Drugs2Manager();
 
 protected:
-//    Drugs2Manager();
+    //    Drugs2Manager();
 
-    std::vector<Tucuxi::Core::DrugModel *> m_tucuxiDrugModels;
+    std::vector<Tucuxi::Core::DrugModel*> m_tucuxiDrugModels;
 
-    std::map<std::string, Tucuxi::Core::DrugModel *> m_tucuxiDrugModelsByIds;
+    std::map<std::string, Tucuxi::Core::DrugModel*> m_tucuxiDrugModelsByIds;
 
-    std::vector<Tucuxi::Gui::Core::DrugModel *> m_guiDrugModels;
+    std::vector<Tucuxi::Gui::Core::DrugModel*> m_guiDrugModels;
 
-    void scanDirectory(const QDir &directory);
+    void scanDirectory(const QDir& directory);
 
-    Tucuxi::Core::DrugModel* scanDrug(const QString & fileName);
+    Tucuxi::Core::DrugModel* scanDrug(const QString& fileName);
 
 #ifdef DRUGMODELTESTS
     void addDrugModelTests();
 #endif // DRUGMODELTESTS
-
 };
 
-}
-}
-}
+} // namespace Processing
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // DRUGS2MANAGER_H

@@ -23,6 +23,7 @@
 #include <QDomDocument>
 
 #include "ackrequestmessagebuilder.h"
+
 #include "rest/model/ackrequestxmlmessage.h"
 
 
@@ -31,15 +32,11 @@ namespace Gui {
 namespace Rest {
 
 
-AckRequestMessageBuilder::AckRequestMessageBuilder(QObject *parent) :
-    XmlMessageBuilder(parent)
-{
-
-}
+AckRequestMessageBuilder::AckRequestMessageBuilder(QObject* parent) : XmlMessageBuilder(parent) {}
 
 AckRequestMessageBuilder::~AckRequestMessageBuilder() = default;
 
-Message *AckRequestMessageBuilder::message() const
+Message* AckRequestMessageBuilder::message() const
 {
     QDomDocument doc;
     QDomElement rootNode = addDocumentElement(doc, "ack_request");
@@ -50,7 +47,7 @@ Message *AckRequestMessageBuilder::message() const
     if (_content.isValueSet("ackMessage"))
         addNode(doc, rootNode, "ackMessage", "acknowledgmentMessage");
 
-    Message *message = new AckRequestXmlMessage;
+    Message* message = new AckRequestXmlMessage;
     message->setData(doc.toByteArray(2));
 
     Q_ASSERT(message->isValid());
@@ -63,6 +60,6 @@ MessageContent AckRequestMessageBuilder::messageContent() const
     return MessageContent();
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

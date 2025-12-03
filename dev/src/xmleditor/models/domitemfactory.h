@@ -1,8 +1,8 @@
 #ifndef DOMITEMFACTORY_H
 #define DOMITEMFACTORY_H
 
-#include <QDomElement>
 #include <QCoreApplication>
+#include <QDomElement>
 
 class DomItem;
 
@@ -11,7 +11,6 @@ class DomItemFactory
     Q_DECLARE_TR_FUNCTIONS(DomItemFactory)
 
 public:
-
     //! Build a new dom item.
     /** This function will initialize and return a dom item corresponding to the given node element.
      * The node element must be the root element of any drug item (covariate, parameter, group, model, etc.).
@@ -20,7 +19,7 @@ public:
      * @param parent An optional parent item.
      * @return The corresponding item.
      */
-    DomItem *build(QDomElement node, DomItem *parent = 0);
+    DomItem* build(QDomElement node, DomItem* parent = 0);
 };
 
 #endif // DOMITEMFACTORY_H

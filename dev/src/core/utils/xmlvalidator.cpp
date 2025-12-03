@@ -23,31 +23,31 @@
 #include "core/utils/xmlvalidator.h"
 //#include "coremessagehandler.h"
 //#include "core_errors.h"
-#include "core/core.h"
-#include "core/utils/logging.h"
-#include "core/errors_core.h"
-
-#include <QRegularExpression>
 #include <QFile>
+#include <QRegularExpression>
 #include <QTemporaryDir>
+
+#include "core/core.h"
+#include "core/errors_core.h"
+#include "core/utils/logging.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
 //Drug XML schemas
-const char *const XmlValidator::Drug = ":/schemas/drug.xsd";
+const char* const XmlValidator::Drug = ":/schemas/drug.xsd";
 
 //Exchange XML schemas
-const char *const XmlValidator::Import = ":/schemas/import.xsd";
-const char *const XmlValidator::Export = ":/schemas/export.xsd";
+const char* const XmlValidator::Import = ":/schemas/import.xsd";
+const char* const XmlValidator::Export = ":/schemas/export.xsd";
 
 //Messages XML schemas
-const char *const XmlValidator::Queries       = ":/schemas/queries.xsd";
-const char *const XmlValidator::Reply_List    = ":/schemas/reply_list.xsd";
-const char *const XmlValidator::Reply_Request = ":/schemas/reply_request.xsd";
-const char *const XmlValidator::Notification  = ":/schemas/notification.xsd";
-const char *const XmlValidator::Acks          = ":/schemas/acks.xsd";
+const char* const XmlValidator::Queries = ":/schemas/queries.xsd";
+const char* const XmlValidator::Reply_List = ":/schemas/reply_list.xsd";
+const char* const XmlValidator::Reply_Request = ":/schemas/reply_request.xsd";
+const char* const XmlValidator::Notification = ":/schemas/notification.xsd";
+const char* const XmlValidator::Acks = ":/schemas/acks.xsd";
 
 XmlValidator::XmlValidator()
 {
@@ -69,14 +69,14 @@ XmlValidator::~XmlValidator()
         delete _msgHandler;
 }
 
-bool XmlValidator::validate(const QString &xmlFilename, const QString &xsdFilename)
+bool XmlValidator::validate(const QString& xmlFilename, const QString& xsdFilename)
 {
     QTemporaryDir tmpDir;
     initTempSchemaFolder(xsdFilename, tmpDir);
-    QString xsdFilePath = tmpDir.path()+"/"+ QFileInfo(xsdFilename).fileName();
+    QString xsdFilePath = tmpDir.path() + "/" + QFileInfo(xsdFilename).fileName();
 
     QByteArray ba = QUrl::fromLocalFile(xsdFilePath).toString().toLocal8Bit();
-    const char *xsdFilePathChar = ba.data();
+    const char* xsdFilePathChar = ba.data();
 
     XercesDOMParser validator;
     validator.setValidationScheme(XercesDOMParser::Val_Always);
@@ -88,7 +88,7 @@ bool XmlValidator::validate(const QString &xmlFilename, const QString &xsdFilena
     validator.setErrorHandler(_msgHandler);
 
     ba = xmlFilename.toLocal8Bit();
-    const char *xmlFilenameChar = ba.data();
+    const char* xmlFilenameChar = ba.data();
 
     try {
         validator.parse(xmlFilenameChar);
@@ -100,14 +100,14 @@ bool XmlValidator::validate(const QString &xmlFilename, const QString &xsdFilena
     return true;
 }
 
-bool XmlValidator::validate(const QByteArray &xmlData, const QString &xsdFilename)
+bool XmlValidator::validate(const QByteArray& xmlData, const QString& xsdFilename)
 {
     QTemporaryDir tmpDir;
     initTempSchemaFolder(xsdFilename, tmpDir);
-    QString xsdFilePath = tmpDir.path()+"/"+ QFileInfo(xsdFilename).fileName();
+    QString xsdFilePath = tmpDir.path() + "/" + QFileInfo(xsdFilename).fileName();
 
     QByteArray ba = xsdFilePath.toLocal8Bit();
-    const char *xsdFilePathChar = ba.data();
+    const char* xsdFilePathChar = ba.data();
 
     XercesDOMParser validator;
 
@@ -122,7 +122,7 @@ bool XmlValidator::validate(const QByteArray &xmlData, const QString &xsdFilenam
     std::string tmp(xmlData.constData(), xmlData.length());
     const char* inSrc = tmp.c_str();
 
-    MemBufInputSource src((const XMLByte*)inSrc, strlen(inSrc), "dummy", false);
+    MemBufInputSource src(( const XMLByte* )inSrc, strlen(inSrc), "dummy", false);
 
     try {
         validator.parse(src);
@@ -160,32 +160,30 @@ int XmlValidator::errorColumn() const
     return _msgHandler->column();
 }
 
-void XmlValidator::initTempSchemaFolder(const QString &path, const QTemporaryDir &tmpDir) const
+void XmlValidator::initTempSchemaFolder(const QString& path, const QTemporaryDir& tmpDir) const
 {
     // get current dir and copy all files into the temp folder
     QDir dir = QFileInfo(path).absoluteDir();
     //QString pathName = QFileInfo(path).fileName();
 
-    for (const QString &filename : dir.entryList(QDir::Files)){
-        QFile::copy(dir.path()+"/"+filename, tmpDir.path()+"/"+filename);
+    for (const QString& filename : dir.entryList(QDir::Files)) {
+        QFile::copy(dir.path() + "/" + filename, tmpDir.path() + "/" + filename);
     }
 }
 
-XmlValidator::ValidatorMessageHandler::ValidatorMessageHandler():
-    _exeption(XMLString::transcode(""), XMLString::transcode(""), XMLString::transcode(""),0,0)
+XmlValidator::ValidatorMessageHandler::ValidatorMessageHandler()
+    : _exeption(XMLString::transcode(""), XMLString::transcode(""), XMLString::transcode(""), 0, 0)
 {
-
 }
 
-void XmlValidator::ValidatorMessageHandler::warning(const SAXParseException &exc)
+void XmlValidator::ValidatorMessageHandler::warning(const SAXParseException& exc)
 {
     _type = QtWarningMsg;
     _description = QString(XMLString::transcode(exc.getMessage()));
     _exeption = exc;
-
 }
 
-void XmlValidator::ValidatorMessageHandler::error(const SAXParseException &exc)
+void XmlValidator::ValidatorMessageHandler::error(const SAXParseException& exc)
 {
     _type = QtCriticalMsg;
     _description = QString(XMLString::transcode(exc.getMessage()));
@@ -193,7 +191,7 @@ void XmlValidator::ValidatorMessageHandler::error(const SAXParseException &exc)
     //throw SAXException(exc);
 }
 
-void XmlValidator::ValidatorMessageHandler::fatalError(const SAXParseException &exc)
+void XmlValidator::ValidatorMessageHandler::fatalError(const SAXParseException& exc)
 {
     _type = QtFatalMsg;
     _description = QString(XMLString::transcode(exc.getMessage()));
@@ -201,10 +199,7 @@ void XmlValidator::ValidatorMessageHandler::fatalError(const SAXParseException &
     //throw SAXException(exc);
 }
 
-void XmlValidator::ValidatorMessageHandler::resetErrors()
-{
-
-}
+void XmlValidator::ValidatorMessageHandler::resetErrors() {}
 
 QString XmlValidator::ValidatorMessageHandler::description() const
 {
@@ -226,7 +221,8 @@ int XmlValidator::ValidatorMessageHandler::column() const
     return _exeption.getColumnNumber();
 }
 
-void XmlValidator::ValidatorMessageHandler::handleMessage(QtMsgType type, const QString &description, const QUrl &identifier, const SAXParseException &sourceExeption)
+void XmlValidator::ValidatorMessageHandler::handleMessage(
+        QtMsgType type, const QString& description, const QUrl& identifier, const SAXParseException& sourceExeption)
 {
     Q_UNUSED(identifier);
 

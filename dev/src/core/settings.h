@@ -23,9 +23,9 @@
 #ifndef SETTINGS_H
 #define SETTINGS_H
 
-#include <QSettings>
 #include <QMutex>
 #include <QObject>
+#include <QSettings>
 
 namespace Tucuxi {
 namespace Gui {
@@ -57,14 +57,15 @@ namespace Core {
  */
 
 //! This enum represents a list of the different Tucuxi's modules.
-enum class Module {
-    Chart,      //! The chart module.
-    CLI,        //! The CLI module.
-    Core,       //! The core module.
-    Database,   //! The database module.
-    GUI,        //! The GUI module.
-    Plugin,     //! The plugin module.
-    Report      //! The report module.
+enum class Module
+{
+    Chart,    //! The chart module.
+    CLI,      //! The CLI module.
+    Core,     //! The core module.
+    Database, //! The database module.
+    GUI,      //! The GUI module.
+    Plugin,   //! The plugin module.
+    Report    //! The report module.
 };
 
 /** \ingroup settings
@@ -90,7 +91,6 @@ class Settings : public QSettings
 {
 
 public:
-
     /** \brief Return the settings singleton.
      * @return The settings singleton.
      */
@@ -105,7 +105,7 @@ public:
      * @param module The module.
      * @param className The class's name.
      */
-    void clearClass(Module module, const QString &className);
+    void clearClass(Module module, const QString& className);
 
     //! Clears the setting of the given module and name.
     /** Clears the setting of the given module and name. This is a helper function that will use
@@ -114,7 +114,7 @@ public:
      * @param module The module.
      * @param name The setting's name.
      */
-    void clearSetting(Module module, const QString &name);
+    void clearSetting(Module module, const QString& name);
 
     //! Clears the setting of the given module, class and name.
     /** Clears the setting of the given module, class and name. This is a helper function that
@@ -124,7 +124,7 @@ public:
      * @param className The class's name.
      * @param name The setting's name.
      */
-    void clearSetting(Module module, const QString &className, const QString &name);
+    void clearSetting(Module module, const QString& className, const QString& name);
 
     //! Returns the setting's value for the given module and name.
     /** Returns the setting's value for the given module and name. This is a helper function that
@@ -135,7 +135,7 @@ public:
      * @param defaultValue An optional default value for the setting.
      * @return The setting's value.
      */
-    QVariant get(Module module, const QString &name, const QVariant &defaultValue = QVariant());
+    QVariant get(Module module, const QString& name, const QVariant& defaultValue = QVariant());
 
     //! Returns the setting's value for the given module, class and name.
     /** Returns the setting's value for the given module, class and name. This is a helper
@@ -147,7 +147,8 @@ public:
      * @param defaultValue An optional default value for the setting.
      * @return The setting's value.
      */
-    QVariant get(Module module, const QString &className, const QString &name, const QVariant &defaultValue = QVariant());
+    QVariant get(
+            Module module, const QString& className, const QString& name, const QVariant& defaultValue = QVariant());
 
     //! Returns the setting's value for the given module, class and name.
     /** Returns the setting's value for the given module, class and name. This is a helper
@@ -159,7 +160,7 @@ public:
      * @param defaultValue An optional default value for the setting.
      * @return The setting's value.
      */
-    QVariant get(Module module, const QString &className, const char *name, const QVariant &defaultValue = QVariant());
+    QVariant get(Module module, const QString& className, const char* name, const QVariant& defaultValue = QVariant());
 
     //! Returns the settings values for the given module and names.
     /** Returns the settings values for the given module and names. This is a helper function that
@@ -171,7 +172,7 @@ public:
      * @param settings The list of settings names and values.
      * @return A map of the settings name and value.
      */
-    QMap<QString, QVariant> getSettings(Module module, const QMap<QString, QVariant> &settings);
+    QMap<QString, QVariant> getSettings(Module module, const QMap<QString, QVariant>& settings);
 
     //! Returns the settings values for the given module, class and names.
     /** Returns the settings values for the given module, class and names. This is a helper
@@ -185,7 +186,8 @@ public:
      * @param settings The list of settings names and values.
      * @return A map of the settings name and value.
      */
-    QMap<QString, QVariant> getSettings(Module module, const QString &className, const QMap<QString, QVariant> &settings);
+    QMap<QString, QVariant> getSettings(
+            Module module, const QString& className, const QMap<QString, QVariant>& settings);
 
     //! Sets the setting's value of the given module and name.
     /** Sets the setting's value of the given module and name. This is a helper function that will
@@ -195,7 +197,7 @@ public:
      * @param name The setting's name.
      * @param value The setting's value.
      */
-    void set(Module module, const QString &name, const QVariant &value);
+    void set(Module module, const QString& name, const QVariant& value);
 
     //! Sets the setting's value of the given module, class and name.
     /** Sets the setting's value of the given module, class and name. This is a helper function
@@ -206,7 +208,7 @@ public:
      * @param name The setting's name.
      * @param value The setting's value.
      */
-    void set(Module module, const QString &className, const QString &name, const QVariant &value);
+    void set(Module module, const QString& className, const QString& name, const QVariant& value);
 
     //! Sets the settings values of the given module and names.
     /** Sets the settings values of the given module and names. This is a helper function that will
@@ -215,7 +217,7 @@ public:
      * @param module The module.
      * @param settings The list of settings names and values.
      */
-    void setSettings(Module module, const QMap<QString, QVariant> &settings);
+    void setSettings(Module module, const QMap<QString, QVariant>& settings);
 
     //! Sets the settings values of the given module, class and names.
     /** Sets the settings values of the given module, class and names. This is a helper function
@@ -225,20 +227,20 @@ public:
      * @param className The class's name.
      * @param settings The list of settings names and values.
      */
-    void setSettings(Module module, const QString &className, const QMap<QString, QVariant> &settings);
+    void setSettings(Module module, const QString& className, const QMap<QString, QVariant>& settings);
 
 private:
     //Constructor
-    Settings(QObject *parent = nullptr);
+    Settings(QObject* parent = nullptr);
 
     //Destructor
     ~Settings() override;
 
     //Copy Constructor
-    Settings(const Settings &);
+    Settings(const Settings&);
 
     //Assignment operator
-    Settings &operator=(const Settings &);
+    Settings& operator=(const Settings&);
 
     //The class's mutex
     QMutex _mutex;

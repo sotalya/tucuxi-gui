@@ -34,7 +34,7 @@ class QueryRequestXmlMessage : public OutgoingXmlMessage
     Q_OBJECT
 
 public:
-    explicit QueryRequestXmlMessage(QObject *parent = nullptr);
+    explicit QueryRequestXmlMessage(QObject* parent = nullptr);
     ~QueryRequestXmlMessage() Q_DECL_OVERRIDE;
 
 protected:
@@ -42,11 +42,11 @@ protected:
     [[nodiscard]] QString messageType() const Q_DECL_OVERRIDE;
 
 private:
-    static const char *const _MESSAGE_TYPE;
+    static const char* const _MESSAGE_TYPE;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // QUERYREQUESTXMLMESSAGE_H

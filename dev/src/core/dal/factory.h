@@ -32,14 +32,13 @@ template<typename entity>
 class Creator
 {
 public:
-    virtual entity *createEntity(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr)
+    virtual entity* createEntity(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr)
     {
         return new entity(repository, parent);
     }
-
 };
 
-template <class T>
+template<class T>
 class Factory
 {
 public:
@@ -55,7 +54,7 @@ public:
         _creator = creator;
     }
 
-    T* createEntity(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr)
+    T* createEntity(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr)
     {
         return _creator->createEntity(repository, parent);
     }

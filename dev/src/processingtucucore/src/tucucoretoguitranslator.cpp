@@ -22,15 +22,15 @@
 
 #include "tucucoretoguitranslator.h"
 
+#include "tucucore/dosage.h"
+#include "tucucore/drugmodel/formulationandroute.h"
+#include "tucucore/drugmodel/parameterdefinition.h"
+#include "tucucore/targetevaluationresult.h"
+
 #include "core/dal/adjustment.h"
-#include "core/dal/drug/target.h"
 #include "core/dal/dosage.h"
 #include "core/dal/drug/standardtreatment.h"
-
-#include "tucucore/targetevaluationresult.h"
-#include "tucucore/dosage.h"
-#include "tucucore/drugmodel/parameterdefinition.h"
-#include "tucucore/drugmodel/formulationandroute.h"
+#include "core/dal/drug/target.h"
 
 using namespace Tucuxi::Gui::Processing;
 
@@ -40,7 +40,7 @@ namespace Processing {
 
 TucucoreToGuiTranslator::TucucoreToGuiTranslator() = default;
 
-QDateTime TucucoreToGuiTranslator::buildDateTime(const Tucuxi::Common::DateTime &date)
+QDateTime TucucoreToGuiTranslator::buildDateTime(const Tucuxi::Common::DateTime& date)
 {
     QDateTime result(QDate(date.year(), date.month(), date.day()), QTime(date.hour(), date.minute(), date.second()));
     return result;
@@ -48,31 +48,60 @@ QDateTime TucucoreToGuiTranslator::buildDateTime(const Tucuxi::Common::DateTime 
 
 
 bool TucucoreToGuiTranslator::buildTargetEvaluation(
-        const Tucuxi::Core::TargetEvaluationResult *target,
-        Tucuxi::Gui::Core::TargetEvaluationResult *newTarget)
+        const Tucuxi::Core::TargetEvaluationResult* target, Tucuxi::Gui::Core::TargetEvaluationResult* newTarget)
 {
-    auto *method
-        = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetMethod>(ABSTRACTREPO,
-                                                                                        newTarget);
-    Tucuxi::Gui::Core::TargetMethod::TargetType newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::UnknownTarget;
+    auto* method =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetMethod>(ABSTRACTREPO, newTarget);
+    Tucuxi::Gui::Core::TargetMethod::TargetType newTargetType =
+            Tucuxi::Gui::Core::TargetMethod::TargetType::UnknownTarget;
     switch (target->getTargetType()) {
-    case Tucuxi::Core::TargetType::Residual : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::ResidualTarget; break;
-    case Tucuxi::Core::TargetType::Peak : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::PeakTarget; break;
-    case Tucuxi::Core::TargetType::Mean : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::MeanTarget; break;
-    case Tucuxi::Core::TargetType::Auc : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUCTarget; break;
-    case Tucuxi::Core::TargetType::Auc24 : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24Target; break;
-    case Tucuxi::Core::TargetType::CumulativeAuc : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::CumulativeAUCTarget; break;
-    case Tucuxi::Core::TargetType::UnknownTarget : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::UnknownTarget; break;
-    case Tucuxi::Core::TargetType::FractionTimeOverMic: newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::FractionTimeOverMicTarget; break;
+    case Tucuxi::Core::TargetType::Residual:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::ResidualTarget;
+        break;
+    case Tucuxi::Core::TargetType::Peak:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::PeakTarget;
+        break;
+    case Tucuxi::Core::TargetType::Mean:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::MeanTarget;
+        break;
+    case Tucuxi::Core::TargetType::Auc:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUCTarget;
+        break;
+    case Tucuxi::Core::TargetType::Auc24:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24Target;
+        break;
+    case Tucuxi::Core::TargetType::CumulativeAuc:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::CumulativeAUCTarget;
+        break;
+    case Tucuxi::Core::TargetType::UnknownTarget:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::UnknownTarget;
+        break;
+    case Tucuxi::Core::TargetType::FractionTimeOverMic:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::FractionTimeOverMicTarget;
+        break;
 
         // The 4 following target types are not yet supported
-    case Tucuxi::Core::TargetType::AucOverMic : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUCOverMicTarget; break;
-    case Tucuxi::Core::TargetType::Auc24OverMic : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24OverMicTarget; break;
-    case Tucuxi::Core::TargetType::TimeOverMic : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::TimeOverMicTarget; break;
-    case Tucuxi::Core::TargetType::AucDividedByMic : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUCDividedByMicTarget; break;
-    case Tucuxi::Core::TargetType::Auc24DividedByMic : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24DividedByMicTarget; break;
-    case Tucuxi::Core::TargetType::PeakDividedByMic : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::PeakDividedByMicTarget; break;
-    case Tucuxi::Core::TargetType::ResidualDividedByMic : newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::ResidualDividedByMicTarget; break;
+    case Tucuxi::Core::TargetType::AucOverMic:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUCOverMicTarget;
+        break;
+    case Tucuxi::Core::TargetType::Auc24OverMic:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24OverMicTarget;
+        break;
+    case Tucuxi::Core::TargetType::TimeOverMic:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::TimeOverMicTarget;
+        break;
+    case Tucuxi::Core::TargetType::AucDividedByMic:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUCDividedByMicTarget;
+        break;
+    case Tucuxi::Core::TargetType::Auc24DividedByMic:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24DividedByMicTarget;
+        break;
+    case Tucuxi::Core::TargetType::PeakDividedByMic:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::PeakDividedByMicTarget;
+        break;
+    case Tucuxi::Core::TargetType::ResidualDividedByMic:
+        newTargetType = Tucuxi::Gui::Core::TargetMethod::TargetType::ResidualDividedByMicTarget;
+        break;
     }
 
     method->setTargetType(newTargetType);
@@ -87,24 +116,44 @@ bool TucucoreToGuiTranslator::buildTargetEvaluation(
 QString TucucoreToGuiTranslator::description(const Tucuxi::Core::FormulationAndRoute& _formulationAndRoute)
 {
     QString result;
-    switch(_formulationAndRoute.getAdministrationRoute()) {
-    case Tucuxi::Core::AdministrationRoute::Intramuscular : result = "Intramuscular"; break;
-    case Tucuxi::Core::AdministrationRoute::IntravenousBolus : result = "Intravenous bolus"; break;
-    case Tucuxi::Core::AdministrationRoute::IntravenousDrip : result = "Intravenous drip"; break;
-    case Tucuxi::Core::AdministrationRoute::Nasal : result = "Nasal"; break;
-    case Tucuxi::Core::AdministrationRoute::Oral : result = "Oral"; break;
-    case Tucuxi::Core::AdministrationRoute::Rectal : result = "Rectal"; break;
-    case Tucuxi::Core::AdministrationRoute::Subcutaneous : result = "Subcutaneous"; break;
-    case Tucuxi::Core::AdministrationRoute::Sublingual : result = "Sublingual"; break;
-    case Tucuxi::Core::AdministrationRoute::Transdermal : result = "Transdermal"; break;
-    default: result = "Undefined"; break;
+    switch (_formulationAndRoute.getAdministrationRoute()) {
+    case Tucuxi::Core::AdministrationRoute::Intramuscular:
+        result = "Intramuscular";
+        break;
+    case Tucuxi::Core::AdministrationRoute::IntravenousBolus:
+        result = "Intravenous bolus";
+        break;
+    case Tucuxi::Core::AdministrationRoute::IntravenousDrip:
+        result = "Intravenous drip";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Nasal:
+        result = "Nasal";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Oral:
+        result = "Oral";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Rectal:
+        result = "Rectal";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Subcutaneous:
+        result = "Subcutaneous";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Sublingual:
+        result = "Sublingual";
+        break;
+    case Tucuxi::Core::AdministrationRoute::Transdermal:
+        result = "Transdermal";
+        break;
+    default:
+        result = "Undefined";
+        break;
     }
     return result;
 }
 
-}
-}
-}
+} // namespace Processing
+} // namespace Gui
+} // namespace Tucuxi
 /*
 Tucuxi::Gui::Core::DMAdmin::Route TucucoreToGuiTranslator::translateFormulationAndRoute(const Tucuxi::Core::FormulationAndRoute& _formulationAndRoute)
 {
@@ -119,49 +168,53 @@ Tucuxi::Gui::Core::DMAdmin::Route TucucoreToGuiTranslator::translateFormulationA
 }
 */
 
-Tucuxi::Gui::Core::DMAdmin::Route TucucoreToGuiTranslator::translateAbsorptionModel(Tucuxi::Core::AbsorptionModel _absorptionModel)
+Tucuxi::Gui::Core::DMAdmin::Route TucucoreToGuiTranslator::translateAbsorptionModel(
+        Tucuxi::Core::AbsorptionModel _absorptionModel)
 {
     switch (_absorptionModel) {
-    case Tucuxi::Core::AbsorptionModel::Extravascular: return Tucuxi::Gui::Core::DMAdmin::Route::EXTRA;
-    case Tucuxi::Core::AbsorptionModel::ExtravascularLag: return Tucuxi::Gui::Core::DMAdmin::Route::EXTRALAG;
-    case Tucuxi::Core::AbsorptionModel::Infusion: return Tucuxi::Gui::Core::DMAdmin::Route::INFUSION;
-    case Tucuxi::Core::AbsorptionModel::Intravascular: return Tucuxi::Gui::Core::DMAdmin::Route::BOLUS;
-    case Tucuxi::Core::AbsorptionModel::Undefined: return Tucuxi::Gui::Core::DMAdmin::Route::UNVALID;
+    case Tucuxi::Core::AbsorptionModel::Extravascular:
+        return Tucuxi::Gui::Core::DMAdmin::Route::EXTRA;
+    case Tucuxi::Core::AbsorptionModel::ExtravascularLag:
+        return Tucuxi::Gui::Core::DMAdmin::Route::EXTRALAG;
+    case Tucuxi::Core::AbsorptionModel::Infusion:
+        return Tucuxi::Gui::Core::DMAdmin::Route::INFUSION;
+    case Tucuxi::Core::AbsorptionModel::Intravascular:
+        return Tucuxi::Gui::Core::DMAdmin::Route::BOLUS;
+    case Tucuxi::Core::AbsorptionModel::Undefined:
+        return Tucuxi::Gui::Core::DMAdmin::Route::UNVALID;
     }
     return Tucuxi::Gui::Core::DMAdmin::Route::UNVALID;
 }
 
-bool TucucoreToGuiTranslator::buildDosageHistory(const Tucuxi::Core::DosageHistory & dosageHistory,
-                                                  Tucuxi::Gui::Core::DosageHistory *newHistory)
+bool TucucoreToGuiTranslator::buildDosageHistory(
+        const Tucuxi::Core::DosageHistory& dosageHistory, Tucuxi::Gui::Core::DosageHistory* newHistory)
 {
 
-    for (const auto & dosageRange : dosageHistory.getDosageTimeRanges()) {
-        auto *dosage
-            = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO,
-                                                                                      newHistory);
+    for (const auto& dosageRange : dosageHistory.getDosageTimeRanges()) {
+        auto* dosage =
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, newHistory);
         dosage->setApplied(buildDateTime(dosageRange->getStartDate()));
         dosage->setEndTime(buildDateTime(dosageRange->getEndDate()));
-        const Tucuxi::Core::Dosage * d = dosageRange->getDosage();
+        const Tucuxi::Core::Dosage* d = dosageRange->getDosage();
 
         {
-            const auto *r = dynamic_cast<const Tucuxi::Core::DosageRepeat *>(d);
+            const auto* r = dynamic_cast<const Tucuxi::Core::DosageRepeat*>(d);
             if (r) {
-                const auto *lasting = dynamic_cast<const Tucuxi::Core::LastingDose *>(
-                    r->getDosage());
+                const auto* lasting = dynamic_cast<const Tucuxi::Core::LastingDose*>(r->getDosage());
 
                 if (lasting == nullptr) {
                     std::cout << "ouch" << std::endl;
                 }
                 dosage->setDbinterval(lasting->getTimeStep().toHours());
                 dosage->setDbtinf(lasting->getInfusionTime().toMinutes());
-                dosage->getQuantity()->setValue(lasting->getDose() );
-                auto *admin = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
+                dosage->getQuantity()->setValue(lasting->getDose());
+                auto* admin =
+                        Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
                 //admin->setRoute(translateFormulationAndRoute(lasting->getLastFormulationAndRoute()));
                 Tucuxi::Core::FormulationAndRoute dmf(
-                    lasting->getLastFormulationAndRoute().getFormulation(),
-                    lasting->getLastFormulationAndRoute().getAdministrationRoute(),
-                    lasting->getLastFormulationAndRoute().getAdministrationName());
+                        lasting->getLastFormulationAndRoute().getFormulation(),
+                        lasting->getLastFormulationAndRoute().getAdministrationRoute(),
+                        lasting->getLastFormulationAndRoute().getAdministrationName());
                 admin->setFormulationAndRoute(dmf);
                 admin->setDescription(description(lasting->getLastFormulationAndRoute()));
                 dosage->setRoute(admin);
@@ -176,23 +229,23 @@ bool TucucoreToGuiTranslator::buildDosageHistory(const Tucuxi::Core::DosageHisto
             }
         }
         {
-            const auto *r = dynamic_cast<const Tucuxi::Core::DosageLoop *>(d);
+            const auto* r = dynamic_cast<const Tucuxi::Core::DosageLoop*>(d);
             if (r) {
-                const auto *lasting = dynamic_cast<const Tucuxi::Core::SingleDose *>(r->getDosage());
+                const auto* lasting = dynamic_cast<const Tucuxi::Core::SingleDose*>(r->getDosage());
 
                 if (lasting == nullptr) {
                     std::cout << "ouch" << std::endl;
                 }
                 dosage->setDbinterval(lasting->getTimeStep().toHours());
                 dosage->setDbtinf(lasting->getInfusionTime().toMinutes());
-                dosage->getQuantity()->setValue(lasting->getDose() );
-                auto *admin = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                    Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
+                dosage->getQuantity()->setValue(lasting->getDose());
+                auto* admin =
+                        Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
                 //admin->setRoute(translateFormulationAndRoute(lasting->getLastFormulationAndRoute()));
                 Tucuxi::Core::FormulationAndRoute dmf(
-                    lasting->getLastFormulationAndRoute().getFormulation(),
-                    lasting->getLastFormulationAndRoute().getAdministrationRoute(),
-                    lasting->getLastFormulationAndRoute().getAdministrationName());
+                        lasting->getLastFormulationAndRoute().getFormulation(),
+                        lasting->getLastFormulationAndRoute().getAdministrationRoute(),
+                        lasting->getLastFormulationAndRoute().getAdministrationName());
                 admin->setFormulationAndRoute(dmf);
                 admin->setDescription(description(lasting->getLastFormulationAndRoute()));
                 dosage->setRoute(admin);
@@ -210,28 +263,27 @@ bool TucucoreToGuiTranslator::buildDosageHistory(const Tucuxi::Core::DosageHisto
 }
 
 
-#include "core/dal/drug/drug.h"
-#include "core/dal/drug/translatablestring.h"
-#include "core/dal/drug/doses.h"
-#include "core/dal/drug/intervals.h"
-#include "core/dal/drug/infusions.h"
-#include "core/dal/drug/drugvariate.h"
-
-#include "tucucore/drugmodel/drugmodel.h"
 #include "tucucommon/translatablestring.h"
-#include "tucucore/drugmodel/covariatedefinition.h"
 
-Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const Tucuxi::Core::DrugModel *drugModel,
-                                                                          const QString filePath)
+#include "tucucore/drugmodel/covariatedefinition.h"
+#include "tucucore/drugmodel/drugmodel.h"
+
+#include "core/dal/drug/doses.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/drugvariate.h"
+#include "core/dal/drug/infusions.h"
+#include "core/dal/drug/intervals.h"
+#include "core/dal/drug/translatablestring.h"
+
+Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(
+        const Tucuxi::Core::DrugModel* drugModel, const QString filePath)
 {
     // We do not support multiple active substances
     if (drugModel->getActiveMoieties().size() > 1) {
         return nullptr;
     }
 
-    auto *newModel
-        = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugModel>(ABSTRACTREPO,
-                                                                                     nullptr);
+    auto* newModel = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugModel>(ABSTRACTREPO, nullptr);
 
     //
     // General fields
@@ -256,21 +308,21 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
 
     // For the active substance we only need its Id and its name in english
 
-    auto *activeSubstance = Tucuxi::Gui::Core::CoreFactory::createEntity<
-        Tucuxi::Gui::Core::ActiveSubstance>(ABSTRACTREPO, newModel);
+    auto* activeSubstance =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ActiveSubstance>(ABSTRACTREPO, newModel);
 
-    const Tucuxi::Core::ActiveMoiety *activeMoiety = drugModel->getActiveMoieties().at(0).get();
+    const Tucuxi::Core::ActiveMoiety* activeMoiety = drugModel->getActiveMoieties().at(0).get();
     activeSubstance->setSubstanceId(QString::fromStdString(activeMoiety->getActiveMoietyId().toString()));
 
-    auto *name = Tucuxi::Gui::Core::CoreFactory::createEntity<
-        Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO, activeSubstance);
+    auto* name = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(
+            ABSTRACTREPO, activeSubstance);
     // We only support english now
     name->insert("en", QString::fromStdString(activeMoiety->getActiveMoietyName().getString()));
     activeSubstance->setName(name);
 
     {
         QStringList atcs;
-        for(auto atc : drugModel->getMetadata().getAtcs()) {
+        for (auto atc : drugModel->getMetadata().getAtcs()) {
             atcs << QString::fromStdString(atc);
         }
         activeSubstance->setAtc(atcs);
@@ -292,32 +344,26 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
     // ADME
     //
 
-    auto *adme = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ADME>(ABSTRACTREPO,
-                                                                                       newModel);
-    auto *admin
-        = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO,
-                                                                                   adme);
-    admin->setRoute(translateAbsorptionModel(drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute().getAbsorptionModel()));
+    auto* adme = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ADME>(ABSTRACTREPO, newModel);
+    auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adme);
+    admin->setRoute(translateAbsorptionModel(
+            drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute().getAbsorptionModel()));
     admin->setFormulationAndRoute(drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute());
-    admin->setDescription(description(drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute().getTreatmentFormulationAndRoute()));
+    admin->setDescription(description(drugModel->getFormulationAndRoutes()
+                                              .getDefault()
+                                              ->getFormulationAndRoute()
+                                              .getTreatmentFormulationAndRoute()));
     admin->setFormulationAndRoute(drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute());
     adme->setDefaultIntake(admin);
 
-    auto *adminList
-        = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdminList>(ABSTRACTREPO,
-                                                                                       adme);
-    for(auto & formulation : drugModel->getFormulationAndRoutes()) {
-        auto *admin
-            = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO,
-                                                                                       adminList);
+    auto* adminList = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdminList>(ABSTRACTREPO, adme);
+    for (auto& formulation : drugModel->getFormulationAndRoutes()) {
+        auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adminList);
         admin->setRoute(translateAbsorptionModel(formulation->getFormulationAndRoute().getAbsorptionModel()));
         admin->setFormulationAndRoute(formulation->getFormulationAndRoute());
         auto f = formulation->getFormulationAndRoute();
         Tucuxi::Core::DMFormulationAndRoute dmf(
-            f.getFormulation(),
-            f.getAdministrationRoute(),
-            f.getAbsorptionModel(),
-            f.getAdministrationName());
+                f.getFormulation(), f.getAdministrationRoute(), f.getAbsorptionModel(), f.getAdministrationName());
         admin->setFormulationAndRoute(dmf);
 
         admin->setDescription(description(formulation->getFormulationAndRoute().getTreatmentFormulationAndRoute()));
@@ -332,18 +378,20 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
     newModel->setAdme(adme);
 
     {
-        Tucuxi::Gui::Core::TranslatableString *studyName = translate(drugModel->getMetadata().getStudyName(), newModel);
+        Tucuxi::Gui::Core::TranslatableString* studyName = translate(drugModel->getMetadata().getStudyName(), newModel);
         newModel->setStudyNameTranslationMap(studyName);
     }
 
     {
-        Tucuxi::Gui::Core::TranslatableString *description = translate(drugModel->getMetadata().getDescription(), newModel);
+        Tucuxi::Gui::Core::TranslatableString* description =
+                translate(drugModel->getMetadata().getDescription(), newModel);
         newModel->setDescriptionsTranslationMap(description);
     }
 
 
     {
-        Tucuxi::Gui::Core::TranslatableString *domainName = translate(drugModel->getDomain().getDescription(), newModel);
+        Tucuxi::Gui::Core::TranslatableString* domainName =
+                translate(drugModel->getDomain().getDescription(), newModel);
         newModel->setDomainNameTranslationMap(domainName);
     }
 
@@ -352,14 +400,14 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
     auto defaultFormulation = drugModel->getFormulationAndRoutes().getDefault();
     {
         // All doses values found on drug model
-        auto *validDoses = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::ValidDoses>(ABSTRACTREPO, newModel);
-        auto *amount = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, validDoses);
+        auto* validDoses =
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidDoses>(ABSTRACTREPO, newModel);
+        auto* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+                ABSTRACTREPO, validDoses);
 
         QString uString = QString::fromStdString(defaultFormulation->getValidDoses()->getUnit().toString());
         QList<double> doseList;
-        for(const auto &doseValue : defaultFormulation->getValidDoses()->getValues()){
+        for (const auto& doseValue : defaultFormulation->getValidDoses()->getValues()) {
             doseList.append(doseValue);
         }
 
@@ -371,47 +419,53 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
         newModel->setDoses(validDoses);
     }
 
-    if (defaultFormulation->getValidInfusionTimes() != nullptr)
-    {
+    if (defaultFormulation->getValidInfusionTimes() != nullptr) {
         //All infusions values found on drug model
-        auto *validInfusions = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::ValidInfusions>(ABSTRACTREPO, newModel);
-        auto *amount = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, validInfusions);
+        auto* validInfusions =
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidInfusions>(ABSTRACTREPO, newModel);
+        auto* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+                ABSTRACTREPO, validInfusions);
 
         QString uString = QString::fromStdString(defaultFormulation->getValidInfusionTimes()->getUnit().toString());
         QList<double> infusionsList;
-        for(const auto &value : defaultFormulation->getValidInfusionTimes()->getValues()){
-            infusionsList.append(Common::UnitManager::convertToUnit(value, TucuUnit(uString.toStdString()), TucuUnit("min")));
+        for (const auto& value : defaultFormulation->getValidInfusionTimes()->getValues()) {
+            infusionsList.append(
+                    Common::UnitManager::convertToUnit(value, TucuUnit(uString.toStdString()), TucuUnit("min")));
         }
 
         validInfusions->setInfusionsList(infusionsList);
         amount->setUnit(Tucuxi::Gui::Core::Unit("min"));
-        amount->setDbvalue(Common::UnitManager::convertToUnit(defaultFormulation->getValidInfusionTimes()->getDefaultValue(), TucuUnit(uString.toStdString()), TucuUnit("min")));
+        amount->setDbvalue(Common::UnitManager::convertToUnit(
+                defaultFormulation->getValidInfusionTimes()->getDefaultValue(),
+                TucuUnit(uString.toStdString()),
+                TucuUnit("min")));
         //amount->setUnit(Tucuxi::Gui::Core::Unit(uString));
         //amount->setDbvalue(defaultFormulation->getValidInfusionTimes()->getDefaultValue());
         validInfusions->setQuantity(amount);
 
         newModel->setInfusions(validInfusions);
-
     }
 
     {
         // All intervals values found on drug model
-        auto *validIntervals = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::ValidIntervals>(ABSTRACTREPO, newModel);
-        auto *amount = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, validIntervals);
+        auto* validIntervals =
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ValidIntervals>(ABSTRACTREPO, newModel);
+        auto* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+                ABSTRACTREPO, validIntervals);
 
         QString uString = QString::fromStdString(defaultFormulation->getValidIntervals()->getUnit().toString());
         QList<double> intervalsList;
-        for(const auto &value : defaultFormulation->getValidIntervals()->getValues()){
-            intervalsList.append(Common::UnitManager::convertToUnit(value, TucuUnit(uString.toStdString()), TucuUnit("h")));
+        for (const auto& value : defaultFormulation->getValidIntervals()->getValues()) {
+            intervalsList.append(
+                    Common::UnitManager::convertToUnit(value, TucuUnit(uString.toStdString()), TucuUnit("h")));
         }
 
         validIntervals->setIntervalsList(intervalsList);
         amount->setUnit(Tucuxi::Gui::Core::Unit("h"));
-        amount->setDbvalue(Common::UnitManager::convertToUnit(defaultFormulation->getValidIntervals()->getDefaultValue(), TucuUnit(uString.toStdString()), TucuUnit("h")));
+        amount->setDbvalue(Common::UnitManager::convertToUnit(
+                defaultFormulation->getValidIntervals()->getDefaultValue(),
+                TucuUnit(uString.toStdString()),
+                TucuUnit("h")));
         //amount->setUnit(Tucuxi::Gui::Core::Unit(uString));
         //amount->setDbvalue(defaultFormulation->getValidIntervals()->getDefaultValue());
         validIntervals->setQuantity(amount);
@@ -419,9 +473,9 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
         newModel->setIntervals(validIntervals);
     }
 
-    auto *variateList = Tucuxi::Gui::Core::CoreFactory::createEntity<
-        Tucuxi::Gui::Core::DrugVariateList>(ABSTRACTREPO, newModel);
-    for (const auto &covariate : drugModel->getCovariates()) {
+    auto* variateList =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariateList>(ABSTRACTREPO, newModel);
+    for (const auto& covariate : drugModel->getCovariates()) {
         // The GUI do not need to know about computed covariates
         if (covariate.get()->isComputed()) {
             continue;
@@ -430,12 +484,12 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
         if (covariate->getType() == Tucuxi::Core::CovariateType::Dose) {
             continue;
         }
-        auto *variate = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::DrugVariate>(ABSTRACTREPO, variateList);
+        auto* variate =
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DrugVariate>(ABSTRACTREPO, variateList);
         variate->setCovariateId(QString::fromStdString(covariate->getId()));
         variate->setVisualNameTranslation(translate(covariate->getName(), variate));
-        auto *amount = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, variate);
+        auto* amount =
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, variate);
         amount->setDbvalue(covariate->getValue());
         QString uString = QString::fromStdString(covariate->getUnit().toString());
         amount->setUnit(Tucuxi::Gui::Core::Unit(uString));
@@ -443,30 +497,62 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
 
         Tucuxi::Gui::Core::CovariateType cType = Tucuxi::Gui::Core::CovariateType::Standard;
         switch (covariate->getType()) {
-        case Tucuxi::Core::CovariateType::Standard: cType = Tucuxi::Gui::Core::CovariateType::Standard; break;
-        case Tucuxi::Core::CovariateType::AgeInYears: cType = Tucuxi::Gui::Core::CovariateType::AgeInYears; break;
-        case Tucuxi::Core::CovariateType::AgeInDays: cType = Tucuxi::Gui::Core::CovariateType::AgeInDays; break;
-        case Tucuxi::Core::CovariateType::AgeInWeeks: cType = Tucuxi::Gui::Core::CovariateType::AgeInWeeks; break;
-        case Tucuxi::Core::CovariateType::AgeInMonths: cType = Tucuxi::Gui::Core::CovariateType::AgeInMonths; break;
-        case Tucuxi::Core::CovariateType::Sex: cType = Tucuxi::Gui::Core::CovariateType::Sex; break;
-        case Tucuxi::Core::CovariateType::Dose: cType = Tucuxi::Gui::Core::CovariateType::Dose; break;
-        case Tucuxi::Core::CovariateType::TimeFromStartInDays: cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInDays; break;
-        case Tucuxi::Core::CovariateType::TimeFromStartInWeeks: cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInWeeks; break;
-        case Tucuxi::Core::CovariateType::TimeFromStartInMonths: cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInMonths; break;
-        case Tucuxi::Core::CovariateType::TimeFromStartInYears: cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInYears; break;
-        case Tucuxi::Core::CovariateType::TimeFromStartInHours: cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInHours; break;
+        case Tucuxi::Core::CovariateType::Standard:
+            cType = Tucuxi::Gui::Core::CovariateType::Standard;
+            break;
+        case Tucuxi::Core::CovariateType::AgeInYears:
+            cType = Tucuxi::Gui::Core::CovariateType::AgeInYears;
+            break;
+        case Tucuxi::Core::CovariateType::AgeInDays:
+            cType = Tucuxi::Gui::Core::CovariateType::AgeInDays;
+            break;
+        case Tucuxi::Core::CovariateType::AgeInWeeks:
+            cType = Tucuxi::Gui::Core::CovariateType::AgeInWeeks;
+            break;
+        case Tucuxi::Core::CovariateType::AgeInMonths:
+            cType = Tucuxi::Gui::Core::CovariateType::AgeInMonths;
+            break;
+        case Tucuxi::Core::CovariateType::Sex:
+            cType = Tucuxi::Gui::Core::CovariateType::Sex;
+            break;
+        case Tucuxi::Core::CovariateType::Dose:
+            cType = Tucuxi::Gui::Core::CovariateType::Dose;
+            break;
+        case Tucuxi::Core::CovariateType::TimeFromStartInDays:
+            cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInDays;
+            break;
+        case Tucuxi::Core::CovariateType::TimeFromStartInWeeks:
+            cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInWeeks;
+            break;
+        case Tucuxi::Core::CovariateType::TimeFromStartInMonths:
+            cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInMonths;
+            break;
+        case Tucuxi::Core::CovariateType::TimeFromStartInYears:
+            cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInYears;
+            break;
+        case Tucuxi::Core::CovariateType::TimeFromStartInHours:
+            cType = Tucuxi::Gui::Core::CovariateType::TimeFromStartInHours;
+            break;
         }
         variate->setCovariateType(cType);
 
         QMetaType::Type newType = QMetaType::Type::UnknownType;
         switch (covariate->getDataType()) {
-        case Tucuxi::Core::DataType::Bool : newType = QMetaType::Type::Bool; break;
-        case Tucuxi::Core::DataType::Int : newType = QMetaType::Type::Int; break;
-        case Tucuxi::Core::DataType::Double : newType = QMetaType::Type::Double; break;
-        case Tucuxi::Core::DataType::Date : newType = QMetaType::Type::QDateTime; break; // This is unsupported
+        case Tucuxi::Core::DataType::Bool:
+            newType = QMetaType::Type::Bool;
+            break;
+        case Tucuxi::Core::DataType::Int:
+            newType = QMetaType::Type::Int;
+            break;
+        case Tucuxi::Core::DataType::Double:
+            newType = QMetaType::Type::Double;
+            break;
+        case Tucuxi::Core::DataType::Date:
+            newType = QMetaType::Type::QDateTime;
+            break; // This is unsupported
         }
         if ((covariate->getType() != Tucuxi::Core::CovariateType::Standard)
-                && (covariate->getType() != Tucuxi::Core::CovariateType::Sex)) {
+            && (covariate->getType() != Tucuxi::Core::CovariateType::Sex)) {
             variate->setAutomatic(true);
         }
 
@@ -475,14 +561,11 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
     }
     newModel->setCovariates(variateList);
 
-    auto *targetList
-        = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetList>(ABSTRACTREPO,
-                                                                                      newModel);
-    for(const auto &target : drugModel->getActiveMoieties().at(0)->getTargetDefinitions())
-    {
-        auto *newTarget
-            = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Target>(ABSTRACTREPO,
-                                                                                      targetList);
+    auto* targetList =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetList>(ABSTRACTREPO, newModel);
+    for (const auto& target : drugModel->getActiveMoieties().at(0)->getTargetDefinitions()) {
+        auto* newTarget =
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Target>(ABSTRACTREPO, targetList);
         newTarget->setCmin(translate(target->getCMin(), target.get(), newTarget));
         newTarget->setCmax(translate(target->getCMax(), target.get(), newTarget));
         newTarget->setCbest(translate(target->getCBest(), target.get(), newTarget));
@@ -496,22 +579,25 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
     newModel->setTargets(targetList);
 
     {
-        auto *parameterSet = Tucuxi::Gui::Core::CoreFactory::createEntity<
-            Tucuxi::Gui::Core::ParameterSet>(ABSTRACTREPO, newModel);
+        auto* parameterSet =
+                Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ParameterSet>(ABSTRACTREPO, newModel);
         // TODO : Be careful, only valid for a single analyteSet
         const Tucuxi::Core::AnalyteGroupId analyteGroupId = drugModel->getAnalyteSets()[0]->getId();
-        const Tucuxi::Core::Formulation formulation = drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute().getFormulation();
-        const Tucuxi::Core::AdministrationRoute route = drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute().getAdministrationRoute();
+        const Tucuxi::Core::Formulation formulation =
+                drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute().getFormulation();
+        const Tucuxi::Core::AdministrationRoute route =
+                drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute().getAdministrationRoute();
 
-        Tucuxi::Core::ParameterDefinitionIterator it = drugModel->getParameterDefinitions(analyteGroupId, formulation, route);
+        Tucuxi::Core::ParameterDefinitionIterator it =
+                drugModel->getParameterDefinitions(analyteGroupId, formulation, route);
 
         it.reset();
         while (!it.isDone()) {
-            auto *newParameter = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                Tucuxi::Gui::Core::Parameter>(ABSTRACTREPO, parameterSet);
+            auto* newParameter = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Parameter>(
+                    ABSTRACTREPO, parameterSet);
             newParameter->setName(QString::fromStdString((*it)->getId()));
-            auto *amount = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, newParameter);
+            auto* amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(
+                    ABSTRACTREPO, newParameter);
             amount->setDbvalue((*it)->getValue());
             amount->setUnit(Tucuxi::Gui::Core::Unit(QString::fromStdString((*it)->getUnit().toString())));
             newParameter->setQuantity(amount);
@@ -524,10 +610,12 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
 
     {
 
-        const Tucuxi::Core::StandardTreatment *oldTreatment = drugModel->getFormulationAndRoutes().getDefault()->getStandardTreatment();
+        const Tucuxi::Core::StandardTreatment* oldTreatment =
+                drugModel->getFormulationAndRoutes().getDefault()->getStandardTreatment();
         if (oldTreatment != nullptr) {
-            auto *standardTreatment = Tucuxi::Gui::Core::CoreFactory::createEntity<
-                Tucuxi::Gui::Core::StandardTreatment>(ABSTRACTREPO, newModel);
+            auto* standardTreatment =
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::StandardTreatment>(
+                            ABSTRACTREPO, newModel);
             standardTreatment->setIsFixedDuration(oldTreatment->getIsFixedDuration());
             if (oldTreatment->getIsFixedDuration()) {
                 Tucuxi::Gui::Core::Duration duration;
@@ -552,68 +640,107 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(const
     return newModel;
 }
 
-Tucuxi::Gui::Core::TargetMethod* TucucoreToGuiTranslator::translate(Tucuxi::Core::TargetType targetType, Tucuxi::Gui::Core::Target *newTarget)
+Tucuxi::Gui::Core::TargetMethod* TucucoreToGuiTranslator::translate(
+        Tucuxi::Core::TargetType targetType, Tucuxi::Gui::Core::Target* newTarget)
 {
-    auto *method
-        = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetMethod>(ABSTRACTREPO,
-                                                                                        newTarget);
+    auto* method =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TargetMethod>(ABSTRACTREPO, newTarget);
     switch (targetType) {
-    case Tucuxi::Core::TargetType::Auc : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUCTarget); break;
-    case Tucuxi::Core::TargetType::Auc24 : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24Target); break;
-    case Tucuxi::Core::TargetType::AucDividedByMic : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUCDividedByMicTarget); break;
-    case Tucuxi::Core::TargetType::Auc24DividedByMic : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24DividedByMicTarget); break;
-    case Tucuxi::Core::TargetType::AucOverMic : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUCOverMicTarget); break;
-    case Tucuxi::Core::TargetType::Auc24OverMic : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24OverMicTarget); break;
-    case Tucuxi::Core::TargetType::CumulativeAuc : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::CumulativeAUCTarget); break;
-    case Tucuxi::Core::TargetType::Mean : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::MeanTarget); break;
-    case Tucuxi::Core::TargetType::Peak : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::PeakTarget); break;
-    case Tucuxi::Core::TargetType::PeakDividedByMic : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::PeakDividedByMicTarget); break;
-    case Tucuxi::Core::TargetType::ResidualDividedByMic : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::ResidualDividedByMicTarget); break;
-    case Tucuxi::Core::TargetType::Residual : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::ResidualTarget); break;
-    case Tucuxi::Core::TargetType::TimeOverMic : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::TimeOverMicTarget); break;
-    case Tucuxi::Core::TargetType::FractionTimeOverMic : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::FractionTimeOverMicTarget); break;
-    case Tucuxi::Core::TargetType::UnknownTarget : method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::UnknownTarget); break;
+    case Tucuxi::Core::TargetType::Auc:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUCTarget);
+        break;
+    case Tucuxi::Core::TargetType::Auc24:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24Target);
+        break;
+    case Tucuxi::Core::TargetType::AucDividedByMic:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUCDividedByMicTarget);
+        break;
+    case Tucuxi::Core::TargetType::Auc24DividedByMic:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24DividedByMicTarget);
+        break;
+    case Tucuxi::Core::TargetType::AucOverMic:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUCOverMicTarget);
+        break;
+    case Tucuxi::Core::TargetType::Auc24OverMic:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::AUC24OverMicTarget);
+        break;
+    case Tucuxi::Core::TargetType::CumulativeAuc:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::CumulativeAUCTarget);
+        break;
+    case Tucuxi::Core::TargetType::Mean:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::MeanTarget);
+        break;
+    case Tucuxi::Core::TargetType::Peak:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::PeakTarget);
+        break;
+    case Tucuxi::Core::TargetType::PeakDividedByMic:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::PeakDividedByMicTarget);
+        break;
+    case Tucuxi::Core::TargetType::ResidualDividedByMic:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::ResidualDividedByMicTarget);
+        break;
+    case Tucuxi::Core::TargetType::Residual:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::ResidualTarget);
+        break;
+    case Tucuxi::Core::TargetType::TimeOverMic:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::TimeOverMicTarget);
+        break;
+    case Tucuxi::Core::TargetType::FractionTimeOverMic:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::FractionTimeOverMicTarget);
+        break;
+    case Tucuxi::Core::TargetType::UnknownTarget:
+        method->setTargetType(Tucuxi::Gui::Core::TargetMethod::TargetType::UnknownTarget);
+        break;
     }
     return method;
 }
 
-Tucuxi::Gui::Core::OperableAmount *TucucoreToGuiTranslator::translate(const Tucuxi::Core::SubTargetDefinition &subTarget, Tucuxi::Core::TargetDefinition *target, Tucuxi::Gui::Core::Target *newTarget)
+Tucuxi::Gui::Core::OperableAmount* TucucoreToGuiTranslator::translate(
+        const Tucuxi::Core::SubTargetDefinition& subTarget,
+        Tucuxi::Core::TargetDefinition* target,
+        Tucuxi::Gui::Core::Target* newTarget)
 {
-    auto *amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(
-        ABSTRACTREPO, newTarget);
+    auto* amount =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, newTarget);
     amount->setDbvalue(subTarget.getValue());
     QString uString = QString::fromStdString(target->getUnit().toString());
     amount->setUnit(Tucuxi::Gui::Core::Unit(uString));
     return amount;
 }
 
-Tucuxi::Gui::Core::OperableAmount *TucucoreToGuiTranslator::translateMic(const Tucuxi::Core::SubTargetDefinition &subTarget, Tucuxi::Common::TucuUnit micUnit,
-                                                                     Tucuxi::Common::TucuUnit newUnit, Tucuxi::Gui::Core::Target *newTarget)
+Tucuxi::Gui::Core::OperableAmount* TucucoreToGuiTranslator::translateMic(
+        const Tucuxi::Core::SubTargetDefinition& subTarget,
+        Tucuxi::Common::TucuUnit micUnit,
+        Tucuxi::Common::TucuUnit newUnit,
+        Tucuxi::Gui::Core::Target* newTarget)
 {
-    auto *amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(
-        ABSTRACTREPO, newTarget);
+    auto* amount =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, newTarget);
     amount->setDbvalue(Tucuxi::Common::UnitManager::convertToUnit(subTarget.getValue(), micUnit, newUnit));
     amount->setUnit(Tucuxi::Gui::Core::Unit(QString(newUnit.toString().c_str())));
     return amount;
 }
 
 
-Tucuxi::Gui::Core::OperableAmount *TucucoreToGuiTranslator::translateTime(const Tucuxi::Core::SubTargetDefinition &subTarget, Tucuxi::Core::TargetDefinition *target, Tucuxi::Gui::Core::Target *newTarget)
+Tucuxi::Gui::Core::OperableAmount* TucucoreToGuiTranslator::translateTime(
+        const Tucuxi::Core::SubTargetDefinition& subTarget,
+        Tucuxi::Core::TargetDefinition* target,
+        Tucuxi::Gui::Core::Target* newTarget)
 {
-    auto *amount = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(
-        ABSTRACTREPO, newTarget);
+    auto* amount =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::OperableAmount>(ABSTRACTREPO, newTarget);
     amount->setDbvalue(subTarget.getValue());
     QString uString = QString::fromStdString(target->getTimeUnit().toString());
     amount->setUnit(Tucuxi::Gui::Core::Unit(uString));
     return amount;
 }
 
-Tucuxi::Gui::Core::TranslatableString* TucucoreToGuiTranslator::translate(const Tucuxi::Common::TranslatableString &str, Tucuxi::Gui::Core::Entity *parent)
+Tucuxi::Gui::Core::TranslatableString* TucucoreToGuiTranslator::translate(
+        const Tucuxi::Common::TranslatableString& str, Tucuxi::Gui::Core::Entity* parent)
 {
-    auto *newString = Tucuxi::Gui::Core::CoreFactory::createEntity<
-        Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO, parent);
+    auto* newString =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO, parent);
     // Now we only insert the english translation
     newString->insert("en", QString::fromStdString(str.getString("en")));
     return newString;
 }
-

@@ -27,6 +27,7 @@
 #include <QDateTime>
 #include <QMap>
 #include <QVariant>
+
 #include "core/dal/drug/parameters.h"
 
 namespace Tucuxi {
@@ -34,14 +35,19 @@ namespace Gui {
 namespace Core {
 
 
-class ParamTraits {
+class ParamTraits
+{
 public:
     ParamTraits() = default;
     ParamTraits(const QDateTime& adjDate) : _adjDate(adjDate) {}
     virtual ~ParamTraits() = default;
     [[nodiscard]] virtual ParameterType ptype() const = 0;
-    virtual bool getAdjustmentDate(QDateTime &adjDate) { adjDate = _adjDate; return _adjDate.isValid(); }
-    ParameterSet *pset;
+    virtual bool getAdjustmentDate(QDateTime& adjDate)
+    {
+        adjDate = _adjDate;
+        return _adjDate.isValid();
+    }
+    ParameterSet* pset;
 
 private:
     QDateTime _adjDate;
@@ -50,7 +56,10 @@ private:
 class PopulationTraits : public ParamTraits
 {
 public:
-    [[nodiscard]] ParameterType ptype() const override { return POPULATION; }
+    [[nodiscard]] ParameterType ptype() const override
+    {
+        return POPULATION;
+    }
 };
 
 class AprioriTraits : public ParamTraits
@@ -58,7 +67,10 @@ class AprioriTraits : public ParamTraits
 public:
     AprioriTraits() = default;
     AprioriTraits(const QDateTime& adjDate) : ParamTraits(adjDate) {}
-    [[nodiscard]] ParameterType ptype() const override { return APRIORI; }
+    [[nodiscard]] ParameterType ptype() const override
+    {
+        return APRIORI;
+    }
 };
 
 class AposterioriTraits : public ParamTraits
@@ -66,30 +78,33 @@ class AposterioriTraits : public ParamTraits
 public:
     AposterioriTraits() = default;
     AposterioriTraits(const QDateTime& adjDate) : ParamTraits(adjDate) {}
-    [[nodiscard]] ParameterType ptype() const override { return APOSTERIORI; }
+    [[nodiscard]] ParameterType ptype() const override
+    {
+        return APOSTERIORI;
+    }
 };
 
-class CalcTraits {
+class CalcTraits
+{
 public:
-    CalcTraits()
-        : traits(nullptr)
-    {}
-    CalcTraits(ParamTraits* ptraits,
-               const QDateTime& _start,
-               const QDateTime& _end,
-               const int _nbPoints) : traits(ptraits), nbPoints(_nbPoints), start(_start), end(_end){}
+    CalcTraits() : traits(nullptr) {}
+    CalcTraits(ParamTraits* ptraits, const QDateTime& _start, const QDateTime& _end, const int _nbPoints)
+        : traits(ptraits), nbPoints(_nbPoints), start(_start), end(_end)
+    {
+    }
 
-    virtual bool check() {
+    virtual bool check()
+    {
         if (traits == nullptr)
             return false;
         return true;
     }
 
-    ParamTraits *traits;
+    ParamTraits* traits;
     int nbPoints;
     QDateTime start;
     QDateTime end;
-    QMap<QString,QVariant> options;
+    QMap<QString, QVariant> options;
 };
 
 class PercentilesTraits : public CalcTraits
@@ -97,13 +112,15 @@ class PercentilesTraits : public CalcTraits
 public:
     PercentilesTraits() = default;
 
-    PercentilesTraits(const int _nbPoints,
-                      const std::vector<double> _percs,
-                      const QDateTime _start,
-                      const QDateTime _end,
-                      ParamTraits* ptraits)
+    PercentilesTraits(
+            const int _nbPoints,
+            const std::vector<double> _percs,
+            const QDateTime _start,
+            const QDateTime _end,
+            ParamTraits* ptraits)
         : CalcTraits(ptraits, _start, _end, _nbPoints), percs(_percs)
-    {}
+    {
+    }
     const std::vector<double> percs;
     bool clearCache{true};
     int cacheId{-1};
@@ -114,13 +131,15 @@ class PointsTraits : public CalcTraits
 public:
     PointsTraits() = default;
 
-    PointsTraits(const QDateTime& _start,
-                 const QDateTime& _end,
-                 const int _nbPoints,
-                 ParamTraits* ptraits,
-                 const std::vector<double> _initialResiduals = std::vector<double>(0))
+    PointsTraits(
+            const QDateTime& _start,
+            const QDateTime& _end,
+            const int _nbPoints,
+            ParamTraits* ptraits,
+            const std::vector<double> _initialResiduals = std::vector<double>(0))
         : CalcTraits(ptraits, _start, _end, _nbPoints), initialResiduals(_initialResiduals)
-    {}
+    {
+    }
 
     const std::vector<double> initialResiduals;
 };
@@ -130,13 +149,15 @@ class PointTraits : public CalcTraits
 public:
     PointTraits() = default;
 
-    PointTraits(const QDateTime& _start,
-                const QDateTime& _end,
-                const QDateTime& _time,
-                ParamTraits* ptraits,
-                 const std::vector<double> _initialResiduals = std::vector<double>(0))
+    PointTraits(
+            const QDateTime& _start,
+            const QDateTime& _end,
+            const QDateTime& _time,
+            ParamTraits* ptraits,
+            const std::vector<double> _initialResiduals = std::vector<double>(0))
         : CalcTraits(ptraits, _start, _end, 1), time(_time), initialResiduals(_initialResiduals)
-    {}
+    {
+    }
 
     QDateTime time;
     const std::vector<double> initialResiduals;
@@ -147,13 +168,15 @@ class PeakTraits : public CalcTraits
 public:
     PeakTraits() = default;
 
-    PeakTraits(const QDateTime& _start,
-               const QDateTime& _end,
-               const QDateTime& _time,
-               ParamTraits* ptraits,
-               const std::vector<double> _initialResiduals = std::vector<double>(0))
-      : CalcTraits(ptraits, _start, _end, 1), time(_time), initialResiduals(_initialResiduals)
-    {}
+    PeakTraits(
+            const QDateTime& _start,
+            const QDateTime& _end,
+            const QDateTime& _time,
+            ParamTraits* ptraits,
+            const std::vector<double> _initialResiduals = std::vector<double>(0))
+        : CalcTraits(ptraits, _start, _end, 1), time(_time), initialResiduals(_initialResiduals)
+    {
+    }
     QDateTime time;
     const std::vector<double> initialResiduals;
 };
@@ -161,7 +184,7 @@ public:
 class ReverseTraits : public CalcTraits
 {
 public:
-    ReverseTraits() : adjWithLoadingDose(false), adjWithRestPeriod(false){}
+    ReverseTraits() : adjWithLoadingDose(false), adjWithRestPeriod(false) {}
 
     ReverseTraits(
             bool _adjWithLoadingDose,
@@ -173,10 +196,10 @@ public:
             const int _nbPoints,
             ParamTraits* ptraits,
             const std::vector<double> _initialResiduals = std::vector<double>(0))
-        : CalcTraits(ptraits, _start, _end, _nbPoints), time(_time),
-          adjWithLoadingDose(_adjWithLoadingDose), adjWithRestPeriod(_adjWithRestPeriod),
-          initialResiduals(_initialResiduals), endOfTreatment(_endOfTreatment)
-    {}
+        : CalcTraits(ptraits, _start, _end, _nbPoints), time(_time), adjWithLoadingDose(_adjWithLoadingDose),
+          adjWithRestPeriod(_adjWithRestPeriod), initialResiduals(_initialResiduals), endOfTreatment(_endOfTreatment)
+    {
+    }
 
     const QDateTime time;
     const bool adjWithLoadingDose;
@@ -184,9 +207,8 @@ public:
     const std::vector<double> initialResiduals;
     const QDateTime endOfTreatment;
 };
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // PROCESSINGTRAITS
-

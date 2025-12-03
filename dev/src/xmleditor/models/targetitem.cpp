@@ -1,13 +1,11 @@
 #include "targetitem.h"
-#include "targetparser.h"
+
 #include "core.h"
 #include "definitionmanager.h"
+#include "targetparser.h"
 
 //Constructor
-TargetItem::TargetItem(QDomElement node, DomItem *parent) : OuterItem(node, parent)
-{
-
-}
+TargetItem::TargetItem(QDomElement node, DomItem* parent) : OuterItem(node, parent) {}
 
 //Returns the target name
 QString TargetItem::name() const

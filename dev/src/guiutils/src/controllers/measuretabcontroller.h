@@ -23,11 +23,11 @@
 #ifndef MEASURETABCONTROLLER_H
 #define MEASURETABCONTROLLER_H
 
-#include <QObject>
 #include <QDateTime>
+#include <QObject>
 
-#include "core/utils/autoproperty.h"
 #include "abstractviewcontroller.h"
+#include "core/utils/autoproperty.h"
 
 Q_MOC_INCLUDE("core/dal/coremeasure.h")
 
@@ -38,8 +38,8 @@ namespace Core {
 class CoreMeasureList;
 
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -49,7 +49,7 @@ class MeasureTabController : public AbstractViewController
 {
     Q_OBJECT
 public:
-    explicit MeasureTabController(QObject *parent = nullptr);
+    explicit MeasureTabController(QObject* parent = nullptr);
 
     //! This property is used by MeasureTab.qml to access the list of measures
     STD_PROPERTY_DECL(Tucuxi::Gui::Core::CoreMeasureList*, measures, Measures)
@@ -57,7 +57,7 @@ public:
 public:
     Q_INVOKABLE void addMeasure();
     Q_INVOKABLE void removeMeasure(int index);
-    Q_INVOKABLE void setSampleId(int index, const QString &id);
+    Q_INVOKABLE void setSampleId(int index, const QString& id);
     Q_INVOKABLE void setDbValue(int index, double value);
     Q_INVOKABLE void setMoment(int index, QDateTime time);
     Q_INVOKABLE void setArrivalDate(int index, QDateTime time);
@@ -69,8 +69,8 @@ private:
     bool isIndexValid(int index);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // MEASURETABCONTROLLER_H

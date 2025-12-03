@@ -1,14 +1,14 @@
-#include "xmleditormessagehandler.h"
-#include "version.h"
-
+#include <QDateTime>
+#include <QDebug>
+#include <QMainWindow>
+#include <QMessageBox>
+#include <QStatusBar>
 #include <cstdlib>
 #include <signal.h>
 
-#include <QDateTime>
-#include <QDebug>
-#include <QMessageBox>
-#include <QMainWindow>
-#include <QStatusBar>
+#include "xmleditormessagehandler.h"
+
+#include "version.h"
 
 //Used to print the trace on linux
 #ifdef Q_OS_LINUX
@@ -16,7 +16,7 @@
 #endif
 
 //Default constructor
-XmlEditorMessageHandler::XmlEditorMessageHandler () : log(0), logFile(0)
+XmlEditorMessageHandler::XmlEditorMessageHandler() : log(0), logFile(0)
 {
     //Initiate the standard and error streams
     std = new QTextStream(stdout);
@@ -24,7 +24,7 @@ XmlEditorMessageHandler::XmlEditorMessageHandler () : log(0), logFile(0)
 }
 
 //Default destructor
-XmlEditorMessageHandler::~XmlEditorMessageHandler ()
+XmlEditorMessageHandler::~XmlEditorMessageHandler()
 {
     //Flush the streams
     flush();
@@ -38,21 +38,21 @@ XmlEditorMessageHandler::~XmlEditorMessageHandler ()
 }
 
 //Prints a core error message
-void XmlEditorMessageHandler::error(CoreError e, int line, const char *file, const char *object, QString msg)
+void XmlEditorMessageHandler::error(CoreError e, int line, const char* file, const char* object, QString msg)
 {
     error(CoreErrorInfo::name(e), CoreErrorInfo::desc(e), e, line, file, object, msg);
     exit(e);
 }
 
 //Prints an XML editor error message
-void XmlEditorMessageHandler::error(XmlEditorError e, int line, const char *file, const char *object, QString msg)
+void XmlEditorMessageHandler::error(XmlEditorError e, int line, const char* file, const char* object, QString msg)
 {
     error(XmlEditorErrorInfo::name(e), XmlEditorErrorInfo::desc(e), e, line, file, object, msg);
     exit(e);
 }
 
 //Prints the call stack
-void XmlEditorMessageHandler::trace(int line, const char *file, const char *object, QString msg)
+void XmlEditorMessageHandler::trace(int line, const char* file, const char* object, QString msg)
 {
     QString stack = trace();
 
@@ -71,49 +71,52 @@ void XmlEditorMessageHandler::trace(int line, const char *file, const char *obje
 #ifdef Q_OS_WIN
     exit(0);
 #else
-    kill(0,9);
+    kill(0, 9);
 #endif
 }
 
 //Prints a warning message
-void XmlEditorMessageHandler::warning (int line, const char *file, const char *object, QString msg)
+void XmlEditorMessageHandler::warning(int line, const char* file, const char* object, QString msg)
 {
     //Console output
     if (outFlags.testFlag(WARNINGS))
-        *std << color(WARNINGS) << "[" << object << "] " << tr("WARNING") << color() << " " << msg << "\n" << debugInfo(outFlags,line,file,object);
+        *std << color(WARNINGS) << "[" << object << "] " << tr("WARNING") << color() << " " << msg << "\n"
+             << debugInfo(outFlags, line, file, object);
     std->flush();
 
     //Log file output
     if (logFlags.testFlag(WARNINGS))
-        writeLog(color(WARNINGS,true) + "[" + object + "] " + tr("WARNING") + color(COLOR,true) + " " + msg + "<br />\n" + debugInfo(logFlags,line,file,object) + "<br />\n");
+        writeLog(
+                color(WARNINGS, true) + "[" + object + "] " + tr("WARNING") + color(COLOR, true) + " " + msg
+                + "<br />\n" + debugInfo(logFlags, line, file, object) + "<br />\n");
 }
 
 //Prints a debug message
-void XmlEditorMessageHandler::debug (int line, const char *file, const char *object, QString msg)
+void XmlEditorMessageHandler::debug(int line, const char* file, const char* object, QString msg)
 {
     //Console output
     if (outFlags.testFlag(DEBUGS))
         *std << color(DEBUGS) << "[" << object << "] " << color() << msg << "\n";
     if (outFlags.testFlag(DEBUGSLINE))
-        *std << debugInfo(outFlags,line,file,object);
+        *std << debugInfo(outFlags, line, file, object);
     std->flush();
 
     //Log file output
     if (logFlags.testFlag(DEBUGS))
-        writeLog(color(DEBUGS,true) + "[" + object + "] " + color(COLOR,true) + msg + "<br />\n");
+        writeLog(color(DEBUGS, true) + "[" + object + "] " + color(COLOR, true) + msg + "<br />\n");
     if (logFlags.testFlag(DEBUGSLINE))
-        writeLog(debugInfo(logFlags,line,file,object) + "<br />\n");
+        writeLog(debugInfo(logFlags, line, file, object) + "<br />\n");
 }
 
 //Prints a simple message
-void XmlEditorMessageHandler::message (QString msg)
+void XmlEditorMessageHandler::message(QString msg)
 {
     *std << color(MESSAGES) << msg << color() << "\n";
     std->flush();
 }
 
 //Sets the log file
-void XmlEditorMessageHandler::setLogFile (QString file)
+void XmlEditorMessageHandler::setLogFile(QString file)
 {
     qDebug() << "Opening the log file " + file;
 
@@ -137,7 +140,9 @@ void XmlEditorMessageHandler::setLogFile (QString file)
     log = new QTextStream(logFile);
 
     //Print a welcome message
-    *log << "\n"<< tr("XML Editor version ") << CORE->version(Core::Editor).toString() << " (build " << CORE->buildID() << "), " << __DATE__ << "<br />\n";
+    *log << "\n"
+         << tr("XML Editor version ") << CORE->version(Core::Editor).toString() << " (build " << CORE->buildID()
+         << "), " << __DATE__ << "<br />\n";
     *log << tr("XML Editor's user interface, launched on ") << QDateTime::currentDateTime().toString() << "<br />\n";
 }
 
@@ -148,19 +153,19 @@ QString XmlEditorMessageHandler::getLogFile()
 }
 
 //Sets the flags for the console
-void XmlEditorMessageHandler::setConsoleOutput (OutputFlags flags)
+void XmlEditorMessageHandler::setConsoleOutput(OutputFlags flags)
 {
     outFlags = flags;
 }
 
 //Sets the flags for the log file
-void XmlEditorMessageHandler::setLogOutput (OutputFlags flags)
+void XmlEditorMessageHandler::setLogOutput(OutputFlags flags)
 {
     logFlags = flags;
 }
 
 //Flushes the streams
-void XmlEditorMessageHandler::flush ()
+void XmlEditorMessageHandler::flush()
 {
     std->flush();
     err->flush();
@@ -169,7 +174,7 @@ void XmlEditorMessageHandler::flush ()
 }
 
 //Writes in the log file
-void XmlEditorMessageHandler::writeLog (QString msg)
+void XmlEditorMessageHandler::writeLog(QString msg)
 {
     //Skip if not available
     if (!log)
@@ -181,10 +186,10 @@ void XmlEditorMessageHandler::writeLog (QString msg)
 }
 
 //Sets up the debug info
-QString XmlEditorMessageHandler::debugInfo (OutputFlags flags, int line, const char *file, const char*)
+QString XmlEditorMessageHandler::debugInfo(OutputFlags flags, int line, const char* file, const char*)
 {
     //Test DEBUGS flag
-    if (! flags.testFlag(DEBUGS))
+    if (!flags.testFlag(DEBUGS))
         return "";
 
     //Construct and return the corresponding output
@@ -192,11 +197,14 @@ QString XmlEditorMessageHandler::debugInfo (OutputFlags flags, int line, const c
 }
 
 //Prints an error message and quit
-void XmlEditorMessageHandler::error (QString e, QString desc, int, int line, const char* file, const char* object, QString msg)
+void XmlEditorMessageHandler::error(
+        QString e, QString desc, int, int line, const char* file, const char* object, QString msg)
 {
     //Console output
     if (outFlags.testFlag(ERRORS)) {
-        *err << color(ERRORS) << "[" << object << "] " << e << color() << " : " << color(MESSAGES) << msg << color() << "\n" << debugInfo(outFlags,line,file,object);
+        *err << color(ERRORS) << "[" << object << "] " << e << color() << " : " << color(MESSAGES) << msg << color()
+             << "\n"
+             << debugInfo(outFlags, line, file, object);
 
         //Stack trace if wanted
         if (outFlags.testFlag(ALWAYSTRACE))
@@ -209,7 +217,9 @@ void XmlEditorMessageHandler::error (QString e, QString desc, int, int line, con
 
     //Log file output
     if (logFlags.testFlag(ERRORS)) {
-        writeLog(color(ERRORS,true) + "[" + object + "] " + e + color(COLOR,true) + " : " + msg + "<br />\n" + debugInfo(logFlags,line,file,object));
+        writeLog(
+                color(ERRORS, true) + "[" + object + "] " + e + color(COLOR, true) + " : " + msg + "<br />\n"
+                + debugInfo(logFlags, line, file, object));
 
         //Stack trace if wanted
         if (logFlags.testFlag(ALWAYSTRACE))
@@ -225,7 +235,7 @@ void XmlEditorMessageHandler::error (QString e, QString desc, int, int line, con
 }
 
 //Produces a trace of the call stack (Linux only)
-QString XmlEditorMessageHandler::trace ()
+QString XmlEditorMessageHandler::trace()
 {
     QString str = "";
 
@@ -233,18 +243,18 @@ QString XmlEditorMessageHandler::trace ()
 #ifdef Q_OS_LINUX
 
     //Stack trace
-    void *pointers[MAX_TRACE_SIZE];
+    void* pointers[MAX_TRACE_SIZE];
     size_t size;
 
     //Retrieve the call pointers
     size = backtrace(pointers, MAX_TRACE_SIZE);
 
     //Retrieve the call names
-    char **text;
+    char** text;
     text = backtrace_symbols(pointers, size);
 
     //Convert to QString
-    for (size_t i=0; i<size; i++)
+    for (size_t i = 0; i < size; i++)
         str += text[i] + QString("\n");
     str += "\n";
 #endif
@@ -259,17 +269,23 @@ QString XmlEditorMessageHandler::color(OutputFlag msg_type, bool html)
     if (outFlags.testFlag(HTMLCOLOR) || html) {
         switch (msg_type) {
             //Reset color
-        case COLOR : return "</span>";
+        case COLOR:
+            return "</span>";
             //Debug color (blue)
-        case DEBUGS : return "<span style='color:#2222FF'>";
+        case DEBUGS:
+            return "<span style='color:#2222FF'>";
             //Warning color (yellow)
-        case WARNINGS : return "<span style='color:orange'>";
+        case WARNINGS:
+            return "<span style='color:orange'>";
             //Error color (red)
-        case ERRORS : return "<span style='color:red'>";
+        case ERRORS:
+            return "<span style='color:red'>";
             //Messages color (light white)
-        case MESSAGES: return "<span style='color:white'>";
+        case MESSAGES:
+            return "<span style='color:white'>";
             //Default, return nothing
-        default : return "";
+        default:
+            return "";
         }
     }
 
@@ -284,17 +300,23 @@ QString XmlEditorMessageHandler::color(OutputFlag msg_type, bool html)
     //Set the terminal color
     switch (msg_type) {
         //Reset color
-    case COLOR : return "\033[0m";
+    case COLOR:
+        return "\033[0m";
         //Debug color (blue)
-    case DEBUGS : return "\033[1;34m";
+    case DEBUGS:
+        return "\033[1;34m";
         //Warning color (yellow)
-    case WARNINGS : return "\033[1;33m";
+    case WARNINGS:
+        return "\033[1;33m";
         //Error color (red)
-    case ERRORS : return "\033[1;31m";
+    case ERRORS:
+        return "\033[1;31m";
         //Messages color (light white)
-    case MESSAGES: return "\033[1;37m";
+    case MESSAGES:
+        return "\033[1;37m";
         //Default, return nothing
-    default : return "";
+    default:
+        return "";
     }
 #endif
 }

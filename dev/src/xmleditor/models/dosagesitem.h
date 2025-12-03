@@ -8,7 +8,6 @@ class DosagesItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the dosages parser class name.
      * @return The dosages parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    DosagesItem(QDomElement node, DomItem *parent);
+    DosagesItem(QDomElement node, DomItem* parent);
 };
 
 #endif // DOSAGESITEM_H

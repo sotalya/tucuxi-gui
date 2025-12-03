@@ -23,10 +23,10 @@
 #ifndef OPERABLEAMOUNT_H
 #define OPERABLEAMOUNT_H
 
-#include "core/dal/entity.h"
 #include "core/dal/amount.h"
-#include "core/utils/ezutils.h"
 #include "core/dal/drug/operation.h"
+#include "core/dal/entity.h"
+#include "core/utils/ezutils.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -42,27 +42,34 @@ class IdentifiableAmount : public Entity, public Amount
     Q_PROPERTY(QString unitstring READ getUnitstring WRITE setUnitstring NOTIFY unitstringChanged)
     AUTO_PROPERTY_DECL(QString, amountId, AmountId)
 public:
-    QString getUnitstring() {
+    QString getUnitstring()
+    {
         return this->unit().name();
     }
-    void setUnitstring(const QString& unit) {
+    void setUnitstring(const QString& unit)
+    {
         Unit u;
-        u.fromString("["+unit+"]");
+        u.fromString("[" + unit + "]");
         if (u != this->unit()) {
-            _unit.fromString("["+unit+"]");
+            _unit.fromString("[" + unit + "]");
             emit unitstringChanged(unit);
             emit dbvalueChanged(value());
         }
     }
-    [[nodiscard]] double getDbvalue() const { return this->value(); }
-    void setDbvalue(double val) {
-        if (this->value()!= val) {
+    [[nodiscard]] double getDbvalue() const
+    {
+        return this->value();
+    }
+    void setDbvalue(double val)
+    {
+        if (this->value() != val) {
             this->setValue(val);
             emit dbvalueChanged(val);
         }
     }
 
-    Q_INVOKABLE double valueInUnit(QString toUnit) {
+    Q_INVOKABLE double valueInUnit(QString toUnit)
+    {
         if (Unit::isCompatible(unit(), Unit(toUnit))) {
             return Unit::convertToUnit(value(), unit(), Unit(toUnit));
         }
@@ -76,7 +83,10 @@ signals:
     void unitstringChanged(QString);
 
 protected:
-    Q_INVOKABLE IdentifiableAmount(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent), _amountId("default"), Amount() {}
+    Q_INVOKABLE IdentifiableAmount(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _amountId("default"), Amount()
+    {
+    }
 };
 
 //class OperationList;
@@ -94,12 +104,12 @@ class OperableAmount : public IdentifiableAmount
     // Should not be used for DrugVariate
     AUTO_PROPERTY_DECL(bool, fixed, Fixed)
 
-    protected:
-        Q_INVOKABLE OperableAmount(AbstractRepository *repository, QObject *parent = nullptr)
-      : IdentifiableAmount(repository, parent),
-       _operations(CoreFactory::createEntity<OperationList>(repository, parent)),
-       _fixed(false)
-    {}
+protected:
+    Q_INVOKABLE OperableAmount(AbstractRepository* repository, QObject* parent = nullptr)
+        : IdentifiableAmount(repository, parent),
+          _operations(CoreFactory::createEntity<OperationList>(repository, parent)), _fixed(false)
+    {
+    }
 };
 
 class OperableValue : public Entity
@@ -112,11 +122,11 @@ class OperableValue : public Entity
     AUTO_PROPERTY_DECL(QVariant, value, Value)
     AUTO_PROPERTY_DECL(OperationList*, operations, Operations)
 
-    protected:
-        Q_INVOKABLE OperableValue(AbstractRepository *repository, QObject *parent = nullptr)
-      : Entity(repository, parent),
-       _operations(CoreFactory::createEntity<OperationList>(repository, parent))
-        {}
+protected:
+    Q_INVOKABLE OperableValue(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _operations(CoreFactory::createEntity<OperationList>(repository, parent))
+    {
+    }
 };
 
 POINTERLIST_CLASS_DECL(OperableValueList, OperableValue)

@@ -21,19 +21,16 @@
 
 
 #include "queryrequestxmlmessage.h"
+
 #include "core/utils/xmlvalidator.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
-const char *const QueryRequestXmlMessage::_MESSAGE_TYPE = "QUERY_REQUEST";
+const char* const QueryRequestXmlMessage::_MESSAGE_TYPE = "QUERY_REQUEST";
 
-QueryRequestXmlMessage::QueryRequestXmlMessage(QObject *parent) :
-    OutgoingXmlMessage(parent)
-{
-
-}
+QueryRequestXmlMessage::QueryRequestXmlMessage(QObject* parent) : OutgoingXmlMessage(parent) {}
 
 QueryRequestXmlMessage::~QueryRequestXmlMessage() = default;
 
@@ -47,6 +44,6 @@ QString QueryRequestXmlMessage::messageType() const
     return _MESSAGE_TYPE;
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

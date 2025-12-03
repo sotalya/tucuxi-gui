@@ -23,8 +23,9 @@
 #ifndef AMOUNT_H
 #define AMOUNT_H
 
-#include "core/utils/units.h"
 #include <QRegularExpression>
+
+#include "core/utils/units.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -35,30 +36,48 @@ class Amount /*: public QObject*/
 {
 
 public:
-//    explicit Amount(QObject *parent = nullptr);
+    //    explicit Amount(QObject *parent = nullptr);
     Amount();
     Amount(Unit unit);
     Amount(double value, Unit unit);
-    Amount(const QString &str);
+    Amount(const QString& str);
 
-    [[nodiscard]] int id() const { return _id; }
-    void setId(int id) {_id = id;}
+    [[nodiscard]] int id() const
+    {
+        return _id;
+    }
+    void setId(int id)
+    {
+        _id = id;
+    }
 
     //! Amount, following the unit.
-    [[nodiscard]] double value() const { return _value; }
-    void setValue(double value) {_value = value;}
+    [[nodiscard]] double value() const
+    {
+        return _value;
+    }
+    void setValue(double value)
+    {
+        _value = value;
+    }
 
     //! Amount unit, this ID must correspond to the list in the database.
-    [[nodiscard]] const Unit unit() const { return _unit; }
-    void setUnit(Unit unit) {_unit = unit;}
+    [[nodiscard]] const Unit unit() const
+    {
+        return _unit;
+    }
+    void setUnit(Unit unit)
+    {
+        _unit = unit;
+    }
 
     //! Convert the amount unit.
-    void convert(const Unit &unit);
+    void convert(const Unit& unit);
     //! Returns true if the amount is valid.
     bool isValid();
 
     //! Convert using the unit multiplier in another unit and return the resulting value (do not change the internal value).
-    [[nodiscard]] double valueIn(const Unit &unit) const;
+    [[nodiscard]] double valueIn(const Unit& unit) const;
 
     //! Return the value with its amount.
     [[nodiscard]] QString toString() const;
@@ -69,26 +88,26 @@ public:
     /** Fill this amount using this string.
       It can parse values of the format : '100mg' or '100[mg]', and ignore spaces.
       */
-    bool fromString (const QString &str);
+    bool fromString(const QString& str);
 
     //! Check the value AND unit, if the resulting number is the same but the unit is not, return false (1 [mg] != 1000 [ug])
-    bool operator== ( const Amount & other ) const;
-    bool operator!= ( const Amount & other ) const;
+    bool operator==(const Amount& other) const;
+    bool operator!=(const Amount& other) const;
 
     //! Basic operations : convert the type @{
-    Amount operator+ (const Amount &) const;
-    void operator+= (const Amount &);
-    QString operator+ (const QString &) const;
-    Amount operator* (double) const;
-    Amount operator* (const Amount &) const;
-    Amount operator/ (double) const;
-    Amount operator/ (const Amount &) const;
-    Amount operator- (const Amount &) const;
-    void operator-= (const Amount &);
-    bool operator< (const Amount &) const;
-    bool operator> (const Amount &) const;
-    bool operator>= (const Amount &) const;
-    bool operator<= (const Amount &) const;
+    Amount operator+(const Amount&) const;
+    void operator+=(const Amount&);
+    QString operator+(const QString&) const;
+    Amount operator*(double) const;
+    Amount operator*(const Amount&) const;
+    Amount operator/(double) const;
+    Amount operator/(const Amount&) const;
+    Amount operator-(const Amount&) const;
+    void operator-=(const Amount&);
+    bool operator<(const Amount&) const;
+    bool operator>(const Amount&) const;
+    bool operator>=(const Amount&) const;
+    bool operator<=(const Amount&) const;
     //! }@
 private:
     int _id;

@@ -24,9 +24,9 @@
 #define RESTERRORS
 
 namespace Tucuxi {
-    enum class RestErrors {
-        //! The user's password is needed but not given, see the -P global option.
-    };
+enum class RestErrors
+{
+    //! The user's password is needed but not given, see the -P global option.
+};
 }
 #endif // RESTERRORS
-

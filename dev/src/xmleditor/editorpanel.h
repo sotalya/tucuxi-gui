@@ -1,32 +1,31 @@
 #ifndef EDITORPANEL_H
 #define EDITORPANEL_H
 
-#include "ezpanel.h"
-#include "druglister.h"
-#include "domitemmodel.h"
-
-#include <QWidget>
-#include <QStandardItemModel>
 #include <QItemSelection>
+#include <QStandardItemModel>
+#include <QWidget>
+
+#include "domitemmodel.h"
+#include "druglister.h"
+#include "ezpanel.h"
 
 class EzPanel;
 
 namespace Ui {
-    class EditorPanel;
+class EditorPanel;
 }
 
 class EditorPanel : public EzPanel
 {
     Q_OBJECT
-    
-public:
 
+public:
     //! Default constructor.
     /** The default constructor initialize the XML engine and the GUI elements of the application.
      * It implements the EzPanel interface, which means it can be used as any other panel in Tucuxi.
      * @param parent An optional parent widget.
      */
-    explicit EditorPanel(QWidget *parent = 0);
+    explicit EditorPanel(QWidget* parent = 0);
 
     //! Default destructor.
     ~EditorPanel();
@@ -62,10 +61,10 @@ private:
     void initDrugView();
 
     //Editor user interface
-    Ui::EditorPanel *_ui;
+    Ui::EditorPanel* _ui;
 
     //Usual GUI objects
-    QMenu *_sharedMenu;
+    QMenu* _sharedMenu;
 
     //Logic objects
     DrugLister _engine;
@@ -75,14 +74,14 @@ private:
     DomItemModel _domModel;
 
     //Selection objects
-    QItemSelectionModel *_domSelection;
+    QItemSelectionModel* _domSelection;
 
 private slots:
     //Manages a drug selection change
-    void drugSelected(const QModelIndex &index);
+    void drugSelected(const QModelIndex& index);
 
     //Manages a drug item selection change
-    void itemSelected(const QModelIndex &index);
+    void itemSelected(const QModelIndex& index);
 };
 
 #endif // EDITORPANEL_H

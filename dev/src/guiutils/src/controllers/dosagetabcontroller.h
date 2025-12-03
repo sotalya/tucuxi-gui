@@ -23,12 +23,12 @@
 #ifndef DOSAGETABCONTROLLER_H
 #define DOSAGETABCONTROLLER_H
 
-#include <QObject>
 #include <QDateTime>
+#include <QObject>
 
-#include "core/utils/autoproperty.h"
 #include "abstractviewcontroller.h"
 #include "core/dal/dosage.h"
+#include "core/utils/autoproperty.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -38,9 +38,9 @@ namespace Core {
 class DosageHistory;
 class DrugModel;
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -51,7 +51,7 @@ class DosageTabController : public AbstractViewController
     Q_OBJECT
 
 public:
-    explicit DosageTabController(QObject *parent = nullptr);
+    explicit DosageTabController(QObject* parent = nullptr);
 
     //! This property is used by DosageTab.qml to access the list of dosages
     STD_PROPERTY_DECL(Tucuxi::Gui::Core::DosageHistory*, dosages, Dosages)
@@ -88,7 +88,7 @@ public:
     Q_INVOKABLE void setHasEndDate(int index, bool hasEndDate);
     Q_INVOKABLE void setAtSteadyState(int index, bool isAtSteadyState, QDateTime lastDoseTime);
     Q_INVOKABLE void forceRefresh();
-    Q_INVOKABLE bool checkModifiedDates(int index, const QDateTime &appliedDate, const QDateTime &endDate);
+    Q_INVOKABLE bool checkModifiedDates(int index, const QDateTime& appliedDate, const QDateTime& endDate);
 
     Q_INVOKABLE int getNbDosages();
 
@@ -111,8 +111,8 @@ private:
     static bool compareDosage(const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // DOSAGETABCONTROLLER_H

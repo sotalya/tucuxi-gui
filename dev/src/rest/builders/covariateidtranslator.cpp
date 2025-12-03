@@ -35,7 +35,7 @@ QString DummyCovariateIdTranslator::restToInternalId(QString restId)
 ChuvCovariateIdTranslator::ChuvCovariateIdTranslator()
 {
     map.insert("BodyWeight", "bodyweight");
-    map.insert("weight","bodyweight");
+    map.insert("weight", "bodyweight");
     map.insert("creatinine", "creatinine");
     map.insert("creat", "creatinine");
     map.insert("BW", "BW");
@@ -44,12 +44,12 @@ ChuvCovariateIdTranslator::ChuvCovariateIdTranslator()
 
 QString ChuvCovariateIdTranslator::restToInternalId(QString restId)
 {
-//    return map.value(restId,"unknown");
-    return map.value(restId,restId);
+    //    return map.value(restId,"unknown");
+    return map.value(restId, restId);
 }
 
 
-void ExternalCovariateIdTranslator::setFileName(const QString &fileName)
+void ExternalCovariateIdTranslator::setFileName(const QString& fileName)
 {
     m_fileName = fileName;
 }
@@ -62,6 +62,6 @@ QString ExternalCovariateIdTranslator::restToInternalId(QString restId)
     return settingsFile.value(restId, restId).toString();
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

@@ -23,12 +23,12 @@
 #ifndef INSTITUTE_H
 #define INSTITUTE_H
 
+#include <QImage>
+
 #include "core/dal/entity.h"
+#include "email.h"
 #include "location.h"
 #include "phone.h"
-#include "email.h"
-
-#include <QImage>
 
 namespace Tucuxi {
 namespace Gui {
@@ -44,17 +44,17 @@ class Institute : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY(int, location_id)
 
 public:
-    Q_INVOKABLE Institute(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
-    Q_INVOKABLE Institute(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent = nullptr);
+    Q_INVOKABLE Institute(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
+    Q_INVOKABLE Institute(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent = nullptr);
 
     [[nodiscard]] QList<SharedPhone> phones() const;
-    void setPhones(const QList<SharedPhone> &phones);
+    void setPhones(const QList<SharedPhone>& phones);
 
     [[nodiscard]] QList<Email*> emails() const;
-    void setEmails(const QList<Email*> &emails);
+    void setEmails(const QList<Email*>& emails);
 
-    [[nodiscard]] SharedPhone phone(const PhoneType &type) const;
-    [[nodiscard]] Email* email(const EmailType &type) const;
+    [[nodiscard]] SharedPhone phone(const PhoneType& type) const;
+    [[nodiscard]] Email* email(const EmailType& type) const;
 
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
@@ -66,9 +66,9 @@ private:
     QList<Email*> _emails;
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Institute*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Institute*>)
@@ -79,18 +79,18 @@ namespace Admin {
 
 class InstituteSet : public QList<Tucuxi::Gui::Admin::Institute*>
 {
-public :
-    InstituteSet(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent = nullptr) {}
-    InstituteSet(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent, const InstituteSet* &other);
+public:
+    InstituteSet(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr) {}
+    InstituteSet(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent, const InstituteSet*& other);
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::InstituteSet*)
 
-using SharedInstitute = Tucuxi::Gui::Admin::Institute *;
-using SharedInstituteSet = Tucuxi::Gui::Admin::InstituteSet *;
+using SharedInstitute = Tucuxi::Gui::Admin::Institute*;
+using SharedInstituteSet = Tucuxi::Gui::Admin::InstituteSet*;
 
 #endif // INSTITUTE_H

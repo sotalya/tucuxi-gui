@@ -4,7 +4,7 @@
 #include "domitemwidget.h"
 
 namespace Ui {
-    class EmptyItemWidget;
+class EmptyItemWidget;
 }
 
 class EmptyItemWidget : public DomItemWidget
@@ -12,12 +12,11 @@ class EmptyItemWidget : public DomItemWidget
     Q_OBJECT
 
 public:
-
     /** \brief Default constructor.
      * @param parent An optional parent widget.
      * @param f An optional Qt::WindowFlags.
      */
-    EmptyItemWidget(QWidget *parent = 0, Qt::WindowFlags f = 0);
+    EmptyItemWidget(QWidget* parent = 0, Qt::WindowFlags f = 0);
 
     //! Destructor.
     ~EmptyItemWidget();
@@ -33,7 +32,7 @@ private:
     void clearData();
 
     //Widget form
-    Ui::EmptyItemWidget *ui;
+    Ui::EmptyItemWidget* ui;
 };
 
 #endif // EMPTYITEMWIDGET_H

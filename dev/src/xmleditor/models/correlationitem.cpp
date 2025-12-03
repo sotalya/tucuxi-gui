@@ -1,11 +1,9 @@
 #include "correlationitem.h"
+
 #include "correlationparser.h"
 
 //Constructor
-CorrelationItem::CorrelationItem(QDomElement node, DomItem *parent) : OuterItem(node, parent)
-{
-
-}
+CorrelationItem::CorrelationItem(QDomElement node, DomItem* parent) : OuterItem(node, parent) {}
 
 //Returns the correlation name
 QString CorrelationItem::name() const

@@ -8,7 +8,6 @@ class DispositionsItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the dispositions parser class name.
      * @return The dispositions parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    DispositionsItem(QDomElement node, DomItem *parent);
+    DispositionsItem(QDomElement node, DomItem* parent);
 };
 
 #endif // DISPOSITIONSITEM_H

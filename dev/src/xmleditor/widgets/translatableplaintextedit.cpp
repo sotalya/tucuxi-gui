@@ -1,12 +1,12 @@
-#include "translatableplaintextedit.h"
-
-#include <QToolButton>
 #include <QPlainTextEdit>
-#include <QStyle>
 #include <QScrollBar>
+#include <QStyle>
+#include <QToolButton>
 #include <algorithm>
 
-TranslatablePlainTextEdit::TranslatablePlainTextEdit(QWidget *parent) : QPlainTextEdit(parent)
+#include "translatableplaintextedit.h"
+
+TranslatablePlainTextEdit::TranslatablePlainTextEdit(QWidget* parent) : QPlainTextEdit(parent)
 {
     _languageBtn = new QToolButton(this);
     _languageBtn->setText("en");
@@ -21,12 +21,12 @@ QString TranslatablePlainTextEdit::language() const
     return _languageBtn->text();
 }
 
-void TranslatablePlainTextEdit::setLanguage(const QString &lang)
+void TranslatablePlainTextEdit::setLanguage(const QString& lang)
 {
     _languageBtn->setText(lang);
 }
 
-void TranslatablePlainTextEdit::resizeEvent(QResizeEvent *e)
+void TranslatablePlainTextEdit::resizeEvent(QResizeEvent* e)
 {
     //Padding around the button
     int padding = 3;
@@ -42,8 +42,11 @@ void TranslatablePlainTextEdit::resizeEvent(QResizeEvent *e)
 
     //Resize and move the button
     int frameWidth = style()->pixelMetric(QStyle::PM_DefaultFrameWidth);
-    int xPos = rect().right() - newWidth - padding - (verticalScrollBar()->isVisible() ? verticalScrollBar()->frameGeometry().width() + frameWidth : 0);
-    int yPos = rect().bottom() - newHeight - padding - (horizontalScrollBar()->isVisible() ? horizontalScrollBar()->frameGeometry().height() + frameWidth : 0);
+    int xPos = rect().right() - newWidth - padding
+               - (verticalScrollBar()->isVisible() ? verticalScrollBar()->frameGeometry().width() + frameWidth : 0);
+    int yPos =
+            rect().bottom() - newHeight - padding
+            - (horizontalScrollBar()->isVisible() ? horizontalScrollBar()->frameGeometry().height() + frameWidth : 0);
 
     _languageBtn->resize(newWidth, newHeight);
     _languageBtn->move(xPos, yPos);

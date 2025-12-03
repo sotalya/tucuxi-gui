@@ -33,27 +33,25 @@ class DemoRequestFileClient : public Tucuxi::Gui::Rest::RequestsClientProcessing
 {
     Q_OBJECT
 
-    public:
-    explicit DemoRequestFileClient(QObject *parent = nullptr);
+public:
+    explicit DemoRequestFileClient(QObject* parent = nullptr);
     ~DemoRequestFileClient() Q_DECL_OVERRIDE;
 
-    void setListFile(const QString &fileName);
+    void setListFile(const QString& fileName);
 
-    public slots:
-        void queryList(QDateTime from = QDateTime::currentDateTime().addYears(-10),
-                       QDateTime to = QDateTime::currentDateTime().addYears(10),
-                       bool state = true) Q_DECL_OVERRIDE;
-        void queryRequest(const QString &requestId,
-                          const QString &patientId,
-                          const QString &drugId) Q_DECL_OVERRIDE;
+public slots:
+    void queryList(
+            QDateTime from = QDateTime::currentDateTime().addYears(-10),
+            QDateTime to = QDateTime::currentDateTime().addYears(10),
+            bool state = true) Q_DECL_OVERRIDE;
+    void queryRequest(const QString& requestId, const QString& patientId, const QString& drugId) Q_DECL_OVERRIDE;
 
-    private:
-        QString m_listFileName;
-
+private:
+    QString m_listFileName;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // DEMOREQUESTFILECLIENT_H

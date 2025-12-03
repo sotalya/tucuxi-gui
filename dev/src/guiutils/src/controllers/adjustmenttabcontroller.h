@@ -23,11 +23,11 @@
 #ifndef ADJUSTMENTTABCONTROLLER_H
 #define ADJUSTMENTTABCONTROLLER_H
 
-#include <QObject>
 #include <QDateTime>
+#include <QObject>
 
-#include "core/utils/autoproperty.h"
 #include "abstractviewcontroller.h"
+#include "core/utils/autoproperty.h"
 
 Q_MOC_INCLUDE("core/dal/dosage.h")
 
@@ -40,9 +40,9 @@ class DosageHistory;
 class Dosage;
 class ChartData;
 class AdjustmentDosage;
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -53,7 +53,7 @@ class AdjustmentTabController : public AbstractViewController
     Q_OBJECT
 
 public:
-    explicit AdjustmentTabController(QObject *parent = nullptr);
+    explicit AdjustmentTabController(QObject* parent = nullptr);
 
     //! This property is used by AdjustmentTab.qml to access the list of dosages
     STD_PROPERTY_DECL(Tucuxi::Gui::Core::DosageHistory*, adjustments, Adjustments)
@@ -96,26 +96,26 @@ public:
     Q_INVOKABLE void setEndTime(int index, QDateTime time);
     Q_INVOKABLE void forceRefresh();
 
-    void setChartData(Tucuxi::Gui::Core::ChartData *chartData);
+    void setChartData(Tucuxi::Gui::Core::ChartData* chartData);
     void onDosageUpdated();
     void reset();
 
 private:
     bool isIndexValid(int index);
-    void removeFromTreatement(const QString &type);
+    void removeFromTreatement(const QString& type);
     static bool compareAdjustment(const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b);
 
-    Tucuxi::Gui::Core::AdjustmentDosage* getAdjustment(const QString &type);
-    Tucuxi::Gui::Core::AdjustmentDosage* getLastAdjustment(const QString &type);
-    void adaptDates(const Tucuxi::Gui::Core::AdjustmentDosage *manual, Tucuxi::Gui::Core::AdjustmentDosage *suggested);
+    Tucuxi::Gui::Core::AdjustmentDosage* getAdjustment(const QString& type);
+    Tucuxi::Gui::Core::AdjustmentDosage* getLastAdjustment(const QString& type);
+    void adaptDates(const Tucuxi::Gui::Core::AdjustmentDosage* manual, Tucuxi::Gui::Core::AdjustmentDosage* suggested);
 
 private:
-    Tucuxi::Gui::Core::ChartData *_chartData;
+    Tucuxi::Gui::Core::ChartData* _chartData;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 
 #endif // ADJUSTMENTTABCONTROLLER_H

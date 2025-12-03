@@ -23,10 +23,10 @@
 #ifndef DATASET_H
 #define DATASET_H
 
-#include "core/utils/units.h"
-
 #include <QDateTime>
 #include <QVector>
+
+#include "core/utils/units.h"
 
 
 namespace Tucuxi {
@@ -42,22 +42,23 @@ namespace Core {
  * Instead, the reference on the shared data used.
  * The data is deleted when the last object using the shared data is removed.
  */
-class CycleData {
+class CycleData
+{
 public:
-
     //! The type of this cycle data.
-    enum CycleType {
-        START,          //! The cycle data is the first part of a cycle.
-        END,            //! The cycle data is the last part of a cycle.
-        INTERMEDIATE,   //! The cycle data is an intermediate part of a cycle.
-        COMPLETE        //! The cycle data is a complete cycle.
+    enum CycleType
+    {
+        START,        //! The cycle data is the first part of a cycle.
+        END,          //! The cycle data is the last part of a cycle.
+        INTERMEDIATE, //! The cycle data is an intermediate part of a cycle.
+        COMPLETE      //! The cycle data is a complete cycle.
     };
 
-    CycleData ();
-    CycleData (const CycleData& other);
-    CycleData (uint size, Unit unit);
-    ~CycleData ();
-    [[nodiscard]] double *data() const;
+    CycleData();
+    CycleData(const CycleData& other);
+    CycleData(uint size, Unit unit);
+    ~CycleData();
+    [[nodiscard]] double* data() const;
     [[nodiscard]] uint size() const;
     [[nodiscard]] Unit unit() const;
     [[nodiscard]] CycleType type() const;
@@ -66,19 +67,20 @@ public:
     [[nodiscard]] QDateTime peakTime() const;
     [[nodiscard]] double peak() const;
     [[nodiscard]] double at(const uint pos) const;
-    void set (const uint pos, const double value);
+    void set(const uint pos, const double value);
     void setTimes(const QDateTime startTime, const QDateTime endTime, const CycleType type = COMPLETE);
     void setType(const CycleType type);
     void setPeak(double peak, QDateTime peakTime);
-    void setUnit(const Unit &unit);
-    void convert (Unit unit);
-    bool read (const QString &file);
-    [[nodiscard]] bool write(const QString &file) const;
-    double& operator[] (const uint &pos);
-    CycleData& operator= (const CycleData& other);
-    CycleData operator+ (const CycleData& other);
+    void setUnit(const Unit& unit);
+    void convert(Unit unit);
+    bool read(const QString& file);
+    [[nodiscard]] bool write(const QString& file) const;
+    double& operator[](const uint& pos);
+    CycleData& operator=(const CycleData& other);
+    CycleData operator+(const CycleData& other);
+
 private:
-    double *_data;
+    double* _data;
     uint _size;
     Unit _unit;
     CycleType _type;
@@ -86,7 +88,7 @@ private:
     QDateTime _endTime;
     QDateTime _peakTime;
     double _peak;
-//    void detach ();
+    //    void detach ();
 };
 
 
@@ -97,12 +99,13 @@ private:
  * Instead, the reference on the shared data used.
  * The data is deleted when the last object using the shared data is removed.
  */
-class DataSet {
+class DataSet
+{
 public:
-    DataSet ();
+    DataSet();
     DataSet(Unit unit);
-    DataSet (uint size, Unit unit);
-    ~DataSet ();
+    DataSet(uint size, Unit unit);
+    ~DataSet();
     [[nodiscard]] uint size() const;
     [[nodiscard]] Unit unit() const;
     [[nodiscard]] QVector<double> getData() const;
@@ -113,16 +116,17 @@ public:
     void append(QVector<CycleData>&);
     [[nodiscard]] double at(const uint pos) const;
     [[nodiscard]] CycleData cycleData(int pos) const;
-    CycleData &cycleData(int pos);
+    CycleData& cycleData(int pos);
     [[nodiscard]] int nbCycles() const;
-    void set (const uint pos, const double value);
-    void setTimes(const QDateTime startTime, const QDateTime endTime, const CycleData::CycleType type = CycleData::COMPLETE);
-    void setUnit(const Unit &unit);
-    void convert (Unit unit);
-    bool read (const QString &file);
-    [[nodiscard]] bool write(const QString &file) const;
-    double& operator[] (const uint &pos);
-    DataSet& operator= (const DataSet& other);
+    void set(const uint pos, const double value);
+    void setTimes(
+            const QDateTime startTime, const QDateTime endTime, const CycleData::CycleType type = CycleData::COMPLETE);
+    void setUnit(const Unit& unit);
+    void convert(Unit unit);
+    bool read(const QString& file);
+    [[nodiscard]] bool write(const QString& file) const;
+    double& operator[](const uint& pos);
+    DataSet& operator=(const DataSet& other);
 
 private:
     //each datapoint can have any number of compartments, so we use an array (a row is cxns for all times)

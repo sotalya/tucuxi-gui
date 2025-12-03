@@ -23,8 +23,8 @@
 #ifndef VARIABILITY_H
 #define VARIABILITY_H
 
-#include "core/dal/entity.h"
 #include "core/dal/amount.h"
+#include "core/dal/entity.h"
 #include "core/utils/ezutils.h"
 
 Q_MOC_INCLUDE("core/dal/drug/operation.h")
@@ -48,8 +48,10 @@ class OperableDouble : public Entity
     AUTO_PROPERTY_DECL(double, value, Value)
     AUTO_PROPERTY_DECL(OperationList*, operations, Operations)
 
-    protected:
-        Q_INVOKABLE OperableDouble(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent) {}
+protected:
+    Q_INVOKABLE OperableDouble(AbstractRepository* repository, QObject* parent = nullptr) : Entity(repository, parent)
+    {
+    }
 };
 
 POINTERLIST_CLASS_DECL(OperableDoubleList, OperableDouble)
@@ -62,11 +64,11 @@ class Variability : public Entity
 
     AUTO_PROPERTY_DECL(QString, distributionId, DistributionId)
     AUTO_PROPERTY_DECL(OperableDoubleList*, stdDeviations, StdDeviations)
-    AUTO_PROPERTY_DECL(TranslatableString*,comments,Comments)
+    AUTO_PROPERTY_DECL(TranslatableString*, comments, Comments)
 
 
 protected:
-    Q_INVOKABLE Variability(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent) {}
+    Q_INVOKABLE Variability(AbstractRepository* repository, QObject* parent = nullptr) : Entity(repository, parent) {}
 };
 
 
@@ -80,7 +82,7 @@ class VariableValue : public Entity
     AUTO_PROPERTY_DECL(Variability*, variability, Variability)
 
 protected:
-    Q_INVOKABLE VariableValue(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent) {}
+    Q_INVOKABLE VariableValue(AbstractRepository* repository, QObject* parent = nullptr) : Entity(repository, parent) {}
 };
 
 

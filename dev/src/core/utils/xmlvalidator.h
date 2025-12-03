@@ -26,12 +26,12 @@
 #include <QCoreApplication>
 #include <QtXml>
 
-#include <xercesc/parsers/XercesDOMParser.hpp>
 #include <xercesc/dom/DOM.hpp>
+#include <xercesc/framework/MemBufInputSource.hpp>
+#include <xercesc/parsers/XercesDOMParser.hpp>
 #include <xercesc/sax/HandlerBase.hpp>
 #include <xercesc/sax/SAXParseException.hpp>
 #include <xercesc/util/PlatformUtils.hpp>
-#include <xercesc/framework/MemBufInputSource.hpp>
 
 namespace Tucuxi {
 namespace Gui {
@@ -45,26 +45,25 @@ class XmlValidator
     Q_DECLARE_TR_FUNCTIONS(XmlValidator)
 
 public:
-
     //Drug XML schemas
-    static const char *const Drug;
+    static const char* const Drug;
 
     //Exchange XML schemas
-    static const char *const Import;
-    static const char *const Export;
+    static const char* const Import;
+    static const char* const Export;
 
     //Messages XML schemas
-    static const char *const Queries;
-    static const char *const Reply_List;
-    static const char *const Reply_Request;
-    static const char *const Notification;
-    static const char *const Acks;
+    static const char* const Queries;
+    static const char* const Reply_List;
+    static const char* const Reply_Request;
+    static const char* const Notification;
+    static const char* const Acks;
 
     XmlValidator();
     ~XmlValidator();
 
-    bool validate(const QString &xmlFilename, const QString &xsdFilename);
-    bool validate(const QByteArray &xmlData, const QString &xsdFilename);
+    bool validate(const QString& xmlFilename, const QString& xsdFilename);
+    bool validate(const QByteArray& xmlData, const QString& xsdFilename);
 
     [[nodiscard]] QtMsgType errorType() const;
     [[nodiscard]] QString errorMessage() const;
@@ -80,9 +79,9 @@ private:
     public:
         ValidatorMessageHandler();
 
-        void warning(const SAXParseException &exc) override;
-        void error(const SAXParseException &exc) override;
-        void fatalError(const SAXParseException &exc) override;
+        void warning(const SAXParseException& exc) override;
+        void error(const SAXParseException& exc) override;
+        void fatalError(const SAXParseException& exc) override;
         void resetErrors() override;
 
         [[nodiscard]] QString description() const;
@@ -92,7 +91,11 @@ private:
         [[nodiscard]] int column() const;
 
     protected:
-        virtual void handleMessage(QtMsgType type, const QString &description, const QUrl &identifier, const SAXParseException &sourceExeption);
+        virtual void handleMessage(
+                QtMsgType type,
+                const QString& description,
+                const QUrl& identifier,
+                const SAXParseException& sourceExeption);
 
     private:
         QtMsgType _type;
@@ -100,9 +103,9 @@ private:
         SAXParseException _exeption;
     };
 
-    void initTempSchemaFolder(const QString &path, const QTemporaryDir &tmpDir) const;
+    void initTempSchemaFolder(const QString& path, const QTemporaryDir& tmpDir) const;
 
-    ValidatorMessageHandler *_msgHandler;
+    ValidatorMessageHandler* _msgHandler;
 };
 
 } // namespace Core

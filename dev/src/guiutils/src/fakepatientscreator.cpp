@@ -22,9 +22,9 @@
 
 #include "fakepatientscreator.h"
 
-#include "core/dal/corepatient.h"
-#include "admin/src/dal/patient.h"
 #include "admin/src/adminfactory.h"
+#include "admin/src/dal/patient.h"
+#include "core/dal/corepatient.h"
 
 using namespace Tucuxi::Gui::Admin;
 using namespace Tucuxi::Gui::GuiUtils;
@@ -61,6 +61,4 @@ void FakePatientsCreator::createFakePatients(Tucuxi::Gui::Core::CorePatientList*
         patientsList->append(patient);
     }
     // ////////////////////////////////////////////////////////////////////////
-
-
 }

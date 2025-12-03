@@ -24,13 +24,13 @@
 #ifndef CONFIG_NOBOTAN
 #include "apputils/src/securitymanager.h"
 #endif // CONFIG_NOBOTAN
-#include "apputils/src/drugmanager.h"
-
 #include <QCoreApplication>
 #include <QDir>
 #include <QLocale>
 #include <QString>
 #include <QTranslator>
+
+#include "apputils/src/drugmanager.h"
 
 //! Declare some system-related data
 //! A cmake and a qmake version are available, while the qmake version is static the cmake one is dynamic
@@ -54,24 +54,25 @@ namespace Gui {
 namespace AppUtils {
 
 #ifndef CONFIG_NOBOTAN
-Tucuxi::Gui::Core::SecurityManager *AppCore::securityManager()
+Tucuxi::Gui::Core::SecurityManager* AppCore::securityManager()
 {
     if (!_securityManager)
         _securityManager = &Tucuxi::Gui::Core::SecurityManager::instance();
     return _securityManager;
 
- // TODO Check why this doesn't work (it creates 2 instances)
- //   return &SecurityManager::instance();
+    // TODO Check why this doesn't work (it creates 2 instances)
+    //   return &SecurityManager::instance();
 }
 #endif // CONFIG_NOBOTAN
 
 
 //Constructor
-AppCore::AppCore() :
+AppCore::AppCore()
+    :
 #ifndef CONFIG_NOBOTAN
-    _securityManager(nullptr),
-    #endif // CONFIG_NOBOTAN
-    _drugManager(nullptr)
+      _securityManager(nullptr),
+#endif // CONFIG_NOBOTAN
+      _drugManager(nullptr)
 {
     drugMutex = new QMutex();
     drugPreloadMutex = new QMutex();
@@ -80,7 +81,7 @@ AppCore::AppCore() :
 }
 
 //Destructs the pseudo-singletons
-AppCore::~AppCore ()
+AppCore::~AppCore()
 {
     if (_drugManager)
         delete _drugManager;
@@ -92,7 +93,7 @@ AppCore::~AppCore ()
         delete drugPreloadMutex;
 }
 
-DrugManager *AppCore::drugManager()
+DrugManager* AppCore::drugManager()
 {
     if (!_drugManager) {
         drugMutex->lock();
@@ -108,7 +109,7 @@ void AppCore::createDrugManager()
         this->_drugManager = new DrugManager();
 }
 
-void AppCore::preloadDrugs ()
+void AppCore::preloadDrugs()
 {
     drugloader->core = this;
     drugPreloadMutex->lock();
@@ -124,10 +125,9 @@ void AppCore::preloadDrugs ()
 } //namespace Gui
 } //namespace Tucuxi
 
-void Tucuxi::Gui::Core::ThreadDrugLoader::run() {
+void Tucuxi::Gui::Core::ThreadDrugLoader::run()
+{
     core->drugMutex->lock();
     core->createDrugManager();
     core->drugMutex->unlock();
 }
-
-

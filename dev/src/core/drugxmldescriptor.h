@@ -23,8 +23,8 @@
 #ifndef DRUGXMLDESCRIPTOR_H
 #define DRUGXMLDESCRIPTOR_H
 
-#include <QString>
 #include <QMetaType>
+#include <QString>
 
 
 namespace Tucuxi {
@@ -46,11 +46,10 @@ class DrugXmlDescriptor
 {
 
 public:
-
     /** \brief Constructor.
      * @param drugId The ID of the drug.
      */
-    DrugXmlDescriptor(const QString &drugId);
+    DrugXmlDescriptor(const QString& drugId);
 
     //! Checks if the drug descriptor is valid.
     /** Checks if the drug descriptor is valid. In order to be considered valid, the
@@ -74,7 +73,7 @@ public:
     /** \brief Sets the drug's file path.
      * @param filePath The file path.
      */
-    void setFile(const QString &filePath);
+    void setFile(const QString& filePath);
 
     /** \brief Returns the pk model ID.
      * @return The model ID.
@@ -84,7 +83,7 @@ public:
     /** \brief Sets the pk model ID.
      * @param modelId The model ID.
      */
-    void setPkModelId(const QString &pkModelId);
+    void setPkModelId(const QString& pkModelId);
 
     /** \brief Returns the drug's model ID.
      * @return The model ID.
@@ -94,7 +93,7 @@ public:
     /** \brief Sets the drug's model ID.
      * @param modelId The model ID.
      */
-    void setDrugModelId(const QString &pkModelId);
+    void setDrugModelId(const QString& pkModelId);
 
     /** \brief Returns the drug ATC.
      * @return The drug ATC.
@@ -104,7 +103,7 @@ public:
     /** \brief Sets the drug ATC.
      * @param atc The drug ATC.
      */
-    void setAtc(const QString &atc);
+    void setAtc(const QString& atc);
 
     /** \brief Returns the drug name.
      * @return The drug name.
@@ -114,7 +113,7 @@ public:
     /** \brief Sets the drug name.
      * @param name The drug name.
      */
-    void setName(const QString &name);
+    void setName(const QString& name);
 
     /** \brief Returns the domain name.
      * @return The domain name.
@@ -124,7 +123,7 @@ public:
     /** \brief Sets the domain name.
      * @param domainName The domain name.
      */
-    void setDomainName(const QString &domainName);
+    void setDomainName(const QString& domainName);
 
     /** \brief Returns the study name.
      * @return The study name.
@@ -134,7 +133,7 @@ public:
     /** \brief Sets the study name.
      * @param studyName The study name.
      */
-    void setStudyName(const QString &studyName);
+    void setStudyName(const QString& studyName);
 
     /** \brief Returns the drug description.
      * @return The drug description.
@@ -144,7 +143,7 @@ public:
     /** \brief Sets the drug description.
      * @param description The drug description.
      */
-    void setDescription(const QString &description);
+    void setDescription(const QString& description);
 
 private:
     //The drug ID

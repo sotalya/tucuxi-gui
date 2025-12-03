@@ -21,30 +21,30 @@
 
 
 #include "admin/src/dal/measure.h"
+
+#include "core/dal/amount.h"
 #include "core/dal/coremeasure.h"
 #include "core/utils/units.h"
-#include "core/dal/amount.h"
 
 using namespace Tucuxi::Gui::Admin;
 
-Measure::Measure(Tucuxi::Gui::Core::AbstractRepository *repository, QObject* parent)
-    : Tucuxi::Gui::Core::CoreMeasure(repository, parent),
-    _arrivalDate(QDateTime::currentDateTime())
+Measure::Measure(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Tucuxi::Gui::Core::CoreMeasure(repository, parent), _arrivalDate(QDateTime::currentDateTime())
 {
     this->setId(-1);
-//    this->setConcentration(Tucuxi::Gui::Core::Amount(0, Tucuxi::Gui::Core::Unit("mg/l")));
-
+    //    this->setConcentration(Tucuxi::Gui::Core::Amount(0, Tucuxi::Gui::Core::Unit("mg/l")));
 }
 
-Measure::Measure(Tucuxi::Gui::Core::AbstractRepository *repository,
-                 QDateTime moment,
-                 Tucuxi::Gui::Core::IdentifiableAmount* amount,
-                 QString drug,
-                 int dbid,
-                 QString sampleID,
-                 QDateTime arrivalDate,
-                 bool enable) :
-    Tucuxi::Gui::Core::CoreMeasure(repository)
+Measure::Measure(
+        Tucuxi::Gui::Core::AbstractRepository* repository,
+        QDateTime moment,
+        Tucuxi::Gui::Core::IdentifiableAmount* amount,
+        QString drug,
+        int dbid,
+        QString sampleID,
+        QDateTime arrivalDate,
+        bool enable)
+    : Tucuxi::Gui::Core::CoreMeasure(repository)
 {
     this->setMoment(moment);
     this->setConcentration(amount);

@@ -20,13 +20,13 @@
  */
 
 
-#include "websockettransport.h"
-
+#include <QDebug>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QDebug>
 
 #include <QtWebSockets/QWebSocket>
+
+#include "websockettransport.h"
 
 /**
     \brief QWebChannelAbstractSocket implementation that uses a QWebSocket internally.
@@ -44,14 +44,10 @@
 
 using namespace Tucuxi::Gui::GuiUtils;
 
-WebSocketTransport::WebSocketTransport(QWebSocket *socket)
-: QWebChannelAbstractTransport(socket)
-, m_socket(socket)
+WebSocketTransport::WebSocketTransport(QWebSocket* socket) : QWebChannelAbstractTransport(socket), m_socket(socket)
 {
-    connect(socket, &QWebSocket::textMessageReceived,
-            this, &WebSocketTransport::textMessageReceived);
-    connect(socket, &QWebSocket::disconnected,
-            this, &WebSocketTransport::deleteLater);
+    connect(socket, &QWebSocket::textMessageReceived, this, &WebSocketTransport::textMessageReceived);
+    connect(socket, &QWebSocket::disconnected, this, &WebSocketTransport::deleteLater);
 }
 
 /**
@@ -65,7 +61,7 @@ WebSocketTransport::~WebSocketTransport()
 /**
     Serialize the JSON message and send it as a text message via the WebSocket to the client.
 */
-void WebSocketTransport::sendMessage(const QJsonObject &message)
+void WebSocketTransport::sendMessage(const QJsonObject& message)
 {
     QJsonDocument doc(message);
     m_socket->sendTextMessage(QString::fromUtf8(doc.toJson(QJsonDocument::Compact)));
@@ -74,7 +70,7 @@ void WebSocketTransport::sendMessage(const QJsonObject &message)
 /**
     Deserialize the stringified JSON messageData and emit messageReceived.
 */
-void WebSocketTransport::textMessageReceived(const QString &messageData)
+void WebSocketTransport::textMessageReceived(const QString& messageData)
 {
     QJsonParseError error;
     QJsonDocument message = QJsonDocument::fromJson(messageData.toUtf8(), &error);
@@ -82,7 +78,8 @@ void WebSocketTransport::textMessageReceived(const QString &messageData)
         qWarning() << "Failed to parse text message as JSON object:" << messageData
                    << "Error is:" << error.errorString();
         return;
-    } else if (!message.isObject()) {
+    }
+    else if (!message.isObject()) {
         qWarning() << "Received JSON message that is not an object: " << messageData;
         return;
     }

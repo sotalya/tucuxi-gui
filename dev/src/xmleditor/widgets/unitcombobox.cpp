@@ -1,7 +1,7 @@
 #include "unitcombobox.h"
 
 //Default constructor
-UnitComboBox::UnitComboBox(QWidget *parent) : QComboBox(parent)
+UnitComboBox::UnitComboBox(QWidget* parent) : QComboBox(parent)
 {
     //Set the combobox as editable
     setEditable(true);
@@ -9,13 +9,20 @@ UnitComboBox::UnitComboBox(QWidget *parent) : QComboBox(parent)
 
     //Allow only letter and some special caracters
     QRegExp unitRegExp("^[a-zA-Z0-9/%&#!-]+$");
-    QValidator *validator = new QRegExpValidator(unitRegExp, this);
+    QValidator* validator = new QRegExpValidator(unitRegExp, this);
     setValidator(validator);
 
     //Init and set the default and common units
     QStringList units;
-    units << "ng" << "ug" << "mg" << "g" << "kg";
-    units << "ng/l" << "ug/l" << "mg/l" << "g/l";
+    units << "ng"
+          << "ug"
+          << "mg"
+          << "g"
+          << "kg";
+    units << "ng/l"
+          << "ug/l"
+          << "mg/l"
+          << "g/l";
     addItems(units);
 
     //Store the number of default items (units)
@@ -23,7 +30,7 @@ UnitComboBox::UnitComboBox(QWidget *parent) : QComboBox(parent)
 }
 
 //Sets the current unit
-void UnitComboBox::setCurrentUnit(const QString &unit)
+void UnitComboBox::setCurrentUnit(const QString& unit)
 {
     //Search for the current unit's index
     int index = findText(unit);

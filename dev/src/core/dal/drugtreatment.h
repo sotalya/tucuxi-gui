@@ -71,10 +71,9 @@ class DrugTreatment : public Entity
     }
 
 protected:
+    Q_INVOKABLE DrugTreatment(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
 
-    Q_INVOKABLE DrugTreatment(AbstractRepository *repository = nullptr, QObject* parent = nullptr);
-
-private:    
+private:
     QDateTime _firstTake;
 };
 

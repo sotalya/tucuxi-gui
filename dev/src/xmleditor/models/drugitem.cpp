@@ -1,12 +1,10 @@
 #include "drugitem.h"
-#include "drugparser.h"
+
 #include "drugheadparser.h"
+#include "drugparser.h"
 
 //Constructor
-DrugItem::DrugItem(QDomElement node, DomItem *parent) : InnerItem(node, parent)
-{
-
-}
+DrugItem::DrugItem(QDomElement node, DomItem* parent) : InnerItem(node, parent) {}
 
 //Returns the drug name
 QString DrugItem::name() const

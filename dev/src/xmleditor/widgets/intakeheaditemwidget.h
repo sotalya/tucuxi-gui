@@ -5,23 +5,23 @@
 #include "intakeheadparser.h"
 
 namespace Ui {
-    class IntakeHeadItemWidget;
+class IntakeHeadItemWidget;
 }
 
 class IntakeHeadItemWidget : public DomItemWidget
 {
     Q_OBJECT
-    
+
 public:
-    explicit IntakeHeadItemWidget(QWidget *parent = 0);
+    explicit IntakeHeadItemWidget(QWidget* parent = 0);
     ~IntakeHeadItemWidget();
-    
+
 private:
     bool setNodeImpl(QDomElement node);
     void setData();
     void clearData();
 
-    Ui::IntakeHeadItemWidget *ui;
+    Ui::IntakeHeadItemWidget* ui;
     IntakeHeadParser _parser;
 };
 

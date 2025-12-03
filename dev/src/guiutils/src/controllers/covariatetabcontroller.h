@@ -23,14 +23,14 @@
 #ifndef COVARIATETABCONTROLLER_H
 #define COVARIATETABCONTROLLER_H
 
-#include <QObject>
 #include <QDateTime>
+#include <QObject>
 
-#include "core/utils/autoproperty.h"
 #include "abstractviewcontroller.h"
-#include "core/dal/entity.h"
-#include "core/dal/drug/drugvariate.h"
 #include "core/dal/covariate.h"
+#include "core/dal/drug/drugvariate.h"
+#include "core/dal/entity.h"
+#include "core/utils/autoproperty.h"
 
 Q_MOC_INCLUDE("core/dal/drug/operableamount.h")
 
@@ -43,9 +43,9 @@ class DrugVariateList;
 class OperableAmount;
 class AbstractRepository;
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -67,33 +67,35 @@ class DrugVariateInfo : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY_DECL(Core::CovariateType, covariateType, CovariateType)
 
 public:
-    Q_INVOKABLE DrugVariateInfo(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
+    Q_INVOKABLE DrugVariateInfo(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
 
     Q_INVOKABLE QString typeToQString()
     {
         QString stringType;
 
-        if(_type == QMetaType::Type::Double){
+        if (_type == QMetaType::Type::Double) {
             stringType = "double";
-        } else if(_type == QMetaType::Type::Int){
+        }
+        else if (_type == QMetaType::Type::Int) {
             stringType = "int";
-        } else if (_type ==  QMetaType::Type::Bool){
+        }
+        else if (_type == QMetaType::Type::Bool) {
             stringType = "bool";
-        }else{
+        }
+        else {
             stringType = "noType";
         }
 
         return stringType;
     }
-
 };
 
 QML_POINTERLIST_CLASS_DECL(DrugVariateInfoList, DrugVariateInfo)
 
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::GuiUtils::DrugVariateInfo*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::GuiUtils::DrugVariateInfo*>)
@@ -110,7 +112,7 @@ class CovariateTabController : public AbstractViewController
     Q_OBJECT
 
 public:
-    explicit CovariateTabController(QObject *parent = nullptr);
+    explicit CovariateTabController(QObject* parent = nullptr);
 
     //! This property is used by CovariateTab.qml to display the list of drug variates
     //! It is not meant to be modified during an interpretation
@@ -130,7 +132,7 @@ public:
     Q_INVOKABLE void addPatientVariate(int drugVariateFromIndex);
     Q_INVOKABLE void removePatientVariate(int index);
     Q_INVOKABLE void setDbValue(int index, double value);
-    Q_INVOKABLE void setDate(int index, QDateTime time);    
+    Q_INVOKABLE void setDate(int index, QDateTime time);
 
     Q_INVOKABLE void forceRefresh();
 
@@ -151,8 +153,8 @@ private:
     double computeTimeBasedOnCovariateType(const QDate date, const Core::CovariateType covarType);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // COVARIATETABCONTROLLER_H

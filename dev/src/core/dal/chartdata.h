@@ -25,9 +25,10 @@
 
 #include <QObject>
 #include <QString>
-#include "core/utils/autoproperty.h"
-#include "core/dal/predictionresult.h"
+
 #include "core/dal/entity.h"
+#include "core/dal/predictionresult.h"
+#include "core/utils/autoproperty.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -46,27 +47,28 @@ class ChartData : public Entity
     AUTO_PROPERTY_DECL(PredictionResult*, adjPred, AdjPred)
 
 public:
-
-    void setInfo(QString key, QString value) {
+    void setInfo(QString key, QString value)
+    {
         info[key] = value;
     }
 
-    [[nodiscard]] Q_INVOKABLE QString getInfo(QString key) const { return info[key]; }
+    [[nodiscard]] Q_INVOKABLE QString getInfo(QString key) const
+    {
+        return info[key];
+    }
 
 public:
-    explicit ChartData(AbstractRepository *repository,QObject *parent = nullptr);
+    explicit ChartData(AbstractRepository* repository, QObject* parent = nullptr);
 
     void initialize();
 
 protected:
-
     QMap<QString, QString> info;
-
 };
 
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::ChartData*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Core::ChartData*>)

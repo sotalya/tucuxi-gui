@@ -23,17 +23,17 @@
 #ifndef PROCESSINGINTERFACE_H
 #define PROCESSINGINTERFACE_H
 
-#include "core/utils/dataset.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/interfaces/processingtraits.h"
 #include "core/dal/amount.h"
 #include "core/dal/dosage.h"
+#include "core/dal/drugresponseanalysis.h"
 #include "core/dal/predictionresult.h"
+#include "core/interfaces/processingtraits.h"
+#include "core/utils/dataset.h"
 #include "core/utils/logging.h"
 
 namespace Tucuxi {
 namespace math {
-    class ProcessingAborter;
+class ProcessingAborter;
 }
 
 namespace Gui {
@@ -64,9 +64,10 @@ public:
      * @param traits information about the points to calculate
      * @param pred prediction to hold the state of the curve(s)
      */
-    virtual ProcessingResult points(const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
-                       const Tucuxi::Gui::Core::PointsTraits traits,
-                       Tucuxi::Gui::Core::PredictionResult &pred) = 0;
+    virtual ProcessingResult points(
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::PointsTraits traits,
+            Tucuxi::Gui::Core::PredictionResult& pred) = 0;
 
     /**
      * Single points are calculated here in contrast to a series of contiguous points @see points
@@ -76,10 +77,11 @@ public:
      * @param amount holds a single point of interest (obsolete)
      * @param pred prediction to hold the state of the point(s)
      */
-    virtual ProcessingResult point(const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
-                      const Tucuxi::Gui::Core::PointTraits traits,
-                      Tucuxi::Gui::Core::Amount &amount,
-                       Tucuxi::Gui::Core::PredictionResult &pred) = 0;
+    virtual ProcessingResult point(
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::PointTraits traits,
+            Tucuxi::Gui::Core::Amount& amount,
+            Tucuxi::Gui::Core::PredictionResult& pred) = 0;
 
     /**
      * Percentiles are calculated here for apriori and population
@@ -88,11 +90,11 @@ public:
      * @param pred prediction to hold the state of the point(s)
      * @param aborter responsible for aborting long running calculations
      */
-    virtual ProcessingResult percentiles(const Tucuxi::Gui::Core::DrugResponseAnalysis *prediction,
-                                         const Tucuxi::Gui::Core::PercentilesTraits traits,
-                                         Tucuxi::Gui::Core::PredictionResult &pred,
-                                         Tucuxi::math::ProcessingAborter *aborter = nullptr)
-        = 0;
+    virtual ProcessingResult percentiles(
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* prediction,
+            const Tucuxi::Gui::Core::PercentilesTraits traits,
+            Tucuxi::Gui::Core::PredictionResult& pred,
+            Tucuxi::math::ProcessingAborter* aborter = nullptr) = 0;
 
     /**
      * Percentiles are calculated here for aposteriori
@@ -102,11 +104,10 @@ public:
      * @param aborter responsible for aborting long running calculations
      */
     virtual ProcessingResult calculateAposterioriPercentiles(
-        const Tucuxi::Gui::Core::DrugResponseAnalysis *prediction,
-        const Tucuxi::Gui::Core::PercentilesTraits traits,
-        Tucuxi::Gui::Core::PredictionResult &pred,
-        Tucuxi::math::ProcessingAborter *aborter = nullptr)
-        = 0;
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* prediction,
+            const Tucuxi::Gui::Core::PercentilesTraits traits,
+            Tucuxi::Gui::Core::PredictionResult& pred,
+            Tucuxi::math::ProcessingAborter* aborter = nullptr) = 0;
 
     /**
      * Percentiles are calculated here for aposteriori
@@ -114,9 +115,10 @@ public:
      * @param traits information about the points to calculate
      * @param pred prediction to hold the state of the curve(s)
      */
-    virtual ProcessingResult computeSuggestedAdjustments(const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
-                        const Tucuxi::Gui::Core::ReverseTraits traits,
-                        Tucuxi::Gui::Core::PredictionResult &pred) = 0;
+    virtual ProcessingResult computeSuggestedAdjustments(
+            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
+            const Tucuxi::Gui::Core::ReverseTraits traits,
+            Tucuxi::Gui::Core::PredictionResult& pred) = 0;
 };
 
 } // namespace Core

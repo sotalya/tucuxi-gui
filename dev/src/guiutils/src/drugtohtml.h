@@ -31,9 +31,9 @@ namespace Core {
 
 class DrugModel;
 class ActiveSubstance;
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -48,8 +48,8 @@ public:
     QString activeSubstanceToHtml(const Tucuxi::Gui::Core::ActiveSubstance* drug);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // DRUGTOHTML_H

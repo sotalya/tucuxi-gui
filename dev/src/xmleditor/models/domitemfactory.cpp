@@ -1,38 +1,38 @@
-#include "xmleditormessagehandler.h"
-#include "core_errors.h"
-#include "tag.h"
 #include "domitemfactory.h"
 
-#include "historyitem.h"
-#include "creatoritem.h"
-#include "revisionsitem.h"
-#include "revisionitem.h"
-#include "drugitem.h"
-#include "dispositionsitem.h"
-#include "dispositionitem.h"
-#include "intakesitem.h"
-#include "intakeitem.h"
-#include "comethsitem.h"
 #include "comethitem.h"
-#include "headitem.h"
-#include "dosagesitem.h"
-#include "dosageitem.h"
-#include "intervalsitem.h"
-#include "targetsitem.h"
-#include "targetitem.h"
-#include "errormodelitem.h"
-#include "parametersitem.h"
-#include "parameteritem.h"
-#include "correlationsitem.h"
-#include "correlationitem.h"
-#include "covariatesitem.h"
-#include "covariateitem.h"
-#include "operationsitem.h"
-#include "operationitem.h"
+#include "comethsitem.h"
 #include "commentitem.h"
+#include "core_errors.h"
+#include "correlationitem.h"
+#include "correlationsitem.h"
+#include "covariateitem.h"
+#include "covariatesitem.h"
+#include "creatoritem.h"
+#include "dispositionitem.h"
+#include "dispositionsitem.h"
+#include "dosageitem.h"
+#include "dosagesitem.h"
+#include "drugitem.h"
+#include "errormodelitem.h"
+#include "headitem.h"
+#include "historyitem.h"
+#include "intakeitem.h"
+#include "intakesitem.h"
+#include "intervalsitem.h"
+#include "operationitem.h"
+#include "operationsitem.h"
+#include "parameteritem.h"
+#include "parametersitem.h"
+#include "revisionitem.h"
+#include "revisionsitem.h"
+#include "tag.h"
+#include "targetitem.h"
+#include "targetsitem.h"
+#include "xmleditormessagehandler.h"
 
 //Build a new dom item
-DomItem *DomItemFactory::build(QDomElement node, DomItem *parent)
+DomItem* DomItemFactory::build(QDomElement node, DomItem* parent)
 {
     if (node.tagName() == Tag::name(DrugTag::History))
         return new HistoryItem(node, parent);
@@ -90,5 +90,6 @@ DomItem *DomItemFactory::build(QDomElement node, DomItem *parent)
         return new CommentItem(node, parent);
 
     //Error on unknown tag name
-    ERROR(DATAERROR, tr("Unkown tag name '%1' encountered").arg(node.tagName())); return 0;
+    ERROR(DATAERROR, tr("Unkown tag name '%1' encountered").arg(node.tagName()));
+    return 0;
 }

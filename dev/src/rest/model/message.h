@@ -23,9 +23,9 @@
 #ifndef MESSAGE_H
 #define MESSAGE_H
 
+#include <QDomDocument>
 #include <QObject>
 #include <QTextStream>
-#include <QDomDocument>
 
 namespace Tucuxi {
 namespace Gui {
@@ -36,7 +36,7 @@ class Message : public QObject
     Q_OBJECT
 
 public:
-    explicit Message(QObject *parent = nullptr);
+    explicit Message(QObject* parent = nullptr);
     ~Message() override;
 
     virtual void setData(QByteArray data) = 0;
@@ -47,15 +47,15 @@ public:
     [[nodiscard]] QString errorString() const;
 
 protected:
-    void setErrorString(const QString &errorString);
-    void appendErrorString(const QString &errorString);
+    void setErrorString(const QString& errorString);
+    void appendErrorString(const QString& errorString);
 
 private:
     QString _errorString;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // MESSAGE_H

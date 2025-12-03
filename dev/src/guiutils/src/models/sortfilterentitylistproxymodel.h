@@ -23,8 +23,9 @@
 #ifndef SORTFILTERENTITYLISTPROXYMODEL_H
 #define SORTFILTERENTITYLISTPROXYMODEL_H
 
-#include "qqmlintegration.h"
 #include <QSortFilterProxyModel>
+
+#include "qqmlintegration.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -42,7 +43,8 @@ class ProxyModelFilter : public QObject
     friend class SortFilterEntityListProxyModel;
 
 public:
-    enum Operation {
+    enum Operation
+    {
         Equal,
         Unequal,
         Less,
@@ -52,34 +54,34 @@ public:
     };
     Q_ENUM(Operation)
 
-    Q_INVOKABLE explicit ProxyModelFilter(QObject *parent = nullptr);
-    Q_INVOKABLE ProxyModelFilter(int role, QVariant value, Operation operation = Equal, QObject *parent = nullptr);
+    Q_INVOKABLE explicit ProxyModelFilter(QObject* parent = nullptr);
+    Q_INVOKABLE ProxyModelFilter(int role, QVariant value, Operation operation = Equal, QObject* parent = nullptr);
     Q_INVOKABLE ~ProxyModelFilter() Q_DECL_OVERRIDE;
 
     [[nodiscard]] Q_INVOKABLE int role() const;
     Q_INVOKABLE void setRole(int role);
 
     [[nodiscard]] Q_INVOKABLE QVariant value() const;
-    Q_INVOKABLE void setValue(const QVariant &value);
+    Q_INVOKABLE void setValue(const QVariant& value);
 
     [[nodiscard]] Q_INVOKABLE Operation operation() const;
     Q_INVOKABLE void setOperation(Operation operation);
 
 public slots:
     //void setFixedString(const QString &pattern, Qt::CaseSensitivity cs = Qt::CaseSensitive);
-    void setRegExp(const QString &pattern, Qt::CaseSensitivity cs = Qt::CaseSensitive);
+    void setRegExp(const QString& pattern, Qt::CaseSensitivity cs = Qt::CaseSensitive);
     //void setWildcard(const QString &pattern, Qt::CaseSensitivity cs = Qt::CaseSensitive);
 
 signals:
     void roleChanged(int role);
-    void valueChanged(const QVariant &value);
+    void valueChanged(const QVariant& value);
     void operationChanged(Operation operation);
 
 private:
-    [[nodiscard]] bool accept(const QModelIndex &index) const;
+    [[nodiscard]] bool accept(const QModelIndex& index) const;
 
     template<typename T>
-    bool compare(const T &data, const T &value) const
+    bool compare(const T& data, const T& value) const
     {
         switch (operation()) {
         case Equal:
@@ -104,47 +106,48 @@ private:
     Operation _operation;
 };
 
-inline bool operator== (const ProxyModelFilter &lhs, const ProxyModelFilter &rhs) { return lhs.role() == rhs.role() && lhs.value() == rhs.value() && lhs.operation() == rhs.operation(); }
-inline bool operator!= (const ProxyModelFilter &lhs, const ProxyModelFilter &rhs) { return !(lhs == rhs); }
+inline bool operator==(const ProxyModelFilter& lhs, const ProxyModelFilter& rhs)
+{
+    return lhs.role() == rhs.role() && lhs.value() == rhs.value() && lhs.operation() == rhs.operation();
+}
+inline bool operator!=(const ProxyModelFilter& lhs, const ProxyModelFilter& rhs)
+{
+    return !(lhs == rhs);
+}
 
 class SortFilterEntityListProxyModel : public QSortFilterProxyModel
 {
     Q_OBJECT
 
 public:
-    explicit SortFilterEntityListProxyModel(QObject *parent = nullptr);
+    explicit SortFilterEntityListProxyModel(QObject* parent = nullptr);
     ~SortFilterEntityListProxyModel() override;
 
-    void setSourceModel(QAbstractItemModel *sourceModel) Q_DECL_OVERRIDE;
+    void setSourceModel(QAbstractItemModel* sourceModel) Q_DECL_OVERRIDE;
 
     Q_INVOKABLE void sort(int role, Qt::SortOrder order) Q_DECL_OVERRIDE;
 
-    Q_INVOKABLE bool insertRows(int row,
-                                int count,
-                                const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
-    Q_INVOKABLE bool removeRows(int row,
-                                int count,
-                                const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex& parent = QModelIndex()) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex& parent = QModelIndex()) Q_DECL_OVERRIDE;
 
-    Q_INVOKABLE virtual bool appendRows(int count, const QModelIndex &parent = QModelIndex());
-    Q_INVOKABLE virtual bool prependRows(int count, const QModelIndex &parent = QModelIndex());
+    Q_INVOKABLE virtual bool appendRows(int count, const QModelIndex& parent = QModelIndex());
+    Q_INVOKABLE virtual bool prependRows(int count, const QModelIndex& parent = QModelIndex());
 
     Q_INVOKABLE virtual void removeFilter(int role);
-    Q_INVOKABLE virtual void setFilter(ProxyModelFilter *filter);
+    Q_INVOKABLE virtual void setFilter(ProxyModelFilter* filter);
 
 protected:
-    [[nodiscard]] bool filterAcceptsRow(int source_row,
-                                        const QModelIndex &source_parent) const Q_DECL_OVERRIDE;
+    [[nodiscard]] bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const Q_DECL_OVERRIDE;
 
 protected slots:
     virtual void filterChanged();
 
 private:
-    QMultiHash<int, ProxyModelFilter *> _filters;
+    QMultiHash<int, ProxyModelFilter*> _filters;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // SORTFILTERENTITYLISTPROXYMODEL_H

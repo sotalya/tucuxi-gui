@@ -23,17 +23,18 @@
 #ifndef CALCULATIONCONTROLLER_H
 #define CALCULATIONCONTROLLER_H
 
-#include <QObject>
-#include <QVariant>
 #include <QDateTime>
+#include <QMutex>
+#include <QObject>
 #include <QThread>
 #include <QTimer>
-#include <QMutex>
+#include <QVariant>
 #include <QWaitCondition>
 
 #ifdef COMPILE_WITH_TUCUCORE
 
 #include "tucucore/computingservice/computingaborter.h"
+
 #include "core/aborter.h"
 #else
 
@@ -45,23 +46,23 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-    class Dosage;
-    class PredictionSpec;
-    class PredictionResult;
-}
-}
-}
+class Dosage;
+class PredictionSpec;
+class PredictionResult;
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Common {
-    class DateTime;
+class DateTime;
 }
 namespace Core {
-    class DrugModel;
-    class DrugTreatment;
-    enum class PredictionParameterType;
-}
-}
+class DrugModel;
+class DrugTreatment;
+enum class PredictionParameterType;
+} // namespace Core
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -72,36 +73,39 @@ class CalculationBuffer;
 
 #ifdef COMPILE_WITH_TUCUCORE
 
-class TucuxiComputingAborter : public Tucuxi::Core::ComputingAborter {
+class TucuxiComputingAborter : public Tucuxi::Core::ComputingAborter
+{
 public:
-
-    bool shouldAbort() Q_DECL_OVERRIDE {
+    bool shouldAbort() Q_DECL_OVERRIDE
+    {
         return ezechielAborter->shouldAbort();
     }
 
-    void setEzeChielAborter (Tucuxi::math::ProcessingAborter *aborter) {
+    void setEzeChielAborter(Tucuxi::math::ProcessingAborter* aborter)
+    {
         ezechielAborter = aborter;
     }
-    Tucuxi::math::ProcessingAborter *ezechielAborter;
+    Tucuxi::math::ProcessingAborter* ezechielAborter;
 };
 
 class MixAborter : public Tucuxi::math::ProcessingAborter
 {
 public:
-    MixAborter(CalculationBuffer *b) : buffer(b) {
+    MixAborter(CalculationBuffer* b) : buffer(b)
+    {
         tucuxiAborter = new TucuxiComputingAborter();
         tucuxiAborter->setEzeChielAborter(this);
     }
 
-    Tucuxi::Core::ComputingAborter *getTucuxiAborter() {
+    Tucuxi::Core::ComputingAborter* getTucuxiAborter()
+    {
         return tucuxiAborter;
     }
 
 protected:
-    CalculationBuffer *buffer;
+    CalculationBuffer* buffer;
 
-    TucuxiComputingAborter *tucuxiAborter;
-
+    TucuxiComputingAborter* tucuxiAborter;
 };
 
 /**
@@ -114,11 +118,10 @@ protected:
 class PopPercAborter : public MixAborter
 {
 public:
-    PopPercAborter(CalculationBuffer *b) : MixAborter(b) {}
+    PopPercAborter(CalculationBuffer* b) : MixAborter(b) {}
 
     //! This method simply calls buffer->shouldAbortPopPerc()
     bool shouldAbort() Q_DECL_OVERRIDE;
-
 };
 
 
@@ -133,11 +136,10 @@ public:
 class AprPercAborter : public MixAborter
 {
 public:
-    AprPercAborter(CalculationBuffer *b) : MixAborter(b) {}
+    AprPercAborter(CalculationBuffer* b) : MixAborter(b) {}
 
     //! This method simply calls buffer->shouldAbortAprPerc()
     bool shouldAbort() Q_DECL_OVERRIDE;
-
 };
 
 
@@ -151,11 +153,10 @@ public:
 class ApoPercAborter : public MixAborter
 {
 public:
-    ApoPercAborter(CalculationBuffer *b) : MixAborter(b) {}
+    ApoPercAborter(CalculationBuffer* b) : MixAborter(b) {}
 
     //! This method simply calls buffer->shouldAbortApoPerc()
     bool shouldAbort() Q_DECL_OVERRIDE;
-
 };
 /**
  * @brief The AdjPercAborter class
@@ -167,11 +168,10 @@ public:
 class AdjPercAborter : public MixAborter
 {
 public:
-    AdjPercAborter(CalculationBuffer *b) : MixAborter(b) {}
+    AdjPercAborter(CalculationBuffer* b) : MixAborter(b) {}
 
     //! This method simply calls buffer->shouldAbortApoPerc()
     bool shouldAbort() Q_DECL_OVERRIDE;
-
 };
 
 #else
@@ -186,13 +186,13 @@ public:
 class PopPercAborter : public Tucuxi::math::ProcessingAborter
 {
 public:
-    PopPercAborter(CalculationBuffer *b) : buffer(b) {}
+    PopPercAborter(CalculationBuffer* b) : buffer(b) {}
 
     //! This method simply calls buffer->shouldAbortPopPerc()
     bool shouldAbort() Q_DECL_OVERRIDE;
 
 protected:
-    CalculationBuffer *buffer;
+    CalculationBuffer* buffer;
 };
 
 
@@ -207,13 +207,13 @@ protected:
 class AprPercAborter : public Tucuxi::math::ProcessingAborter
 {
 public:
-    AprPercAborter(CalculationBuffer *b) : buffer(b) {}
+    AprPercAborter(CalculationBuffer* b) : buffer(b) {}
 
     //! This method simply calls buffer->shouldAbortAprPerc()
     bool shouldAbort() Q_DECL_OVERRIDE;
 
 protected:
-    CalculationBuffer *buffer;
+    CalculationBuffer* buffer;
 };
 
 
@@ -227,13 +227,13 @@ protected:
 class ApoPercAborter : public Tucuxi::math::ProcessingAborter
 {
 public:
-    ApoPercAborter(CalculationBuffer *b) : buffer(b) {}
+    ApoPercAborter(CalculationBuffer* b) : buffer(b) {}
 
     //! This method simply calls buffer->shouldAbortApoPerc()
     bool shouldAbort() Q_DECL_OVERRIDE;
 
 protected:
-    CalculationBuffer *buffer;
+    CalculationBuffer* buffer;
 };
 
 /**
@@ -246,13 +246,13 @@ protected:
 class AdjPercAborter : public Tucuxi::math::ProcessingAborter
 {
 public:
-    AdjPercAborter(CalculationBuffer *b) : buffer(b) {}
+    AdjPercAborter(CalculationBuffer* b) : buffer(b) {}
 
     //! This method simply calls buffer->shouldAbortAdjPerc()
     bool shouldAbort() Q_DECL_OVERRIDE;
 
 protected:
-    CalculationBuffer *buffer;
+    CalculationBuffer* buffer;
 };
 
 #endif // COMPILE_WITH_TUCUCORE
@@ -261,14 +261,11 @@ class CalculationController : public QObject
 {
     Q_OBJECT
 public:
-    explicit CalculationController(QObject *parent = nullptr);
+    explicit CalculationController(QObject* parent = nullptr);
 
 
-    virtual void setAborters(
-            PopPercAborter *pop,
-            AprPercAborter *apr,
-            ApoPercAborter *apo,
-            AdjPercAborter *adj) {
+    virtual void setAborters(PopPercAborter* pop, AprPercAborter* apr, ApoPercAborter* apo, AdjPercAborter* adj)
+    {
         Q_UNUSED(pop);
         Q_UNUSED(apr);
         Q_UNUSED(apo);
@@ -316,12 +313,9 @@ class LocalCalculationController : public CalculationController
 {
     Q_OBJECT
 public:
-    explicit LocalCalculationController(QObject *parent = nullptr);
+    explicit LocalCalculationController(QObject* parent = nullptr);
 
-    void setAborters(PopPercAborter *pop,
-        AprPercAborter *apr,
-        ApoPercAborter *apo,
-                     AdjPercAborter *adj) override;
+    void setAborters(PopPercAborter* pop, AprPercAborter* apr, ApoPercAborter* apo, AdjPercAborter* adj) override;
 
 
 public slots:
@@ -339,11 +333,10 @@ public slots:
 private:
     void preparePredResults(QVector<int> time, QVector<double> data, Tucuxi::Gui::Core::PredictionResult* pred);
 
-    PopPercAborter *popPercAborter;
-    AprPercAborter *aprPercAborter;
-    ApoPercAborter *apoPercAborter;
-    AdjPercAborter *adjPercAborter;
-
+    PopPercAborter* popPercAborter;
+    AprPercAborter* aprPercAborter;
+    ApoPercAborter* apoPercAborter;
+    AdjPercAborter* adjPercAborter;
 };
 
 
@@ -351,15 +344,14 @@ private:
 class CalculationThread : public QThread
 {
 public:
-    explicit CalculationThread(QObject *parent = nullptr);
+    explicit CalculationThread(QObject* parent = nullptr);
 
-    void setCalculationController(CalculationController *controller);
-    void setCalculationBuffer(CalculationBuffer *buffer);
+    void setCalculationController(CalculationController* controller);
+    void setCalculationBuffer(CalculationBuffer* buffer);
 
 protected:
-
-    CalculationController *controller;
-    CalculationBuffer *buffer;
+    CalculationController* controller;
+    CalculationBuffer* buffer;
 
     void run() Q_DECL_OVERRIDE;
 };
@@ -370,7 +362,7 @@ class ThreadedCalculationController : public CalculationController
 
     Q_OBJECT
 public:
-    explicit ThreadedCalculationController(QObject *parent = nullptr);
+    explicit ThreadedCalculationController(QObject* parent = nullptr);
     ~ThreadedCalculationController() override;
 
 public slots:
@@ -397,13 +389,11 @@ signals:
     void sig_updateAdjPerc(Tucuxi::Gui::Core::PredictionSpec*);
 
 private:
-
     void terminateWorker();
 
-    CalculationThread *workerThread;
-    CalculationController *controller;
-    CalculationBuffer *buffer;
-
+    CalculationThread* workerThread;
+    CalculationController* controller;
+    CalculationBuffer* buffer;
 };
 
 
@@ -426,7 +416,7 @@ class CalculationBuffer : public QObject
     Q_OBJECT
 
 public:
-    explicit CalculationBuffer(QObject *parent = nullptr);
+    explicit CalculationBuffer(QObject* parent = nullptr);
 
 public slots:
     void pushPopPred(Tucuxi::Gui::Core::PredictionSpec*);
@@ -475,7 +465,8 @@ signals:
     void sig_adjPredUpdated(Tucuxi::Gui::Core::PredictionResult*);
 
 public:
-    enum calculationType {
+    enum calculationType
+    {
         PopPred,
         PopPerc,
         AprPred,
@@ -487,7 +478,7 @@ public:
         AdjPerc,
         Quit
     };
-    
+
     /**
      * @brief get Allows to get a calculation spec
      * @param spec Specifications required by the calculation method
@@ -495,7 +486,7 @@ public:
      * This method should be called by the worker thread. Then it can do the
      * calculation with the values retrieved.
      */
-    void get(Tucuxi::Gui::Core::PredictionSpec **spec, calculationType *what);
+    void get(Tucuxi::Gui::Core::PredictionSpec** spec, calculationType* what);
 
     /**
      * @brief abortIfRunningPopPerc : abort Population percentiles calculation
@@ -534,7 +525,6 @@ public:
     void abortIfRunningAdjPerc();
 
 protected:
-
     bool abortPopPerc;
     bool abortAprPerc;
     bool abortApoPerc;
@@ -548,7 +538,8 @@ protected:
 
     //! Content of the buffer. The specifications linked with the type
     //! of calculation.
-    struct itemType {
+    struct itemType
+    {
         Tucuxi::Gui::Core::PredictionSpec* spec;
         calculationType type;
     };
@@ -566,12 +557,12 @@ protected:
     void removeFromList(calculationType type);
 
     //! Push a calculation in the buffer (generic method used internally)
-    void push(Tucuxi::Gui::Core::PredictionSpec*spec, calculationType what);
+    void push(Tucuxi::Gui::Core::PredictionSpec* spec, calculationType what);
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 
 #endif // CALCULATIONCONTROLLER_H

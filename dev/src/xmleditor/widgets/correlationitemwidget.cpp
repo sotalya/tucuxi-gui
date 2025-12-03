@@ -1,13 +1,14 @@
-#include "correlationitemwidget.h"
-#include "ui_correlationitemwidget.h"
-
 #include <limits>
 
-CorrelationItemWidget::CorrelationItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::CorrelationItemWidget)
+#include "correlationitemwidget.h"
+
+#include "ui_correlationitemwidget.h"
+
+CorrelationItemWidget::CorrelationItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::CorrelationItemWidget)
 {
     ui->setupUi(this);
 
-    ui->valueBox->setMaximum((double)std::numeric_limits<int>::max());
+    ui->valueBox->setMaximum(( double )std::numeric_limits<int>::max());
 }
 
 CorrelationItemWidget::~CorrelationItemWidget()

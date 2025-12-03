@@ -1,20 +1,19 @@
 #ifndef DOMITEMWIDGET_H
 #define DOMITEMWIDGET_H
 
-#include <QWidget>
 #include <QDomElement>
+#include <QWidget>
 
 class DomItemWidget : public QWidget
 {
     Q_OBJECT
 
 public:
-
     /** \brief Default constructor.
      * @param parent An optional parent widget.
      * @param f An optional Qt::WindowFlags.
      */
-    DomItemWidget(QWidget *parent = 0, Qt::WindowFlags f = 0);
+    DomItemWidget(QWidget* parent = 0, Qt::WindowFlags f = 0);
 
     //! Virtual destructor
     ~DomItemWidget() = 0;

@@ -24,13 +24,14 @@
 
 using namespace Tucuxi::Gui::GuiUtils;
 
-PersistentFileDialog::PersistentFileDialog(QWidget *parent, Qt::WindowFlags flags) : QFileDialog(parent, flags)
+PersistentFileDialog::PersistentFileDialog(QWidget* parent, Qt::WindowFlags flags) : QFileDialog(parent, flags)
 {
     trackChanges();
 }
 
-PersistentFileDialog::PersistentFileDialog(QWidget *parent, const QString &caption, const QString &directory, const QString &filter) :
-    QFileDialog(parent, caption, directory, filter)
+PersistentFileDialog::PersistentFileDialog(
+        QWidget* parent, const QString& caption, const QString& directory, const QString& filter)
+    : QFileDialog(parent, caption, directory, filter)
 {
     trackChanges();
 }
@@ -47,12 +48,12 @@ int PersistentFileDialog::exec()
     return QFileDialog::exec();
 }
 
-void PersistentFileDialog::setCurrentDirectory(const QString &directory)
+void PersistentFileDialog::setCurrentDirectory(const QString& directory)
 {
     _currentDirectory = directory;
 }
 
-void PersistentFileDialog::setCurrentFile(const QString &file)
+void PersistentFileDialog::setCurrentFile(const QString& file)
 {
     _currentFile = file;
 }

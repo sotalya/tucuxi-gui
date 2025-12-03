@@ -43,27 +43,21 @@ class MetaData : public Entity
     ENTITY_UTILS(MetaData)
 
     //first editor is always the creator
-    AUTO_PROPERTY_DECL(EditorList*,editors,Editors)
+    AUTO_PROPERTY_DECL(EditorList*, editors, Editors)
 
-    AUTO_PROPERTY_DECL(ReferenceList*,references,References)
-
-
-    protected :
-        Q_INVOKABLE MetaData(AbstractRepository *repository, QObject *parent = nullptr)
-            : Entity(repository, parent)
-            , _editors(nullptr)
-            , _references(nullptr)
-        {}
-        Q_INVOKABLE MetaData(AbstractRepository *repository,
-                             QObject *parent,
-                             EditorList *editors,
-                             ReferenceList *references)
-            : Entity(repository, parent)
-            , _editors(editors)
-            , _references(references)
-        {}
+    AUTO_PROPERTY_DECL(ReferenceList*, references, References)
 
 
+protected:
+    Q_INVOKABLE MetaData(AbstractRepository* repository, QObject* parent = nullptr)
+        : Entity(repository, parent), _editors(nullptr), _references(nullptr)
+    {
+    }
+    Q_INVOKABLE MetaData(
+            AbstractRepository* repository, QObject* parent, EditorList* editors, ReferenceList* references)
+        : Entity(repository, parent), _editors(editors), _references(references)
+    {
+    }
 };
 
 

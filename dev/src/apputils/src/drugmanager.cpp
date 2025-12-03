@@ -21,35 +21,31 @@
 
 
 //#include "core/interfaces/genericdatabase.h"
+#include "apputils/src/drugmanager.h"
+
 #include "apputils/src/apputilsrepository.h"
 #include "core/corerepository.h"
 #include "core/utils/errorenums.h"
-
-#include "apputils/src/drugmanager.h"
 //#include "coremessagehandler.h"
 //#include "core_errors.h"
 #include "core/core.h"
 #include "core/drugxmldescriptor.h"
 
 // All drug related DAL objects
-#include "core/dal/drug/drug.h"
-#include "core/dal/drug/parameters.h"
-#include "core/dal/drug/drugvariate.h"
-
-#include "core/pluginmanager.h"
-#include "core/definitionmanager.h"
-
-#include "core/corefactory.h"
-#include "core/utils/logging.h"
-#include "errors_apputils.h"
-
+#include <QDebug>
 #include <QFile>
 #include <QIODevice>
-#include <QDebug>
-
-
-#include <iostream>
 #include <QtGlobal>
+#include <iostream>
+
+#include "core/corefactory.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/drugvariate.h"
+#include "core/dal/drug/parameters.h"
+#include "core/definitionmanager.h"
+#include "core/pluginmanager.h"
+#include "core/utils/logging.h"
+#include "errors_apputils.h"
 
 
 using namespace Tucuxi::Gui::Core;
@@ -61,9 +57,9 @@ namespace AppUtils {
 //Constructor
 DrugManager::DrugManager() // NOLINT
 {
-//#ifndef COMPILE_PURE_TUCUCORE
-//    scanDrugs();
-//#endif // COMPILE_PURE_TUCUCORE
+    //#ifndef COMPILE_PURE_TUCUCORE
+    //    scanDrugs();
+    //#endif // COMPILE_PURE_TUCUCORE
 }
 
 //Destructor
@@ -73,13 +69,13 @@ DrugManager::~DrugManager()
 }
 
 //Checks if a drug exists
-bool DrugManager::exists(const QString &drugId)
+bool DrugManager::exists(const QString& drugId)
 {
     return _drugIdToDrugDesc.contains(drugId);
 }
 
 //Scans a drug XML file
-const DrugXmlDescriptor *DrugManager::scanDrug(const QString &filePath)
+const DrugXmlDescriptor* DrugManager::scanDrug(const QString& filePath)
 {
     //Parse the drug XML file
     QScopedPointer<const DrugXmlDescriptor> xmlDesc(_lister.scanDrug(filePath));
@@ -94,16 +90,20 @@ const DrugXmlDescriptor *DrugManager::scanDrug(const QString &filePath)
     return nullptr;
 }
 
-bool DrugManager::tryToAddDrugModelToRepo(Tucuxi::Gui::Core::DrugModel *drugModel)
+bool DrugManager::tryToAddDrugModelToRepo(Tucuxi::Gui::Core::DrugModel* drugModel)
 {
     // Added this to correct usage in InterpretationImport
     _drugIdToDrugObj.insert(drugModel->getDrugModelId(), drugModel);
 
     Response r;
     bool canAdd = true;
-    QList<Tucuxi::Gui::Core::DrugModel* > existingList;
-    if (ABSTRACTREPO == nullptr) {exit(4);}
-    if (APPUTILSREPO == nullptr) {exit(5);}
+    QList<Tucuxi::Gui::Core::DrugModel*> existingList;
+    if (ABSTRACTREPO == nullptr) {
+        exit(4);
+    }
+    if (APPUTILSREPO == nullptr) {
+        exit(5);
+    }
     r = APPUTILSREPO->getDrugsList(existingList);
     if (r.error == NoError) {
         for (auto i : existingList) {
@@ -117,7 +117,7 @@ bool DrugManager::tryToAddDrugModelToRepo(Tucuxi::Gui::Core::DrugModel *drugMode
         Response r = APPUTILSREPO->setDrug(drugModel);
         if (r.error != NoError) {
             LOG(QtWarningMsg, NOEZERROR, "Couldnt set drug, this error should be db error not here.")
-                    return false;
+            return false;
         }
         return true;
     }
@@ -125,7 +125,7 @@ bool DrugManager::tryToAddDrugModelToRepo(Tucuxi::Gui::Core::DrugModel *drugMode
 }
 
 //Returns the description of a drug
-Descriptor DrugManager::description(const QString &drugId)
+Descriptor DrugManager::description(const QString& drugId)
 {
     return _drugIdToDrugDesc.value(drugId);
 }
@@ -137,47 +137,47 @@ QList<Descriptor> DrugManager::descriptions()
 }
 
 //Returns all the models that can be used with this drug
-QList<QString> DrugManager::models(const QString &drugId)
+QList<QString> DrugManager::models(const QString& drugId)
 {
     return _drugIdToModelId.values(drugId);
 }
 
 //Returns all the drugs descriptions compatible with the given model
-QList<Descriptor> DrugManager::descriptionsForModel(const QString &modelId)
+QList<Descriptor> DrugManager::descriptionsForModel(const QString& modelId)
 {
     return _modelIdToDrugDesc.values(modelId);
 }
 
 //Returns the ATC of a drug
-QString DrugManager::atc(const QString &drugId)
+QString DrugManager::atc(const QString& drugId)
 {
     return _drugIdToDrugAtc.value(drugId);
 }
 
 //Returns all the drugs description matching the given ATC
-QList<Descriptor> DrugManager::descriptionsForAtc(const QString &atc)
+QList<Descriptor> DrugManager::descriptionsForAtc(const QString& atc)
 {
     return _atcToDrugDesc.values(atc);
 }
 
 //Returns the domain of a drug
-QString DrugManager::domain(const QString &drugId)
+QString DrugManager::domain(const QString& drugId)
 {
     return _drugIdToDrugDomain.value(drugId);
 }
 
 //Returns the study of a drug
-QString DrugManager::study(const QString &drugId)
+QString DrugManager::study(const QString& drugId)
 {
     return _drugIdToDrugStudy.value(drugId);
 }
 
 //Returns a drug
-DrugModel* DrugManager::drug(const QString &drugId)
+DrugModel* DrugManager::drug(const QString& drugId)
 {
     QString _drugId = drugId;
     //if (!drugId.contains("ch.heig-vd.ezechiel")) {
-        //change this.
+    //change this.
     //    _drugId = "ch.heig-vd.ezechiel." + drugId.toLower();
     //}
 
@@ -186,12 +186,12 @@ DrugModel* DrugManager::drug(const QString &drugId)
     if (drug)
         return drug;
 
-        OWNLOG(QtDebugMsg, NODRUG, tr("Drug not found with id %1").arg(drugId));
-        return nullptr;
+    OWNLOG(QtDebugMsg, NODRUG, tr("Drug not found with id %1").arg(drugId));
+    return nullptr;
 }
 
 //Removes a drug from the manager
-void DrugManager::removeDrug(const QString &drugId)
+void DrugManager::removeDrug(const QString& drugId)
 {
     //Get and delete the drug
     DrugModel* drug = _drugIdToDrugObj.take(drugId);
@@ -268,7 +268,7 @@ bool DrugManager::validateParameters(const DrugModel* drug)
 
     //Get the first available model
     //QString modelId = CORE->pluginManager()->filter(models).first();
-/*
+    /*
     //Construct the model
     SharedDrugModel model = SharedDrugModel(CORE->pluginManager()->newDrugModelEngine(modelId));
 
@@ -351,22 +351,22 @@ void DrugManager::resetDrugs()
 void DrugManager::analyzeCovariates()
 {
     QMap<QString, int> covariatesMap;
-    QList<Tucuxi::Gui::Core::DrugModel* > allDrugs;
+    QList<Tucuxi::Gui::Core::DrugModel*> allDrugs;
     APPUTILSREPO->getDrugsList(allDrugs);
-    foreach (Tucuxi::Gui::Core::DrugModel *drug, allDrugs) {
-        foreach(Tucuxi::Gui::Core::DrugVariate *variate, drug->getCovariates()->getList()) {
+    foreach (Tucuxi::Gui::Core::DrugModel* drug, allDrugs) {
+        foreach (Tucuxi::Gui::Core::DrugVariate* variate, drug->getCovariates()->getList()) {
             std::cout << qPrintable(variate->getCovariateId()) << std::endl;
-            covariatesMap.insert(variate->getCovariateId(), covariatesMap.value(variate->getCovariateId(),0) + 1);
+            covariatesMap.insert(variate->getCovariateId(), covariatesMap.value(variate->getCovariateId(), 0) + 1);
         }
     }
 
     std::cout << "Synthetic covariate maps:" << std::endl;
     QMapIterator<QString, int> i(covariatesMap);
-      while (i.hasNext()) {
-          i.next();
-          std::cout << qPrintable(i.key()) << ": " << i.value() << std::endl;
-      }
-      std::cout << "End of synthetic covariate maps" << std::endl;
+    while (i.hasNext()) {
+        i.next();
+        std::cout << qPrintable(i.key()) << ": " << i.value() << std::endl;
+    }
+    std::cout << "End of synthetic covariate maps" << std::endl;
 }
 
 void DrugManager::clearErrorMessage()
@@ -374,6 +374,6 @@ void DrugManager::clearErrorMessage()
     _error = "";
 }
 
-} //namespace Apputils
+} // namespace AppUtils
 } //namespace Gui
 } //namespace Tucuxi

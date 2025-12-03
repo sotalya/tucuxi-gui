@@ -25,9 +25,9 @@
 
 #include <QDateTime>
 
-#include "core/dal/entity.h"
-#include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drug/parameters.h"
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/entity.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -42,23 +42,23 @@ class PredictionSpec : public Entity
     ENTITY_UTILS(PredictionSpec)
 
 public:
-
-    enum CalculationType {
-         PopPred,
-         PopPerc,
-         AprPred,
-         AprPerc,
-         ApoPred,
-         ApoPerc,
-         RevPred,
-         AdjPred,
-         AdjPerc,
-         Quit,
-         Undefined
+    enum CalculationType
+    {
+        PopPred,
+        PopPerc,
+        AprPred,
+        AprPerc,
+        ApoPred,
+        ApoPerc,
+        RevPred,
+        AdjPred,
+        AdjPerc,
+        Quit,
+        Undefined
     };
 
     static QString calculationTypeToString(CalculationType type);
-    static CalculationType stringToCalculationType(const QString &string);
+    static CalculationType stringToCalculationType(const QString& string);
 
 protected:
     static QMap<CalculationType, QString> typeStringMap;
@@ -78,18 +78,11 @@ protected:
     AUTO_PROPERTY_DECL(CalculationType, calculationType, CalculationType)
     AUTO_PROPERTY_DECL(bool, clearCache, ClearCache)
 
-    protected:
-
-        Q_INVOKABLE PredictionSpec(AbstractRepository *repository = nullptr, QObject* parent = nullptr)
-      : Entity(repository),
-        _steadyState(false),
-        _nbPoints(250),
-        _analysis(nullptr),
-        _paramsType(POPULATION),
-        _calculationType(Undefined),
-        _adjustmentWithLoadingDose(false),
-        _adjustmentWithRestPeriod(false),
-        _clearCache(true)
+protected:
+    Q_INVOKABLE PredictionSpec(AbstractRepository* repository = nullptr, QObject* parent = nullptr)
+        : Entity(repository), _steadyState(false), _nbPoints(250), _analysis(nullptr), _paramsType(POPULATION),
+          _calculationType(Undefined), _adjustmentWithLoadingDose(false), _adjustmentWithRestPeriod(false),
+          _clearCache(true)
     {
         //  _analysis = Tucuxi::Gui::Core::CoreFactory::createEntity<DrugResponseAnalysis>(repository);
     }

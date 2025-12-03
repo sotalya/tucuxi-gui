@@ -66,12 +66,11 @@
 
 
 
-#include <QString>
-#include <typeinfo>
-
-#include <QThread>
-#include <QSemaphore>
 #include <QMutex>
+#include <QSemaphore>
+#include <QString>
+#include <QThread>
+#include <typeinfo>
 
 class QCoreApplication;
 
@@ -136,7 +135,8 @@ class Core
 {
 public:
     //! Paths types
-    enum PathType {
+    enum PathType
+    {
         Executable,
         Drugs,
         Drugs2,
@@ -153,13 +153,15 @@ public:
     };
 
     //! Version types
-    enum VersionType {
+    enum VersionType
+    {
         Tucuxi,
         Editor,
         Data
     };
 
-    enum RunningMode {
+    enum RunningMode
+    {
         CLI,
         GUI
     };
@@ -173,77 +175,77 @@ public:
 
     //! Initialise the directories
     //! Create the ezechiel's directory if it doesn't exists and copy the global content to it
-    void init ();
+    void init();
 
     //! Delete the Core part
     /** Will delete all the contained objects.
     * Any call to getInstance() will create a new Core object.
     */
-    static void quit ();
+    static void quit();
 
     //! Get the Core's instance
-    static Core* instance ();
+    static Core* instance();
     //! Set the Core's instance
-    static void setInstance (Core *core);
+    static void setInstance(Core* core);
 
     //---------------- STATIC OBJECTS --------------------
 
     //! Get the message handler.
-    CoreMessageHandler* messageHandler ();
+    CoreMessageHandler* messageHandler();
     //! Set the message handler.
-    void setMessageHandler (CoreMessageHandler* mh);
+    void setMessageHandler(CoreMessageHandler* mh);
 
     //! Get the Definitions instance.
-    DefinitionManager* definitionManager ();
+    DefinitionManager* definitionManager();
 
-    void preloadPlugins ();
+    void preloadPlugins();
 
     void createPluginManager();
 
-    ThreadPluginLoader *pluginloader;
+    ThreadPluginLoader* pluginloader;
 
-    QMutex *pluginMutex;
-    QMutex *pluginPreloadMutex;
+    QMutex* pluginMutex;
+    QMutex* pluginPreloadMutex;
 
 
-    QSemaphore *pluginsSem;
+    QSemaphore* pluginsSem;
 
-    QSemaphore *drugSem;
+    QSemaphore* drugSem;
 
     //! Get the plugins manager.
-    PluginManager *pluginManager ();
+    PluginManager* pluginManager();
 
 
-    AbstractRepository *repository ();
+    AbstractRepository* repository();
 
     //! Get the database object.
-//    Database* database ();
+    //    Database* database ();
 
-//    Tucuxi::IDatabase* newdb(QString bewdb = "");
+    //    Tucuxi::IDatabase* newdb(QString bewdb = "");
 
     //! Directly get the database to use.
     //! \sa DB::getDB()
     //DBInterface* db (QString db = "");
 
     //! Get the QApplication running.
-    QCoreApplication* application ();
+    QCoreApplication* application();
 
     //! Get the distributor instance (channel already set).
-    Distributor* distributor ();
+    Distributor* distributor();
 
     //! Get the XML validator
     XmlValidator* xmlValidator();
 
     //! Get the settings.
-    [[nodiscard]] Settings &settings() const;
+    [[nodiscard]] Settings& settings() const;
 
     //-------------- INFOS -------------------
 
     //! Get the Core library build ID.
-    QString buildID ();
+    QString buildID();
 
     //! Get the current Tucuxi's version.
-    Version version (VersionType vType);
+    Version version(VersionType vType);
 
     //-------------- UTILITIES ---------------
 
@@ -261,7 +263,7 @@ public:
      * @param type The path type.
      * @param path The absolute path.
      */
-    void setPath(PathType type, const QString &path);
+    void setPath(PathType type, const QString& path);
 
     //! Get the current language.
     /** Get the current language from the application settings.
@@ -286,10 +288,10 @@ public:
      * be set for the current language.
      * @return True if the translators were successfully set for each component.
      */
-    bool setTranslators(const QStringList &components, const QString &language = QString());
+    bool setTranslators(const QStringList& components, const QString& language = QString());
 
-    ProcessingInterface *getProcessingInterface();
-    void setProcessingInterface( ProcessingInterface *);
+    ProcessingInterface* getProcessingInterface();
+    void setProcessingInterface(ProcessingInterface*);
 
 protected:
     //Constructor
@@ -300,14 +302,14 @@ protected:
 
 private:
     //Copies a directory
-    static bool cpDir(const QString &srcPath, const QString &dstPath);
+    static bool cpDir(const QString& srcPath, const QString& dstPath);
 
     //The settings names
-    static const char *const _stgLanguage;
-    static const char *const _stgCustomDrugPath;
+    static const char* const _stgLanguage;
+    static const char* const _stgCustomDrugPath;
 
     //The core instance
-    static Core *_instance;
+    static Core* _instance;
 
     //Initializes the paths
     void initPaths();
@@ -316,15 +318,15 @@ private:
     void initLanguage();
 
     //The pseudo-singletons
-    CoreMessageHandler *_messageHandler;
-    DefinitionManager *_definitionManager;
-    PluginManager *_pluginManager;
-    AbstractRepository *_repository;
-//    Database *_database;
-    QCoreApplication *_application;
-    Distributor *_distributor;
-    XmlValidator *_xmlValidator;
-    ProcessingInterface *_processingInterface;
+    CoreMessageHandler* _messageHandler;
+    DefinitionManager* _definitionManager;
+    PluginManager* _pluginManager;
+    AbstractRepository* _repository;
+    //    Database *_database;
+    QCoreApplication* _application;
+    Distributor* _distributor;
+    XmlValidator* _xmlValidator;
+    ProcessingInterface* _processingInterface;
 
     //The application paths
     std::array<QString, LAST> _paths;
@@ -335,8 +337,7 @@ class ThreadPluginLoader : public QThread
 {
     Q_OBJECT
 public:
-
-    Core *core;
+    Core* core;
 
     void run() override;
 };

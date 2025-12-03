@@ -23,8 +23,8 @@
 #ifndef MAINWINDOWCONTROLLER_H
 #define MAINWINDOWCONTROLLER_H
 
-#include <QQuickView>
 #include <QDateTime>
+#include <QQuickView>
 
 namespace Tucuxi {
 namespace Gui {
@@ -33,9 +33,9 @@ namespace Admin {
 class InterpretationRequest;
 class Interpretation;
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 #ifdef CONFIG_GUITEST
 class QQmlApplicationEngine;
@@ -50,7 +50,7 @@ class RequestsController;
 class ValidateDrugDialog;
 class PartialRequestListModel;
 
-class fromGuiTest: public QObject
+class fromGuiTest : public QObject
 {
     Q_OBJECT
 public:
@@ -66,25 +66,34 @@ class MainWindowController : public QQuickView
     Q_OBJECT
 
 public:
-    explicit MainWindowController(QObject *parent = nullptr);
+    explicit MainWindowController(QObject* parent = nullptr);
     ~MainWindowController() Q_DECL_OVERRIDE;
 
-    bool event(QEvent *event) Q_DECL_OVERRIDE;
+    bool event(QEvent* event) Q_DECL_OVERRIDE;
 
 #ifdef CONFIG_GUITEST
-    QQmlContext *m_rootContext;
-    QQmlApplicationEngine *engine;
+    QQmlContext* m_rootContext;
+    QQmlApplicationEngine* engine;
 
 #ifdef CONFIG_GUITEST
-    QQuickWindow *getWindow() { return m_window;};
-    InterpretationController *getInterpretationController() { return interpretationController;}
-    RequestsController *getRequestController() { return requestsController;}
+    QQuickWindow* getWindow()
+    {
+        return m_window;
+    };
+    InterpretationController* getInterpretationController()
+    {
+        return interpretationController;
+    }
+    RequestsController* getRequestController()
+    {
+        return requestsController;
+    }
 #endif // CONFIG_GUITEST
 
 #endif // CONFIG_GUITEST
-    QQmlContext *getRootContext();
+    QQmlContext* getRootContext();
 
-    QObject *getRootObject();
+    QObject* getRootObject();
 public slots:
 
     void monitorStatus(QQuickView::Status status);
@@ -104,9 +113,9 @@ public slots:
 
     void goToLoadInterpretation();
 
-    void requestReady(Tucuxi::Gui::Admin::InterpretationRequest *request);
+    void requestReady(Tucuxi::Gui::Admin::InterpretationRequest* request);
 
-    void interpretationReady(Tucuxi::Gui::Admin::Interpretation *interpretation);
+    void interpretationReady(Tucuxi::Gui::Admin::Interpretation* interpretation);
 
     ///
     /// \brief loadInterpretationFile Loads an interpretation file, and loads the interpretation
@@ -114,28 +123,28 @@ public slots:
     /// This function tries to open the interpretation file. If it succeeds, then it creates
     /// the interpretation and emits a signal that will start the GUI interpretation
     ///
-    void loadInterpretationFile(const QString &fileName);
-    void extSlotSetView(const QDateTime &startView, const QDateTime &endView);//emptySlot();
+    void loadInterpretationFile(const QString& fileName);
+    void extSlotSetView(const QDateTime& startView, const QDateTime& endView); //emptySlot();
 
 
 protected:
-
 #ifdef CONFIG_GUITEST
-    QQuickWindow *m_window;
+    QQuickWindow* m_window;
 #endif // CONFIG_GUITEST
 
-    enum {
+    enum
+    {
         HOME,
         FLOW,
         PENDINGREQUESTS
     } currentView;
 
-    InterpretationController *interpretationController;
+    InterpretationController* interpretationController;
 
-    QObject *testObj;
+    QObject* testObj;
 
-    QObject *mainView;
-    QObject *launchView;
+    QObject* mainView;
+    QObject* launchView;
 
     void bindModelsToRootContext();
     void retrieveViewsFromQml();
@@ -147,17 +156,16 @@ protected:
     /// This function tries to open the request file. If it succeeds, then it creates
     /// the interpretation and emits a signal that will start the GUI interpretation
     ///
-    void loadRequestFile(const QString &fileName);
+    void loadRequestFile(const QString& fileName);
 
-    QObject *requestsView;
-    RequestsController *requestsController;
+    QObject* requestsView;
+    RequestsController* requestsController;
 
-    ValidateDrugDialog *_validateDrug;
-
+    ValidateDrugDialog* _validateDrug;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // MAINWINDOWCONTROLLER_H

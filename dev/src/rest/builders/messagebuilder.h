@@ -23,9 +23,9 @@
 #ifndef MESSAGEBUILDER_H
 #define MESSAGEBUILDER_H
 
-#include "messagecontent.h"
-
 #include <QObject>
+
+#include "messagecontent.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -39,22 +39,22 @@ class MessageBuilder : public QObject
     Q_OBJECT
 
 public:
-    explicit MessageBuilder(QObject *parent = nullptr);
+    explicit MessageBuilder(QObject* parent = nullptr);
     ~MessageBuilder() Q_DECL_OVERRIDE;
 
-    [[nodiscard]] virtual Message *message() const = 0;
-    virtual void setMessage(Message *message);
+    [[nodiscard]] virtual Message* message() const = 0;
+    virtual void setMessage(Message* message);
 
     [[nodiscard]] virtual MessageContent messageContent() const = 0;
-    virtual void setMessageContent(const MessageContent &content);
+    virtual void setMessageContent(const MessageContent& content);
 
 protected:
-    const Message *_message;
+    const Message* _message;
     MessageContent _content;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // MESSAGEBUILDER_H

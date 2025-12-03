@@ -70,18 +70,18 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-    class SecurityManager;
+class SecurityManager;
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 #include <QString>
 #include <typeinfo>
 
 
 //------------- Shortcuts for objects ----------------
-#define APPCORE (static_cast<Tucuxi::Gui::AppUtils::AppCore *>(Tucuxi::Gui::Core::Core::instance()))
-#define SECURITY (static_cast<Tucuxi::Gui::AppUtils::AppCore *>(Tucuxi::Gui::Core::Core::instance())->securityManager())
+#define APPCORE (static_cast<Tucuxi::Gui::AppUtils::AppCore*>(Tucuxi::Gui::Core::Core::instance()))
+#define SECURITY (static_cast<Tucuxi::Gui::AppUtils::AppCore*>(Tucuxi::Gui::Core::Core::instance())->securityManager())
 
 
 namespace Tucuxi {
@@ -99,24 +99,23 @@ class DrugManager;
 class AppCore : public Tucuxi::Gui::Core::Core
 {
 public:
-
     //Constructor
     AppCore();
 
-    Tucuxi::Gui::Core::ThreadDrugLoader *drugloader;
+    Tucuxi::Gui::Core::ThreadDrugLoader* drugloader;
 
-    void preloadDrugs ();
-    void createDrugManager ();
+    void preloadDrugs();
+    void createDrugManager();
 
     //! Get the drugs manager.
-    DrugManager *drugManager ();
+    DrugManager* drugManager();
 
-    QMutex *drugPreloadMutex;
+    QMutex* drugPreloadMutex;
 
-    QMutex *drugMutex;
+    QMutex* drugMutex;
+
 private:
-
-    DrugManager *_drugManager;
+    DrugManager* _drugManager;
 
     //Destructor
     ~AppCore() override;
@@ -124,12 +123,12 @@ private:
 #ifndef CONFIG_NOBOTAN
 public:
     //! Get the security manager.
-    Tucuxi::Gui::Core::SecurityManager *securityManager();
+    Tucuxi::Gui::Core::SecurityManager* securityManager();
+
 private:
     //The pseudo-singletons
-    Tucuxi::Gui::Core::SecurityManager *_securityManager;
+    Tucuxi::Gui::Core::SecurityManager* _securityManager;
 #endif // CONFIG_NOBOTAN
-
 };
 } //namespace AppUtils
 } //namespace Gui
@@ -139,8 +138,7 @@ class Tucuxi::Gui::Core::ThreadDrugLoader : public QThread
 {
     Q_OBJECT
 public:
-
-    Tucuxi::Gui::AppUtils::AppCore *core;
+    Tucuxi::Gui::AppUtils::AppCore* core;
 
     void run() override;
 };

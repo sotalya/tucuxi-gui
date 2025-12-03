@@ -27,13 +27,13 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-    enum DATABASEENGINE {
-        SQLITE3,
-        MYSQL
-    };
+enum DATABASEENGINE
+{
+    SQLITE3,
+    MYSQL
+};
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // DATABASE_H
-

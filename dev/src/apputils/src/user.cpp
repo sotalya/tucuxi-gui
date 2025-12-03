@@ -21,26 +21,32 @@
 
 
 #include "apputils/src/user.h"
+
 #include "core/core.h"
 //#include "dbinterface.h"
 
 //The authorizathion names
-const char *const User::_LEVEL_ADMIN_NAME  = QT_TR_NOOP_UTF8("Administrator");
-const char *const User::_LEVEL_USER_NAME   = QT_TR_NOOP_UTF8("Tucuxi User");
-const char *const User::_LEVEL_UNKOWN_NAME = QT_TR_NOOP_UTF8("Unknown Level");
+const char* const User::_LEVEL_ADMIN_NAME = QT_TR_NOOP_UTF8("Administrator");
+const char* const User::_LEVEL_USER_NAME = QT_TR_NOOP_UTF8("Tucuxi User");
+const char* const User::_LEVEL_UNKOWN_NAME = QT_TR_NOOP_UTF8("Unknown Level");
 
 //The authorizathion descriptions
-const char *const User::_LEVEL_ADMIN_DESC  = QT_TR_NOOP_UTF8("An administrator can create new user as well as edit the existing users. He does have full access to the database and software functionalities.");
-const char *const User::_LEVEL_USER_DESC   = QT_TR_NOOP_UTF8("An Tucuxi user can modify its own information and have full access to the database and software functionalities.");
-const char *const User::_LEVEL_UNKOWN_DESC = QT_TR_NOOP_UTF8("Unknown or invalid authorization level.");
+const char* const User::_LEVEL_ADMIN_DESC = QT_TR_NOOP_UTF8(
+        "An administrator can create new user as well as edit the existing users. He does have full access to the database and software functionalities.");
+const char* const User::_LEVEL_USER_DESC = QT_TR_NOOP_UTF8(
+        "An Tucuxi user can modify its own information and have full access to the database and software functionalities.");
+const char* const User::_LEVEL_UNKOWN_DESC = QT_TR_NOOP_UTF8("Unknown or invalid authorization level.");
 
 //Returns a level name
 QString User::levelName(User::Level level)
 {
     switch (level) {
-    case UserLevel:  return tr(_LEVEL_USER_NAME);
-    case AdminLevel: return tr(_LEVEL_ADMIN_NAME);
-    default:         return tr(_LEVEL_UNKOWN_NAME);
+    case UserLevel:
+        return tr(_LEVEL_USER_NAME);
+    case AdminLevel:
+        return tr(_LEVEL_ADMIN_NAME);
+    default:
+        return tr(_LEVEL_UNKOWN_NAME);
     }
 }
 
@@ -48,23 +54,20 @@ QString User::levelName(User::Level level)
 QString User::levelDesc(User::Level level)
 {
     switch (level) {
-    case UserLevel:  return tr(_LEVEL_USER_DESC);
-    case AdminLevel: return tr(_LEVEL_ADMIN_DESC);
-    default:         return tr(_LEVEL_UNKOWN_DESC);
+    case UserLevel:
+        return tr(_LEVEL_USER_DESC);
+    case AdminLevel:
+        return tr(_LEVEL_ADMIN_DESC);
+    default:
+        return tr(_LEVEL_UNKOWN_DESC);
     }
 }
 
 //Constructor
-User::User() : _authorization(UserLevel)
-{
-
-}
+User::User() : _authorization(UserLevel) {}
 
 //Constructor
-User::User(const QString &username, Level level) : _username(username), _authorization(level)
-{
-
-}
+User::User(const QString& username, Level level) : _username(username), _authorization(level) {}
 
 //Checks if the user is valid
 bool User::isValid() const
@@ -79,7 +82,7 @@ QString User::username() const
 }
 
 //Sets the username
-void User::setUsername(const QString &username)
+void User::setUsername(const QString& username)
 {
     _username = username;
 }
@@ -101,7 +104,7 @@ QString User::privateKey() const
 }
 
 //Sets the private key
-bool User::setPrivateKey(const QString &key)
+bool User::setPrivateKey(const QString& key)
 {
     //Check if the username is valid
     if (_username.isEmpty())

@@ -37,11 +37,11 @@ public:
     ~NotificationRequest() override;
 
 private:
-    static const char *const _PATH;
+    static const char* const _PATH;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // NOTIFICATIONREQUEST_H

@@ -1,14 +1,12 @@
 #include "comethitem.h"
+
+#include "comethheadparser.h"
+#include "comethparser.h"
 #include "core.h"
 #include "pluginmanager.h"
-#include "comethparser.h"
-#include "comethheadparser.h"
 
 //Default contructor
-ComethItem::ComethItem(QDomElement node, DomItem *parent) : InnerItem(node, parent)
-{
-
-}
+ComethItem::ComethItem(QDomElement node, DomItem* parent) : InnerItem(node, parent) {}
 
 //Returns the cometh name
 QString ComethItem::name() const

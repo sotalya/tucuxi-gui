@@ -20,31 +20,23 @@
  */
 
 
-#include "sortfilterentitylistproxymodel.h"
 #include <QAbstractTableModel>
-
 #include <QDateTime>
 #include <QQmlEngine>
 #include <QRegularExpression>
 
+#include "sortfilterentitylistproxymodel.h"
+
 using namespace Tucuxi::Gui::GuiUtils;
 
-ProxyModelFilter::ProxyModelFilter(QObject *parent) :
-    QObject(parent),
-    _role(-1),
-    _value(QRegularExpression()),
-    _operation(Equal)
+ProxyModelFilter::ProxyModelFilter(QObject* parent)
+    : QObject(parent), _role(-1), _value(QRegularExpression()), _operation(Equal)
 {
-
 }
 
-ProxyModelFilter::ProxyModelFilter(int role, QVariant value, ProxyModelFilter::Operation operation, QObject *parent) :
-    QObject(parent),
-    _role(role),
-    _value(value),
-    _operation(operation)
+ProxyModelFilter::ProxyModelFilter(int role, QVariant value, ProxyModelFilter::Operation operation, QObject* parent)
+    : QObject(parent), _role(role), _value(value), _operation(operation)
 {
-
 }
 
 ProxyModelFilter::~ProxyModelFilter() = default;
@@ -67,7 +59,7 @@ QVariant ProxyModelFilter::value() const
     return _value;
 }
 
-void ProxyModelFilter::setValue(const QVariant &value)
+void ProxyModelFilter::setValue(const QVariant& value)
 {
     if (_value == value)
         return;
@@ -95,7 +87,7 @@ void ProxyModelFilter::setOperation(Operation operation)
 //    setValue(QRegExp(pattern, cs, QRegExp::FixedString));
 //}
 
-void ProxyModelFilter::setRegExp(const QString &pattern, Qt::CaseSensitivity cs)
+void ProxyModelFilter::setRegExp(const QString& pattern, Qt::CaseSensitivity cs)
 {
     QRegularExpression reg;
     reg.setPattern(pattern);
@@ -109,7 +101,7 @@ void ProxyModelFilter::setRegExp(const QString &pattern, Qt::CaseSensitivity cs)
 //    setValue(QRegExp(pattern, cs, QRegExp::Wildcard));
 //}
 
-bool ProxyModelFilter::accept(const QModelIndex &index) const
+bool ProxyModelFilter::accept(const QModelIndex& index) const
 {
     if (!index.isValid())
         return true;
@@ -128,18 +120,17 @@ bool ProxyModelFilter::accept(const QModelIndex &index) const
     return true;
 }
 
-SortFilterEntityListProxyModel::SortFilterEntityListProxyModel(QObject *parent) :
-    QSortFilterProxyModel(parent),
-    _filters()
+SortFilterEntityListProxyModel::SortFilterEntityListProxyModel(QObject* parent)
+    : QSortFilterProxyModel(parent), _filters()
 {
 }
 
 SortFilterEntityListProxyModel::~SortFilterEntityListProxyModel() = default;
 
-void SortFilterEntityListProxyModel::setSourceModel(QAbstractItemModel *sourceModel)
+void SortFilterEntityListProxyModel::setSourceModel(QAbstractItemModel* sourceModel)
 {
-    if (sourceModel != nullptr){
-        Q_ASSERT(dynamic_cast<QAbstractItemModel *>(sourceModel));
+    if (sourceModel != nullptr) {
+        Q_ASSERT(dynamic_cast<QAbstractItemModel*>(sourceModel));
         QSortFilterProxyModel::setSourceModel(sourceModel);
     }
 }
@@ -150,29 +141,29 @@ void SortFilterEntityListProxyModel::sort(int role, Qt::SortOrder order)
     QSortFilterProxyModel::sort(0, order);
 }
 
-bool SortFilterEntityListProxyModel::insertRows(int row, int count, const QModelIndex &parent)
+bool SortFilterEntityListProxyModel::insertRows(int row, int count, const QModelIndex& parent)
 {
     return QSortFilterProxyModel::insertRows(row, count, parent);
 }
 
-bool SortFilterEntityListProxyModel::removeRows(int row, int count, const QModelIndex &parent)
+bool SortFilterEntityListProxyModel::removeRows(int row, int count, const QModelIndex& parent)
 {
     return QSortFilterProxyModel::removeRows(row, count, parent);
 }
 
-bool SortFilterEntityListProxyModel::appendRows(int count, const QModelIndex &parent)
+bool SortFilterEntityListProxyModel::appendRows(int count, const QModelIndex& parent)
 {
     return sourceModel()->insertRows(sourceModel()->rowCount(), count, parent);
 }
 
-bool SortFilterEntityListProxyModel::prependRows(int count, const QModelIndex &parent)
+bool SortFilterEntityListProxyModel::prependRows(int count, const QModelIndex& parent)
 {
     return sourceModel()->insertRows(0, count, parent);
 }
 
 void SortFilterEntityListProxyModel::removeFilter(int role)
 {
-    QList<ProxyModelFilter *> removed = _filters.values(role);
+    QList<ProxyModelFilter*> removed = _filters.values(role);
     if (removed.isEmpty())
         return;
 
@@ -187,7 +178,7 @@ void SortFilterEntityListProxyModel::removeFilter(int role)
     invalidateFilter();
 }
 
-void SortFilterEntityListProxyModel::setFilter(ProxyModelFilter *filter)
+void SortFilterEntityListProxyModel::setFilter(ProxyModelFilter* filter)
 {
     if (_filters.values(filter->role()).contains(filter))
         return;
@@ -200,7 +191,7 @@ void SortFilterEntityListProxyModel::setFilter(ProxyModelFilter *filter)
     invalidateFilter();
 }
 
-bool SortFilterEntityListProxyModel::filterAcceptsRow(int source_row, const QModelIndex &source_parent) const
+bool SortFilterEntityListProxyModel::filterAcceptsRow(int source_row, const QModelIndex& source_parent) const
 {
     //Q_UNUSED(source_parent);
 
@@ -212,7 +203,7 @@ bool SortFilterEntityListProxyModel::filterAcceptsRow(int source_row, const QMod
     QModelIndex index = sourceModel()->index(source_row, 0);
     Q_ASSERT(index.isValid());
 
-    QList<ProxyModelFilter *> filters = _filters.values();
+    QList<ProxyModelFilter*> filters = _filters.values();
 
     for (int i = 0; i < filters.count(); ++i)
         if (!filters.at(i)->accept(index))

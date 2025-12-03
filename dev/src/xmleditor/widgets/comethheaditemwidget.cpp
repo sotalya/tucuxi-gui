@@ -1,9 +1,10 @@
 #include "comethheaditemwidget.h"
-#include "ui_comethheaditemwidget.h"
+
 #include "core.h"
 #include "pluginmanager.h"
+#include "ui_comethheaditemwidget.h"
 
-ComethHeadItemWidget::ComethHeadItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::ComethHeadItemWidget)
+ComethHeadItemWidget::ComethHeadItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::ComethHeadItemWidget)
 {
     ui->setupUi(this);
 

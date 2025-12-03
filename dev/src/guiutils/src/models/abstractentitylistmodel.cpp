@@ -20,27 +20,22 @@
  */
 
 
-#include "abstractentitylistmodel.h"
-
 #include <QUndoStack>
+
+#include "abstractentitylistmodel.h"
 
 using namespace Tucuxi::Gui::GuiUtils;
 
-AbstractEntityListModel::AbstractEntityListModel(QObject *parent) :
-    AbstractEntityModel(parent)
+AbstractEntityListModel::AbstractEntityListModel(QObject* parent) : AbstractEntityModel(parent) {}
+
+AbstractEntityListModel::AbstractEntityListModel(QUndoStack* undoStack, QObject* parent)
+    : AbstractEntityModel(undoStack, parent)
 {
-
-}
-
-AbstractEntityListModel::AbstractEntityListModel(QUndoStack *undoStack, QObject *parent) :
-    AbstractEntityModel(undoStack, parent)
-{
-
 }
 
 AbstractEntityListModel::~AbstractEntityListModel() = default;
 
-void AbstractEntityListModel::updateRow(int row, const QVector<int> &roles)
+void AbstractEntityListModel::updateRow(int row, const QVector<int>& roles)
 {
     if (row < 0 || row >= rowCount())
         return;
@@ -49,11 +44,11 @@ void AbstractEntityListModel::updateRow(int row, const QVector<int> &roles)
     emit dataChanged(index, index, roles);
 }
 
-bool AbstractEntityListModel::insertRows(int row, int count, const QModelIndex &parent)
+bool AbstractEntityListModel::insertRows(int row, int count, const QModelIndex& parent)
 {
     Q_UNUSED(parent);
 
-    if (row < 0  || row > rowCount())
+    if (row < 0 || row > rowCount())
         return false;
     if (count < 1)
         return false;
@@ -62,11 +57,11 @@ bool AbstractEntityListModel::insertRows(int row, int count, const QModelIndex &
     return true;
 }
 
-bool AbstractEntityListModel::removeRows(int row, int count, const QModelIndex &parent)
+bool AbstractEntityListModel::removeRows(int row, int count, const QModelIndex& parent)
 {
     Q_UNUSED(parent);
 
-    if (row < 0  || row + count > rowCount())
+    if (row < 0 || row + count > rowCount())
         return false;
     if (count < 1)
         return false;
@@ -75,7 +70,7 @@ bool AbstractEntityListModel::removeRows(int row, int count, const QModelIndex &
     return true;
 }
 
-void AbstractEntityListModel::insertRowsImpl(int at, int count, const Tucuxi::Gui::Core::SharedEntitySet &entities)
+void AbstractEntityListModel::insertRowsImpl(int at, int count, const Tucuxi::Gui::Core::SharedEntitySet& entities)
 {
     Q_UNUSED(at);
     Q_UNUSED(count);
@@ -89,11 +84,8 @@ Tucuxi::Gui::Core::SharedEntitySet AbstractEntityListModel::removeRowsImpl(int a
     return Tucuxi::Gui::Core::SharedEntitySet();
 }
 
-InsertRowsCommand::InsertRowsCommand(int row, int count, AbstractEntityListModel *model) :
-    QUndoCommand(),
-    _model(model),
-    _at(row),
-    _count(count)
+InsertRowsCommand::InsertRowsCommand(int row, int count, AbstractEntityListModel* model)
+    : QUndoCommand(), _model(model), _at(row), _count(count)
 {
     Q_ASSERT(model);
     Q_ASSERT(row >= 0 && row <= _model->rowCount());
@@ -120,12 +112,8 @@ void InsertRowsCommand::undo()
     //ToDo: Delete the removed entities from the DB ?
 }
 
-RemoveRowsCommand::RemoveRowsCommand(int row, int count, AbstractEntityListModel *model) :
-    QUndoCommand(),
-    _model(model),
-    _removed(),
-    _at(row),
-    _count(count)
+RemoveRowsCommand::RemoveRowsCommand(int row, int count, AbstractEntityListModel* model)
+    : QUndoCommand(), _model(model), _removed(), _at(row), _count(count)
 {
     Q_ASSERT(model);
     Q_ASSERT(row >= 0 && row + count <= _model->rowCount());

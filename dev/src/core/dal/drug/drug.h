@@ -23,9 +23,9 @@
 #ifndef DRUG_H
 #define DRUG_H
 
+#include "core/dal/amount.h"
 #include "core/dal/entity.h"
 #include "core/utils/ezutils.h"
-#include "core/dal/amount.h"
 
 Q_MOC_INCLUDE("core/dal/drug/adme.h")
 Q_MOC_INCLUDE("core/dal/drug/concentrations.h")
@@ -77,9 +77,8 @@ class Analyte : public Entity
     AUTO_PROPERTY_DECL(TranslatableString*, name, Name)
     AMOUNT_PROPERTY_DECL(Amount, molarMass, MolarMass)
 
-    protected:
-
-        Q_INVOKABLE Analyte(AbstractRepository *repository, QObject* parent);
+protected:
+    Q_INVOKABLE Analyte(AbstractRepository* repository, QObject* parent);
 };
 
 QML_POINTERLIST_CLASS_DECL(AnalyteList, Analyte)
@@ -99,9 +98,7 @@ class ActiveSubstance : public Entity
     AUTO_PROPERTY_DECL(AnalyteList*, analytes, Analytes)
 
 protected:
-
-    Q_INVOKABLE ActiveSubstance(AbstractRepository *repository, QObject* parent);
-
+    Q_INVOKABLE ActiveSubstance(AbstractRepository* repository, QObject* parent);
 };
 
 QML_POINTERLIST_CLASS_DECL(ActiveSubstanceList, ActiveSubstance)
@@ -123,9 +120,7 @@ class LightActiveSubstance : public Entity
     }
 
 protected:
-
-    Q_INVOKABLE LightActiveSubstance(AbstractRepository *repository, QObject* parent);
-
+    Q_INVOKABLE LightActiveSubstance(AbstractRepository* repository, QObject* parent);
 };
 
 QML_POINTERLIST_CLASS_DECL(LightActiveSubstanceList, LightActiveSubstance)
@@ -142,10 +137,10 @@ class DrugModel : public Entity
     AUTO_PROPERTY_DECL(ActiveSubstance*, activeSubstance, ActiveSubstance)
     TRANSLATABLE_STRING_PROPERTY_DECL(domainName, DomainName)
     AUTO_PROPERTY_DECL(QString, drugModelId, DrugModelId)
-//    AUTO_PROPERTY_DECL(QStringList, atc, Atc)
+    //    AUTO_PROPERTY_DECL(QStringList, atc, Atc)
     AUTO_PROPERTY_DECL(QString, indication, Indication)
     AUTO_PROPERTY_DECL(QString, population, Population)
-//    TRANSLATABLE_STRING_PROPERTY_DECL(name, Name)
+    //    TRANSLATABLE_STRING_PROPERTY_DECL(name, Name)
     AUTO_PROPERTY_DECL(TranslatableString*, name, Name)
     TRANSLATABLE_STRING_PROPERTY_DECL(studyName, StudyName)
     TRANSLATABLE_STRING_PROPERTY_DECL(descriptions, Descriptions)
@@ -158,12 +153,12 @@ class DrugModel : public Entity
     AUTO_PROPERTY_DECL(ValidInfusions*, infusions, Infusions)
     AUTO_PROPERTY_DECL(ValidIntervals*, intervals, Intervals)
     AUTO_PROPERTY_DECL(DrugVariateList*, covariates, Covariates)
-//    AUTO_PROPERTY_DECL(QStringList, brands, Brands)
+    //    AUTO_PROPERTY_DECL(QStringList, brands, Brands)
     AUTO_PROPERTY_DECL(TargetList*, targets, Targets)
     AMOUNT_PROPERTY_DECL(Amount, molarMass, MolarMass)
     AUTO_PROPERTY_DECL(ParameterSet*, parameters, Parameters)
     AUTO_PROPERTY_DECL(ErrorModel*, errorModel, ErrorModel)
-    AUTO_PROPERTY_DECL(MetaData*,metaData,MetaData)
+    AUTO_PROPERTY_DECL(MetaData*, metaData, MetaData)
     AUTO_PROPERTY_DECL(QString, pkModelId, PkModelId)
     AUTO_PROPERTY_DECL(QString, studyAuthors, StudyAuthors)
     TRANSLATABLE_STRING_PROPERTY_DECL(headComments, HeadComments)
@@ -174,13 +169,13 @@ class DrugModel : public Entity
     AUTO_PROPERTY_DECL(QString, defaultUnit, DefaultUnit)
 
 protected:
-    Q_INVOKABLE DrugModel(AbstractRepository *repository, const Descriptor &descriptor);
+    Q_INVOKABLE DrugModel(AbstractRepository* repository, const Descriptor& descriptor);
 
 public: // YTA: To be checked and put protected
-    Q_INVOKABLE DrugModel(AbstractRepository *repository, const DrugXmlDescriptor *descriptor);
+    Q_INVOKABLE DrugModel(AbstractRepository* repository, const DrugXmlDescriptor* descriptor);
 
-     // YTA: Needed by ApputilsFactory which is outside core. Should be solved...
-    Q_INVOKABLE DrugModel(AbstractRepository *repository = nullptr, QObject* parent = nullptr);
+    // YTA: Needed by ApputilsFactory which is outside core. Should be solved...
+    Q_INVOKABLE DrugModel(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
 
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
@@ -190,35 +185,43 @@ public: // YTA: To be checked and put protected
 public:
     [[nodiscard]] bool withPna() const;
     [[nodiscard]] Descriptor descriptor() const;
-    void setDescriptor(const Descriptor &descriptor);
+    void setDescriptor(const Descriptor& descriptor);
 
     [[nodiscard]] QString description() const;
-    void setDescription(const QString &description);
+    void setDescription(const QString& description);
 
-//    QList<DrugVariate*> covariates() const;
-//    void setCovariates(const QList<DrugVariate*> &covariates);
+    //    QList<DrugVariate*> covariates() const;
+    //    void setCovariates(const QList<DrugVariate*> &covariates);
 
-//    ParameterSet* parameters() const;
-//    void setParameters(ParameterSet* parameters);
+    //    ParameterSet* parameters() const;
+    //    void setParameters(ParameterSet* parameters);
 
-    std::string getSignName() { return signName; }
-    std::string getSignOgranization() { return signOrganization; }
-    std::string getSignLocality() { return signLocality; }
+    std::string getSignName()
+    {
+        return signName;
+    }
+    std::string getSignOgranization()
+    {
+        return signOrganization;
+    }
+    std::string getSignLocality()
+    {
+        return signLocality;
+    }
 
 signals:
     void modelidChanged(QString);
-//    void parametersChanged(ParameterSet*);
+    //    void parametersChanged(ParameterSet*);
 
 private:
     Descriptor _descriptor;
     QString _modelId;
-//    QList<DrugVariate*> _covariates;
-//    ParameterSet* _parameters;
+    //    QList<DrugVariate*> _covariates;
+    //    ParameterSet* _parameters;
 
     std::string signName = "Unknown";
     std::string signOrganization = "Unknown";
     std::string signLocality = "Unknown";
-
 };
 
 QML_POINTERLIST_CLASS_DECL(DrugModelList, DrugModel)

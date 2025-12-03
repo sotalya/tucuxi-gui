@@ -21,10 +21,11 @@
 
 
 #include "core/dal/drug/drugvariate.h"
+
 #include "core/core.h"
-#include "core/definitionmanager.h"
 #include "core/dal/drug/operation.h"
 #include "core/dal/drug/translatablestring.h"
+#include "core/definitionmanager.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -46,33 +47,33 @@ AUTO_PROPERTY_IMPL(DrugVariate, TranslatableString*, comments, Comments)
 
 
 //Contructor
-DrugVariate::DrugVariate(AbstractRepository *repository, QObject* parent, const QString &covariateId, const QDateTime &date) :
-   Entity(repository, parent),
-//   _date(date),
-    _covariateType(CovariateType::Standard),
-   _quantity(CoreFactory::createEntity<OperableAmount>(repository, this)),
-   _description(""),
-   _type(QMetaType::Int),
-   _automatic(false),
-   _visualNameTranslation(CoreFactory::createEntity<TranslatableString>(repository,this)),
-   _descriptionTranslation(CoreFactory::createEntity<TranslatableString>(repository,this)),
-   _comments(CoreFactory::createEntity<TranslatableString>(repository,this))
+DrugVariate::DrugVariate(
+        AbstractRepository* repository, QObject* parent, const QString& covariateId, const QDateTime& date)
+    : Entity(repository, parent),
+      //   _date(date),
+      _covariateType(CovariateType::Standard), _quantity(CoreFactory::createEntity<OperableAmount>(repository, this)),
+      _description(""), _type(QMetaType::Int), _automatic(false),
+      _visualNameTranslation(CoreFactory::createEntity<TranslatableString>(repository, this)),
+      _descriptionTranslation(CoreFactory::createEntity<TranslatableString>(repository, this)),
+      _comments(CoreFactory::createEntity<TranslatableString>(repository, this))
 {
     setCovariateId(covariateId);
     _quantity->setValue(0);
 }
 
 //Constructor
-DrugVariate::DrugVariate(AbstractRepository *repository, QObject* parent, const QString& covariateId, const QDateTime &date, double value) :
-    Entity(repository, parent),
-    _covariateId(covariateId),
-//    _date(date),
-    _quantity(CoreFactory::createEntity<OperableAmount>(repository, this)),
-    _type(QMetaType::Int),
-    _automatic(false),
-    _visualNameTranslation(CoreFactory::createEntity<TranslatableString>(repository,this)),
-    _descriptionTranslation(CoreFactory::createEntity<TranslatableString>(repository,this)),
-    _comments(CoreFactory::createEntity<TranslatableString>(repository,this))
+DrugVariate::DrugVariate(
+        AbstractRepository* repository,
+        QObject* parent,
+        const QString& covariateId,
+        const QDateTime& date,
+        double value)
+    : Entity(repository, parent), _covariateId(covariateId),
+      //    _date(date),
+      _quantity(CoreFactory::createEntity<OperableAmount>(repository, this)), _type(QMetaType::Int), _automatic(false),
+      _visualNameTranslation(CoreFactory::createEntity<TranslatableString>(repository, this)),
+      _descriptionTranslation(CoreFactory::createEntity<TranslatableString>(repository, this)),
+      _comments(CoreFactory::createEntity<TranslatableString>(repository, this))
 
 {
     _quantity->setValue(value);
@@ -82,8 +83,8 @@ DrugVariate::DrugVariate(AbstractRepository *repository, QObject* parent, const 
 //Returns a string description of the covariate
 QString DrugVariate::toString() const
 {
-//    if (!isValid())
-//        return QString("Invalid covariate");
+    //    if (!isValid())
+    //        return QString("Invalid covariate");
 
     if (_quantity->unit().name().isEmpty())
         return QString("%1: %2").arg(getCovariateId()).arg(_quantity->value());
@@ -99,15 +100,15 @@ void DrugVariate::operator=(double value)
 }
 
 //Compares the covariate with another
-bool DrugVariate::operator ==(const DrugVariate &other) const
+bool DrugVariate::operator==(const DrugVariate& other) const
 {
     return _id == other._id &&
-//            _date == other._date &&
-            _quantity->value() == other.getQuantity()->value();
+           //            _date == other._date &&
+           _quantity->value() == other.getQuantity()->value();
 }
 
 //Compares the covariate with another
-bool DrugVariate::operator !=(const DrugVariate &other) const
+bool DrugVariate::operator!=(const DrugVariate& other) const
 {
     return !(*this == other);
 }

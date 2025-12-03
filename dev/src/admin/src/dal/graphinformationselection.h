@@ -24,8 +24,8 @@
 #define GRAPHINFORMATIONSELECTION_H
 
 #include "core/dal/entity.h"
-#include "steptypes.h"
 #include "curvetypes.h"
+#include "steptypes.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -37,10 +37,16 @@ struct GraphInfo
     bool visible;
 };
 
-typedef enum { Perc5_95 = 0, Perc10_90, Perc25_75, Perc50 } PercentileRangeEnum;
-}
-}
-}
+typedef enum
+{
+    Perc5_95 = 0,
+    Perc10_90,
+    Perc25_75,
+    Perc50
+} PercentileRangeEnum;
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::PercentileRangeEnum)
 
@@ -84,30 +90,31 @@ class GraphInformationSelection : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY_DECL(bool, displayLiveAnnotations, DisplayLiveAnnotations)
 
 
-    public:
-        void setCurrentTab(StepType::Enum step);
-        Q_INVOKABLE void setAvailable(Tucuxi::Gui::Admin::CurveType::Enum curveType, bool isAvailable);
-        Q_INVOKABLE void setAvailable(Tucuxi::Gui::Admin::StepType::Enum stepType, CurveType::Enum curveType, bool isAvailable);
-        Q_INVOKABLE void saveSettings();
-        Q_INVOKABLE void setPercentile(Tucuxi::Gui::Admin::PercentileRangeEnum percentileRange, bool isAvailable);
-        [[nodiscard]] Q_INVOKABLE QString getCurrentTab() const;
+public:
+    void setCurrentTab(StepType::Enum step);
+    Q_INVOKABLE void setAvailable(Tucuxi::Gui::Admin::CurveType::Enum curveType, bool isAvailable);
+    Q_INVOKABLE void setAvailable(
+            Tucuxi::Gui::Admin::StepType::Enum stepType, CurveType::Enum curveType, bool isAvailable);
+    Q_INVOKABLE void saveSettings();
+    Q_INVOKABLE void setPercentile(Tucuxi::Gui::Admin::PercentileRangeEnum percentileRange, bool isAvailable);
+    [[nodiscard]] Q_INVOKABLE QString getCurrentTab() const;
 
-    protected:
-        Q_INVOKABLE GraphInformationSelection(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
+protected:
+    Q_INVOKABLE GraphInformationSelection(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
 
-    private:
-        void initStep(Tucuxi::Gui::Admin::StepType::Enum stepType, std::array<bool, CurveType::size> curveInfo);
-        void updateProperties();
-        void loadDisplayParametersSettings();
+private:
+    void initStep(Tucuxi::Gui::Admin::StepType::Enum stepType, std::array<bool, CurveType::size> curveInfo);
+    void updateProperties();
+    void loadDisplayParametersSettings();
 
-	private:
-        std::array<std::array<GraphInfo, CurveType::size>, StepType::size> _graphInfo;
-        StepType::Enum _currentStep;
-        QMap<QString, QVariant> _parametersSettingsMap;
+private:
+    std::array<std::array<GraphInfo, CurveType::size>, StepType::size> _graphInfo;
+    StepType::Enum _currentStep;
+    QMap<QString, QVariant> _parametersSettingsMap;
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // GRAPHINFORMATIONSELECTION_H

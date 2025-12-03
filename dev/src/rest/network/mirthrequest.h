@@ -37,29 +37,29 @@ class MirthRequest : public QNetworkRequest
 {
 
 public:
-    static void updateDefaultScheme(const QString &scheme);
-    static void updateDefaultUsername(const QString &username);
-    static void updateDefaultPassword(const QString &password);
-    static void updateDefaultHost(const QString &host);
+    static void updateDefaultScheme(const QString& scheme);
+    static void updateDefaultUsername(const QString& username);
+    static void updateDefaultPassword(const QString& password);
+    static void updateDefaultHost(const QString& host);
     static void updateDefaultPort(int port);
-    static void updateDefaultBasePath(const QString &basePath);
-    static void updateDefaultPath(const QString &path);
+    static void updateDefaultBasePath(const QString& basePath);
+    static void updateDefaultPath(const QString& path);
 
     MirthRequest();
     virtual ~MirthRequest() = 0;
 
     [[nodiscard]] virtual QByteArray postData() const;
 
-    virtual void setMessage(Message *message);
+    virtual void setMessage(Message* message);
     virtual void clearMessage();
 
 protected:
-    void updateScheme(const QString &scheme);
-    void updateUsername(const QString &username);
-    void updatePassword(const QString &password);
-    void updateHost(const QString &host);
+    void updateScheme(const QString& scheme);
+    void updateUsername(const QString& username);
+    void updatePassword(const QString& password);
+    void updateHost(const QString& host);
     void updatePort(int port);
-    void updatePath(const QString &path);
+    void updatePath(const QString& path);
 
 private:
     static QString _DEFAULT_SCHEME;
@@ -83,8 +83,8 @@ private:
     QString _path;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // MIRTHREQUEST_H

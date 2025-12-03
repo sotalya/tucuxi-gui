@@ -26,8 +26,8 @@
 #include <QObject>
 
 #include "core/dal/drug/operableamount.h"
-#include "core/utils/ezutils.h"
 #include "core/dal/entity.h"
+#include "core/utils/ezutils.h"
 
 Q_MOC_INCLUDE("core/dal/uncastedvalue.h")
 
@@ -52,15 +52,20 @@ class CoreMeasure : public Entity
     AUTO_PROPERTY_DECL(UncastedValueList*, uncastedValues, UncastedValues)
 
 protected:
-
-    Q_INVOKABLE explicit CoreMeasure(AbstractRepository *repository = nullptr, QObject *parent = nullptr);
-    Q_INVOKABLE CoreMeasure(AbstractRepository *repository, QDateTime moment, IdentifiableAmount* amount, QString analyteId, bool enable, ident dbid = -1);
+    Q_INVOKABLE explicit CoreMeasure(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE CoreMeasure(
+            AbstractRepository* repository,
+            QDateTime moment,
+            IdentifiableAmount* amount,
+            QString analyteId,
+            bool enable,
+            ident dbid = -1);
 
 public:
-    void convert(const Unit &getUnit);
-//    bool isValid();
-    bool operator== ( CoreMeasure* other );
-    bool operator!= ( CoreMeasure* other );
+    void convert(const Unit& getUnit);
+    //    bool isValid();
+    bool operator==(CoreMeasure* other);
+    bool operator!=(CoreMeasure* other);
 };
 
 

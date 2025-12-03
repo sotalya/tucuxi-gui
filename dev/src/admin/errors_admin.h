@@ -29,11 +29,10 @@ namespace Tucuxi {
 namespace Gui {
 namespace Admin {
 
-    EZERROR(ADMIN, NOEZERROR,"There is no error.")
+EZERROR(ADMIN, NOEZERROR, "There is no error.")
 
-}//namespace Admin
-}//namespace Gui
-}//namespace Tucuxi
+} //namespace Admin
+} //namespace Gui
+} //namespace Tucuxi
 
 #endif // ADMINERRORS
-

@@ -34,12 +34,12 @@ class OutgoingXmlMessage : public XmlMessage
     Q_OBJECT
 
 public:
-    explicit OutgoingXmlMessage(QObject *parent = nullptr);
+    explicit OutgoingXmlMessage(QObject* parent = nullptr);
     ~OutgoingXmlMessage() Q_DECL_OVERRIDE;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // OUTGOINGXMLMESSAGE_H

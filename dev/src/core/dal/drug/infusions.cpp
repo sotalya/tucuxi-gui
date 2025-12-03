@@ -40,5 +40,3 @@ QML_POINTERLIST_CLASS_IMPL(InfusionList, ValidInfusion)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-
-

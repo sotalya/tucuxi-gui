@@ -24,18 +24,17 @@
 #define INTERPRETATIONCONTROLER_H
 
 
-#include <QQuickView>
-#include <QList>
 #include <QDateTime>
+#include <QList>
+#include <QQuickView>
 //#include <QWebEngineView>
 //#include <QWebChannel>
-#include <QtWebSockets/QtWebSockets>
 #include <QtWebSockets/QWebSocketServer>
+#include <QtWebSockets/QtWebSockets>
 
-#include "core/utils/autoproperty.h"
-
-#include "guiutils/src/calculationcontroller.h"
 #include "admin/src/dal/sentencepalette.h"
+#include "core/utils/autoproperty.h"
+#include "guiutils/src/calculationcontroller.h"
 
 Q_MOC_INCLUDE("core/dal/corepatient.h")
 Q_MOC_INCLUDE("core/dal/drug/drug.h")
@@ -51,9 +50,9 @@ class Interpretation;
 class Patient;
 class GraphInformationSelection;
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -75,9 +74,9 @@ class ActiveSubstance;
 class AdminList;
 class DMAdminList;
 class DosageHistory;
-}
-}
-}
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 class QPrinter;
 
@@ -102,7 +101,8 @@ class AdjustmentTabController;
 class DrugTabController;
 class ValidationTabController;
 
-enum class EViewRangeUpdateContext {
+enum class EViewRangeUpdateContext
+{
     Start,
     Dosage,
     AdjustmentDate,
@@ -136,7 +136,8 @@ class InterpretationController : public QObject
     Q_PROPERTY(Tucuxi::Gui::Core::DrugModelList* drugs READ getDrugs NOTIFY drugsChanged)
 
     //! This property is used by DrugTab.qml
-    Q_PROPERTY(Tucuxi::Gui::Core::LightActiveSubstanceList* activeSubstances READ getActiveSubstances NOTIFY activeSubstancesChanged)
+    Q_PROPERTY(Tucuxi::Gui::Core::LightActiveSubstanceList* activeSubstances READ getActiveSubstances NOTIFY
+                       activeSubstancesChanged)
 
 
     //! This property is used by DrugTab.qml
@@ -145,7 +146,8 @@ class InterpretationController : public QObject
     //! This property exposes the current patient.
     //! It is used by the FlowInformationPanel to display information about the current patient
     //! Compared to the previous properties, it is modified by the PatientTab
-    Q_PROPERTY(Tucuxi::Gui::Admin::Patient* currentPatient READ getCurrentPatient WRITE setCurrentPatient NOTIFY newCurrentPatient)
+    Q_PROPERTY(Tucuxi::Gui::Admin::Patient* currentPatient READ getCurrentPatient WRITE setCurrentPatient NOTIFY
+                       newCurrentPatient)
 
 
     //! This property exposes the current drugModel.
@@ -170,7 +172,8 @@ class InterpretationController : public QObject
 
     //! This property is used by ValidationTab.qml and ReportTab.xml
     //! Only used in request mode
-    Q_PROPERTY(bool isInterpretationValidated READ isInterpretationValid WRITE validateInterpretation NOTIFY interpretationValidated)
+    Q_PROPERTY(bool isInterpretationValidated READ isInterpretationValid WRITE validateInterpretation NOTIFY
+                       interpretationValidated)
 
     Q_PROPERTY(QString defaultUnit READ getDefaultUnit WRITE setDefaultUnit NOTIFY defaultUnitChanged)
     Q_PROPERTY(double chartscale READ getChartscale WRITE setChartscale NOTIFY chartscaleChanged)
@@ -182,58 +185,81 @@ class InterpretationController : public QObject
     STD_PROPERTY_DECL(QString, reportFileName, ReportFileName);
 
 public:
-
     // Get the flow view
-    [[nodiscard]] QObject *view() const;
+    [[nodiscard]] QObject* view() const;
 
     // ToDo-MVC ///////////////////////////////////////////////////////////////
     // Probably better in a report controler, along with all the report stuff
     // ////////////////////////////////////////////////////////////////////////
 
 
-    enum PublicationType {
+    enum PublicationType
+    {
         Pdf,
         Printer,
         Remote
     };
     Q_ENUM(PublicationType)
 
-    explicit InterpretationController(QObject *parent = nullptr);
+    explicit InterpretationController(QObject* parent = nullptr);
     ~InterpretationController() Q_DECL_OVERRIDE;
 
-    void initAfterQmlLoading(QObject *root, QQmlContext *rootContext);
+    void initAfterQmlLoading(QObject* root, QQmlContext* rootContext);
 
     Tucuxi::Gui::Admin::Patient* _currentPatient;
 
-    void setCurrentPatient(Tucuxi::Gui::Admin::Patient *patient);
-    [[nodiscard]] Tucuxi::Gui::Admin::Patient * getCurrentPatient() const;
+    void setCurrentPatient(Tucuxi::Gui::Admin::Patient* patient);
+    [[nodiscard]] Tucuxi::Gui::Admin::Patient* getCurrentPatient() const;
 
-    Tucuxi::Gui::Core::DrugModelList* getDrugs() { return _drugs; }
-    Tucuxi::Gui::Core::DrugModelList* getDrugModels() { return _drugModelsForCurrentSubstance; }
-    Tucuxi::Gui::Core::LightActiveSubstanceList* getActiveSubstances() { return _activeSubstances; }
-    Tucuxi::Gui::Core::CorePatientList* getPatients() { return _patients; }
+    Tucuxi::Gui::Core::DrugModelList* getDrugs()
+    {
+        return _drugs;
+    }
+    Tucuxi::Gui::Core::DrugModelList* getDrugModels()
+    {
+        return _drugModelsForCurrentSubstance;
+    }
+    Tucuxi::Gui::Core::LightActiveSubstanceList* getActiveSubstances()
+    {
+        return _activeSubstances;
+    }
+    Tucuxi::Gui::Core::CorePatientList* getPatients()
+    {
+        return _patients;
+    }
 
     QString getDefaultUnit();
 
     void setDefaultUnit(QString unit);
 
-    double getChartscale() { return _chartscale; }
-    void setChartscale(const double scale) {
+    double getChartscale()
+    {
+        return _chartscale;
+    }
+    void setChartscale(const double scale)
+    {
         _chartscale = scale;
-        emit chartscaleChanged(_chartscale); }
+        emit chartscaleChanged(_chartscale);
+    }
 
     Q_INVOKABLE QVariantHash hashToJS(QVariant);
 
-    Q_INVOKABLE double getViewRangeMin() { return static_cast<double>(_minX.toMSecsSinceEpoch() / 1000); }
-    Q_INVOKABLE double getViewRangeMax() { return static_cast<double>(_maxX.toMSecsSinceEpoch() / 1000); }
+    Q_INVOKABLE double getViewRangeMin()
+    {
+        return static_cast<double>(_minX.toMSecsSinceEpoch() / 1000);
+    }
+    Q_INVOKABLE double getViewRangeMax()
+    {
+        return static_cast<double>(_maxX.toMSecsSinceEpoch() / 1000);
+    }
     Q_INVOKABLE void resetViewRange();
     Q_INVOKABLE void shiftViewRange(double dX);
     Q_INVOKABLE void zoomViewRange(double f);
-    void setDateViewRange(const QDateTime &date);
-    Q_INVOKABLE void setViewRange(const QDateTime &minX, const QDateTime &maxX);
+    void setDateViewRange(const QDateTime& date);
+    Q_INVOKABLE void setViewRange(const QDateTime& minX, const QDateTime& maxX);
     Q_INVOKABLE void goToNextEvent();
     Q_INVOKABLE void goToPreviousEvent();
-    Q_INVOKABLE void goToDate(const QDateTime &date);
+    Q_INVOKABLE void goToDate(const QDateTime& date);
     QList<QDateTime> buildEventsList();
 
     Q_INVOKABLE void updateSexAndAgeCovariates();
@@ -247,7 +273,7 @@ public:
     Q_INVOKABLE bool isTesting();
 
     // Translate a Url into a local file string
-    Q_INVOKABLE QString handleFileChosen(const QString &urlString);
+    Q_INVOKABLE QString handleFileChosen(const QString& urlString);
 
     ///
     /// \brief saveStatistics
@@ -260,7 +286,8 @@ public:
     /// Show statistics in a dialog
     void showStatistics(int what);
 
-    bool associateFormulationToRoute(Tucuxi::Gui::Core::DosageHistory *dosageHistory, Tucuxi::Gui::Core::DMAdminList *adminList);
+    bool associateFormulationToRoute(
+            Tucuxi::Gui::Core::DosageHistory* dosageHistory, Tucuxi::Gui::Core::DMAdminList* adminList);
 
     Q_INVOKABLE QByteArray interpretationToJson();
 
@@ -305,15 +332,15 @@ signals:
 public slots:
 
     void goToSaveInterpretation();
-    void saveInterpretation(const QString &);
+    void saveInterpretation(const QString&);
 
     void publishReport(QImage);
     void resetReqState();
-//    QVariant getGraphDrugData();
+    //    QVariant getGraphDrugData();
     void setReportTabShow(QVariant);
 
     void currentTabChanged(int index);
-//    void currentTimeChanged(QDateTime time);
+    //    void currentTimeChanged(QDateTime time);
     void currentDomainChanged(int index);
 
     /**
@@ -328,7 +355,6 @@ public slots:
 
 
 public:
-
     /**
      * @brief acceptAndQuit Check if the flow can be deleted to start a new flow
      * @return true if the user validated the fact that the flow data can be discarded, false else
@@ -342,7 +368,7 @@ public:
      * This function is one of the two to start an interpretation flow, the other one
      * being startNewPatient().
      */
-    void startInterpretationRequest(Tucuxi::Gui::Admin::InterpretationRequest *_interpretation);
+    void startInterpretationRequest(Tucuxi::Gui::Admin::InterpretationRequest* _interpretation);
 
     /**
      * @brief startNewPatient Starts the flow with a new patient
@@ -356,9 +382,9 @@ public:
      * @param interpretation
      * This function is one of the three to start an interpretation flow.
      */
-    void loadInterpretation(Tucuxi::Gui::Admin::Interpretation *interpretation);
+    void loadInterpretation(Tucuxi::Gui::Admin::Interpretation* interpretation);
 
-    [[nodiscard]] Tucuxi::Gui::Core::PredictionSpec *getPredictionSpec() const;
+    [[nodiscard]] Tucuxi::Gui::Core::PredictionSpec* getPredictionSpec() const;
 
 
     void validateInterpretation(bool isValid);
@@ -369,27 +395,26 @@ public:
     /// \param interpretation
     /// \param newInterpretation If true it is a new interpretation, if false, we are loading an existing one
     ///
-    void setNewInterpretation(Tucuxi::Gui::Admin::Interpretation *interpretation, bool newInterpretation);
+    void setNewInterpretation(Tucuxi::Gui::Admin::Interpretation* interpretation, bool newInterpretation);
 
 public:
-
     /**
      * @brief bindModelsToRootContext Binds the models to the root context
      * @param rootContext The root context of the main QQuickView
      * This method should be called before loading the QML files, else a couple
      * of warnings appear
      */
-    void bindModelsToRootContext(QQmlContext *rootContext);
+    void bindModelsToRootContext(QQmlContext* rootContext);
 
     [[nodiscard]] Q_INVOKABLE bool isFlowRequest() const;
 
 private:
-
     void retrieveViewsFromQml();
     void initViewConnexions();
     void clearAdjustments();
 
-    Tucuxi::Gui::Core::ActiveSubstance *findRealActiveSubstance(const Tucuxi::Gui::Core::LightActiveSubstance *activeSubstance);
+    Tucuxi::Gui::Core::ActiveSubstance* findRealActiveSubstance(
+            const Tucuxi::Gui::Core::LightActiveSubstance* activeSubstance);
 
     ///
     /// \brief checkMeasuresAgainstDrugModel
@@ -398,12 +423,12 @@ private:
     void checkMeasuresAgainstDrugModel();
 
 #ifdef CONFIG_GUITEST
-    QObject *root;
+    QObject* root;
 #else
-    QQuickItem *root;
+    QQuickItem* root;
 #endif // CONFIG_GUITEST
 
-    QQmlContext *rootContext;
+    QQmlContext* rootContext;
 
     /**
      * @brief populateDrugModels populates the list of drug models available in the software
@@ -416,7 +441,7 @@ private:
      * @param activeSubstanceId The Id of the current active substance.
      * It populates with a single active substance corresponding to the one specified.
      */
-    void populateSingleActiveSubstance(const QString &activeSubstanceId);
+    void populateSingleActiveSubstance(const QString& activeSubstanceId);
 
     /**
      * @brief populateMultipleActiveSubstance populates the list of available active substances and drug models
@@ -431,7 +456,7 @@ private:
      * This function will look at measures, dosage history, and covariates to find the
      * last one recorded. It allows to evaluate the full process time.
      */
-    QDateTime getLastDataTime(Tucuxi::Gui::Admin::Interpretation *interpretation) const;
+    QDateTime getLastDataTime(Tucuxi::Gui::Admin::Interpretation* interpretation) const;
 
     double _chartscale;
     QString _defaultUnit;
@@ -446,52 +471,52 @@ private:
     QString _cdssOutputPath;
     QString _cdssTqfPath;
 
-    Tucuxi::Gui::Admin::GraphInformationSelection *_graphInformationSelection;
+    Tucuxi::Gui::Admin::GraphInformationSelection* _graphInformationSelection;
 
-    Tucuxi::Gui::Admin::SentencesPalettes *_sentencesPalettes;
+    Tucuxi::Gui::Admin::SentencesPalettes* _sentencesPalettes;
 
     FlowController* flowController;
     CalculationController* calculationController;
 
-//    QObject *chartView;
-    QObject *domainsView;
-    QObject *dosagesView;
-    QObject *drugVariatesView;
+    //    QObject *chartView;
+    QObject* domainsView;
+    QObject* dosagesView;
+    QObject* drugVariatesView;
     // Added drugsView & targetsView as public for testing purposes
-    public:
-
-    ChartDataController *_chartDataController;
+public:
+    ChartDataController* _chartDataController;
     Tucuxi::Gui::Core::ChartData* chartData;
 
-    QObject *patientsView;
-    QObject *drugsView;
-    QObject *targetDialog;
-    QObject *adjustmentsView;
-    QObject *covariatesView;
-    QObject *covariateDialog;
-    QObject *validationView;
-    QObject *sentencePaletteDialog;
-    QObject *chartView;
+    QObject* patientsView;
+    QObject* drugsView;
+    QObject* targetDialog;
+    QObject* adjustmentsView;
+    QObject* covariatesView;
+    QObject* covariateDialog;
+    QObject* validationView;
+    QObject* sentencePaletteDialog;
+    QObject* chartView;
 
 
 public: // For RandomTest
-    QObject *flowView;
+    QObject* flowView;
+
 private:
-    QObject *measuresView;
-    QObject *targetsView;
-    QObject *studiesView;
+    QObject* measuresView;
+    QObject* targetsView;
+    QObject* studiesView;
 
-    QObject *reportView;
-    QObject *webengineView;
+    QObject* reportView;
+    QObject* webengineView;
 
-    MeasureTabController *measureTabController;
-    DosageTabController *dosageTabController;
-    TargetTabController *targetTabController;
-    CovariateTabController *covariateTabController;
-    AdjustmentTabController *adjustmentTabController;
-    ValidationTabController *validationTabController;
+    MeasureTabController* measureTabController;
+    DosageTabController* dosageTabController;
+    TargetTabController* targetTabController;
+    CovariateTabController* covariateTabController;
+    AdjustmentTabController* adjustmentTabController;
+    ValidationTabController* validationTabController;
 
-    DrugTabController *drugTabController;
+    DrugTabController* drugTabController;
 
     QScopedPointer<QPrinter> printer;
     QScopedPointer<PersistentFileDialog> exportFileDialog;
@@ -515,16 +540,15 @@ public slots:
     void adjustmentDateUpdated();
     void adjustmentSettingsUpdated();
     void adjustmentUpdated();
-    bool exportReport(Report *report);
-    bool printReport(Report *report);
-    bool sendReport(Report *report);
+    bool exportReport(Report* report);
+    bool printReport(Report* report);
+    bool sendReport(Report* report);
 
     bool updateInterpretationRange(EViewRangeUpdateContext context);
-
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // INTERPRETATIONCONTROLER_H

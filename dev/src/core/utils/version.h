@@ -43,80 +43,80 @@ namespace Core {
 class Version
 {
 public:
-   //! Constructor (version at -1.0.0 by default, invalid).
-   Version ();
+    //! Constructor (version at -1.0.0 by default, invalid).
+    Version();
 
-   ~Version ();
+    ~Version();
 
-   //! \brief String constructor
-   /** To check if the string was parsed correctly, use the isValid() function.
+    //! \brief String constructor
+    /** To check if the string was parsed correctly, use the isValid() function.
      @param str String containing the version
      */
-   Version (QString str);
+    Version(QString str);
 
-   //! Reset the version value to -1.0.0 (invalid).
-   void reset ();
+    //! Reset the version value to -1.0.0 (invalid).
+    void reset();
 
-   //------------ GETTERS --------------
+    //------------ GETTERS --------------
 
-   //! Get the major version.
-   uint major ();
+    //! Get the major version.
+    uint major();
 
-   //! Get the minor version.
-   uint minor ();
+    //! Get the minor version.
+    uint minor();
 
-   //! Get the development version.
-   uint dev ();
+    //! Get the development version.
+    uint dev();
 
-   //! Retrieve the version in form of a string.
-   /**
+    //! Retrieve the version in form of a string.
+    /**
      @param showDev Show the development version if true, ommit it if false
      @return The version in the format : major.minor[.development]
      */
-   [[nodiscard]] QString toString(bool showDev = true) const;
+    [[nodiscard]] QString toString(bool showDev = true) const;
 
-   //! Is the version valid?
-   [[nodiscard]] bool isValid() const;
+    //! Is the version valid?
+    [[nodiscard]] bool isValid() const;
 
-   //------------ SETTERS --------------
+    //------------ SETTERS --------------
 
-   //! \brief Set the version using a string
-   /** When the parsing failed, the version value is resetted to -1.0.0
+    //! \brief Set the version using a string
+    /** When the parsing failed, the version value is resetted to -1.0.0
       @param str String containing the version
       @return True if the parsing worked, false otherwise
      */
-   bool fromString (QString str);
+    bool fromString(QString str);
 
-   //! \brief Set the major version
-   /** The minor and development versions are left untouched.
+    //! \brief Set the major version
+    /** The minor and development versions are left untouched.
       @param v Major version to set
      */
-   void setMajor (uint v);
+    void setMajor(uint v);
 
-   //! \brief Set the minor version
-   /** The major and development versions are left untouched.
+    //! \brief Set the minor version
+    /** The major and development versions are left untouched.
       @param v Minor version to set
      */
-   void setMinor (uint v);
+    void setMinor(uint v);
 
-   //! \brief Set the development version
-   /** The minor and major versions are left untouched.
+    //! \brief Set the development version
+    /** The minor and major versions are left untouched.
       @param v Development version to set
      */
-   void setDev (uint v);
+    void setDev(uint v);
 
-   //------------ OPERATORS ------------
+    //------------ OPERATORS ------------
 
-   bool operator< (Version) const;
+    bool operator<(Version) const;
 
-   bool operator> (Version) const;
+    bool operator>(Version) const;
 
-   bool operator== (Version) const;
+    bool operator==(Version) const;
 
-   bool operator!= (Version) const;
+    bool operator!=(Version) const;
 
 private:
-   //Versions (one for each level)
+    //Versions (one for each level)
     std::array<int, LEVELS> _versions;
 };
 

@@ -20,15 +20,14 @@
  */
 
 
-#include "core/utils/duration.h"
-
 #include <QDate>
+#include <QDebug>
+#include <QObject>
 #include <QRegularExpression>
 #include <QStringList>
-#include <QObject>
-#include <QDebug>
-
 #include <cmath>
+
+#include "core/utils/duration.h"
 
 //#include "core_errors.h"
 //#include "coremessagehandler.h"
@@ -40,30 +39,25 @@ namespace Core {
 
 
 // Initiate the duration with 0
-Duration::Duration()
-   : duration(0)
-{
-}
+Duration::Duration() : duration(0) {}
 
 // Use the other functions to create the duration
-Duration::Duration (qint64 h, qint64 m, qint64 s, qint64 ms)
-   : duration(0)
+Duration::Duration(qint64 h, qint64 m, qint64 s, qint64 ms) : duration(0)
 {
-   if (h != 0)
-      this->addHours(h);
-   if (m != 0)
-      this->addMinutes(m);
-   if (s != 0)
-      this->addSecs(s);
-   if (ms != 0)
-      this->addMSecs(ms);
+    if (h != 0)
+        this->addHours(h);
+    if (m != 0)
+        this->addMinutes(m);
+    if (s != 0)
+        this->addSecs(s);
+    if (ms != 0)
+        this->addMSecs(ms);
 }
 
 // Use formString()
-Duration::Duration (QString str)
-   : duration(0)
+Duration::Duration(QString str) : duration(0)
 {
-   this->fromString(str);
+    this->fromString(str);
 }
 
 /* Remove the white space
@@ -71,38 +65,38 @@ Duration::Duration (QString str)
    */
 bool Duration::fromString(QString str)
 {
-   //Remove spaces
-   QString s = str.simplified();
-   //Create the regex
-   static QRegularExpression reg("^([0-9]+)h?([0-9]*)$");
-   //Check the string
-   if ( !reg.match(s).hasMatch()) {
-      qDebug() << "Matched="+QString::number(reg.match(s).capturedLength())+" in "+str.toLatin1();
-      return false;
-   }
-   //Clear ourselves
-   this->clear();
-   //Retrieve the numbers
-   QRegularExpressionMatch match = reg.match(s);
-   QStringList list = match.capturedTexts();
-   //Get the hours
-   this->addHours(list.at(1).toInt());
-   //If the minutes are here, get them
-   if (list.size() > 2)
-      this->addMinutes(list.at(2).toInt());
-   //All green
-   return true;
+    //Remove spaces
+    QString s = str.simplified();
+    //Create the regex
+    static QRegularExpression reg("^([0-9]+)h?([0-9]*)$");
+    //Check the string
+    if (!reg.match(s).hasMatch()) {
+        qDebug() << "Matched=" + QString::number(reg.match(s).capturedLength()) + " in " + str.toLatin1();
+        return false;
+    }
+    //Clear ourselves
+    this->clear();
+    //Retrieve the numbers
+    QRegularExpressionMatch match = reg.match(s);
+    QStringList list = match.capturedTexts();
+    //Get the hours
+    this->addHours(list.at(1).toInt());
+    //If the minutes are here, get them
+    if (list.size() > 2)
+        this->addMinutes(list.at(2).toInt());
+    //All green
+    return true;
 }
 
 // Simply create a string in the form hh'h'mm
 QString Duration::toString() const
 {
-   int minutes = this->minutes() % 60;
-   //Add a leading 0 when the minutes are under 10
-   QString filler;
-   if (abs(minutes) < 10)
-      filler = "0";
-   return QString::number(this->hours()) + 'h' + filler + QString::number(minutes);
+    int minutes = this->minutes() % 60;
+    //Add a leading 0 when the minutes are under 10
+    QString filler;
+    if (abs(minutes) < 10)
+        filler = "0";
+    return QString::number(this->hours()) + 'h' + filler + QString::number(minutes);
 }
 
 
@@ -114,12 +108,11 @@ QString Duration::toLongString() const
     int hours = this->hours() % 24;
     int days = this->days();
     if (days > 0) {
-    return QString::number(days) + " days " + QString::number(hours) + 'h'
-            + QString::number(minutes) + 'm' + QString::number(seconds) + 's';
+        return QString::number(days) + " days " + QString::number(hours) + 'h' + QString::number(minutes) + 'm'
+               + QString::number(seconds) + 's';
     }
-    else{
-        return QString::number(hours) + 'h'
-                + QString::number(minutes) + 'm' + QString::number(seconds) + 's';
+    else {
+        return QString::number(hours) + 'h' + QString::number(minutes) + 'm' + QString::number(seconds) + 's';
     }
 }
 
@@ -136,41 +129,41 @@ bool Duration::isNegative() const
 }
 
 // Add these hours, use the other functions
-Duration &Duration::addHours(qint64 h)
+Duration& Duration::addHours(qint64 h)
 {
-   return this->addMinutes(h*60);
+    return this->addMinutes(h * 60);
 }
 
 // Add these minutes, use the other functions
-Duration &Duration::addMinutes(qint64 m)
+Duration& Duration::addMinutes(qint64 m)
 {
-   return this->addSecs(m*60);
+    return this->addSecs(m * 60);
 }
 
 // Directly add the seconds to duration
-Duration &Duration::addSecs(qint64 s)
+Duration& Duration::addSecs(qint64 s)
 {
-   duration += s*1000;
-   return *this;
+    duration += s * 1000;
+    return *this;
 }
 
 // Directly add the milliseconds to duration
-Duration &Duration::addMSecs(qint64 ms)
+Duration& Duration::addMSecs(qint64 ms)
 {
-   duration += ms;
-   return *this;
+    duration += ms;
+    return *this;
 }
 
 // Calculate from the millisecs
 double Duration::toHours() const
 {
-   return double(duration) / 1000.0 / 3600.0;
+    return double(duration) / 1000.0 / 3600.0;
 }
 
 // Calculate from the millisecs
 double Duration::toMinutes() const
 {
-   return double(duration) / 1000.0 / 60.0;
+    return double(duration) / 1000.0 / 60.0;
 }
 
 // Calculate from the millisecs
@@ -182,34 +175,34 @@ double Duration::toSeconds() const
 // Return the number of days, using the number of hours
 qint64 Duration::days() const
 {
-    return this->hours()/24;
+    return this->hours() / 24;
 }
 
 // Return the number of hours, using the number of minutes
 qint64 Duration::hours() const
 {
-   return this->minutes()/60;
+    return this->minutes() / 60;
 }
 
 // Return the number of minutes using the number of seconds
 qint64 Duration::minutes() const
 {
-   return this->seconds()/60;
+    return this->seconds() / 60;
 }
 
 // Directly return the number of seconds
 qint64 Duration::seconds() const
 {
-   return duration/1000;
+    return duration / 1000;
 }
 
 // Simply return duration
 qint64 Duration::mSecs() const
 {
-   return duration;
+    return duration;
 }
 
-qint64 Duration::yearsBetween(const QDate &start, const QDate &end)
+qint64 Duration::yearsBetween(const QDate& start, const QDate& end)
 {
     int years = end.year() - start.year();
 
@@ -224,125 +217,125 @@ qint64 Duration::yearsBetween(const QDate &start, const QDate &end)
     return years - 1;
 }
 
-Duration Duration::operator +(const Duration &d) const
+Duration Duration::operator+(const Duration& d) const
 {
-    return Duration(0,0,0,duration + d.mSecs());
+    return Duration(0, 0, 0, duration + d.mSecs());
 }
 
-void Duration::operator +=(const Duration &d)
+void Duration::operator+=(const Duration& d)
 {
     duration += d.duration;
 }
 
-QString Duration::operator +(const QString &s) const
+QString Duration::operator+(const QString& s) const
 {
     return this->toString() + s;
 }
 
-Duration Duration::operator *(int v) const
+Duration Duration::operator*(int v) const
 {
     Duration d;
     d.duration = duration * v;
     return d;
 }
 
-Duration Duration::operator *(double v) const
+Duration Duration::operator*(double v) const
 {
     Duration d;
     d.duration = duration * v;
     return d;
 }
 
-Duration Duration::operator *(const Duration &other) const
+Duration Duration::operator*(const Duration& other) const
 {
     Duration d;
     d.duration = duration * other.duration;
     return d;
 }
 
-Duration Duration::operator /(int v) const
+Duration Duration::operator/(int v) const
 {
     Duration d;
     d.duration = duration / v;
     return d;
 }
 
-Duration Duration::operator /(double v) const
+Duration Duration::operator/(double v) const
 {
     Duration d;
     d.duration = duration / v;
     return d;
 }
 
-Duration Duration::operator /(const Duration &other) const
+Duration Duration::operator/(const Duration& other) const
 {
     Duration d;
     d.duration = duration / other.duration;
     return d;
 }
 
-Duration Duration::operator %(const Duration &other) const
+Duration Duration::operator%(const Duration& other) const
 {
     qint64 r = duration % other.duration;
     return Duration(0, 0, 0, r);
 }
 
-Duration Duration::operator -(const Duration &d) const
+Duration Duration::operator-(const Duration& d) const
 {
-   qint64 r = duration - d.mSecs();
-   return Duration(0,0,0,r);
+    qint64 r = duration - d.mSecs();
+    return Duration(0, 0, 0, r);
 }
 
-Duration &Duration::operator*=(int rhs)
-{
-    duration *= rhs;
-    return *this;
-}
-
-Duration &Duration::operator*=(double rhs)
+Duration& Duration::operator*=(int rhs)
 {
     duration *= rhs;
     return *this;
 }
 
-void Duration::operator -=(const Duration &d)
+Duration& Duration::operator*=(double rhs)
+{
+    duration *= rhs;
+    return *this;
+}
+
+void Duration::operator-=(const Duration& d)
 {
     duration -= d.duration;
 }
 
-bool Duration::operator <(const Duration &d) const
+bool Duration::operator<(const Duration& d) const
 {
-   return (duration < d.mSecs());
+    return (duration < d.mSecs());
 }
 
-bool Duration::operator >(const Duration &d) const
+bool Duration::operator>(const Duration& d) const
 {
-   return (duration > d.mSecs());
+    return (duration > d.mSecs());
 }
 
-bool Duration::operator >=(const Duration &d) const
+bool Duration::operator>=(const Duration& d) const
 {
-   return (duration >= d.mSecs());
+    return (duration >= d.mSecs());
 }
 
-bool Duration::operator <=(const Duration &d) const
+bool Duration::operator<=(const Duration& d) const
 {
-   return (duration <= d.mSecs());
+    return (duration <= d.mSecs());
 }
 
-bool Duration::operator ==(const Duration &d) const
+bool Duration::operator==(const Duration& d) const
 {
-   return (duration == d.mSecs());
+    return (duration == d.mSecs());
 }
 
-bool Duration::operator !=(const Duration &d) const
+bool Duration::operator!=(const Duration& d) const
 {
-   return (duration != d.mSecs());
+    return (duration != d.mSecs());
 }
 
 void Duration::clear()
 {
-   duration = 0;
+    duration = 0;
 }
 
 } // namespace Core

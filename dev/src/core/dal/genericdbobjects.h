@@ -24,12 +24,12 @@
 #define GENERICDBOBJECTS_H
 
 #include <QCoreApplication>
-#include <QString>
 #include <QDate>
 #include <QList>
-#include <QVariant>
 #include <QMetaType>
 #include <QObject>
+#include <QString>
+#include <QVariant>
 #include <qdebug.h>
 //#include "dbobjects/unit.h"
 //#include "dbobjects/dbobjects.h
@@ -2183,12 +2183,13 @@ namespace Tucuxi {
 //};
 
 //! \ingroup database
-enum Gender {
-   MALE,
-   FEMALE
+enum Gender
+{
+    MALE,
+    FEMALE
 };
 
-}
+} // namespace Tucuxi
 
 //Q_DECLARE_METATYPE(Tucuxi::ParameterType)
 

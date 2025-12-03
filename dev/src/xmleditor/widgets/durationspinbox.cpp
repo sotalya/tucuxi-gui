@@ -1,11 +1,11 @@
-#include "durationspinbox.h"
-
 #include <limits>
 
-DurationSpinBox::DurationSpinBox(QWidget *parent) : QDoubleSpinBox(parent)
+#include "durationspinbox.h"
+
+DurationSpinBox::DurationSpinBox(QWidget* parent) : QDoubleSpinBox(parent)
 {
     setSingleStep(0.25);
-    setRange(0.0, (double)std::numeric_limits<int>::max());
+    setRange(0.0, ( double )std::numeric_limits<int>::max());
 }
 
 QString DurationSpinBox::textFromValue(double value) const
@@ -13,7 +13,7 @@ QString DurationSpinBox::textFromValue(double value) const
     return toString(value);
 }
 
-double DurationSpinBox::valueFromText(const QString &text) const
+double DurationSpinBox::valueFromText(const QString& text) const
 {
     if (!text.contains('h'))
         return text.toDouble();
@@ -24,7 +24,7 @@ double DurationSpinBox::valueFromText(const QString &text) const
     return hours + (minutes / 60.0);
 }
 
-QValidator::State DurationSpinBox::validate(QString &input, int &pos) const
+QValidator::State DurationSpinBox::validate(QString& input, int& pos) const
 {
     Q_UNUSED(pos);
 
@@ -35,7 +35,8 @@ QValidator::State DurationSpinBox::validate(QString &input, int &pos) const
     if (!input.contains('h')) {
         hours = input.toDouble();
         minutes = 0.0;
-    } else {
+    }
+    else {
         hours = input.section('h', 0, 0).toDouble();
         minutes = input.section('h', 1, 1).toDouble();
     }
@@ -52,8 +53,8 @@ QValidator::State DurationSpinBox::validate(QString &input, int &pos) const
 
 QString DurationSpinBox::toString(double value)
 {
-    int hours = (int)value;
-    int minutes = (int)(value * 60) % 60;
+    int hours = ( int )value;
+    int minutes = ( int )(value * 60) % 60;
 
     if (minutes == 0)
         return QString::number(hours) + "h00";

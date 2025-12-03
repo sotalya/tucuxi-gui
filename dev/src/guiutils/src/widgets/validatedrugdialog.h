@@ -26,7 +26,7 @@
 #include <QDialog>
 
 namespace Ui {
-    class ValidateDrugDialog;
+class ValidateDrugDialog;
 }
 
 /** \ingroup dialogs
@@ -48,17 +48,16 @@ class PersistentFileDialog;
 class ValidateDrugDialog : public QDialog
 {
     Q_OBJECT
-    
-public:
 
+public:
     /** \brief Constructor.
      * @param parent An optional parent widget.
      */
-    explicit ValidateDrugDialog(QWidget *parent = nullptr);
+    explicit ValidateDrugDialog(QWidget* parent = nullptr);
 
     //! Destructor.
     ~ValidateDrugDialog() override;
-    
+
 public slots:
 
     //! Reimplemented from QDialog::exec().
@@ -69,39 +68,44 @@ public slots:
 
 private:
     //The shared strings
-    static const char *const _OK;
-    static const char *const _FAILED;
+    static const char* const _OK;
+    static const char* const _FAILED;
 
     //The scan strings
-    static const char *const _SCAN_INIT;
-    static const char *const _SCAN_ERROR;
+    static const char* const _SCAN_INIT;
+    static const char* const _SCAN_ERROR;
 
     //The build strings
-    static const char *const _BUILD_INIT;
-    static const char *const _BUILD_ERROR;
+    static const char* const _BUILD_INIT;
+    static const char* const _BUILD_ERROR;
 
     //The validation strings
-    static const char *const _VALIDATION_INIT;
-    static const char *const _VALIDATION_ERROR;
+    static const char* const _VALIDATION_INIT;
+    static const char* const _VALIDATION_ERROR;
 
     //The label strings
-    static const char *const _SUCCESS_MESSAGE;
-    static const char *const _WARNING_MESSAGE;
-    static const char *const _ERROR_MESSAGE;
+    static const char* const _SUCCESS_MESSAGE;
+    static const char* const _WARNING_MESSAGE;
+    static const char* const _ERROR_MESSAGE;
 
     //The label colors
-    static const char *const _SUCCESS_COLOR;
-    static const char *const _WARNING_COLOR;
-    static const char *const _ERROR_COLOR;
+    static const char* const _SUCCESS_COLOR;
+    static const char* const _WARNING_COLOR;
+    static const char* const _ERROR_COLOR;
 
     //Sets the error messages
-    void setErrorMessages(const char *errorInit, const char *errorMsg, const char *labelMsg, const char *labelColor, const QPixmap &icon);
+    void setErrorMessages(
+            const char* errorInit,
+            const char* errorMsg,
+            const char* labelMsg,
+            const char* labelColor,
+            const QPixmap& icon);
 
     //The dialog GUI
-    Ui::ValidateDrugDialog *_ui;
+    Ui::ValidateDrugDialog* _ui;
 
     //The files browser
-    PersistentFileDialog *_fileDialog;
+    PersistentFileDialog* _fileDialog;
 
     //The validation icons
     QPixmap _success_icon;
@@ -121,8 +125,8 @@ private slots:
     void clearErrors();
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // VALIDATEDRUG_H

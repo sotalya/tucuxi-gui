@@ -25,8 +25,8 @@
 
 #include <QObject>
 //#include "curvemanager.h"
-#include "core/utils/version.h"
 #include "core/utils/ezutils.h"
+#include "core/utils/version.h"
 //#include "core/interfaces/optionable.h"
 
 namespace Tucuxi {
@@ -162,40 +162,71 @@ namespace Core {
 
 class PluginBase : public QObject
 {
-    Q_OBJECT    
+    Q_OBJECT
     Q_PROPERTY(int id READ id WRITE setId NOTIFY idChanged)
     Q_PROPERTY(QString version READ version WRITE setVersion NOTIFY versionChanged)
     Q_PROPERTY(QString name READ name WRITE setName NOTIFY nameChanged)
     Q_PROPERTY(PluginType plugintype READ plugintype WRITE setPlugintype NOTIFY plugintypeChanged)
-public:    
-
-    enum PluginType {
-        model, postengine, percentileengine, reverseengine, database
+public:
+    enum PluginType
+    {
+        model,
+        postengine,
+        percentileengine,
+        reverseengine,
+        database
     };
     Q_ENUM(PluginType)
 
-    void setId(int id){ m_id = id; emit idChanged(id);}
-    [[nodiscard]] int id() const { return m_id; }
+    void setId(int id)
+    {
+        m_id = id;
+        emit idChanged(id);
+    }
+    [[nodiscard]] int id() const
+    {
+        return m_id;
+    }
 
-    QString version() {return m_version.toString();}
-    void setVersion(const QString &version) {m_version.fromString(version);}
+    QString version()
+    {
+        return m_version.toString();
+    }
+    void setVersion(const QString& version)
+    {
+        m_version.fromString(version);
+    }
 
-    void setName(QString name){m_name = name; emit nameChanged(name);}
-    [[nodiscard]] QString name() const { return m_name; }
+    void setName(QString name)
+    {
+        m_name = name;
+        emit nameChanged(name);
+    }
+    [[nodiscard]] QString name() const
+    {
+        return m_name;
+    }
 
-    void setPlugintype(PluginType plugintype){m_plugintype = plugintype; emit plugintypeChanged(plugintype);}
-    [[nodiscard]] PluginType plugintype() const { return m_plugintype; }
+    void setPlugintype(PluginType plugintype)
+    {
+        m_plugintype = plugintype;
+        emit plugintypeChanged(plugintype);
+    }
+    [[nodiscard]] PluginType plugintype() const
+    {
+        return m_plugintype;
+    }
 
     //    virtual int priority (const QString&) const = 0;
 
     virtual void visit(class CurveManager&) = 0;
-//    virtual Version version () = 0;
+    //    virtual Version version () = 0;
 
-//    virtual QString errorString () = 0;
+    //    virtual QString errorString () = 0;
 
-//    virtual void setCurveManager (class CurveManager *model) = 0;
+    //    virtual void setCurveManager (class CurveManager *model) = 0;
 
-//    virtual class CurveManager *CurveManager () = 0;
+    //    virtual class CurveManager *CurveManager () = 0;
 signals:
     void idChanged(int);
     void versionChanged(Version);
@@ -207,11 +238,11 @@ private:
     Version m_version;
     QString m_name;
     PluginType m_plugintype;
-
 };
 
-template <typename T>
-PluginBase::PluginType pluginTypeLookup() {
+template<typename T>
+PluginBase::PluginType pluginTypeLookup()
+{
     class Model;
     class PostEngine;
     class PercentileEngine;
@@ -235,16 +266,15 @@ PluginBase::PluginType pluginTypeLookup() {
 }
 
 template<class T>
-class Plugin : public PluginBase//, public Optionable
-{    
+class Plugin : public PluginBase //, public Optionable
+{
 
 public:
     ~Plugin() override = default;
 
     //    virtual T* clone () = 0;
 
-    virtual Descriptor descriptor () = 0;
-
+    virtual Descriptor descriptor() = 0;
 };
 
 } // namespace Core

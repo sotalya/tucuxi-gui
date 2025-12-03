@@ -32,34 +32,30 @@ namespace Core {
 
 //}
 
-Residual::Residual(double value) : value(value){
-}
+Residual::Residual(double value) : value(value) {}
 
-Residual::Residual() : value(0.0){
-}
+Residual::Residual() : value(0.0) {}
 
 //----------------------- RESIDUALS --------------------------
 
 Residuals::Residuals() = default;
 
-Residuals::Residuals(int size) : residuals(size)
-{
-}
+Residuals::Residuals(int size) : residuals(size) {}
 
-const Residual &Residuals::at(int i)
+const Residual& Residuals::at(int i)
 {
     //Resize the vector if position do not exist
-    if(i+1 > residuals.size())
-        residuals.resize(i+1);
+    if (i + 1 > residuals.size())
+        residuals.resize(i + 1);
 
     return residuals.at(i);
 }
 
-Residual &Residuals::operator[](int i)
+Residual& Residuals::operator[](int i)
 {
     //Resize the vector if position do not exist
-    if(i+1 > residuals.size())
-        residuals.resize(i+1);
+    if (i + 1 > residuals.size())
+        residuals.resize(i + 1);
 
     return residuals[i];
 }

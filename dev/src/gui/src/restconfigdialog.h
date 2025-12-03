@@ -30,7 +30,7 @@
 #include <QDialog>
 
 namespace Ui {
-    class RestConfigDialog;
+class RestConfigDialog;
 }
 
 class RestConfigDialog : public QDialog
@@ -38,7 +38,7 @@ class RestConfigDialog : public QDialog
     Q_OBJECT
 
 public:
-    explicit RestConfigDialog(QWidget *parent = nullptr);
+    explicit RestConfigDialog(QWidget* parent = nullptr);
     ~RestConfigDialog() Q_DECL_OVERRIDE;
 
     [[nodiscard]] QString getIp() const;
@@ -46,7 +46,7 @@ public:
     [[nodiscard]] QString getScheme() const;
 
 private:
-    Ui::RestConfigDialog *ui;
+    Ui::RestConfigDialog* ui;
 };
 
 #endif // RESTCONFIGDIALOG_H

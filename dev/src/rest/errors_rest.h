@@ -28,9 +28,9 @@
 namespace Tucuxi {
 namespace rest {
 
-EZERROR(REST, NOEZERROR,"")
-EZERROR(REST, LOGERROR,"")
-}
-}
+EZERROR(REST, NOEZERROR, "")
+EZERROR(REST, LOGERROR, "")
+} // namespace rest
+} // namespace Tucuxi
 
 #endif // ERRORS_REST_H

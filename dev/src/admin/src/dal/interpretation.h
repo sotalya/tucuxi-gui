@@ -37,11 +37,11 @@ Q_MOC_INCLUDE("admin/src/dal/validationstatus.h")
 namespace Tucuxi {
 namespace Gui {
 namespace Core {
-    class DrugResponseAnalysis;
-    class AdjustmentDosage;
-}
-}
-}
+class DrugResponseAnalysis;
+class AdjustmentDosage;
+} // namespace Core
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -55,7 +55,6 @@ class ValidationStatus;
 class Interpretation : public Tucuxi::Gui::Core::Entity
 {
 public:
-
     enum class InterpretationType
     {
         Undefined,
@@ -91,26 +90,22 @@ public:
     AUTO_PROPERTY_DECL(QDateTime, validateInterpretationTime, ValidateInterpretationTime)
 
 protected:
-
-    Q_INVOKABLE Interpretation(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
+    Q_INVOKABLE Interpretation(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
 
 public:
-
     Q_INVOKABLE bool justForDebuggingPurpose();
 
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
         return true;
-
     }
-
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
-using SharedInterpretation = Tucuxi::Gui::Admin::Interpretation *;
+using SharedInterpretation = Tucuxi::Gui::Admin::Interpretation*;
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::Interpretation*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::Interpretation*>)
 

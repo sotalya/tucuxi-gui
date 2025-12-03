@@ -24,6 +24,7 @@
 #define PLUGINFACTORY_H
 
 #include <QObject>
+
 #include "core/core.h"
 #include "plugin.h"
 //#include "percentileengine.h"

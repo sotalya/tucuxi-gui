@@ -30,8 +30,8 @@ namespace Gui {
 namespace Admin {
 class Practician;
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -40,8 +40,9 @@ namespace GuiUtils {
 class AppGlobals : public QObject
 {
 public:
-    static AppGlobals* getInstance(){
-        if (m_instance == nullptr){
+    static AppGlobals* getInstance()
+    {
+        if (m_instance == nullptr) {
             m_instance = new AppGlobals;
         }
         return m_instance;
@@ -65,7 +66,7 @@ public:
 
     bool getGroupIntake();
 
-    Q_INVOKABLE Tucuxi::Gui::Admin::Practician *getAnalyst();
+    Q_INVOKABLE Tucuxi::Gui::Admin::Practician* getAnalyst();
 
     Q_INVOKABLE void saveAnalystSettings();
 
@@ -111,7 +112,7 @@ private:
     QString m_requestFile;
     QString m_flatFile;
 
-    Tucuxi::Gui::Admin::Practician *m_analyst;
+    Tucuxi::Gui::Admin::Practician* m_analyst;
 
     bool m_showProcessingTime;
     bool m_autoCalculation;
@@ -122,9 +123,9 @@ private:
     bool m_cdssOnly;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 
 #endif // APPGLOBALS_H

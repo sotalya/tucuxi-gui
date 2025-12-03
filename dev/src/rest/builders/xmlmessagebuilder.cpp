@@ -20,26 +20,23 @@
  */
 
 
+#include <QDomDocument>
+
 #include "xmlmessagebuilder.h"
 
 #include "rest/utils/controlid.h"
-
-#include <QDomDocument>
 
 namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
 
-XmlMessageBuilder::XmlMessageBuilder(QObject *parent) :
-    MessageBuilder(parent)
-{
-
-}
+XmlMessageBuilder::XmlMessageBuilder(QObject* parent) : MessageBuilder(parent) {}
 
 XmlMessageBuilder::~XmlMessageBuilder() = default;
 
-QDomElement XmlMessageBuilder::addDocumentElement(QDomDocument &doc, const QString &messageType, const QString &errorCondition) const
+QDomElement XmlMessageBuilder::addDocumentElement(
+        QDomDocument& doc, const QString& messageType, const QString& errorCondition) const
 {
     QDomElement rootNode = doc.createElement("data");
     doc.appendChild(rootNode);
@@ -77,7 +74,8 @@ QDomElement XmlMessageBuilder::addDocumentElement(QDomDocument &doc, const QStri
     return rootNode;
 }
 
-void XmlMessageBuilder::addNode(QDomDocument &doc, QDomElement &parent, const QString &key, const QString &tag, bool required) const
+void XmlMessageBuilder::addNode(
+        QDomDocument& doc, QDomElement& parent, const QString& key, const QString& tag, bool required) const
 {
     Q_ASSERT(!required || _content.isValueSet(key));
 
@@ -88,6 +86,6 @@ void XmlMessageBuilder::addNode(QDomDocument &doc, QDomElement &parent, const QS
     node.appendChild(text);
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

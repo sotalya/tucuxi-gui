@@ -28,7 +28,7 @@ namespace Core {
 
 CoreFactory* CoreFactory::_instance = nullptr;
 
-CoreFactory::CoreFactory()= default;
+CoreFactory::CoreFactory() = default;
 
 //SharedCorePatient CoreFactory::createPatient(AbstractRepository *repository, QObject *parent)
 //{

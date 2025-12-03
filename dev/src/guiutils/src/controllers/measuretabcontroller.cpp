@@ -22,49 +22,53 @@
 
 #include "measuretabcontroller.h"
 
+#include "admin/src/adminfactory.h"
+#include "admin/src/dal/interpretation.h"
+#include "admin/src/dal/measure.h"
 #include "core/corefactory.h"
 #include "core/dal/coremeasure.h"
-#include "core/dal/drugtreatment.h"
-#include "admin/src/adminfactory.h"
-#include "admin/src/dal/measure.h"
-#include "core/utils/units.h"
-#include "admin/src/dal/interpretation.h"
-#include "interpretationcontroller.h"
-#include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drug/drug.h"
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/drugtreatment.h"
+#include "core/utils/units.h"
+#include "interpretationcontroller.h"
 
 using namespace Tucuxi::Gui::Admin;
 using namespace Tucuxi::Gui::GuiUtils;
 
 STD_PROPERTY_IMPL(MeasureTabController, Tucuxi::Gui::Core::CoreMeasureList*, measures, Measures)
 
-MeasureTabController::MeasureTabController(QObject *parent) : AbstractViewController(parent)
+MeasureTabController::MeasureTabController(QObject* parent) : AbstractViewController(parent)
 {
     _measures = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO, this);
 }
 
-void MeasureTabController::setSampleId(int index, const QString &id)
+void MeasureTabController::setSampleId(int index, const QString& id)
 {
-    if (!isIndexValid(index)) return;
+    if (!isIndexValid(index))
+        return;
 
     auto* measure = static_cast<Measure*>(_measures->at(index));
-    if (measure->sampleID() == id) return;
+    if (measure->sampleID() == id)
+        return;
 
     measure->sampleID(id);
 }
 
 void MeasureTabController::setMoment(int index, QDateTime time)
 {
-    if (!isIndexValid(index)) return;
+    if (!isIndexValid(index))
+        return;
 
     auto* measure = static_cast<Measure*>(_measures->at(index));
-    if (measure->getMoment() == time) return;
+    if (measure->getMoment() == time)
+        return;
 
     _measures->at(index)->setMoment(time);
 
     // Force arrival date if
-    if (time > measure->arrivalDate() ||        // before the measure or
-        !masterController->isFlowRequest())     // working with a new patient
+    if (time > measure->arrivalDate() ||    // before the measure or
+        !masterController->isFlowRequest()) // working with a new patient
     {
         measure->arrivalDate(time);
     }
@@ -72,13 +76,14 @@ void MeasureTabController::setMoment(int index, QDateTime time)
 
 void MeasureTabController::setArrivalDate(int index, QDateTime time)
 {
-    if (!isIndexValid(index)) return;
+    if (!isIndexValid(index))
+        return;
 
     auto* measure = static_cast<Measure*>(_measures->at(index));
-    if (measure->arrivalDate() == time) return;
+    if (measure->arrivalDate() == time)
+        return;
 
-    if (time < measure->getMoment())
-    {
+    if (time < measure->getMoment()) {
         time = measure->getMoment();
     }
     measure->arrivalDate(time);
@@ -86,7 +91,8 @@ void MeasureTabController::setArrivalDate(int index, QDateTime time)
 
 void MeasureTabController::setEnable(int index, bool enable)
 {
-    if (!isIndexValid(index)) return;
+    if (!isIndexValid(index))
+        return;
 
     auto* measure = static_cast<Measure*>(_measures->at(index));
 
@@ -95,10 +101,12 @@ void MeasureTabController::setEnable(int index, bool enable)
 
 void MeasureTabController::setDbValue(int index, double value)
 {
-    if (!isIndexValid(index)) return;
+    if (!isIndexValid(index))
+        return;
 
     auto* measure = static_cast<Measure*>(_measures->at(index));
-    if (measure->getConcentration()->getDbvalue() == value) return;
+    if (measure->getConcentration()->getDbvalue() == value)
+        return;
 
     measure->getConcentration()->setDbvalue(value);
 }
@@ -108,7 +116,8 @@ void MeasureTabController::addMeasure()
     auto* measure = AdminFactory::createEntity<Measure>(ABSTRACTREPO, _measures);
     measure->getConcentration()->setUnitstring(masterController->getDefaultUnit());
     measure->getConcentration()->setUnit(Tucuxi::Gui::Core::Unit(masterController->getDefaultUnit()));
-    auto active = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel()->getActiveSubstance();
+    auto active =
+            masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel()->getActiveSubstance();
     //measure->setAnalyteId(active->getAnalytes()->at(0)->getAnalyteId());
     measure->setAnalyteId(active->getSubstanceId());
     _measures->append(measure);
@@ -116,7 +125,8 @@ void MeasureTabController::addMeasure()
 
 void MeasureTabController::removeMeasure(int index)
 {
-    if (index >= _measures->size()) return;
+    if (index >= _measures->size())
+        return;
     _measures->remove(index);
     masterController->measureUpdated();
 }

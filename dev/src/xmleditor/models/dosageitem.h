@@ -8,7 +8,6 @@ class DosageItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the intake type of the dosage.
      * @return The intake type's name.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private constructor
-    DosageItem(QDomElement node, DomItem *parent);
+    DosageItem(QDomElement node, DomItem* parent);
 };
 
 #endif // DOSAGEITEM_H

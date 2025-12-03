@@ -23,6 +23,7 @@
 #include <QDomDocument>
 
 #include "querylistmessagebuilder.h"
+
 #include "rest/model/querylistxmlmessage.h"
 
 
@@ -31,14 +32,11 @@ namespace Gui {
 namespace Rest {
 
 
-QueryListMessageBuilder::QueryListMessageBuilder(QObject *parent) :
-    XmlMessageBuilder(parent)
-{
-}
+QueryListMessageBuilder::QueryListMessageBuilder(QObject* parent) : XmlMessageBuilder(parent) {}
 
 QueryListMessageBuilder::~QueryListMessageBuilder() = default;
 
-Message *QueryListMessageBuilder::message() const
+Message* QueryListMessageBuilder::message() const
 {
     QDomDocument doc;
     QDomElement rootNode = addDocumentElement(doc, "query_list");
@@ -47,7 +45,7 @@ Message *QueryListMessageBuilder::message() const
     addNode(doc, rootNode, "to", "to");
     addNode(doc, rootNode, "state", "state");
 
-    Message *message = new QueryListXmlMessage;
+    Message* message = new QueryListXmlMessage;
     message->setData(doc.toByteArray(2));
 
     Q_ASSERT(message->isValid());
@@ -60,6 +58,6 @@ MessageContent QueryListMessageBuilder::messageContent() const
     return MessageContent();
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

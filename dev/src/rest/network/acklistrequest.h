@@ -37,11 +37,11 @@ public:
     ~AckListRequest() override;
 
 private:
-    static const char *const _PATH;
+    static const char* const _PATH;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // ACKLISTREQUEST_H

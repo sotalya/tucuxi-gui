@@ -21,16 +21,17 @@
 
 
 #include "core/dal/drugtreatment.h"
+
 #include "core/core.h"
 //#include "core_errors.h"
 #include <QDebug>
 
+#include "core/dal/coremeasure.h"
 #include "core/dal/corepatient.h"
+#include "core/dal/covariate.h"
+#include "core/dal/dosage.h"
 #include "core/dal/drug/drug.h"
 #include "core/dal/drug/target.h"
-#include "core/dal/covariate.h"
-#include "core/dal/coremeasure.h"
-#include "core/dal/dosage.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -48,9 +49,8 @@ AUTO_PROPERTY_IMPL(DrugTreatment, TargetList*, targets, Targets)
 
 #define PNA_MAX 100
 
-DrugTreatment::DrugTreatment(AbstractRepository *repository, QObject* parent)
-    : Entity(repository),
-      _patient(nullptr),
+DrugTreatment::DrugTreatment(AbstractRepository* repository, QObject* parent)
+    : Entity(repository), _patient(nullptr),
       _dosages(Tucuxi::Gui::Core::CoreFactory::createEntity<DosageHistory>(repository, this)),
       _adjustments(Tucuxi::Gui::Core::CoreFactory::createEntity<DosageHistory>(repository, this)),
       _covariates(CoreFactory::createEntity<PatientVariateList>(repository, this)),

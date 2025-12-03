@@ -26,15 +26,14 @@ namespace Tucuxi {
 namespace Gui {
 namespace Rest {
 
-const char *const QueryListRequest::_PATH = "query";
+const char* const QueryListRequest::_PATH = "query";
 
-QueryListRequest::QueryListRequest() :
-    MirthRequest()
+QueryListRequest::QueryListRequest() : MirthRequest()
 {
     updatePath(_PATH);
 }
 
 QueryListRequest::~QueryListRequest() = default;
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

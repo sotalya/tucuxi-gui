@@ -1,16 +1,14 @@
 #include "domitem.h"
+
 #include "domitemfactory.h"
 
 //Constructor
-DomItem::DomItem(QDomElement node, DomItem *parent) : _node(node), _parent(parent), _initialized(false)
-{
-
-}
+DomItem::DomItem(QDomElement node, DomItem* parent) : _node(node), _parent(parent), _initialized(false) {}
 
 //Destructor
 DomItem::~DomItem()
 {
-    foreach (DomItem *child, _children)
+    foreach (DomItem* child, _children)
         delete child;
 }
 
@@ -38,7 +36,7 @@ int DomItem::row()
 }
 
 //Returns a child's row
-int DomItem::childRow(DomItem *child) const
+int DomItem::childRow(DomItem* child) const
 {
     return _children.indexOf(child);
 }
@@ -54,13 +52,13 @@ int DomItem::childCount()
 }
 
 //Returns the parent item
-DomItem *DomItem::parent() const
+DomItem* DomItem::parent() const
 {
     return _parent;
 }
 
 //Returns a child
-DomItem *DomItem::child(int row)
+DomItem* DomItem::child(int row)
 {
     //Check if the children are initialized
     if (!_initialized)
@@ -81,7 +79,7 @@ bool DomItem::removeChild(int row)
         return false;
 
     //Retrieve the child
-    DomItem *child = _children[row];
+    DomItem* child = _children[row];
 
     //Remove the child
     _children.removeAt(row);
@@ -100,7 +98,7 @@ bool DomItem::insertChild(QDomElement childNode, int row)
         return false;
 
     //Create the corresponding item
-    DomItem *child = DomItemFactory().build(childNode, this);
+    DomItem* child = DomItemFactory().build(childNode, this);
 
     //Insert it at the given index
     _children.insert(row, child);
@@ -112,7 +110,7 @@ bool DomItem::insertChild(QDomElement childNode, int row)
 bool DomItem::appendChild(QDomElement childNode)
 {
     //Create the corresponding item
-    DomItem *child = DomItemFactory().build(childNode, this);
+    DomItem* child = DomItemFactory().build(childNode, this);
 
     //Insert it at the given index
     _children.append(child);
@@ -124,7 +122,7 @@ bool DomItem::appendChild(QDomElement childNode)
 bool DomItem::prependChild(QDomElement childNode)
 {
     //Create the corresponding item
-    DomItem *child = DomItemFactory().build(childNode, this);
+    DomItem* child = DomItemFactory().build(childNode, this);
 
     //Insert it at the given index
     _children.prepend(child);
@@ -141,4 +139,3 @@ void DomItem::initChildren()
     //Set the initializer to true
     _initialized = true;
 }
-

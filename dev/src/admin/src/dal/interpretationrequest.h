@@ -31,13 +31,13 @@ Q_MOC_INCLUDE("core/dal/drugtreatment.h")
 Q_MOC_INCLUDE("admin/src/dal/patient.h")
 Q_MOC_INCLUDE("admin/src/dal/practician.h")
 
-namespace Tucuxi{
+namespace Tucuxi {
 namespace Gui {
 namespace Core {
-    class DrugTreatment;
+class DrugTreatment;
 }
-}
-}
+} // namespace Gui
+} // namespace Tucuxi
 
 namespace Tucuxi {
 namespace Gui {
@@ -69,23 +69,22 @@ class InterpretationRequest : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY_DECL(QString, source, Source)
 
 protected:
-
-    Q_INVOKABLE InterpretationRequest(Tucuxi::Gui::Core::AbstractRepository *repository = nullptr, QObject *parent = nullptr);
-    Q_INVOKABLE InterpretationRequest(Tucuxi::Gui::Core::AbstractRepository *repository, const int &id, QObject *parent = nullptr);
+    Q_INVOKABLE InterpretationRequest(
+            Tucuxi::Gui::Core::AbstractRepository* repository = nullptr, QObject* parent = nullptr);
+    Q_INVOKABLE InterpretationRequest(
+            Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent = nullptr);
 
 private:
-
 public:
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
         return true;
     }
-
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::InterpretationRequest*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::InterpretationRequest*>)

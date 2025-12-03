@@ -22,19 +22,20 @@
 
 #include "modelvstreatmentcompatibilitychecker.h"
 
+#include "core/dal/dosage.h"
 #include "core/dal/drug/drug.h"
 #include "core/dal/drugtreatment.h"
-#include "core/dal/dosage.h"
 
 ModelVsTreatmentCompatibilityChecker::ModelVsTreatmentCompatibilityChecker() = default;
 
-bool ModelVsTreatmentCompatibilityChecker::check(Tucuxi::Gui::Core::DrugModel *model, Tucuxi::Gui::Core::DrugTreatment *treatment)
+bool ModelVsTreatmentCompatibilityChecker::check(
+        Tucuxi::Gui::Core::DrugModel* model, Tucuxi::Gui::Core::DrugTreatment* treatment)
 {
     bool ok = false;
-    Tucuxi::Gui::Core::DosageHistory *history = treatment->getDosages();
-    foreach (Tucuxi::Gui::Core::Dosage *dosage, history->getList()) {
+    Tucuxi::Gui::Core::DosageHistory* history = treatment->getDosages();
+    foreach (Tucuxi::Gui::Core::Dosage* dosage, history->getList()) {
         ok = false;
-        Tucuxi::Gui::Core::DMAdminList *possibleRouteList = model->getAdme()->getIntakes();
+        Tucuxi::Gui::Core::DMAdminList* possibleRouteList = model->getAdme()->getIntakes();
 
         // This check with DEFAULT is meant to be a bit laxist in case the information system connected
         // through the REST interface does not embed the route of administration
@@ -43,7 +44,7 @@ bool ModelVsTreatmentCompatibilityChecker::check(Tucuxi::Gui::Core::DrugModel *m
             ok = true;
         }
         else {
-            foreach (Tucuxi::Gui::Core::DMAdmin *possibleRoute, possibleRouteList->getList()) {
+            foreach (Tucuxi::Gui::Core::DMAdmin* possibleRoute, possibleRouteList->getList()) {
                 // We need at least a possible route for each dosage
                 // TODO: Check if this check is relevant after all. The next one seems more apropriate
                 //if (dosage->getRoute()->getRoute() == possibleRoute->getRoute() ) {

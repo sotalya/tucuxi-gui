@@ -22,13 +22,13 @@
 #ifndef FLATREQUESTNAMETRANSLATOR_H
 #define FLATREQUESTNAMETRANSLATOR_H
 
-#include <QString>
 #include <QMap>
+#include <QString>
 
 class FlatrequestNameTranslator
 {
 public:
-    static FlatrequestNameTranslator *getInstance();
+    static FlatrequestNameTranslator* getInstance();
 
     QString nameToInternalId(QString name);
 
@@ -36,7 +36,7 @@ private:
     FlatrequestNameTranslator();
     static FlatrequestNameTranslator* instance;
 
-    QMap<QString,QString> map;
+    QMap<QString, QString> map;
 };
 
 #endif // FLATREQUESTNAMETRANSLATOR_H

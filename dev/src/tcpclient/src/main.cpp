@@ -20,19 +20,20 @@
  */
 
 
-#include "QApplication"
-#include "tcpclient.h"
 #include <QDateTime>
 #include <QString>
 #include <QtGlobal>
 #include <iostream>
 
+#include "QApplication"
+#include "tcpclient.h"
+
 #ifdef Q_WS_WIN
-    #include <windows.h>
-    #define sleep(s) Sleep((s)*1000)
+#include <windows.h>
+#define sleep(s) Sleep(( s )*1000)
 #else
-    #include <unistd.h>
-    #define sleep(s) sleep(s)
+#include <unistd.h>
+#define sleep(s) sleep(s)
 #endif
 
 //Initial sleep time
@@ -43,14 +44,13 @@
 
 /* Starts a simple client test
   */
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     //Application
     QApplication app(argc, argv);
 
     TcpClient client;
-    if (!client.initialize())
-    {
+    if (!client.initialize()) {
         std::cout << "Could not connect to the server. Aborting ..." << std::endl;
         return 0;
     }
@@ -120,11 +120,11 @@ int main(int argc, char *argv[])
     sleep(INTERVAL_SLEEP);
 
     //Add dose test
-    client.sendDose("John", "Doe", "Imatinib", QDateTime(d, QTime(8, 0)).addDays(6), 100, 3600*6);
+    client.sendDose("John", "Doe", "Imatinib", QDateTime(d, QTime(8, 0)).addDays(6), 100, 3600 * 6);
     sleep(INTERVAL_SLEEP);
 
     //Replace dose test
-    client.sendDose("John", "Doe", "Imatinib", QDateTime(d, QTime(8, 0)).addDays(6), 150, 3600*10);
+    client.sendDose("John", "Doe", "Imatinib", QDateTime(d, QTime(8, 0)).addDays(6), 150, 3600 * 10);
     sleep(INTERVAL_SLEEP);
 
     //client.close();
@@ -132,4 +132,3 @@ int main(int argc, char *argv[])
     return app.exec();
     return 0;
 }
-

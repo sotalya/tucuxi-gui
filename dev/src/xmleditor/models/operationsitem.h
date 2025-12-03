@@ -8,7 +8,6 @@ class OperationsItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the operations parser class name.
      * @return The operations parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    OperationsItem(QDomElement node, DomItem *parent);
+    OperationsItem(QDomElement node, DomItem* parent);
 };
 
 #endif // OPERATIONSITEM_H

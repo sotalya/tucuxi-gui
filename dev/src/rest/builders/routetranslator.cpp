@@ -58,9 +58,9 @@ ChuvRouteTranslator::ChuvRouteTranslator()
 
 Tucuxi::Gui::Core::DMAdmin::Route ChuvRouteTranslator::restToInternalRoute(QString restRoute)
 {
-    return map.value(restRoute,Tucuxi::Gui::Core::DMAdmin::UNVALID);
+    return map.value(restRoute, Tucuxi::Gui::Core::DMAdmin::UNVALID);
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

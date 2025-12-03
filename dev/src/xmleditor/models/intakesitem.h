@@ -8,7 +8,6 @@ class IntakesItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the intakes parser class name.
      * @return The intakes parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    IntakesItem(QDomElement node, DomItem *parent);
+    IntakesItem(QDomElement node, DomItem* parent);
 };
 
 #endif // INTAKESITEM_H

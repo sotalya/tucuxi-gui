@@ -24,8 +24,10 @@
 #define WEBSOCKETCLIENTWRAPPER_H
 
 #include <QObject>
-#include <QtWebSockets/QtWebSockets>
+
 #include <QtWebChannel/QWebChannelAbstractTransport>
+#include <QtWebSockets/QtWebSockets>
+
 #include "websockettransport.h"
 
 namespace Tucuxi {
@@ -37,7 +39,7 @@ class WebSocketClientWrapper : public QObject
     Q_OBJECT
 
 public:
-    WebSocketClientWrapper(QWebSocketServer *server, QObject *parent = nullptr);
+    WebSocketClientWrapper(QWebSocketServer* server, QObject* parent = nullptr);
 
 Q_SIGNALS:
     void clientConnected(WebSocketTransport* client);
@@ -46,11 +48,11 @@ private Q_SLOTS:
     void handleNewConnection();
 
 private:
-    QWebSocketServer *m_server;
+    QWebSocketServer* m_server;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // WEBSOCKETCLIENTWRAPPER_H

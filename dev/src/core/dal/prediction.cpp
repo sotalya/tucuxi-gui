@@ -21,12 +21,13 @@
 
 
 #include "core/dal/prediction.h"
+
 #include "core/core.h"
-#include "core/dal/drug/parameters.h"
-#include "core/dal/drugtreatment.h"
-#include "core/dal/drugresponseanalysis.h"
-#include "core/dal/predictionspec.h"
 #include "core/dal/dosage.h"
+#include "core/dal/drug/parameters.h"
+#include "core/dal/drugresponseanalysis.h"
+#include "core/dal/drugtreatment.h"
+#include "core/dal/predictionspec.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -40,16 +41,15 @@ AUTO_PROPERTY_IMPL(Prediction, ParameterType, paramsType, ParamsType)
 AUTO_PROPERTY_IMPL(Prediction, DrugResponseAnalysis*, analysis, Analysis)
 AUTO_PROPERTY_IMPL(Prediction, PredictionSpec*, spec, Spec)
 
-Prediction::Prediction(AbstractRepository *repository, QObject* parent, DrugResponseAnalysis* analysis)
+Prediction::Prediction(AbstractRepository* repository, QObject* parent, DrugResponseAnalysis* analysis)
     : Entity(repository, parent), _name(""), _comment(""), _curveType(CurveType::Continous),
-      _paramsType(ParameterType::POPULATION),
-    _analysis(analysis),
-    _spec(Tucuxi::Gui::Core::CoreFactory::createEntity<PredictionSpec>(repository))
+      _paramsType(ParameterType::POPULATION), _analysis(analysis),
+      _spec(Tucuxi::Gui::Core::CoreFactory::createEntity<PredictionSpec>(repository))
 {
 }
 
 
-Prediction::Prediction(AbstractRepository *repository, QObject* parent)
+Prediction::Prediction(AbstractRepository* repository, QObject* parent)
     : Entity(repository, parent), _name(""), _comment(""), _curveType(CurveType::Continous),
       _paramsType(ParameterType::POPULATION),
       _spec(Tucuxi::Gui::Core::CoreFactory::createEntity<PredictionSpec>(repository)),
@@ -57,12 +57,12 @@ Prediction::Prediction(AbstractRepository *repository, QObject* parent)
 {
 }
 
-DrugTreatment *Prediction::getTreatment() const
+DrugTreatment* Prediction::getTreatment() const
 {
     return getAnalysis()->getTreatment();
 }
 
-void Prediction::setFirsttake(const QDateTime &firsttake)
+void Prediction::setFirsttake(const QDateTime& firsttake)
 {
     getAnalysis()->getTreatment()->getDosages()->setFirsttake(firsttake);
 }

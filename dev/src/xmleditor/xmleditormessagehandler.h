@@ -1,53 +1,64 @@
 #ifndef XMLEDITORMESSAGEHANDLER_H
 #define XMLEDITORMESSAGEHANDLER_H
 
-#include "coremessagehandler.h"
-#include "core.h"
-#include "xmleditorerrors.h"
-#include "core_errors.h"
-
-#include <typeinfo>
-
+#include <QFile>
+#include <QFlags>
 #include <QString>
 #include <QTextStream>
-#include <QFlags>
-#include <QFile>
+#include <typeinfo>
+
+#include "core.h"
+#include "core_errors.h"
+#include "coremessagehandler.h"
+#include "xmleditorerrors.h"
 
 //! Use this macro to send an error and quit (both Editor and Core errors)
 #undef ERROR
-#define ERROR(e, m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->error(e, __LINE__, __FILE__, typeid(this).name(), QString(m))
+#define ERROR(e, m)                                               \
+    static_cast<XmlEditorMessageHandler*>(CORE->messageHandler()) \
+            ->error(e, __LINE__, __FILE__, typeid(this).name(), QString(m))
 
 //! Use this macro to send a warning message
 #undef WARNING
-#define WARNING(m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->warning(__LINE__, __FILE__, typeid(this).name(), QString(m))
+#define WARNING(m)                                                \
+    static_cast<XmlEditorMessageHandler*>(CORE->messageHandler()) \
+            ->warning(__LINE__, __FILE__, typeid(this).name(), QString(m))
 
 //! Use this macro to send a debug message
 #undef DEBUG
-#define DEBUG(m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->debug(__LINE__, __FILE__, typeid(this).name(), QString(m))
+#define DEBUG(m)                                                  \
+    static_cast<XmlEditorMessageHandler*>(CORE->messageHandler()) \
+            ->debug(__LINE__, __FILE__, typeid(this).name(), QString(m))
 
 //! Use this macro to print a message followed by a stack trace, and quit
 #undef TRACE
-#define TRACE(m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->trace(__LINE__, __FILE__, typeid(this).name(), QString(m))
+#define TRACE(m)                                                  \
+    static_cast<XmlEditorMessageHandler*>(CORE->messageHandler()) \
+            ->trace(__LINE__, __FILE__, typeid(this).name(), QString(m))
 
 //! Use this macro to send a result message
 #undef MESSAGE
-#define MESSAGE(m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->message(QString(m))
+#define MESSAGE(m) static_cast<XmlEditorMessageHandler*>(CORE->messageHandler())->message(QString(m))
 
 //Re-definition of the macros for non-object
 #undef SERROR
-#define SERROR(n, e, m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->error(e,__LINE__, __FILE__, n, QString(m))
+#define SERROR(n, e, m) \
+    static_cast<XmlEditorMessageHandler*>(CORE->messageHandler())->error(e, __LINE__, __FILE__, n, QString(m))
 
 #undef SWARNING
-#define SWARNING(n, m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->warning(__LINE__, __FILE__, n, QString(m))
+#define SWARNING(n, m) \
+    static_cast<XmlEditorMessageHandler*>(CORE->messageHandler())->warning(__LINE__, __FILE__, n, QString(m))
 
 #undef SDEBUG
-#define SDEBUG(n, m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->debug(__LINE__, __FILE__, n, QString(m))
+#define SDEBUG(n, m) \
+    static_cast<XmlEditorMessageHandler*>(CORE->messageHandler())->debug(__LINE__, __FILE__, n, QString(m))
 
 #undef STRACE
-#define STRACE(n, m) static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())->trace(__LINE__, __FILE__, n, QString(m))
+#define STRACE(n, m) \
+    static_cast<XmlEditorMessageHandler*>(CORE->messageHandler())->trace(__LINE__, __FILE__, n, QString(m))
 
 //! Use this macro to get an instance of this message handler
-#define MESSAGE_HANDLER static_cast<XmlEditorMessageHandler *>(CORE->messageHandler())
+#define MESSAGE_HANDLER static_cast<XmlEditorMessageHandler*>(CORE->messageHandler())
 
 //Maximum trace size (number of callings)
 #define MAX_TRACE_SIZE 100
@@ -71,7 +82,8 @@ class XmlEditorMessageHandler : public CoreMessageHandler
 
 public:
     //! \brief Messages types
-    enum OutputFlag {
+    enum OutputFlag
+    {
         //! Warning messages
         WARNINGS = 0x1,
         //! Errors messages
@@ -95,7 +107,7 @@ public:
         //! All messages types
         ALL = ERRORS | WARNINGS | DEBUGS | GENERIC | TRACE | DEBUGSLINE | ALWAYSTRACE
     };
-    Q_DECLARE_FLAGS(OutputFlags, OutputFlag)    // == typedef QFlags<OutputFlag> OutputFlags
+    Q_DECLARE_FLAGS(OutputFlags, OutputFlag) // == typedef QFlags<OutputFlag> OutputFlags
 
     //! Default constructor
     XmlEditorMessageHandler();
@@ -112,7 +124,7 @@ public:
      * @param object The name of the object throwning the error (defined dynamically)
      * @param msg The message explaining the error
      */
-    void error (CoreError e, int line, const char* file, const char* object, QString msg);
+    void error(CoreError e, int line, const char* file, const char* object, QString msg);
 
     //! Prints an XML editor's error message.
     /** Prints a warning message in the console and in the log file, depending on the outputFlags set.
@@ -122,7 +134,7 @@ public:
      * @param object The name of the object throwning the error (defined dynamically)
      * @param msg The message explaining the error
      */
-    void error (XmlEditorError e, int line, const char* file, const char* object, QString msg);
+    void error(XmlEditorError e, int line, const char* file, const char* object, QString msg);
 
     //! Prints the call stack.
     /** Prints the call stack retrieved using the backtrace() functions in execinfo.h.
@@ -133,7 +145,7 @@ public:
      * @param object The name of the object throwning the error (defined dynamically)
      * @param msg The message explaining the error
      */
-    void trace (int line, const char* file, const char* object, QString msg);
+    void trace(int line, const char* file, const char* object, QString msg);
 
     //! Prints a warning message.
     /** Prints a warning message, in color if available.
@@ -142,7 +154,7 @@ public:
      * @param object The name of the object sending the warning (defined dynamically)
      * @param msg The message explaining the error
      */
-    void warning (int line, const char* file, const char* object, QString msg);
+    void warning(int line, const char* file, const char* object, QString msg);
 
     //! Prints a debug message.
     /** Prints a debug message, in color if available.
@@ -151,13 +163,13 @@ public:
      * @param object The name of the object sending the debug message (defined dynamically)
      * @param msg The message explaining the error
      */
-    void debug (int line, const char* file, const char* object, QString msg);
+    void debug(int line, const char* file, const char* object, QString msg);
 
     //! Prints a simple message in the console.
     /** Considered as the output of the program, the messages are always printed in the console and never printed in the log file, as they may include sensitive data.
      * @param msg The message to print
      */
-    void message (QString msg);
+    void message(QString msg);
 
     //! Sets the log file.
     /** Unless this function is called, nothing is printed in the log file.
@@ -167,7 +179,7 @@ public:
     void setLogFile(QString file);
 
     //! Retrieves the log file name.
-    QString getLogFile ();
+    QString getLogFile();
 
     /** \brief Sets the console output mode.
      * @param flags The output flag(s)
@@ -186,32 +198,32 @@ public:
 
 private:
     //Writes data to the log file
-    void writeLog (QString msg);
+    void writeLog(QString msg);
 
     //Returns a string containing the given object name, line and file but only if the given set of flags contains DEBUGS
-    QString debugInfo (OutputFlags flags, int line, const char* file, const char* object);
+    QString debugInfo(OutputFlags flags, int line, const char* file, const char* object);
 
     //Write the error output using this error string and description, then quit
-    void error (QString e, QString desc, int num, int line, const char* file, const char* object, QString msg);
+    void error(QString e, QString desc, int num, int line, const char* file, const char* object, QString msg);
 
     //Produce a trace of the call stack (Linux only)
-    QString trace ();
+    QString trace();
 
     /* Return the desired color code or the reset color if nothing or COLOR is given. The
        html parameter can be used to retrieve the html color, even if not set in the flags */
     QString color(OutputFlag msg_type = COLOR, bool html = false);
 
     //Standard output stream
-    QTextStream *std;
+    QTextStream* std;
 
     //Error output stream
-    QTextStream *err;
+    QTextStream* err;
 
     //Log file
-    QFile *logFile;
+    QFile* logFile;
 
     //Stream for the log file
-    QTextStream *log;
+    QTextStream* log;
 
     //Console output set of flags
     OutputFlags outFlags;

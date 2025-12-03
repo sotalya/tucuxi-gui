@@ -1,18 +1,19 @@
-#include "parameteritemwidget.h"
-#include "ui_parameteritemwidget.h"
-
 #include <limits>
 
-ParameterItemWidget::ParameterItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::ParameterItemWidget)
+#include "parameteritemwidget.h"
+
+#include "ui_parameteritemwidget.h"
+
+ParameterItemWidget::ParameterItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::ParameterItemWidget)
 {
     ui->setupUi(this);
 
-    ui->valueBox->setMaximum((double)std::numeric_limits<int>::max());
-    ui->additiveBox->setMaximum((double)std::numeric_limits<int>::max());
-    ui->proportionalBox->setMaximum((double)std::numeric_limits<int>::max());
-    ui->minimumBox->setMaximum((double)std::numeric_limits<int>::max());
-    ui->maximumBox->setMaximum((double)std::numeric_limits<int>::max());
-    ui->stepBox->setMaximum((double)std::numeric_limits<int>::max());
+    ui->valueBox->setMaximum(( double )std::numeric_limits<int>::max());
+    ui->additiveBox->setMaximum(( double )std::numeric_limits<int>::max());
+    ui->proportionalBox->setMaximum(( double )std::numeric_limits<int>::max());
+    ui->minimumBox->setMaximum(( double )std::numeric_limits<int>::max());
+    ui->maximumBox->setMaximum(( double )std::numeric_limits<int>::max());
+    ui->stepBox->setMaximum(( double )std::numeric_limits<int>::max());
 }
 
 ParameterItemWidget::~ParameterItemWidget()

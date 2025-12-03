@@ -8,7 +8,6 @@ class HistoryItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the history parser class name.
      * @return The history parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    HistoryItem(QDomElement node, DomItem *parent);
+    HistoryItem(QDomElement node, DomItem* parent);
 };
 
 #endif // HISTORYITEM_H

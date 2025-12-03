@@ -26,10 +26,7 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-Percentile::Percentile(int low, int high) : _low(low), _high(high)
-{
-
-}
+Percentile::Percentile(int low, int high) : _low(low), _high(high) {}
 
 int Percentile::low() const
 {
@@ -53,25 +50,15 @@ void Percentile::setHigh(int value)
 
 //----------------------- PERCENTILES --------------------------
 
-PercentileList::PercentileList() : _type(POPULATION)
-{
+PercentileList::PercentileList() : _type(POPULATION) {}
 
-}
+PercentileList::PercentileList(const QList<Percentile>& other) : QList<Percentile>(other), _type(POPULATION) {}
 
-PercentileList::PercentileList(const QList<Percentile> &other) : QList<Percentile>(other), _type(POPULATION)
-{
-
-}
-
-PercentileList::PercentileList(const PercentileList &other) : QList<Percentile>(other), _type(other._type) // NOLINT
+PercentileList::PercentileList(const PercentileList& other) : QList<Percentile>(other), _type(other._type) // NOLINT
 {
 }
 
-PercentileList::PercentileList(ParameterType type)
-    : _type(type)
-{
-
-}
+PercentileList::PercentileList(ParameterType type) : _type(type) {}
 
 ParameterType PercentileList::type() const
 {

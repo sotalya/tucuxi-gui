@@ -30,13 +30,13 @@ namespace Rest {
 
 InterpretationRequestToXmlRest::InterpretationRequestToXmlRest() = default;
 
-void InterpretationRequestToXmlRest::interpretationRequestToXmlRest(const InterpretationRequest &interpretation, QByteArray &data)
+void InterpretationRequestToXmlRest::interpretationRequestToXmlRest(
+        const InterpretationRequest& interpretation, QByteArray& data)
 {
 
     // Use the writer to populate the data
-
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

@@ -25,16 +25,13 @@
 #include "flatinterpretationrequestbuilder.h"
 
 #include "admin/src/adminfactory.h"
-#include "admin/src/dal/patient.h"
 #include "admin/src/dal/measure.h"
-
-
+#include "admin/src/dal/patient.h"
 #include "core/core.h"
 #include "core/corefactory.h"
 #include "core/dal/covariate.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/uncastedvalue.h"
-
 #include "guiutils/src/appglobals.h"
 
 using namespace Tucuxi::Gui::Admin;
@@ -46,10 +43,9 @@ namespace FlatRequest {
 
 
 //InterpretationRequestBuilder::InterpretationRequestBuilder(const MessageContent &content) :
-FlatInterpretationRequestBuilder::FlatInterpretationRequestBuilder(const QDomDocument &content) :
-    content(content),
-    flatRequestParameters(FlatRequestParameters::getInstance()),
-    nameTranslator(FlatrequestNameTranslator::getInstance())
+FlatInterpretationRequestBuilder::FlatInterpretationRequestBuilder(const QDomDocument& content)
+    : content(content), flatRequestParameters(FlatRequestParameters::getInstance()),
+      nameTranslator(FlatrequestNameTranslator::getInstance())
 {
     reportNode = content.documentElement();
 }
@@ -57,28 +53,30 @@ FlatInterpretationRequestBuilder::FlatInterpretationRequestBuilder(const QDomDoc
 
 FlatInterpretationRequestBuilder::~FlatInterpretationRequestBuilder() = default;
 
-bool FlatInterpretationRequestBuilder::compareDosageAppliedDate(const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b)
+bool FlatInterpretationRequestBuilder::compareDosageAppliedDate(
+        const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b)
 {
     return (a->getApplied() < b->getApplied());
 }
 
-Tucuxi::Gui::Core::Duration FlatInterpretationRequestBuilder::findDuration(const QDomElement &currentElement)
+Tucuxi::Gui::Core::Duration FlatInterpretationRequestBuilder::findDuration(const QDomElement& currentElement)
 {
     QDomElement element = currentElement.nextSiblingElement(flatRequestParameters->detailsNameXml());
     Tucuxi::Gui::Core::Duration duration;
 
     // Find the first "durée" element, a duration of 0 will be returned if no duration found
-    while(!element.isNull()) {
-        if(nameTranslator->nameToInternalId(element.attribute(flatRequestParameters->dataNameXml())) == "DURATION") {
+    while (!element.isNull()) {
+        if (nameTranslator->nameToInternalId(element.attribute(flatRequestParameters->dataNameXml())) == "DURATION") {
             QString unit = element.attribute(flatRequestParameters->unitNameXml());
             QString duree = element.attribute(flatRequestParameters->valueNameXml());
 
             // Currently only minutes should be used as unit for duration
-            if(unit == "min") {
+            if (unit == "min") {
                 duration = Tucuxi::Gui::Core::Duration(0, duree.toLongLong());
             }
             break;
-        } else {
+        }
+        else {
             element = element.nextSiblingElement(flatRequestParameters->detailsNameXml());
         }
     }
@@ -86,9 +84,9 @@ Tucuxi::Gui::Core::Duration FlatInterpretationRequestBuilder::findDuration(const
     return duration;
 }
 
-void FlatInterpretationRequestBuilder::createUncastedIntervalValue(Tucuxi::Gui::Core::Dosage *dosage, int interval_sec)
+void FlatInterpretationRequestBuilder::createUncastedIntervalValue(Tucuxi::Gui::Core::Dosage* dosage, int interval_sec)
 {
-    auto *uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+    auto* uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
     uncasted->setField("Interval");
     uncasted->setText(QString::number(interval_sec));
     uncasted->setComment("Interval was computed to 0 and therefore replaced by default value");
@@ -107,16 +105,17 @@ void FlatInterpretationRequestBuilder::createUncastedIntervalValue(Tucuxi::Gui::
     dosage->getUncastedValues()->append(uncasted);
 }
 
-void FlatInterpretationRequestBuilder::createUncastedDosageValue(Tucuxi::Gui::Core::Dosage *dosage, QString field, QString text, QString comment)
+void FlatInterpretationRequestBuilder::createUncastedDosageValue(
+        Tucuxi::Gui::Core::Dosage* dosage, QString field, QString text, QString comment)
 {
-    auto *uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
+    auto* uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
     uncasted->setField(field);
     uncasted->setText(text);
     uncasted->setComment(comment);
     dosage->getUncastedValues()->append(uncasted);
 }
 
-void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core::DosageHistory *dosages)
+void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core::DosageHistory* dosages)
 {
     // Build a list of list of Dosages that overlap
     QList<QList<Tucuxi::Gui::Core::Dosage*>> overlapingDosages;
@@ -132,7 +131,7 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
 
         // Check if next dosage exist and overlap
         next = it + 1;
-        if((next != dosages->getList().end()) && ((*next)->getApplied() < end)) {
+        if ((next != dosages->getList().end()) && ((*next)->getApplied() < end)) {
             // The dosages ovelap so we add both to the map and skip
             // the next as we just added it in the map
             QList<Tucuxi::Gui::Core::Dosage*> multipleDosages;
@@ -140,7 +139,8 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
             multipleDosages.append(*next);
             overlapingDosages.append(multipleDosages);
             it += 2;
-        } else {
+        }
+        else {
             QList<Tucuxi::Gui::Core::Dosage*> singleDosage;
             singleDosage.append(*it);
             overlapingDosages.append(singleDosage);
@@ -152,14 +152,15 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
     dosages->clear();
 
     // Iterate throught the list and treat overlaping dosage (if any)
-    for(auto & overlapingDosage : overlapingDosages) {
+    for (auto& overlapingDosage : overlapingDosages) {
         // Cannot be empty and greater than 2
         Q_ASSERT(!overlapingDosage.isEmpty() && (overlapingDosage.size() <= 2));
 
         // Only single dosage
-        if(overlapingDosage.size() == 1) {
+        if (overlapingDosage.size() == 1) {
             dosages->append(overlapingDosage.first());
-        } else {
+        }
+        else {
             // Multiple dosage overlapping
             // Get the start and end times of the both dosages
             QDateTime applied1 = overlapingDosage.first()->getApplied();
@@ -168,22 +169,24 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
             QDateTime end2 = applied2.addMSecs(overlapingDosage.last()->getTinf().mSecs());
 
             // Add the two dosage value for the ovelapping part
-            double totalDosageValue = overlapingDosage.first()->getQuantity()->getDbvalue() + overlapingDosage.last()->getQuantity()->getDbvalue();
+            double totalDosageValue = overlapingDosage.first()->getQuantity()->getDbvalue()
+                                      + overlapingDosage.last()->getQuantity()->getDbvalue();
 
             // Applied date are the same
-            if(applied1 == applied2) {
+            if (applied1 == applied2) {
                 // Dosage are fully overlapping
-                if(end1 == end2) {
+                if (end1 == end2) {
                     overlapingDosage.first()->getQuantity()->setValue(totalDosageValue);
 
                     // Warning message
-                    QString msg = "This dose was automatically computed from 2 dosages given at " +
-                                  overlapingDosage.first()->getApplied().toString("dd/MM/yy hh:mm");
+                    QString msg = "This dose was automatically computed from 2 dosages given at "
+                                  + overlapingDosage.first()->getApplied().toString("dd/MM/yy hh:mm");
                     createUncastedDosageValue(overlapingDosage.first(), "Dose", QString::number(totalDosageValue), msg);
 
                     dosages->append(overlapingDosage.first());
-                // End of dosage are not the same
-                } else {
+                    // End of dosage are not the same
+                }
+                else {
                     // Find the dosage that end the first
                     Tucuxi::Gui::Core::Dosage* firstDosage = nullptr;
                     Tucuxi::Gui::Core::Dosage* secondDosage = nullptr;
@@ -191,12 +194,13 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
                     QDateTime secondDosageEnd;
 
 
-                    if(end1 < end2) {
+                    if (end1 < end2) {
                         firstDosage = overlapingDosage.first();
                         firstDosageEnd = end1;
                         secondDosage = overlapingDosage.last();
                         secondDosageEnd = end2;
-                    } else {
+                    }
+                    else {
                         firstDosage = overlapingDosage.last();
                         firstDosageEnd = end2;
                         secondDosage = overlapingDosage.first();
@@ -211,25 +215,28 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
                     secondDosage->setTinf(Duration(0, 0, 0, firstDosageEnd.msecsTo(secondDosageEnd)));
 
                     // First dosage warning message
-                    QString msg = "This dose was automatically computed from 2 dosages given at " +
-                                  overlapingDosage.first()->getApplied().toString("dd/MM/yy hh:mm");
+                    QString msg = "This dose was automatically computed from 2 dosages given at "
+                                  + overlapingDosage.first()->getApplied().toString("dd/MM/yy hh:mm");
                     createUncastedDosageValue(firstDosage, "Dose", QString::number(totalDosageValue), msg);
                     //Second dosage warning messag
                     msg = "This applied time was automatically adjusted";
-                    createUncastedDosageValue(secondDosage, "From", secondDosage->getApplied().toString("dd/MM/yy hh:mm"), msg);
+                    createUncastedDosageValue(
+                            secondDosage, "From", secondDosage->getApplied().toString("dd/MM/yy hh:mm"), msg);
                     msg = "This infusion time was automatically adjusted";
                     createUncastedDosageValue(secondDosage, "Infusion", secondDosage->getTinf().toString(), msg);
 
                     dosages->append(firstDosage);
                     dosages->append(secondDosage);
                 }
-            // Applied date are different
-            } else {
+                // Applied date are different
+            }
+            else {
                 // The first dosage infusion time finish when second dosage begin (overlapping part)
                 overlapingDosage.first()->setTinf(Duration(0, 0, 0, applied1.msecsTo(applied2)));
 
                 // Keep the quantity of last ending dosage in case a third dosage must be added
-                double lastDosageValue = end1 > end2 ? overlapingDosage.first()->getQuantity()->getDbvalue() : overlapingDosage.last()->getQuantity()->getDbvalue();
+                double lastDosageValue = end1 > end2 ? overlapingDosage.first()->getQuantity()->getDbvalue()
+                                                     : overlapingDosage.last()->getQuantity()->getDbvalue();
 
                 // Correct the second dosage to be the fully overlapping part of both dosages
                 overlapingDosage.last()->getQuantity()->setValue(totalDosageValue);
@@ -238,20 +245,23 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
                 // Warning messages
                 // First dosage
                 QString msg = "This infusion time was automatically adjusted";
-                createUncastedDosageValue(overlapingDosage.first(), "Infusion", overlapingDosage.first()->getTinf().toString(), msg);
+                createUncastedDosageValue(
+                        overlapingDosage.first(), "Infusion", overlapingDosage.first()->getTinf().toString(), msg);
                 // Second dosage
-                msg = "This dose was automatically computed from 2 dosages given at " +
-                              overlapingDosage.last()->getApplied().toString("dd/MM/yy hh:mm");
+                msg = "This dose was automatically computed from 2 dosages given at "
+                      + overlapingDosage.last()->getApplied().toString("dd/MM/yy hh:mm");
                 createUncastedDosageValue(overlapingDosage.last(), "Dose", QString::number(totalDosageValue), msg);
                 msg = "This infusion time was automatically adjusted";
-                createUncastedDosageValue(overlapingDosage.last(), "Infusion", overlapingDosage.last()->getTinf().toString(), msg);
+                createUncastedDosageValue(
+                        overlapingDosage.last(), "Infusion", overlapingDosage.last()->getTinf().toString(), msg);
 
                 dosages->append(overlapingDosage.first());
                 dosages->append(overlapingDosage.last());
 
                 // If end date are not the same a third dosage should be added
-                if(end1 != end2) {
-                    auto* dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
+                if (end1 != end2) {
+                    auto* dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(
+                            ABSTRACTREPO, dosages);
                     dosage->setRoute(overlapingDosage.last()->getRoute());
                     dosage->setIsAtSteadyState(overlapingDosage.last()->getIsAtSteadyState());
 
@@ -259,7 +269,8 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
                     // End date is currently the same as applied date because the end date is corrected later on the xml flat import processus
                     dosage->setEndTime(dosage->getApplied());
 
-                    dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(overlapingDosage.last()->getQuantity()->getUnitstring()));
+                    dosage->getQuantity()->setUnit(
+                            Tucuxi::Gui::Core::Unit(overlapingDosage.last()->getQuantity()->getUnitstring()));
                     dosage->getQuantity()->setValue(lastDosageValue);
 
                     dosage->setTinf(Duration(0, 0, 0, dosage->getApplied().msecsTo(end1 < end2 ? end2 : end1)));
@@ -284,27 +295,31 @@ void FlatInterpretationRequestBuilder::setDosageEndDateInterval(Tucuxi::Gui::Cor
     //Iterate the dosages to corectly set interval time and end date
     QList<Tucuxi::Gui::Core::Dosage*>::iterator next;
     qint64 interval_sec = -1;
-    for (QList<Tucuxi::Gui::Core::Dosage*>::iterator it = dosages->getList().begin(); it != dosages->getList().end(); ++it) {
+    for (QList<Tucuxi::Gui::Core::Dosage*>::iterator it = dosages->getList().begin(); it != dosages->getList().end();
+         ++it) {
         next = it + 1;
         //The end time and interval is computed using next dosage applied time, if any
-        if(next != dosages->getList().end()) {
+        if (next != dosages->getList().end()) {
             (*it)->setEndTime((*next)->getApplied());
             interval_sec = (*it)->getApplied().secsTo((*it)->getEndTime());
 
-            if(interval_sec > 0) {
-                (*it)->setInterval(Tucuxi::Gui::Core::Duration(0,0,interval_sec));
-            } else {
+            if (interval_sec > 0) {
+                (*it)->setInterval(Tucuxi::Gui::Core::Duration(0, 0, interval_sec));
+            }
+            else {
                 createUncastedIntervalValue(*it, interval_sec);
             }
 
-        //If there is no next dosage, check if there is one previous interval
-        } else if(interval_sec != -1) {
+            //If there is no next dosage, check if there is one previous interval
+        }
+        else if (interval_sec != -1) {
             //Use last interval to compute end time
             (*it)->setEndTime((*it)->getApplied().addSecs(interval_sec));
 
-            if(interval_sec > 0) {
-                (*it)->setInterval(Tucuxi::Gui::Core::Duration(0,0,interval_sec));
-            } else {
+            if (interval_sec > 0) {
+                (*it)->setInterval(Tucuxi::Gui::Core::Duration(0, 0, interval_sec));
+            }
+            else {
                 createUncastedIntervalValue(*it, interval_sec);
             }
         }
@@ -313,7 +328,7 @@ void FlatInterpretationRequestBuilder::setDosageEndDateInterval(Tucuxi::Gui::Cor
 
 void FlatInterpretationRequestBuilder::groupDosage(Tucuxi::Gui::Core::DosageHistory* dosages)
 {
-    if(dosages->isEmpty()) {
+    if (dosages->isEmpty()) {
         return;
     }
 
@@ -325,22 +340,24 @@ void FlatInterpretationRequestBuilder::groupDosage(Tucuxi::Gui::Core::DosageHist
     dosages->sort(compareDosageAppliedDate);
 
     //Iterate the dosages to group dosages that follows each otherwith same interval and infusion time
-    for (QList<Tucuxi::Gui::Core::Dosage*>::iterator it = dosages->getList().begin(); it != dosages->getList().end(); ++it) {
+    for (QList<Tucuxi::Gui::Core::Dosage*>::iterator it = dosages->getList().begin(); it != dosages->getList().end();
+         ++it) {
         //Initiate the groupedDosage with the first dosage
-        if(it == dosages->getList().begin()) {
+        if (it == dosages->getList().begin()) {
             groupedDosages.append(*it);
         }
 
         next = it + 1;
-        if(next != dosages->getList().end()) {
+        if (next != dosages->getList().end()) {
             //Check if next dosage begin when current dosage end and have the same quantity, interval and infusion time
-            if(groupedDosages.last()->getEndTime() == (*next)->getApplied() &&
-                groupedDosages.last()->getQuantity()->getDbvalue() == (*next)->getQuantity()->getDbvalue() &&
-                groupedDosages.last()->getInterval() == (*next)->getInterval() &&
-                groupedDosages.last()->getTinf() == (*next)->getTinf()) {
+            if (groupedDosages.last()->getEndTime() == (*next)->getApplied()
+                && groupedDosages.last()->getQuantity()->getDbvalue() == (*next)->getQuantity()->getDbvalue()
+                && groupedDosages.last()->getInterval() == (*next)->getInterval()
+                && groupedDosages.last()->getTinf() == (*next)->getTinf()) {
 
                 groupedDosages.last()->setEndTime((*next)->getEndTime());
-            } else {
+            }
+            else {
                 groupedDosages.append(*next);
             }
         }
@@ -370,7 +387,8 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     QDomElement detailElement;
 
     //Take the first details element
-    detailElement = reportNode.firstChildElement(flatRequestParameters->detailsListNameXml()).firstChildElement(flatRequestParameters->detailsNameXml());
+    detailElement = reportNode.firstChildElement(flatRequestParameters->detailsListNameXml())
+                            .firstChildElement(flatRequestParameters->detailsNameXml());
 
     //Take the encounter id each details element have the same encounter id for the current interpretation
     patient->externalId(detailElement.attribute(flatRequestParameters->encounteridNameXml()));
@@ -382,7 +400,8 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     auto* measures = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO);
 
     //Build covariate list when parsing the file
-    auto* covariates = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, patient);
+    auto* covariates =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, patient);
 
     //Iterate through all details element to built an interpretation request
     QString dataType;
@@ -391,9 +410,12 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
         if (nameTranslator->nameToInternalId(dataType) == "SEX") {
 
-            patient->person()->gender(detailElement.attribute(flatRequestParameters->valueNameXml()).toLower() == "masculin" ? Person::Male : Person::Female);
-
-        } else if (nameTranslator->nameToInternalId(dataType) == "BIRTH_DATE") {
+            patient->person()->gender(
+                    detailElement.attribute(flatRequestParameters->valueNameXml()).toLower() == "masculin"
+                            ? Person::Male
+                            : Person::Female);
+        }
+        else if (nameTranslator->nameToInternalId(dataType) == "BIRTH_DATE") {
 
             QString dateString = detailElement.attribute(flatRequestParameters->valueNameXml());
             QDate date;
@@ -401,10 +423,11 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             date = QDateTime::fromString(dateString, "MM-dd-yyyy hh:mm:ss").date();
 
             patient->person()->birthday(date);
+        }
+        else if (nameTranslator->nameToInternalId(dataType) == "BODY_WEIGHT") {
 
-        } else if (nameTranslator->nameToInternalId(dataType) == "BODY_WEIGHT") {
-
-            auto* covariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
+            auto* covariate =
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
             QString covariateId = "bodyweight";
             covariate->setCovariateId(covariateId);
 
@@ -421,10 +444,11 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             covariate->setType(QMetaType::Double);
 
             covariates->append(covariate);
+        }
+        else if (nameTranslator->nameToInternalId(dataType) == "CREATININE_MEASURE") {
 
-        } else if (nameTranslator->nameToInternalId(dataType) == "CREATININE_MEASURE") {
-
-            auto* covariate = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
+            auto* covariate =
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
             QString covariateId = "creatinine";
             covariate->setCovariateId(covariateId);
 
@@ -441,7 +465,8 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             covariate->setType(QMetaType::Double);
 
             covariates->append(covariate);
-        } else if (nameTranslator->nameToInternalId(dataType) == "DRUG_MEASURE") {
+        }
+        else if (nameTranslator->nameToInternalId(dataType) == "DRUG_MEASURE") {
 
             auto* measure = AdminFactory::createEntity<Measure>(ABSTRACTREPO, measures);
 
@@ -452,7 +477,8 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             measure->setMoment(date);
             measure->arrivalDate(date);
 
-            auto* amt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, measure);
+            auto* amt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+                    ABSTRACTREPO, measure);
             QString valueString = detailElement.attribute(flatRequestParameters->valueNameXml());
             valueString.replace(',', '.');
             QString unit = detailElement.attribute(flatRequestParameters->unitNameXml(), "mg/l");
@@ -468,10 +494,11 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             measure->setConcentration(amt);
 
             measures->append(measure);
+        }
+        else if (nameTranslator->nameToInternalId(dataType) == "FLOW_RATE") {
 
-        } else if (nameTranslator->nameToInternalId(dataType) == "FLOW_RATE") {
-
-            auto* dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
+            auto* dosage =
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
 
             auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
 
@@ -498,16 +525,17 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit("ml/h"));
 
             //Set 60 minutes infusion and interval
-            dosage->setInterval(Tucuxi::Gui::Core::Duration(0,60));
-            dosage->setTinf(Tucuxi::Gui::Core::Duration(0,60));
+            dosage->setInterval(Tucuxi::Gui::Core::Duration(0, 60));
+            dosage->setTinf(Tucuxi::Gui::Core::Duration(0, 60));
 
             dosage->setIsAtSteadyState(false);
 
             dosages->append(dosage);
+        }
+        else if (nameTranslator->nameToInternalId(dataType) == "DOSAGE") {
 
-        } else if (nameTranslator->nameToInternalId(dataType) == "DOSAGE") {
-
-            auto* dosage = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
+            auto* dosage =
+                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
 
             auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
 
@@ -533,9 +561,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
                 //admin->setRoute(Tucuxi::Gui::Core::DMAdmin::EXTRA);
 
                 Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                    Tucuxi::Core::Formulation::ParenteralSolution,
-                    Tucuxi::Core::AdministrationRoute::Oral,
-                    "");
+                        Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::Oral, "");
 
                 admin->setFormulationAndRoute(formulationAndRoute);
                 dosage->setRoute(admin);
@@ -543,16 +569,17 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             else {
                 // Infusion
                 Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                    Tucuxi::Core::Formulation::ParenteralSolution,
-                    Tucuxi::Core::AdministrationRoute::IntravenousDrip,
-                    "");
+                        Tucuxi::Core::Formulation::ParenteralSolution,
+                        Tucuxi::Core::AdministrationRoute::IntravenousDrip,
+                        "");
 
                 admin->setFormulationAndRoute(formulationAndRoute);
                 dosage->setRoute(admin);
                 dosage->setTinf(tinf);
                 // If no tinf found add a warning
-                if(tinf.isEmpty()) {
-                    createUncastedDosageValue(dosage, "Infusion", dosage->getTinf().toString(), "No correct infusion time found");
+                if (tinf.isEmpty()) {
+                    createUncastedDosageValue(
+                            dosage, "Infusion", dosage->getTinf().toString(), "No correct infusion time found");
                 }
             }
 
@@ -560,7 +587,6 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             dosage->setIsAtSteadyState(false);
 
             dosages->append(dosage);
-
         }
 
         detailElement = detailElement.nextSiblingElement(flatRequestParameters->detailsNameXml());
@@ -575,7 +601,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     splitOverlappingDosage(dosages);
     setDosageEndDateInterval(dosages);
 
-    if(GuiUtils::AppGlobals::getInstance()->getGroupIntake()) {
+    if (GuiUtils::AppGlobals::getInstance()->getGroupIntake()) {
         groupDosage(dosages);
     }
 
@@ -593,6 +619,6 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     return interpretationRequest;
 }
 
-}
-}
-}
+} // namespace FlatRequest
+} // namespace Gui
+} // namespace Tucuxi

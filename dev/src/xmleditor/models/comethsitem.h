@@ -8,7 +8,6 @@ class ComethsItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the comeths parser class name.
      * @return The comeths parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    ComethsItem(QDomElement node, DomItem *parent);
+    ComethsItem(QDomElement node, DomItem* parent);
 };
 
 #endif // COMETHSITEM_H

@@ -1,28 +1,13 @@
 #include "translationwidget.h"
 
 //Default constructor
-TranslationWidget::TranslationWidget(QWidget *parent, Qt::WindowFlags f) : QWidget(parent, f)
-{
-
-}
+TranslationWidget::TranslationWidget(QWidget* parent, Qt::WindowFlags f) : QWidget(parent, f) {}
 
 //Destructor
-TranslationWidget::~TranslationWidget()
-{
+TranslationWidget::~TranslationWidget() {}
 
-}
+void TranslationWidget::clear() {}
 
-void TranslationWidget::clear()
-{
+void TranslationWidget::setText(const QString& text, const QString& lang) {}
 
-}
-
-void TranslationWidget::setText(const QString &text, const QString &lang)
-{
-
-}
-
-void TranslationWidget::displayedText(const QString &lang) const
-{
-
-}
+void TranslationWidget::displayedText(const QString& lang) const {}

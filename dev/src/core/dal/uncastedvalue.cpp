@@ -28,10 +28,10 @@ namespace Core {
 
 
 
-Q_INVOKABLE UncastedValue::UncastedValue(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent)
-    : Entity(repository, parent), _field(""), _text(""), _comment(""), _status(UncastedStatus::Uncasted), _validated(false)
+Q_INVOKABLE UncastedValue::UncastedValue(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _field(""), _text(""), _comment(""), _status(UncastedStatus::Uncasted),
+      _validated(false)
 {
-
 }
 
 bool UncastedValue::isValid()

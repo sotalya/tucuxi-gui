@@ -23,8 +23,8 @@
 #ifndef INTERPRETATIONANALYSIS_H
 #define INTERPRETATIONANALYSIS_H
 
-#include "core/dal/entity.h"
 #include "core/dal/chartdata.h"
+#include "core/dal/entity.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -57,24 +57,20 @@ class InterpretationAnalysis : public Tucuxi::Gui::Core::Entity
 
     AUTO_PROPERTY_DECL(QString, dosageDescription, DosageDescription)
 protected:
-
-    Q_INVOKABLE InterpretationAnalysis(Tucuxi::Gui::Core::AbstractRepository *repository, QObject *parent = nullptr);
+    Q_INVOKABLE InterpretationAnalysis(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
 
 public:
-
     Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
     {
         return true;
     }
-
 };
 
-}
-}
-}
+} // namespace Admin
+} // namespace Gui
+} // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Admin::InterpretationAnalysis*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Admin::InterpretationAnalysis*>)
 
 #endif // INTERPRETATIONANALYSIS_H
-

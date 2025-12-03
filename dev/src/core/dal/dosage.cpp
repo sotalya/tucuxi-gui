@@ -23,8 +23,9 @@
 #include <QDebug>
 
 #include "core/dal/dosage.h"
-#include "core/dal/prediction.h"
+
 #include "admin/src/stdadminrepository.h"
+#include "core/dal/prediction.h"
 #include "core/dal/uncastedvalue.h"
 
 
@@ -44,14 +45,12 @@ AUTO_PROPERTY_IMPL(Dosage, bool, isAtSteadyState, IsAtSteadyState)
 AUTO_PROPERTY_IMPL(Dosage, QDateTime, steadyStateLastDoseDate, SteadyStateLastDoseDate)
 AUTO_PROPERTY_IMPL(Dosage, UncastedValueList*, uncastedValues, UncastedValues)
 
-Dosage::Dosage(AbstractRepository *repository, QObject* parent)
-    : Entity(repository, parent), _interval(Duration(24,0,0,0)), _tinf(Duration()),
+Dosage::Dosage(AbstractRepository* repository, QObject* parent)
+    : Entity(repository, parent), _interval(Duration(24, 0, 0, 0)), _tinf(Duration()),
       _route(CoreFactory::createEntity<Admin>(repository, this)),
       _quantity(CoreFactory::createEntity<IdentifiableAmount>(repository, this)),
       _applied(QDateTime(QDate::currentDate(), QTime(8, 0))),
-      _endtime(QDateTime(QDate::currentDate(), QTime(8, 0)).addDays(1)),
-      _hasEndDate(true),
-      _isAtSteadyState(true),
+      _endtime(QDateTime(QDate::currentDate(), QTime(8, 0)).addDays(1)), _hasEndDate(true), _isAtSteadyState(true),
       _steadyStateLastDoseDate(QDateTime(QDate::currentDate(), QTime(8, 0))),
       _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
 {
@@ -61,17 +60,13 @@ Dosage::Dosage(AbstractRepository *repository, QObject* parent)
     setId(-1);
 }
 
-Dosage::Dosage(AbstractRepository *repository, QObject *parent, Dosage* &other)
-   : Entity(repository, parent), _quantity(other->getQuantity()),
-      _route(CoreFactory::cloneEntity<Admin>(repository, this, other->getRoute())),
-     _applied(other->getApplied()),
-     _endtime(other->getEndTime()),
-     _interval(other->getInterval()),
-     _tinf(other->getTinf()),
-     _hasEndDate(other->getHasEndDate()),
-     _isAtSteadyState(other->getIsAtSteadyState()),
-     _steadyStateLastDoseDate(other->getSteadyStateLastDoseDate()),
-     _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
+Dosage::Dosage(AbstractRepository* repository, QObject* parent, Dosage*& other)
+    : Entity(repository, parent), _quantity(other->getQuantity()),
+      _route(CoreFactory::cloneEntity<Admin>(repository, this, other->getRoute())), _applied(other->getApplied()),
+      _endtime(other->getEndTime()), _interval(other->getInterval()), _tinf(other->getTinf()),
+      _hasEndDate(other->getHasEndDate()), _isAtSteadyState(other->getIsAtSteadyState()),
+      _steadyStateLastDoseDate(other->getSteadyStateLastDoseDate()),
+      _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
 {
 }
 
@@ -111,13 +106,13 @@ double Dosage::getDbtinf() const
 
 void Dosage::setDbtinf(double dbtinf)
 {
-    if (_tinf != Duration(0,dbtinf)) {
+    if (_tinf != Duration(0, dbtinf)) {
         _tinf = Duration(0, dbtinf);
         emit dbtinfChanged(dbtinf);
     }
 }
 
-void Dosage::convert(const Unit &unit)
+void Dosage::convert(const Unit& unit)
 {
     _quantity->convert(unit);
 }
@@ -127,18 +122,15 @@ void Dosage::convert(const Unit &unit)
 //    return _quantity->isValid() && getApplied().isValid() && !getInterval().isEmpty();
 //}
 
-bool Dosage::operator ==(Dosage* &other)
+bool Dosage::operator==(Dosage*& other)
 {
-    return (_quantity == other->getQuantity() &&
-            getInterval() == other->getInterval() &&
-            getApplied() == other->getApplied() &&
-            getTinf() == other->getTinf()
-            );
+    return (_quantity == other->getQuantity() && getInterval() == other->getInterval()
+            && getApplied() == other->getApplied() && getTinf() == other->getTinf());
 }
 
-bool Dosage::operator !=(Dosage* &other)
+bool Dosage::operator!=(Dosage*& other)
 {
-    return !(*this==other);
+    return !(*this == other);
 }
 
 QString Dosage::toString()
@@ -146,36 +138,30 @@ QString Dosage::toString()
     return QString::number(_quantity->value()) + " / " + getInterval().toString();
 }
 
-bool Dosage::getNextIntake(const QDateTime& fromTime, QDateTime &nextTime)
+bool Dosage::getNextIntake(const QDateTime& fromTime, QDateTime& nextTime)
 {
     QDateTime time = getApplied();
     qint64 dT = time.secsTo(fromTime);
     int nIntervals = dT / getInterval().toSeconds();
-    nextTime = time.addSecs((nIntervals+1)*getInterval().toSeconds());
+    nextTime = time.addSecs((nIntervals + 1) * getInterval().toSeconds());
     return true;
 }
 
 AUTO_PROPERTY_IMPL(AdjustmentDosage, QString, type, Type)
 
-AdjustmentDosage::AdjustmentDosage(AbstractRepository *repository, QObject* parent)
-    : Dosage(repository, parent)
-{
-}
+AdjustmentDosage::AdjustmentDosage(AbstractRepository* repository, QObject* parent) : Dosage(repository, parent) {}
 
-AdjustmentDosage::AdjustmentDosage(AbstractRepository *repository, QObject * parent, Dosage*& other)
+AdjustmentDosage::AdjustmentDosage(AbstractRepository* repository, QObject* parent, Dosage*& other)
     : Dosage(repository, parent, other)
 {
 }
 
-DosageHistory::DosageHistory(AbstractRepository *repository, QObject* parent) : Entity(repository, parent) {
+DosageHistory::DosageHistory(AbstractRepository* repository, QObject* parent) : Entity(repository, parent) {}
 
-}
-
-DosageHistory::DosageHistory(AbstractRepository *repository, QObject* parent, const DosageHistory* &other) {
-}
+DosageHistory::DosageHistory(AbstractRepository* repository, QObject* parent, const DosageHistory*& other) {}
 
 //Returns the dosage at the given time
-Dosage* DosageHistory::dosage(const Duration &duration)
+Dosage* DosageHistory::dosage(const Duration& duration)
 {
     foreach (Dosage* _d, getList()) {
         if (firsttake().secsTo(_d->getApplied()) == duration.seconds()) {
@@ -187,7 +173,8 @@ Dosage* DosageHistory::dosage(const Duration &duration)
 
 void DosageHistory::setList(QList<Dosage*> data)
 {
-    _list = data; setModified(true);
+    _list = data;
+    setModified(true);
 }
 
 QList<Dosage*>& DosageHistory::getList()
@@ -208,12 +195,18 @@ void DosageHistory::add()
 
 void DosageHistory::remove(const int i)
 {
-   _list.removeAt(i);
-   update();
+    _list.removeAt(i);
+    update();
 }
 
-QObject* DosageHistory::objat(int i) const { return _list.at(i);}
-Dosage* DosageHistory::first() const { return _list.first();}
+QObject* DosageHistory::objat(int i) const
+{
+    return _list.at(i);
+}
+Dosage* DosageHistory::first() const
+{
+    return _list.first();
+}
 
 void DosageHistory::update()
 {
@@ -263,7 +256,7 @@ bool DosageHistory::isValid()
 }
 
 //Returns the dosage at the given date
-Dosage* DosageHistory::dosage(const QDateTime &date)
+Dosage* DosageHistory::dosage(const QDateTime& date)
 {
     if (getList().empty()) {
         return nullptr;
@@ -278,9 +271,9 @@ Dosage* DosageHistory::dosage(const QDateTime &date)
 
 DosageHistory* DosageHistory::clone()
 {
-    auto *ret = CoreFactory::createEntity<DosageHistory>(ABSTRACTREPO);
-    for (auto &dosage : getList()) {
-        auto *ndosage = CoreFactory::cloneEntity<Dosage>(ABSTRACTREPO, ret, dosage);
+    auto* ret = CoreFactory::createEntity<DosageHistory>(ABSTRACTREPO);
+    for (auto& dosage : getList()) {
+        auto* ndosage = CoreFactory::cloneEntity<Dosage>(ABSTRACTREPO, ret, dosage);
         ret->getList().append(ndosage);
     }
     return ret;
@@ -292,7 +285,7 @@ QDateTime DosageHistory::endTime()
         return QDateTime();
     }
     QDateTime end = getList().at(0)->getEndTime();
-    for (auto &dosage : getList()) {
+    for (auto& dosage : getList()) {
         if (dosage->getEndTime() >= end) {
             end = dosage->getEndTime();
         }
@@ -309,25 +302,21 @@ Dosage* DosageHistory::lastDosage() const
     return nullptr;
 }
 
-bool DosageHistory::getNextIntake(const QDateTime& fromTime, QDateTime &nextTime)
+bool DosageHistory::getNextIntake(const QDateTime& fromTime, QDateTime& nextTime)
 {
     bool found = false;
     Dosage* nextDosage = nullptr;
-    foreach (Dosage* dosage, getList())
-    {
+    foreach (Dosage* dosage, getList()) {
         // Look for the closest next intake from all dosages active at the given "fromTime"
-        if (dosage->getApplied() <= fromTime &&
-            dosage->getEndTime() >= fromTime)
-        {
+        if (dosage->getApplied() <= fromTime && dosage->getEndTime() >= fromTime) {
             QDateTime t;
-            if (dosage->getNextIntake(fromTime, t))
-            {
-                if (!found || nextTime > t) nextTime = t;
+            if (dosage->getNextIntake(fromTime, t)) {
+                if (!found || nextTime > t)
+                    nextTime = t;
                 found = true;
             }
         }
-        else
-        {
+        else {
             // Find the first dosage after "fromTime"
             if (dosage->getApplied() > fromTime
                 && (nextDosage == nullptr || dosage->getApplied() < nextDosage->getApplied())) {
@@ -337,8 +326,7 @@ bool DosageHistory::getNextIntake(const QDateTime& fromTime, QDateTime &nextTime
     }
 
     // Use the next dosage if there's no active at the given "fromTime"
-    if (!found)
-    {
+    if (!found) {
         if (nextDosage == nullptr)
             return false;
         nextTime = nextDosage->getApplied();

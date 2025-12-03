@@ -8,7 +8,6 @@ class CorrelationItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns a name formed by the two ID of the correlation's parameters.
      * @return The name of the correlation.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private constructor
-    CorrelationItem(QDomElement node, DomItem *parent);
+    CorrelationItem(QDomElement node, DomItem* parent);
 };
 
 #endif // CORRELATIONITEM_H

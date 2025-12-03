@@ -1,9 +1,10 @@
 #include "intakeheaditemwidget.h"
-#include "ui_intakeheaditemwidget.h"
+
 #include "core.h"
 #include "definitionmanager.h"
+#include "ui_intakeheaditemwidget.h"
 
-IntakeHeadItemWidget::IntakeHeadItemWidget(QWidget *parent) : DomItemWidget(parent), ui(new Ui::IntakeHeadItemWidget)
+IntakeHeadItemWidget::IntakeHeadItemWidget(QWidget* parent) : DomItemWidget(parent), ui(new Ui::IntakeHeadItemWidget)
 {
     ui->setupUi(this);
 
@@ -39,4 +40,3 @@ void IntakeHeadItemWidget::clearData()
     ui->intakeCombo->setCurrentIndex(-1);
     ui->intakeCombo->setEnabled(false);
 }
-

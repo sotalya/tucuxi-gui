@@ -20,30 +20,29 @@
  */
 
 
-#include <QMultiMap>
 #include <QDebug>
 #include <QDir>
-
+#include <QMultiMap>
 
 #include "core/definitionmanager.h"
 
-#include "core/utils/ezxmlreader.h"
-#include "core/utils/ezutils.h"
 #include "core/core.h"
+#include "core/utils/ezutils.h"
+#include "core/utils/ezxmlreader.h"
 //#include "coremessagehandler.h"
+#include "core/errors_core.h"
+#include "core/utils/logging.h"
 #include "core/utils/units.h"
 #include "core/utils/version.h"
 #include "current_version.h"
-#include "core/utils/logging.h"
-#include "core/errors_core.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
 
-const char *const DefinitionManager::_dateTimeFormat    = "dd/MM/yyyy-HH:mm";
-const char *const DefinitionManager::_xmlDateTimeFormat = "yyyy'-'MM'-'dd'T'HH:mm:ss";
+const char* const DefinitionManager::_dateTimeFormat = "dd/MM/yyyy-HH:mm";
+const char* const DefinitionManager::_xmlDateTimeFormat = "yyyy'-'MM'-'dd'T'HH:mm:ss";
 
 
 //Read the XML file and fill the internal variables
@@ -98,7 +97,7 @@ QList<Descriptor> DefinitionManager::targets() const
 //}
 
 //Returns a target type
-int DefinitionManager::target(const QString &id) const
+int DefinitionManager::target(const QString& id) const
 {
     if (id == "peak")
         return 1;
@@ -111,12 +110,19 @@ int DefinitionManager::target(const QString &id) const
 }
 
 //Returns true if the target exists
-bool DefinitionManager::validateTarget(const QString &id) const
+bool DefinitionManager::validateTarget(const QString& id) const
 {
     return _targets.contains(id);
 }
 
-bool DefinitionManager::registerCovariate(const QString &drugId, const QString &covariateId, const QString &covariateName, const QString &covariateDesc, const Unit &unit, const QMetaType::Type type, double value)
+bool DefinitionManager::registerCovariate(
+        const QString& drugId,
+        const QString& covariateId,
+        const QString& covariateName,
+        const QString& covariateDesc,
+        const Unit& unit,
+        const QMetaType::Type type,
+        double value)
 {
     //Check if the drug ID exists
     if (drugId.isEmpty())
@@ -142,7 +148,7 @@ bool DefinitionManager::registerCovariate(const QString &drugId, const QString &
     Descriptor desc;
     desc.id = covariateId;
     desc.name = covariateName;
-    desc.description = covariateDesc;    
+    desc.description = covariateDesc;
 
     //Register the current covariate
     _covariatesDesc.insert(desc.name, desc);
@@ -166,44 +172,44 @@ QList<Descriptor> DefinitionManager::clinicals() const
 {
     return _clinicalsType.values();
 }
-Descriptor DefinitionManager::covariateDesc(const QString &id) const
+Descriptor DefinitionManager::covariateDesc(const QString& id) const
 {
     return _covariatesDesc.value(id);
 }
-Descriptor DefinitionManager::clinical(const QString &id) const
+Descriptor DefinitionManager::clinical(const QString& id) const
 {
     return _clinicalsType.value(id);
 }
-bool DefinitionManager::covariateExists(const QString &id) const
+bool DefinitionManager::covariateExists(const QString& id) const
 {
     return _covariatesDesc.contains(id);
 }
-bool DefinitionManager::isDuplicate(const QString &covariateId, const Unit &unit, const QMetaType::Type type)
+bool DefinitionManager::isDuplicate(const QString& covariateId, const Unit& unit, const QMetaType::Type type)
 {
     if (!covariateExists(covariateId))
         return false;
 
     return _covariatesUnit.value(covariateId) == unit && _covariatesType.value(covariateId) == type;
 }
-bool DefinitionManager::clinicalExists(const QString &id) const
+bool DefinitionManager::clinicalExists(const QString& id) const
 {
     return _clinicalsType.contains(id);
 }
-Unit DefinitionManager::covariateUnit(const QString &id) const
+Unit DefinitionManager::covariateUnit(const QString& id) const
 {
     return _covariatesUnit.value(id);
 }
-QMetaType::Type DefinitionManager::covariateType(const QString &id) const
+QMetaType::Type DefinitionManager::covariateType(const QString& id) const
 {
     return _covariatesType.value(id);
 }
 
-double DefinitionManager::covariateValue(const QString &id) const
+double DefinitionManager::covariateValue(const QString& id) const
 {
     return _covariatesValue.value(id, -1.0);
 }
 
-QString DefinitionManager::covariateDefaultValue(const QString &id) const
+QString DefinitionManager::covariateDefaultValue(const QString& id) const
 {
     // ToDo ///////////////////////////////////////////////////////////////////////////////////////
     // Below, we need to make a match between the covariate default value and the covariate possi-
@@ -224,13 +230,13 @@ QString DefinitionManager::covariateDefaultValue(const QString &id) const
     //Get the covariate default value
     double defaultValue = covariateValue(id);
 
-    if (values.isEmpty() || (int)defaultValue >= values.size() || (int)defaultValue < 0)
+    if (values.isEmpty() || ( int )defaultValue >= values.size() || ( int )defaultValue < 0)
         return QString::number(defaultValue);
     else
-        return values.at((int)defaultValue);
+        return values.at(( int )defaultValue);
 }
 
-QStringList DefinitionManager::covariateValuesList(const QString &id) const
+QStringList DefinitionManager::covariateValuesList(const QString& id) const
 {
     QStringList values;
 
@@ -244,7 +250,6 @@ QStringList DefinitionManager::covariateValuesList(const QString &id) const
             return values << tr("Female") << tr("Male");
         if (id.split(".", Qt::SkipEmptyParts).last() == "gist")
             return values << tr("No") << tr("Yes");
-
     }
 
     return values;
@@ -277,42 +282,42 @@ void DefinitionManager::setLanguage(const QString language)
 void DefinitionManager::setXMLStructure()
 {
     //Structure
-    QMultiMap<QString,QString> structure;
+    QMultiMap<QString, QString> structure;
     structure.insert("definitions", "root");
-        structure.insert("intakes", "definitions");
-            structure.insert("intake", "intakes");
-                structure.insert("id", "intake");
-                structure.insert("names", "intake");
-                    structure.insert("name", "names");
-                structure.insert("descriptions", "intake");
-                    structure.insert("description", "descriptions");
-        structure.insert("targets", "definitions");
-            structure.insert("target", "targets");
-                structure.insert("id", "target");
-                structure.insert("names", "target");
-                    structure.insert("name", "names");
-                structure.insert("descriptions", "target");
-                    structure.insert("description", "descriptions");
-        structure.insert("covariates", "definitions");
-            structure.insert("covariate", "covariates");
-                structure.insert("id", "covariate");
-                structure.insert("names", "covariate");
-                    structure.insert("name", "names");
-                structure.insert("descriptions", "covariate");
-                    structure.insert("description", "description");
-                structure.insert("unit", "covariate");
-                structure.insert("type", "covariate");
-                structure.insert("defaultvalue", "covariate");
-        structure.insert("clinicals", "definitions");
-            structure.insert("clinical", "clinicals");
-                structure.insert("id", "clinical");
-                structure.insert("names", "clinical");
-                    structure.insert("name", "names");
-                structure.insert("descriptions", "clinical");
-                    structure.insert("description", "description");
-        structure.insert("intervals", "definitions");
-            structure.insert("interval", "intervals");
-            structure.insert("all", "intervals");
+    structure.insert("intakes", "definitions");
+    structure.insert("intake", "intakes");
+    structure.insert("id", "intake");
+    structure.insert("names", "intake");
+    structure.insert("name", "names");
+    structure.insert("descriptions", "intake");
+    structure.insert("description", "descriptions");
+    structure.insert("targets", "definitions");
+    structure.insert("target", "targets");
+    structure.insert("id", "target");
+    structure.insert("names", "target");
+    structure.insert("name", "names");
+    structure.insert("descriptions", "target");
+    structure.insert("description", "descriptions");
+    structure.insert("covariates", "definitions");
+    structure.insert("covariate", "covariates");
+    structure.insert("id", "covariate");
+    structure.insert("names", "covariate");
+    structure.insert("name", "names");
+    structure.insert("descriptions", "covariate");
+    structure.insert("description", "description");
+    structure.insert("unit", "covariate");
+    structure.insert("type", "covariate");
+    structure.insert("defaultvalue", "covariate");
+    structure.insert("clinicals", "definitions");
+    structure.insert("clinical", "clinicals");
+    structure.insert("id", "clinical");
+    structure.insert("names", "clinical");
+    structure.insert("name", "names");
+    structure.insert("descriptions", "clinical");
+    structure.insert("description", "description");
+    structure.insert("intervals", "definitions");
+    structure.insert("interval", "intervals");
+    structure.insert("all", "intervals");
 
     //Set the structure in the XML reader
     _xmlReader.setStructure(structure);
@@ -322,7 +327,7 @@ void DefinitionManager::setXMLStructure()
 void DefinitionManager::setAttributes()
 {
     //Attributes
-    QMultiMap<QString,QString> attributes;
+    QMultiMap<QString, QString> attributes;
     attributes.insert("definitions", "version");
     attributes.insert("name", "lang");
     attributes.insert("description", "lang");
@@ -332,15 +337,12 @@ void DefinitionManager::setAttributes()
 }
 
 //Sets ignored tags
-void DefinitionManager::setIgnoredTags()
-{
-
-}
+void DefinitionManager::setIgnoredTags() {}
 
 //Load the definitions
 bool DefinitionManager::loadDefinitions()
 {
-//    qDebug() << "Scanning " + CORE->path(Core::ApplicationData) + "/definitions.xml";
+    //    qDebug() << "Scanning " + CORE->path(Core::ApplicationData) + "/definitions.xml";
 
     //Remove the existing data
     _intakes.clear();
@@ -356,92 +358,83 @@ bool DefinitionManager::loadDefinitions()
 
     //Set the definitions file in the XML reader
     QString fileName = CORE->path(Core::ApplicationData) + "/definitions.xml";
-    if (!_xmlReader.setFile(fileName))
-    {
+    if (!_xmlReader.setFile(fileName)) {
         LOG(QtCriticalMsg, XMLERROR, tr("Error opening definitions.xml, aborting..."));
         return false;
     }
 
     //Scan the file and abort if an error occured
-    if (!_xmlReader.readXML())
-    {
+    if (!_xmlReader.readXML()) {
         LOG(QtCriticalMsg, XMLERROR, tr("Error while scanning definitions.xml, aborting..."));
         return false;
     }
 
     //Set up the necessery child tags
-    EzTag *root = _xmlReader.result()->childs.value("definitions");
-    EzTag *intakes = root->childs.value("intakes");
-    EzTag *targets = root->childs.value("targets");
-    EzTag *covariates = root->childs.value("covariates");
-    EzTag *intervals = root->childs.value("intervals");
-    EzTag *clinicals = root->childs.value("clinicals");
+    EzTag* root = _xmlReader.result()->childs.value("definitions");
+    EzTag* intakes = root->childs.value("intakes");
+    EzTag* targets = root->childs.value("targets");
+    EzTag* covariates = root->childs.value("covariates");
+    EzTag* intervals = root->childs.value("intervals");
+    EzTag* clinicals = root->childs.value("clinicals");
 
     //Verify existence of the intakes tag and abort if missing
-    if (!intakes)
-    {
+    if (!intakes) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: missing <intakes> tag, aborting..."));
         return false;
     }
 
     //Verify existence of the targets tag and abort if missing
-    if (!targets)
-    {
+    if (!targets) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: missing <targets> tag, aborting..."));
         return false;
     }
 
     //Verify existence of the covariates tag and abort if missing
-    if (!covariates)
-    {
+    if (!covariates) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: missing <covariates> tag, aborting..."));
         return false;
     }
 
     //Verify existence of the intervals tag and abort if missing
-    if (!intervals)
-    {
+    if (!intervals) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: missing <intervals> tag, aborting..."));
         return false;
     }
 
     //Test the definitions file version
-    if (Version(root->attributes.value("version")) != Version(DEFINITIONS_VERSION))
-    {
-        LOG(QtCriticalMsg, VERSIONERROR, tr("The definitions.xml file has an invalid version ('%2', waited '%3')").arg(root->attributes.value("version"), DEFINITIONS_VERSION));
+    if (Version(root->attributes.value("version")) != Version(DEFINITIONS_VERSION)) {
+        LOG(QtCriticalMsg,
+            VERSIONERROR,
+            tr("The definitions.xml file has an invalid version ('%2', waited '%3')")
+                    .arg(root->attributes.value("version"), DEFINITIONS_VERSION));
         return false;
     }
 
     //Register the intakes
-    if (!registerIntakes(intakes))
-    {
+    if (!registerIntakes(intakes)) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: invalid intake, aborting..."));
         return false;
     }
 
     //Register the targets
-    if (!registerTargets(targets))
-    {
+    if (!registerTargets(targets)) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: invalid target, aborting..."));
         return false;
     }
 
     //Register the covariates
-    if (!registerCovariates(covariates))
-    {
+    if (!registerCovariates(covariates)) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: invalid covariate, aborting..."));
         return false;
     }
 
     //Register the intervals
-    if (!registerIntervals(intervals))
-    {
+    if (!registerIntervals(intervals)) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: invalid interval, aborting..."));
         return false;
     }
 
-    if(!registerClinicals(clinicals))
-    {
+    if (!registerClinicals(clinicals)) {
         LOG(QtCriticalMsg, XMLFORMATERROR, tr("Error in definitions file: invalid clinical data, aborting..."));
         return false;
     }
@@ -453,16 +446,16 @@ bool DefinitionManager::loadDefinitions()
 }
 
 //Register the intakes
-bool DefinitionManager::registerIntakes(const EzTag *root)
+bool DefinitionManager::registerIntakes(const EzTag* root)
 {
     //Temporary tag used for controls
-    EzTag *current = nullptr;
+    EzTag* current = nullptr;
 
     //Temporary intake descriptor
     Descriptor desc;
 
     //For each available intakes
-    foreach(EzTag *tag, root->childs.values()) {
+    foreach (EzTag* tag, root->childs.values()) {
 
         //Fetch the current intake ID
         if (!(current = tag->childs.value("id")))
@@ -487,16 +480,16 @@ bool DefinitionManager::registerIntakes(const EzTag *root)
 }
 
 //Register the targets
-bool DefinitionManager::registerTargets(const EzTag *root)
+bool DefinitionManager::registerTargets(const EzTag* root)
 {
     //Temporary tag used for controls
-    EzTag *current = nullptr;
+    EzTag* current = nullptr;
 
     //Temporary target descriptor
     Descriptor desc;
 
     //For each available targets
-    foreach(EzTag *tag, root->childs.values()) {
+    foreach (EzTag* tag, root->childs.values()) {
 
         //Fetch the current target ID
         if (!(current = tag->childs.value("id")))
@@ -521,20 +514,20 @@ bool DefinitionManager::registerTargets(const EzTag *root)
 }
 
 //Register the covariates
-bool DefinitionManager::registerCovariates(const EzTag *root)
+bool DefinitionManager::registerCovariates(const EzTag* root)
 {
     // ToDo ////////////////////////////////////
     // Verify the info as in registerCovariate()
     ////////////////////////////////////////////
 
     //Temporary tag used for controls
-    EzTag *current = nullptr;
+    EzTag* current = nullptr;
 
     //Temporary covariate data
     Descriptor desc;
 
     //For each available covariate
-    foreach(EzTag *tag, root->childs.values()) {
+    foreach (EzTag* tag, root->childs.values()) {
 
         //Fetch the current covariate ID
         if (!(current = tag->childs.value("id")))
@@ -579,16 +572,16 @@ bool DefinitionManager::registerCovariates(const EzTag *root)
 }
 
 //Register the clinicals
-bool DefinitionManager::registerClinicals(const EzTag *root)
+bool DefinitionManager::registerClinicals(const EzTag* root)
 {
     //Temporary tag used for controls
-    EzTag *current = nullptr;
+    EzTag* current = nullptr;
 
     //Temporary clinical data
     Descriptor desc;
 
     //For each available clinical
-    foreach(EzTag *tag, root->childs.values()) {
+    foreach (EzTag* tag, root->childs.values()) {
 
         //Fetch the current clinical ID
         if (!(current = tag->childs.value("id")))
@@ -614,10 +607,10 @@ bool DefinitionManager::registerClinicals(const EzTag *root)
 }
 
 //Register the intervals
-bool DefinitionManager::registerIntervals(const EzTag *root)
+bool DefinitionManager::registerIntervals(const EzTag* root)
 {
     //For each available interval
-    foreach(EzTag *tag, root->childs.values("interval"))
+    foreach (EzTag* tag, root->childs.values("interval"))
         _intervals.append(Duration(tag->content));
 
     return true;
@@ -626,4 +619,3 @@ bool DefinitionManager::registerIntervals(const EzTag *root)
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
-

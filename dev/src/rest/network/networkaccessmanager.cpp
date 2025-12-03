@@ -20,11 +20,11 @@
  */
 
 
-#include "networkaccessmanager.h"
-
 #include <QFile>
 #include <QNetworkReply>
 #include <QSslConfiguration>
+
+#include "networkaccessmanager.h"
 
 namespace Tucuxi {
 namespace Gui {
@@ -37,14 +37,13 @@ void NetworkAccessManager::setType(ManagerType _type)
     sm_type = _type;
 }
 
-NetworkAccessManager &NetworkAccessManager::getInstance()
+NetworkAccessManager& NetworkAccessManager::getInstance()
 {
     static NetworkAccessManager nm;
     return nm;
 }
 
-NetworkAccessManager::NetworkAccessManager(QObject *parent) :
-    QNetworkAccessManager(parent)
+NetworkAccessManager::NetworkAccessManager(QObject* parent) : QNetworkAccessManager(parent)
 {
     /*
     if (sm_type == ManagerType::Default) {
@@ -56,7 +55,7 @@ NetworkAccessManager::NetworkAccessManager(QObject *parent) :
         addDefaultCaCertificate(certificates.takeFirst());
     }
     */
-//    connect(&NetworkAccessManager::getInstance(), SIGNAL(sslErrors(QNetworkReply*,QList<QSslError>)), this, SLOT(sslErrors(QNetworkReply*,QList<QSslError>)));
+    //    connect(&NetworkAccessManager::getInstance(), SIGNAL(sslErrors(QNetworkReply*,QList<QSslError>)), this, SLOT(sslErrors(QNetworkReply*,QList<QSslError>)));
 }
 
 NetworkAccessManager::~NetworkAccessManager() = default;
@@ -65,25 +64,25 @@ NetworkAccessManager::~NetworkAccessManager() = default;
 //   reply->ignoreSslErrors();
 //}
 
-void NetworkAccessManager::addDefaultCaCertificate(const QString &fileName)
+void NetworkAccessManager::addDefaultCaCertificate(const QString& fileName)
 {
-//    QFile certificationFile(fileName);
-//    if (!certificationFile.open(QIODevice::ReadOnly))
-//        qFatal(qPrintable(tr("Could not open the certificate '%1'").arg(fileName)));
+    //    QFile certificationFile(fileName);
+    //    if (!certificationFile.open(QIODevice::ReadOnly))
+    //        qFatal(qPrintable(tr("Could not open the certificate '%1'").arg(fileName)));
 
-//    QSslCertificate certificate(certificationFile.readAll());
-//    QSslSocket::addDefaultCaCertificate(certificate);
+    //    QSslCertificate certificate(certificationFile.readAll());
+    //    QSslSocket::addDefaultCaCertificate(certificate);
     // TODO -> Check if this works (it should)
     QSslConfiguration QSslConfig = QSslConfiguration::defaultConfiguration();
     QSslConfig.addCaCertificates(fileName);
     QSslConfiguration::setDefaultConfiguration(QSslConfig);
 }
 
-void NetworkAccessManager::setUniqueDefaultCaCertificate(const QString &fileName)
+void NetworkAccessManager::setUniqueDefaultCaCertificate(const QString& fileName)
 {
     addDefaultCaCertificate(fileName);
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

@@ -23,8 +23,9 @@
 #ifndef PARTIALREQUESTLISTMODEL_H
 #define PARTIALREQUESTLISTMODEL_H
 
-#include <qqml.h>
 #include <QAbstractTableModel>
+#include <qqml.h>
+
 #include "admin/src/dal/partialrequest.h"
 
 namespace Tucuxi {
@@ -37,8 +38,9 @@ class PartialRequestListModel : public QAbstractTableModel
     QML_ELEMENT
 
 public:
-    enum PartialRequestRoles {
-        RequestIdRole = Qt::UserRole +1,
+    enum PartialRequestRoles
+    {
+        RequestIdRole = Qt::UserRole + 1,
         RequestCpclRole,
         PatientIdRole,
         FirstNameRole,
@@ -55,31 +57,30 @@ public:
 
     Q_ENUM(PartialRequestRoles)
 
-    explicit PartialRequestListModel(QObject *parent = nullptr);
+    explicit PartialRequestListModel(QObject* parent = nullptr);
     ~PartialRequestListModel() Q_DECL_OVERRIDE;
 
     [[nodiscard]] Q_INVOKABLE QHash<int, QByteArray> roleNames() const Q_DECL_OVERRIDE;
-    [[nodiscard]] Q_INVOKABLE QVariant data(const QModelIndex &index,
-                                            int role) const Q_DECL_OVERRIDE;
-    [[nodiscard]] Q_INVOKABLE int rowCount(const QModelIndex &parent = QModelIndex()) const
-        Q_DECL_OVERRIDE;
-    [[nodiscard]] Q_INVOKABLE int columnCount(const QModelIndex &parent = QModelIndex()) const
-        Q_DECL_OVERRIDE;
-    [[nodiscard]] Q_INVOKABLE QVariant headerData(int section,
-                                                  Qt::Orientation orientation,
-                                                  int role = Qt::DisplayRole) const Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE QVariant data(const QModelIndex& index, int role) const Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE int rowCount(const QModelIndex& parent = QModelIndex()) const Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE int columnCount(const QModelIndex& parent = QModelIndex()) const Q_DECL_OVERRIDE;
+    [[nodiscard]] Q_INVOKABLE QVariant
+    headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const Q_DECL_OVERRIDE;
 
-    Q_INVOKABLE bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) Q_DECL_OVERRIDE;
-    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
-    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex &parent = QModelIndex()) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool setData(const QModelIndex& index, const QVariant& value, int role = Qt::EditRole) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex& parent = QModelIndex()) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex& parent = QModelIndex()) Q_DECL_OVERRIDE;
 
     Q_INVOKABLE virtual bool clearModel();
 
     [[nodiscard]] Q_INVOKABLE QModelIndex
-    index(int row, int column, const QModelIndex &parent = QModelIndex()) const Q_DECL_OVERRIDE;
+    index(int row, int column, const QModelIndex& parent = QModelIndex()) const Q_DECL_OVERRIDE;
 
     // For GUI tests
-    const QList<SharedPartialRequest>& requests() {return _requests;}
+    const QList<SharedPartialRequest>& requests()
+    {
+        return _requests;
+    }
 
     static PartialRequestListModel* currentModel();
 
@@ -88,7 +89,7 @@ signals:
     void updateStatus();
 
 public slots:
-    void setModelData(const QList<SharedPartialRequest> &requests);
+    void setModelData(const QList<SharedPartialRequest>& requests);
 
 private:
     void init();
@@ -97,8 +98,8 @@ private:
     QHash<int, QByteArray> _roleNames;
 };
 
-}
-}
-}
+} // namespace GuiUtils
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // PARTIALREQUESTLISTMODEL_H

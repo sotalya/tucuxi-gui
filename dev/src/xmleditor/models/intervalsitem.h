@@ -8,7 +8,6 @@ class IntervalsItem : public OuterItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the intervals parser class name.
      * @return The intervals parser class name.
      */
@@ -16,7 +15,7 @@ public:
 
 private:
     //Private constructor
-    IntervalsItem(QDomElement node, DomItem *parent);
+    IntervalsItem(QDomElement node, DomItem* parent);
 };
 
 #endif // INTERVALSITEM_H

@@ -19,36 +19,30 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <qmessagebox.h>
 #include <set>
 
-#include <qmessagebox.h>
-
 #include "flatrequestsclientprocessing.h"
-#include "flatinterpretationrequestbuilder.h"
-#include "flatrequestparameters.h"
-#include "flatrequestnametranslator.h"
+
+#include "admin/src/adminfactory.h"
+#include "admin/src/dal/partialrequest.h"
+#include "admin/src/stdadminrepository.h"
+#include "apputils/src/apputilsrepository.h"
 #include "core/core.h"
 #include "core/corefactory.h"
-#include "admin/src/dal/partialrequest.h"
-#include "admin/src/adminfactory.h"
-#include "apputils/src/apputilsrepository.h"
-#include "admin/src/stdadminrepository.h"
-
-
 #include "core/dal/drugtreatment.h"
+#include "flatinterpretationrequestbuilder.h"
+#include "flatrequestnametranslator.h"
+#include "flatrequestparameters.h"
 
 using namespace Tucuxi::Gui::Core;
 using namespace Tucuxi::Gui::Admin;
 using namespace Tucuxi::Gui::FlatRequest;
 
 
-FlatRequestsClientProcessing::FlatRequestsClientProcessing(QObject *parent) :
-    RequestsClient(parent)
-{
+FlatRequestsClientProcessing::FlatRequestsClientProcessing(QObject* parent) : RequestsClient(parent) {}
 
-}
-
-int FlatRequestsClientProcessing::analyzeList(const QString &xmlList, QString &controlId)
+int FlatRequestsClientProcessing::analyzeList(const QString& xmlList, QString& controlId)
 {
     QDomDocument doc;
     QDomElement reportElement;
@@ -62,7 +56,7 @@ int FlatRequestsClientProcessing::analyzeList(const QString &xmlList, QString &c
     reportElement = doc.documentElement().firstChildElement(flatRequestParam->reportNameXml());
 
     // XML file can have more than one report, one report is for one specific drug
-    while(!reportElement.isNull()) {
+    while (!reportElement.isNull()) {
         QDomElement detailCollectionElement = reportElement.firstChildElement(flatRequestParam->detailsListNameXml());
         QDomElement detailElement = detailCollectionElement.firstChildElement(flatRequestParam->detailsNameXml());
 
@@ -91,9 +85,13 @@ int FlatRequestsClientProcessing::analyzeList(const QString &xmlList, QString &c
                 APPUTILSREPO->getActiveSubstanceOfId(substanceID, substance);
 
                 //If no substance found, certainly mean that the drug modes is missing
-                if(substance == nullptr) {
+                if (substance == nullptr) {
                     if (!notFound.count(substanceID)) {
-                        QMessageBox::warning(nullptr, "Error while loading file", "The active substance (" + substanceID + ") cannot be found, drug model is certainly missing");
+                        QMessageBox::warning(
+                                nullptr,
+                                "Error while loading file",
+                                "The active substance (" + substanceID
+                                        + ") cannot be found, drug model is certainly missing");
                         notFound.insert(substanceID);
                     }
                     continue;
@@ -113,11 +111,16 @@ int FlatRequestsClientProcessing::analyzeList(const QString &xmlList, QString &c
                 // Find first concentration element for measure (if any)
                 while (!detailElementCurrentPatient.isNull()) { // && currentPatientID == patientID) {
                     if (detailElementCurrentPatient.attribute(flatRequestParam->encounteridNameXml()) == patientID) {
-                        if (nameTranslator->nameToInternalId(detailElementCurrentPatient.attribute(flatRequestParam->dataNameXml())) == "DRUG_MEASURE") {
-                            sampleDate = QDateTime::fromString(detailElementCurrentPatient.attribute(flatRequestParam->timeNameXml()), Qt::ISODate);
+                        if (nameTranslator->nameToInternalId(
+                                    detailElementCurrentPatient.attribute(flatRequestParam->dataNameXml()))
+                            == "DRUG_MEASURE") {
+                            sampleDate = QDateTime::fromString(
+                                    detailElementCurrentPatient.attribute(flatRequestParam->timeNameXml()),
+                                    Qt::ISODate);
                             if (sampleDate > lastSampleDate) {
                                 lastSampleDate = sampleDate;
-                                QString valueString = detailElementCurrentPatient.attribute(flatRequestParam->valueNameXml());
+                                QString valueString =
+                                        detailElementCurrentPatient.attribute(flatRequestParam->valueNameXml());
                                 valueString.replace(',', '.');
                                 concentration = valueString.toDouble();
                                 unit = detailElementCurrentPatient.attribute(flatRequestParam->unitNameXml(), "mg/l");
@@ -128,14 +131,17 @@ int FlatRequestsClientProcessing::analyzeList(const QString &xmlList, QString &c
                     }
 
 
-                    detailElementCurrentPatient = detailElementCurrentPatient.nextSiblingElement(flatRequestParam->detailsNameXml());
+                    detailElementCurrentPatient =
+                            detailElementCurrentPatient.nextSiblingElement(flatRequestParam->detailsNameXml());
                 }
 
                 auto measure = static_cast<Measure*>(request->sample());
                 measure->sampleID(sampleID);
                 measure->setMoment(sampleDate);
                 measure->arrivalDate(sampleDate);
-                measure->setConcentration(Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(ABSTRACTREPO, measure));
+                measure->setConcentration(
+                        Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+                                ABSTRACTREPO, measure));
                 measure->getConcentration()->setValue(concentration);
                 measure->getConcentration()->setUnit(Unit(unit));
 
@@ -153,7 +159,7 @@ int FlatRequestsClientProcessing::analyzeList(const QString &xmlList, QString &c
     return 1;
 }
 
-InterpretationRequest* SimpleBuilder::buildRequest(const QString &xmlRequest)
+InterpretationRequest* SimpleBuilder::buildRequest(const QString& xmlRequest)
 {
     QDomDocument doc;
     if (!doc.setContent(xmlRequest)) {
@@ -165,7 +171,9 @@ InterpretationRequest* SimpleBuilder::buildRequest(const QString &xmlRequest)
 
     InterpretationRequest* ir = irBuilder.buildInterpretationRequest();
     if (!ir) {
-        EXLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, tr("Could not build interpretationRequest from Pending Request. Aborting."));
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::NOEZERROR,
+              tr("Could not build interpretationRequest from Pending Request. Aborting."));
         return nullptr;
     }
 
@@ -174,7 +182,7 @@ InterpretationRequest* SimpleBuilder::buildRequest(const QString &xmlRequest)
     return ir;
 }
 
-int FlatRequestsClientProcessing::analyzeRequest(const QString &xmlRequest)
+int FlatRequestsClientProcessing::analyzeRequest(const QString& xmlRequest)
 {
     SimpleBuilder builder;
     InterpretationRequest* ir = builder.buildRequest(xmlRequest);

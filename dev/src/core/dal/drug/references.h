@@ -41,11 +41,12 @@ class Reference : public Entity
     AUTO_PROPERTY_DECL(QString, type, Type)
 
 
-    protected :
-        Q_INVOKABLE Reference(AbstractRepository *repository, QObject *parent = nullptr) : Entity(repository, parent) {}
-        Q_INVOKABLE Reference(AbstractRepository *repository, QObject * parent, const QString &text, const QString &type)
-            : Entity(repository, parent), _text(text), _type(type){}
-
+protected:
+    Q_INVOKABLE Reference(AbstractRepository* repository, QObject* parent = nullptr) : Entity(repository, parent) {}
+    Q_INVOKABLE Reference(AbstractRepository* repository, QObject* parent, const QString& text, const QString& type)
+        : Entity(repository, parent), _text(text), _type(type)
+    {
+    }
 };
 
 POINTERLIST_CLASS_DECL(ReferenceList, Reference)

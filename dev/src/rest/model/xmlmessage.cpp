@@ -21,6 +21,7 @@
 
 
 #include "xmlmessage.h"
+
 #include "core/utils/xmlvalidator.h"
 
 namespace Tucuxi {
@@ -28,12 +29,7 @@ namespace Gui {
 namespace Rest {
 
 
-XmlMessage::XmlMessage(QObject *parent) :
-    Message(parent),
-    _data()
-{
-
-}
+XmlMessage::XmlMessage(QObject* parent) : Message(parent), _data() {}
 
 void XmlMessage::setData(QByteArray data)
 {
@@ -64,6 +60,6 @@ bool XmlMessage::isValid()
     return true;
 }
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi

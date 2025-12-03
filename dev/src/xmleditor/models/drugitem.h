@@ -8,7 +8,6 @@ class DrugItem : public InnerItem
     friend class DomItemFactory;
 
 public:
-
     /** \brief Returns the name of the drug.
      * @return The name of the drug.
      */
@@ -21,7 +20,7 @@ public:
 
 private:
     //Private constructor
-    DrugItem(QDomElement node, DomItem *parent);
+    DrugItem(QDomElement node, DomItem* parent);
 };
 
 #endif // DRUGITEM_H

@@ -35,15 +35,15 @@ class QueryListMessageBuilder : public XmlMessageBuilder
     Q_OBJECT
 
 public:
-    explicit QueryListMessageBuilder(QObject *parent = nullptr);
+    explicit QueryListMessageBuilder(QObject* parent = nullptr);
     ~QueryListMessageBuilder() Q_DECL_OVERRIDE;
 
-    [[nodiscard]] Message *message() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message* message() const Q_DECL_OVERRIDE;
     [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
 };
 
-}
-}
-}
+} // namespace Rest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // QUERYLISTMESSAGEBUILDER_H

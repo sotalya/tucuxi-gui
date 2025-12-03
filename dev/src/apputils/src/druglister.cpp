@@ -24,15 +24,15 @@
 
 #include "druglister.h"
 //#include "coremessagehandler.h"
-#include "core/utils/xmltranslator.h"
-#include "core/drugxmldescriptor.h"
 #include "core/core.h"
+#include "core/drugxmldescriptor.h"
+#include "core/utils/xmltranslator.h"
 #include "core/utils/xmlvalidator.h"
 //#include "core_errors.h"
+#include "core/utils/logging.h"
+#include "core/utils/tag.h"
 #include "core/utils/version.h"
 #include "current_version.h"
-#include "core/utils/tag.h"
-#include "core/utils/logging.h"
 #include "errors_apputils.h"
 
 
@@ -43,17 +43,20 @@ namespace Gui {
 namespace AppUtils {
 
 //The error messages
-const char *const DrugLister::_DIRECTORY_UNREADABLE = QT_TR_NOOP_UTF8("The directory '%1' is unreadable");
-const char *const DrugLister::_FILE_BAD_EXTENSION = QT_TR_NOOP_UTF8("The file '%1' is not an XML file");
-const char *const DrugLister::_FILE_UNREADABLE = QT_TR_NOOP_UTF8("The file '%1' is unreadable");
-const char *const DrugLister::_FILE_INVALID_XML = QT_TR_NOOP_UTF8("The XML file '%1' is invalid. At line %2: %3");
-const char *const DrugLister::_FILE_CANNOT_OPEN = QT_TR_NOOP_UTF8("The XML file '%1' cannot be opened");
-const char *const DrugLister::_DRUG_PARSING_ERROR = QT_TR_NOOP_UTF8("The XML file '%1' is invalid: %2 (at line %3, column %4)");
-const char *const DrugLister::_DRUG_INVALID_DESC = QT_TR_NOOP_UTF8("The XML file '%1' description is incomplete or corrupted");
-const char *const DrugLister::_DRUG_DUPLICATED = QT_TR_NOOP_UTF8("The XML file '%1' contains a duplicate of the drug ID '%2'");
+const char* const DrugLister::_DIRECTORY_UNREADABLE = QT_TR_NOOP_UTF8("The directory '%1' is unreadable");
+const char* const DrugLister::_FILE_BAD_EXTENSION = QT_TR_NOOP_UTF8("The file '%1' is not an XML file");
+const char* const DrugLister::_FILE_UNREADABLE = QT_TR_NOOP_UTF8("The file '%1' is unreadable");
+const char* const DrugLister::_FILE_INVALID_XML = QT_TR_NOOP_UTF8("The XML file '%1' is invalid. At line %2: %3");
+const char* const DrugLister::_FILE_CANNOT_OPEN = QT_TR_NOOP_UTF8("The XML file '%1' cannot be opened");
+const char* const DrugLister::_DRUG_PARSING_ERROR =
+        QT_TR_NOOP_UTF8("The XML file '%1' is invalid: %2 (at line %3, column %4)");
+const char* const DrugLister::_DRUG_INVALID_DESC =
+        QT_TR_NOOP_UTF8("The XML file '%1' description is incomplete or corrupted");
+const char* const DrugLister::_DRUG_DUPLICATED =
+        QT_TR_NOOP_UTF8("The XML file '%1' contains a duplicate of the drug ID '%2'");
 
 //The shared strings
-const char *const DrugLister::_IGNORING = QT_TR_NOOP_UTF8(", ignoring...");
+const char* const DrugLister::_IGNORING = QT_TR_NOOP_UTF8(", ignoring...");
 
 //Constructor
 DrugLister::DrugLister()
@@ -72,7 +75,6 @@ DrugLister::DrugLister()
     //Set the default directories
     _directories.append(QDir(CORE->path(Core::Core::Drugs)));
     _directories.append(QDir(CORE->path(Core::Core::CustomDrugs)));
-
 }
 
 //Destructor
@@ -102,7 +104,7 @@ void DrugLister::scanDrugs()
 }
 
 //Scans a drug XML file
-const DrugXmlDescriptor *DrugLister::scanDrug(const QString &filePath)
+const DrugXmlDescriptor* DrugLister::scanDrug(const QString& filePath)
 {
     LOG(QtDebugMsg, NOEZERROR, tr("Scanning drug file '%1'").arg(filePath));
 
@@ -110,7 +112,11 @@ const DrugXmlDescriptor *DrugLister::scanDrug(const QString &filePath)
     QScopedPointer<DrugXmlDescriptor> drug;
 
     if (!XMLVALIDATOR->validate(filePath, XmlValidator::Drug)) {
-        LOG(QtWarningMsg, NOEZERROR, _error = tr(_FILE_INVALID_XML).arg(filePath, QString::number(XMLVALIDATOR->errorLine()), XMLVALIDATOR->errorMessage()) + tr(_IGNORING));
+        LOG(QtWarningMsg,
+            NOEZERROR,
+            _error = tr(_FILE_INVALID_XML)
+                             .arg(filePath, QString::number(XMLVALIDATOR->errorLine()), XMLVALIDATOR->errorMessage())
+                     + tr(_IGNORING));
         return nullptr;
     }
 
@@ -150,7 +156,14 @@ const DrugXmlDescriptor *DrugLister::scanDrug(const QString &filePath)
 
     //Check if an error occured
     if (_parser.hasError()) {
-        LOG(QtWarningMsg, NOEZERROR, tr(_DRUG_PARSING_ERROR).arg(filePath).arg(_parser.errorString()).arg(_parser.lineNumber()).arg(_parser.columnNumber()) + tr(_IGNORING));
+        LOG(QtWarningMsg,
+            NOEZERROR,
+            tr(_DRUG_PARSING_ERROR)
+                            .arg(filePath)
+                            .arg(_parser.errorString())
+                            .arg(_parser.lineNumber())
+                            .arg(_parser.columnNumber())
+                    + tr(_IGNORING));
         return nullptr;
     }
 
@@ -167,19 +180,19 @@ const DrugXmlDescriptor *DrugLister::scanDrug(const QString &filePath)
 }
 
 //Returns a drug XML descriptor
-const DrugXmlDescriptor *DrugLister::drug(const QString &drugModelId) const
+const DrugXmlDescriptor* DrugLister::drug(const QString& drugModelId) const
 {
     return _drugs.value(drugModelId);
 }
 
 //Returns the list of drug XML descriptors
-QList<const DrugXmlDescriptor *> DrugLister::drugs() const
+QList<const DrugXmlDescriptor*> DrugLister::drugs() const
 {
     return _drugs.values();
 }
 
 //Removes a drug from the lister
-void DrugLister::removeDrug(const QString &drugModelId)
+void DrugLister::removeDrug(const QString& drugModelId)
 {
     QScopedPointer<const DrugXmlDescriptor> drug(_drugs.take(drugModelId));
 }
@@ -198,7 +211,7 @@ void DrugLister::clearDirectories()
 }
 
 //Adds a directory to the list
-bool DrugLister::addDirectory(const QDir &directory)
+bool DrugLister::addDirectory(const QDir& directory)
 {
     //Check if the directory is not already included
     if (_directories.contains(directory))
@@ -211,7 +224,7 @@ bool DrugLister::addDirectory(const QDir &directory)
 }
 
 //Removes a directory from the list
-bool DrugLister::removeDirectory(const QDir &directory)
+bool DrugLister::removeDirectory(const QDir& directory)
 {
     //Get the directory index
     int index = _directories.indexOf(directory);
@@ -233,13 +246,13 @@ QString DrugLister::errorMessage() const
 }
 
 //Scans a directory recursively
-void DrugLister::scanDirectory(const QDir &directory)
+void DrugLister::scanDirectory(const QDir& directory)
 {
     LOG(QtDebugMsg, NOEZERROR, tr("Scanning directory '%1'").arg(directory.absolutePath()));
 
     //For each files in the directory
     foreach (QFileInfo entry, directory.entryInfoList(QDir::Files)) {
-        const DrugXmlDescriptor *drug = nullptr;
+        const DrugXmlDescriptor* drug = nullptr;
 
         //Ignore non-XML files
         if (entry.suffix().toLower() != "xml") {
@@ -284,7 +297,7 @@ void DrugLister::validateVersion()
 }
 
 //Registers the current file drug
-DrugXmlDescriptor *DrugLister::buildDescriptor(const QString &filePath)
+DrugXmlDescriptor* DrugLister::buildDescriptor(const QString& filePath)
 {
     //The data to be extracted
     QString atc, drugId, drugModelId, pkModelId, name, domain, study, desc;
@@ -304,26 +317,34 @@ DrugXmlDescriptor *DrugLister::buildDescriptor(const QString &filePath)
             while (!_parser.hasError() && _parser.readNextStartElement()) {
                 if (_parser.name() == Tag::name(DrugTag::ATC)) {
                     atc = _parser.readElementText();
-                } else if (_parser.name() == Tag::name(DrugTag::DrugId)) {
+                }
+                else if (_parser.name() == Tag::name(DrugTag::DrugId)) {
                     drugId = _parser.readElementText();
-                } else if (_parser.name() == Tag::name(DrugTag::DrugModelId)) {
+                }
+                else if (_parser.name() == Tag::name(DrugTag::DrugModelId)) {
                     drugModelId = _parser.readElementText();
-                } else if (_parser.name() == Tag::name(DrugTag::PkModelId)) {
+                }
+                else if (_parser.name() == Tag::name(DrugTag::PkModelId)) {
                     pkModelId = _parser.readElementText();
-                } else if (_parser.name() == Tag::name(DrugTag::DrugNames)) {
+                }
+                else if (_parser.name() == Tag::name(DrugTag::DrugNames)) {
                     name = translator.translate(_parser, Tag::attribute(DrugTag::Language));
-                } else if (_parser.name() == Tag::name(DrugTag::DomainNames)) {
+                }
+                else if (_parser.name() == Tag::name(DrugTag::DomainNames)) {
                     domain = translator.translate(_parser, Tag::attribute(DrugTag::Language));
-                } else if (_parser.name() == Tag::name(DrugTag::StudyNames)) {
+                }
+                else if (_parser.name() == Tag::name(DrugTag::StudyNames)) {
                     study = translator.translate(_parser, Tag::attribute(DrugTag::Language));
-                } else if (_parser.name() == Tag::name(DrugTag::Descriptions)) {
+                }
+                else if (_parser.name() == Tag::name(DrugTag::Descriptions)) {
                     desc = translator.translate(_parser, Tag::attribute(DrugTag::Language));
-                } else {
+                }
+                else {
                     _parser.skipCurrentElement();
                 }
             }
-
-        } else {
+        }
+        else {
             _parser.skipCurrentElement();
         }
     }
@@ -335,7 +356,7 @@ DrugXmlDescriptor *DrugLister::buildDescriptor(const QString &filePath)
     }
 
     //Create a new drug XML descriptor
-    auto *drug = new DrugXmlDescriptor(drugId);
+    auto* drug = new DrugXmlDescriptor(drugId);
     drug->setFile(filePath);
     drug->setDrugModelId(drugModelId);
     drug->setPkModelId(pkModelId);
@@ -352,10 +373,10 @@ DrugXmlDescriptor *DrugLister::buildDescriptor(const QString &filePath)
 //Deletes the existing drug XML descriptors
 void DrugLister::resetDrugs()
 {
-    QMap<QString, const DrugXmlDescriptor *>::iterator i = _drugs.begin();
+    QMap<QString, const DrugXmlDescriptor*>::iterator i = _drugs.begin();
 
     //Delete all the XML descriptors
-    while(i != _drugs.end()){
+    while (i != _drugs.end()) {
         delete i.value();
         ++i;
     }

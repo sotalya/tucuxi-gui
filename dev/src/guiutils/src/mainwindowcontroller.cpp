@@ -20,41 +20,39 @@
  */
 
 
-#include <iostream>
-#include "mainwindowcontroller.h"
-
 #include <QApplication>
-#include <QQuickItem>
-#include <QQmlContext>
 #include <QFileDialog>
+#include <QQmlContext>
+#include <QQuickItem>
+#include <iostream>
+
+#include "mainwindowcontroller.h"
 
 #ifdef CONFIG_GUITEST
 #include <QQmlApplicationEngine>
 #endif // CONFIG_GUITEST
 
-#include "startupwindow.h"
+#include "admin/src/dal/interpretationrequest.h"
+#include "apputils/src/chartdataexporter.h"
+#include "core/settings.h"
 #include "core/utils/connect.h"
 #include "guiutils/src/controllers/interpretationcontroller.h"
-#include "admin/src/dal/interpretationrequest.h"
-
 #include "guiutils/src/requestscontroller.h"
-#include "core/settings.h"
-#include "apputils/src/chartdataexporter.h"
+#include "startupwindow.h"
 
 #ifdef CONFIG_CONNECTED
-#include "rest/restrequestsclient.h"
-#include "guiutils/src/demorequestfileclient.h"
 #include "guiutils/src/appglobals.h"
+#include "guiutils/src/demorequestfileclient.h"
+#include "rest/restrequestsclient.h"
 #else
 #include "demorequestsclient.h"
 #include "guiutils/src/demorequestfileclient.h"
 #endif
 
 // TODO JRP : Is conditional include needed ?
-#include "flatrequests/flatrequestfileclient.h"
-
-#include "guiutils/src/widgets/validatedrugdialog.h"
 #include "admin/src/interpretationxmlimport.h"
+#include "flatrequests/flatrequestfileclient.h"
+#include "guiutils/src/widgets/validatedrugdialog.h"
 
 #ifdef CONFIG_DEMO
 #include "guiutils/src/unavailablefunctionality.h"
@@ -65,11 +63,8 @@
 using namespace Tucuxi::Gui::Admin;
 using namespace Tucuxi::Gui::GuiUtils;
 
-MainWindowController::MainWindowController(QObject *parent) :
-    currentView(HOME),
-    launchView(nullptr),
-    requestsView(nullptr),
-    requestsController(nullptr)
+MainWindowController::MainWindowController(QObject* parent)
+    : currentView(HOME), launchView(nullptr), requestsView(nullptr), requestsController(nullptr)
 {
     Q_UNUSED(parent);
     _validateDrug = new ValidateDrugDialog();
@@ -77,11 +72,11 @@ MainWindowController::MainWindowController(QObject *parent) :
     requestsController = new RequestsController(this);
 
 
-AppGlobals* appGlobals = AppGlobals::getInstance();
+    AppGlobals* appGlobals = AppGlobals::getInstance();
 
-if (!appGlobals->getFlatImport()) {
-    #ifdef CONFIG_CONNECTED
-    // QString requestDefaultDir = QCoreApplication::applicationDirPath() + "/requests/list.xml";
+    if (!appGlobals->getFlatImport()) {
+#ifdef CONFIG_CONNECTED
+        // QString requestDefaultDir = QCoreApplication::applicationDirPath() + "/requests/list.xml";
         QString listFile = appGlobals->getListFile();
         //if (listFile.isEmpty()) {
         //    listFile = requestDefaultDir;
@@ -89,24 +84,25 @@ if (!appGlobals->getFlatImport()) {
         if (listFile.isEmpty())
             requestsController->setClient(new Tucuxi::Gui::Rest::RestRequestsClient(this));
         else {
-            auto *client = new DemoRequestFileClient(this);
+            auto* client = new DemoRequestFileClient(this);
             client->setListFile(listFile);
             requestsController->setClient(client);
         }
-    #else
-    //    requestsController->setClient(new DemoRequestsClient(this));
+#else
+        //    requestsController->setClient(new DemoRequestsClient(this));
         QString listFile = ":/requests/List.xml";
-        DemoRequestFileClient *client = new DemoRequestFileClient(this);
+        DemoRequestFileClient* client = new DemoRequestFileClient(this);
         client->setListFile(listFile);
         requestsController->setClient(client);
 
-    #endif
-} else {
-    QString flatFile = appGlobals->getFlatFile();
-    auto *client = new Tucuxi::Gui::FlatRequest::FlatRequestFileClient(this);
-    client->setListFile(flatFile);
-    requestsController->setClient(client);
-}
+#endif
+    }
+    else {
+        QString flatFile = appGlobals->getFlatFile();
+        auto* client = new Tucuxi::Gui::FlatRequest::FlatRequestFileClient(this);
+        client->setListFile(flatFile);
+        requestsController->setClient(client);
+    }
 
 #ifdef CONFIG_GUITEST
     engine = new QQmlApplicationEngine();
@@ -144,15 +140,12 @@ if (!appGlobals->getFlatImport()) {
     if (engine->rootObjects().isEmpty())
         return;
 
-    QObject *root = engine->rootObjects().at(0);
-    m_window =qobject_cast<QQuickWindow*>(root);
-    if (!m_window)
-    {
+    QObject* root = engine->rootObjects().at(0);
+    m_window = qobject_cast<QQuickWindow*>(root);
+    if (!m_window) {
         qFatal("Error: No window found!");
     }
-    m_window->setFlags(Qt::Window
-                           | Qt::WindowMinimizeButtonHint
-                           | Qt::WindowMaximizeButtonHint);
+    m_window->setFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowMaximizeButtonHint);
     m_window->show();
 #else
     // Then we load the QML
@@ -165,7 +158,7 @@ if (!appGlobals->getFlatImport()) {
 #ifdef CONFIG_GUITEST
     interpretationController->initAfterQmlLoading(getRootObject(), getRootContext());
 #else
-    interpretationController->initAfterQmlLoading(dynamic_cast<QQuickItem *>(getRootObject()), getRootContext());
+    interpretationController->initAfterQmlLoading(dynamic_cast<QQuickItem*>(getRootObject()), getRootContext());
 #endif
 
 
@@ -182,18 +175,18 @@ if (!appGlobals->getFlatImport()) {
         loadRequestFile(requestFile);
     }
 
-//    QString requestFile = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "requestFile").toString();
-//    loadRequestFile(requestFile);
+    //    QString requestFile = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "requestFile").toString();
+    //    loadRequestFile(requestFile);
 }
 
 MainWindowController::~MainWindowController()
 {
     interpretationController->deleteLater();
-
 }
 
 
-QQmlContext* MainWindowController::getRootContext() {
+QQmlContext* MainWindowController::getRootContext()
+{
 #ifdef CONFIG_GUITEST
     return m_rootContext;
 #else
@@ -212,7 +205,7 @@ QObject* MainWindowController::getRootObject()
 
 void MainWindowController::bindModelsToRootContext()
 {
-    getRootContext()->setContextProperty("requestListModel",      requestsController->model());
+    getRootContext()->setContextProperty("requestListModel", requestsController->model());
     getRootContext()->setContextProperty("requestListController", requestsController);
 }
 
@@ -221,12 +214,11 @@ void MainWindowController::retrieveViewsFromQml()
     mainView = getRootObject();
     Q_ASSERT(mainView);
 
-    launchView = getRootObject()->findChild<QObject *>("launchView");
+    launchView = getRootObject()->findChild<QObject*>("launchView");
     Q_ASSERT(launchView);
 
-    requestsView = getRootObject()->findChild<QObject *>("requestsView");
+    requestsView = getRootObject()->findChild<QObject*>("requestsView");
     Q_ASSERT(requestsView);
-
 }
 
 #include <QAction>
@@ -239,18 +231,19 @@ void fromGuiTest::toMainWindowController(QString loadName)
 
 void fromGuiTest::toIntController(QDateTime startView, QDateTime endView)
 {
-        emit extSignalSetView(startView, endView);
+    emit extSignalSetView(startView, endView);
 }
 
-void MainWindowController::extSlotSetView(const QDateTime &startView, const QDateTime &endView)//emptySlot()
+void MainWindowController::extSlotSetView(const QDateTime& startView, const QDateTime& endView) //emptySlot()
 {
-//    std::cout << startView.toString("dd.MM.yyyy hh:mm").toStdString() << std::endl;
-//    QDateTime  endView = startView.addDays(6);
+    //    std::cout << startView.toString("dd.MM.yyyy hh:mm").toStdString() << std::endl;
+    //    QDateTime  endView = startView.addDays(6);
     this->interpretationController->setViewRange(startView, endView);
 }
 
 
-void MainWindowController::initViewConnections() {
+void MainWindowController::initViewConnections()
+{
 
     // To detect errors with Qml
     CONNECT(this, SIGNAL(statusChanged(QQuickView::Status)), this, SLOT(monitorStatus(QQuickView::Status)));
@@ -258,12 +251,17 @@ void MainWindowController::initViewConnections() {
     CONNECT(launchView, SIGNAL(optionSelected(int)), this, SLOT(processStartupWindow(int)));
 
     // Rest specific
-    CONNECT(requestsView,      SIGNAL(requestSelected(QString, QString, QString)),         requestsController, SLOT(queryRequest(QString, QString, QString)));
-    CONNECT(requestsController,      SIGNAL(requestReady(InterpretationRequest*)),         this, SLOT(requestReady(InterpretationRequest*)));
-
+    CONNECT(requestsView,
+            SIGNAL(requestSelected(QString, QString, QString)),
+            requestsController,
+            SLOT(queryRequest(QString, QString, QString)));
+    CONNECT(requestsController,
+            SIGNAL(requestReady(InterpretationRequest*)),
+            this,
+            SLOT(requestReady(InterpretationRequest*)));
 }
 
-void MainWindowController::requestReady(Tucuxi::Gui::Admin::InterpretationRequest *request)
+void MainWindowController::requestReady(Tucuxi::Gui::Admin::InterpretationRequest* request)
 {
     interpretationController->startInterpretationRequest(request);
     currentView = FLOW;
@@ -272,7 +270,7 @@ void MainWindowController::requestReady(Tucuxi::Gui::Admin::InterpretationReques
 
 #include "admin/src/dal/interpretation.h"
 
-void MainWindowController::interpretationReady(Interpretation *interpretation)
+void MainWindowController::interpretationReady(Interpretation* interpretation)
 {
     interpretationController->loadInterpretation(interpretation);
     currentView = FLOW;
@@ -284,7 +282,7 @@ void MainWindowController::monitorStatus(QQuickView::Status status)
 {
     if (status == QQuickView::Error) {
         QString message;
-        foreach(QQmlError error, errors()) {
+        foreach (QQmlError error, errors()) {
             message += error.description() + "\n";
         }
 
@@ -313,7 +311,6 @@ void MainWindowController::goToPendingRequests()
 
     currentView = PENDINGREQUESTS;
     CHECK_INVOKEMETHOD(QMetaObject::invokeMethod(mainView, "showRequests"));
-
 }
 
 void MainWindowController::goToNewInterpretation()
@@ -333,14 +330,14 @@ void MainWindowController::goToQuit()
 {
     if (currentView == FLOW) {
         if (interpretationController->acceptAndQuit()) {
-         //   delete interpretationController;
-         //   interpretationController = 0;
+            //   delete interpretationController;
+            //   interpretationController = 0;
             qApp->exit(EXIT_SUCCESS);
         }
     }
 }
 
-bool MainWindowController::event(QEvent *event)
+bool MainWindowController::event(QEvent* event)
 {
     if (event->type() == QEvent::Close) {
 
@@ -351,14 +348,14 @@ bool MainWindowController::event(QEvent *event)
             }
             else {
 
-           //     delete interpretationController;
-             //   interpretationController = 0;
+                //     delete interpretationController;
+                //   interpretationController = 0;
                 qApp->exit(EXIT_SUCCESS);
             }
         }
     }
     if (event->type() == QEvent::KeyPress) {
-        auto *e = dynamic_cast<QKeyEvent*>(event);
+        auto* e = dynamic_cast<QKeyEvent*>(event);
         if (e) {
             if ((e->key() == Qt::Key_F2) && (e->modifiers() == (Qt::ControlModifier | Qt::ShiftModifier))) {
                 _validateDrug->exec();
@@ -406,16 +403,18 @@ void MainWindowController::goToLoadInterpretation()
     QString dirPath;
 
     // Settings to keep track of the previous path
-    dirPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI,"interpretationDirPath", "").toString();
+    dirPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "interpretationDirPath", "").toString();
 
-    QString fileName = QFileDialog::getOpenFileName(QApplication::activeWindow(), tr("Open Interpretation File"),
-                                                    dirPath,
-                                                    tr("Tucuxi Interpretation File (*.tui)"));
+    QString fileName = QFileDialog::getOpenFileName(
+            QApplication::activeWindow(),
+            tr("Open Interpretation File"),
+            dirPath,
+            tr("Tucuxi Interpretation File (*.tui)"));
     if (fileName.isEmpty())
         return;
 
     dirPath = QFileInfo(fileName).absoluteDir().absolutePath();
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI,"interpretationDirPath", dirPath);
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "interpretationDirPath", dirPath);
 
     loadInterpretationFile(fileName);
 #else
@@ -424,7 +423,7 @@ void MainWindowController::goToLoadInterpretation()
 }
 
 
-void MainWindowController::loadInterpretationFile(const QString &fileName)
+void MainWindowController::loadInterpretationFile(const QString& fileName)
 {
 #ifndef CONFIG_DEMO
     if (!fileName.isEmpty()) {
@@ -436,7 +435,7 @@ void MainWindowController::loadInterpretationFile(const QString &fileName)
         fileContent = f.readAll();
 
         InterpretationXmlImport importer;
-        Interpretation *interpretation = importer.load(fileContent);
+        Interpretation* interpretation = importer.load(fileContent);
         if (interpretation != nullptr) {
             interpretationReady(interpretation);
         }
@@ -454,22 +453,20 @@ void MainWindowController::goToLoadRequest()
     QString dirPath;
 
     // Settings to keep track of the previous path
-    dirPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI,"requestDirPath", "").toString();
+    dirPath = SETTINGS.get(Tucuxi::Gui::Core::Module::GUI, "requestDirPath", "").toString();
 
-    QString fileName = QFileDialog::getOpenFileName(QApplication::activeWindow(), tr("Open Request File"),
-                                                    dirPath,
-                                                    tr("XML Request File (*.xml)"));
+    QString fileName = QFileDialog::getOpenFileName(
+            QApplication::activeWindow(), tr("Open Request File"), dirPath, tr("XML Request File (*.xml)"));
     if (fileName.isEmpty())
         return;
 
     dirPath = QFileInfo(fileName).absoluteDir().absolutePath();
-    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI,"requestDirPath", dirPath);
+    SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "requestDirPath", dirPath);
 
     loadRequestFile(fileName);
-
 }
 
-void MainWindowController::loadRequestFile(const QString &fileName)
+void MainWindowController::loadRequestFile(const QString& fileName)
 {
 #ifndef CONFIG_DEMO
     if (!fileName.isEmpty()) {
@@ -481,12 +478,15 @@ void MainWindowController::loadRequestFile(const QString &fileName)
         fileContent = f.readAll();
 
         Tucuxi::Gui::Rest::SimpleBuilder requestBuilder;
-        Tucuxi::Gui::Admin::InterpretationRequest *ir = requestBuilder.buildRequest(fileContent);
+        Tucuxi::Gui::Admin::InterpretationRequest* ir = requestBuilder.buildRequest(fileContent);
         if (ir != nullptr) {
             requestReady(ir);
         }
         else {
-            QMessageBox::warning(nullptr, "Error while loading file", QString("Error while loading file %1. See the logs for details.").arg(fileName));
+            QMessageBox::warning(
+                    nullptr,
+                    "Error while loading file",
+                    QString("Error while loading file %1. See the logs for details.").arg(fileName));
         }
     }
 #else
@@ -494,7 +494,8 @@ void MainWindowController::loadRequestFile(const QString &fileName)
 #endif // CONFIG_DEMO
 }
 
-void MainWindowController::processStartupWindow(int choice) {
+void MainWindowController::processStartupWindow(int choice)
+{
     switch (choice) {
     case StartupWindow::PendingRequests:
         goToPendingRequests();
@@ -511,6 +512,5 @@ void MainWindowController::processStartupWindow(int choice) {
     case StartupWindow::Shutdown:
         qApp->exit(EXIT_SUCCESS);
         break;
-
     }
 }

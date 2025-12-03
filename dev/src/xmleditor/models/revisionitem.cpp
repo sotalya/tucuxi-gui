@@ -1,11 +1,9 @@
 #include "revisionitem.h"
+
 #include "authorparser.h"
 
 //Constructor
-RevisionItem::RevisionItem(QDomElement node, DomItem *parent) : OuterItem(node, parent)
-{
-
-}
+RevisionItem::RevisionItem(QDomElement node, DomItem* parent) : OuterItem(node, parent) {}
 
 //Returns the revision name
 QString RevisionItem::name() const

@@ -24,9 +24,9 @@
 #define UTILS_H
 
 #include <QCoreApplication>
+#include <QMetaType>
 #include <QString>
 #include <QVariant>
-#include <QMetaType>
 
 #include "dbobjects.h"
 
@@ -42,10 +42,11 @@ class Unit;
 /** \ingroup utils
   Usually translated in multiple languages, this structure offers a name and a description in an unique variable.
   */
-class Descriptor {
+class Descriptor
+{
     Q_DECLARE_TR_FUNCTIONS(Descriptor)
 public:
-    Descriptor();    
+    Descriptor();
     Descriptor(QString id, QString name, QString description) : name(name), description(description), id(id) {}
     //! A name
     QString name;
@@ -55,7 +56,7 @@ public:
     QString id;
 
     //! Return a string representation of this object
-    QString toString ();
+    QString toString();
 
     [[nodiscard]] QString getName() const;
     [[nodiscard]] QString getDescription() const;
@@ -67,7 +68,7 @@ public:
      * Only the non-empty fields are compared.
      * If all the fields are empty in one but not on both, returns false.
      */
-    bool operator== (const Descriptor& other) const;
+    bool operator==(const Descriptor& other) const;
 };
 
 /** Descriptor for a model.
@@ -78,7 +79,7 @@ class ModelDescriptor : public Descriptor
 {
 public:
     ModelDescriptor() = default;
-    ModelDescriptor (QString id, QString modelId, QString name, QString description, QString intake);
+    ModelDescriptor(QString id, QString modelId, QString name, QString description, QString intake);
 
     //! The model Id. Different comeths can share the same model ID, for instance the
     //! implementation of linear 1 comp rk4 and analytic
@@ -91,7 +92,7 @@ public:
     QString toString();
 
     //! Same as Descriptor.
-    bool operator== (const ModelDescriptor& other) const;
+    bool operator==(const ModelDescriptor& other) const;
 };
 
 // YTA: Hack
@@ -104,10 +105,11 @@ typedef int ident;
   They have a unique identifier used only inside the model and a descriptor allowing their name and a short description to be used.
   A flag is present to determine if this option is a read-only or writable.
   */
-class Option {
+class Option
+{
 public:
-    Option ();
-    Option (Descriptor infos, int type, QVariant value, QString oid, QString group, bool readonly);
+    Option();
+    Option(Descriptor infos, int type, QVariant value, QString oid, QString group, bool readonly);
     //! The option's name and description.
     Descriptor infos;
     //! The type of the option, using QVariant::Invalid means that this option is a group descriptor.
@@ -133,15 +135,15 @@ public:
   */
 class FileName : public QString
 {
-    public:
-        FileName();
-        FileName(const QString &name);
-        FileName(const QString &name,const QString &ext);
+public:
+    FileName();
+    FileName(const QString& name);
+    FileName(const QString& name, const QString& ext);
 
-        /** extension of the files to be selected
+    /** extension of the files to be selected
           It can be for instance *.csv , or *.csv,*.xls,*.txt
           */
-        QString ext;
+    QString ext;
 };
 
 //! \brief DirName type used for the options
@@ -153,9 +155,9 @@ class FileName : public QString
   */
 class DirName : public QString
 {
-    public:
-        DirName();
-        DirName(const QString &name);
+public:
+    DirName();
+    DirName(const QString& name);
 };
 
 

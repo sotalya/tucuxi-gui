@@ -969,7 +969,7 @@ Tucuxi::Gui::Core::Dosage* InterpretationXmlImport::loadDosage(const QString& ta
                 dosage->setTinf(Tucuxi::Gui::Core::Duration(0, extractDouble()));
             }
             else if (name == "interval") {
-                dosage->setInterval(Tucuxi::Gui::Core::Duration(0, extractDouble()));
+                dosage->setInterval(Tucuxi::Gui::Core::Duration(0, 0, 60.0 * extractDouble()));
             }
             else if (name == "uncastedValues") {
                 // Handle uncasted values

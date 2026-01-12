@@ -92,43 +92,69 @@ void FlatRequestFileClient::setListFile(const QString& fileName)
     m_listFileName = fileName;
 }
 
+void FlatRequestFileClient::setListString(const QString& listString)
+{
+    m_listString = listString;
+}
+
 void FlatRequestFileClient::queryList(QDateTime from, QDateTime to, bool state)
 {
     FlatRequestParameters* flatRequestParam = FlatRequestParameters::getInstance();
 
-    // If no file is already set then construc a file from a DB request
-    if (m_listFileName.isEmpty()) {
+    // If no file is already set then construct a file from a DB request
+    if (m_listFileName.isEmpty() && m_listString.isEmpty()) {
         constructFileFromDB();
     }
 
-    QFile source(m_listFileName);
-    if (!source.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        QMessageBox::warning(nullptr, "Error while loading file", "The xml file could not be loaded");
-        return;
-    }
-
-    source.seek(0);
-
-    QString response = QString(source.readAll());
+    QString list;
     QString controlId;
-    analyzeList(response, controlId);
+
+    // We go through a real file
+    if (!m_listFileName.isEmpty()) {
+
+        QFile source(m_listFileName);
+        if (!source.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            QMessageBox::warning(nullptr, "Error while loading file", "The xml file could not be loaded");
+            return;
+        }
+
+        source.seek(0);
+        list = QString(source.readAll());
+    }
+    else if (!m_listString.isEmpty()) {
+        list = m_listString;
+    }
+    else {
+        // Something strange here
+    }
+    analyzeList(list, controlId);
 }
 
 void FlatRequestFileClient::queryRequest(const QString& requestId, const QString& patientId, const QString& drugId)
 {
+    QDomDocument doc;
 
     QFile reqFile(m_listFileName);
-    QDomDocument doc;
+    if (!m_listFileName.isEmpty()) {
+        if (!reqFile.open(QFile::ReadOnly)) {
+            return;
+        }
+
+        if (!doc.setContent(&reqFile)) {
+            return;
+        }
+    }
+    else if (!m_listString.isEmpty()) {
+        if (!doc.setContent(m_listString)) {
+            return;
+        }
+    }
+    else {
+        // Something strange here
+    }
     QDomDocument filtredDoc;
 
     FlatRequestParameters* flatRequestParam = FlatRequestParameters::getInstance();
-
-    if (!reqFile.open(QFile::ReadOnly)) {
-        return;
-    }
-
-    if (!doc.setContent(&reqFile))
-        return;
 
     QDomElement reportElement = doc.documentElement().firstChildElement(flatRequestParam->reportNameXml());
     QString reportName;

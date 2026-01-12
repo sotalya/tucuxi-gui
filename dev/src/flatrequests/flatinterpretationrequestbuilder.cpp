@@ -474,22 +474,70 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
             QString dateString = detailElement.attribute(flatRequestParameters->timeNameXml());
             QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
-            measure->setMoment(date);
-            measure->arrivalDate(date);
+            if (date.isValid()) {
+                measure->arrivalDate(date);
+                measure->setMoment(date);
+            }
+            else {
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, measure->getUncastedValues());
+                uncasted->setField("arrivalDate");
+                uncasted->setText(dateString);
+                measure->getUncastedValues()->append(uncasted);
+                measure->setEnable(false);
+            }
 
             auto* amt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
                     ABSTRACTREPO, measure);
-            QString valueString = detailElement.attribute(flatRequestParameters->valueNameXml());
-            valueString.replace(',', '.');
-            QString unit = detailElement.attribute(flatRequestParameters->unitNameXml(), "mg/l");
-            unit = unit.toLower();
-            // Only for tacrolimus. To be checked and done differently
-            if (unit == "none") {
-                unit = "ug/l";
+
+
+            //Concentration value
+            {
+                bool ok = true;
+                QString valueString = detailElement.attribute(flatRequestParameters->valueNameXml());
+                valueString.replace(',', '.');
+                double value = valueString.toDouble(&ok);
+                if (ok)
+                    amt->setValue(value);
+                else {
+                    EXLOG(QtWarningMsg,
+                          Tucuxi::Gui::Core::DATAERROR,
+                          QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
+                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                            ABSTRACTREPO, measure->getUncastedValues());
+                    uncasted->setField("concentration value");
+                    uncasted->setText(valueString);
+                    uncasted->setComment(
+                            QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
+                    measure->getUncastedValues()->append(uncasted);
+                    measure->setEnable(false);
+                }
             }
-            double value = valueString.toDouble();
-            amt->setValue(value);
-            amt->setUnit(Tucuxi::Gui::Core::Unit(unit));
+
+
+            QString sUnit = detailElement.attribute(flatRequestParameters->unitNameXml(), "mg/l");
+            if (Common::UnitManager::isKnown(TucuUnit(sUnit.toStdString()))) {
+                amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
+            }
+            else if (sUnit.toLower() == "none"){
+                sUnit = "ug/l";
+                amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
+            }
+            else {
+                EXLOG(QtWarningMsg,
+                      Tucuxi::Gui::Core::DATAERROR,
+                      QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
+                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                        ABSTRACTREPO, measure->getUncastedValues());
+                uncasted->setField("unit value");
+                uncasted->setText(sUnit);
+                uncasted->setComment(QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
+                measure->getUncastedValues()->append(uncasted);
+                measure->setEnable(false);
+            }
 
             measure->setConcentration(amt);
 

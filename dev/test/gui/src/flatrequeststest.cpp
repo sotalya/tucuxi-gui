@@ -33,26 +33,43 @@
 #include "flatrequests/flatrequestfileclient.h"
 #include "guitest.h"
 #include "guiutils/src/requestscontroller.h"
+#include "guiutils/src/controllers/interpretationcontroller.h"
+#include "admin/src/dal/interpretation.h"
+#include "admin/src/dal/interpretationrequest.h"
+#include "core/dal/drugtreatment.h"
+#include "core/dal/coremeasure.h"
+#include "core/dal/uncastedvalue.h"
 
 extern SpixGTest* srv;
 
 using namespace Tucuxi::Gui::Admin;
 
-TEST(FlatRequestsTest, DISABLED_Test1)
+const std::string flatString = R"(<?xml version="1.0"?>
+<reports>
+  <report name="cefepime">
+    <details_list>
+      <details site="N/A" drug_name="cefepime" time="2025-10-20 00:00:00.000000" unit="date" value="10-11-1980 12:00:00" data="DDN" encounterid="123"/>
+      <details site="Sang" drug_name="cefepime" time="2025-10-20 09:00:00.0000000" unit="mg/l" value="19,6" data="Dosage cefepime" encounterid="123"/>
+      <details site="Sang" drug_name="cefepime" time="2025-10-21 06:20:00.0000000" unit="asdf" value="20,2" data="Dosage cefepime" encounterid="123"/>
+      <details site="Sang" drug_name="cefepime" time="2025-10-22 06:20:00.0000000" unit="mg/l" value="asdf" data="Dosage cefepime" encounterid="123"/>
+      <details site="Sang" drug_name="cefepime" time="2025-10-20 08:20:00.0000000" unit="&#xB5;mol/l" value="102" data="Dosage creat" encounterid="123"/>
+      <details site="N/A" drug_name="cefepime" time="2025-10-20 08:00:00.0000000" unit="g" value="2" data="dose" encounterid="123"/>
+      <details site="N/A" drug_name="cefepime" time="2025-10-20 07:00:00.0000000" unit="min" value="180" data="dur&#xE9;e" encounterid="123"/>
+      <details site="N/A" drug_name="cefepime" time="2025-10-11 08:00:00.0000000" unit="kg" value="93.50" data="poids" encounterid="123"/>
+      <details site="N/A" drug_name="cefepime" time="2025-10-21 14:29:09.8779075" unit="N/A" value="masculin" data="Sexe" encounterid="123"/>
+    </details_list>
+  </report>
+</reports>)";
+
+TEST(FlatRequestsTest, Test1)
 {
     int waitTime1 = 2;
     int waitTimeLong = 6;
 
-    QString flatFile = "test1_cefepime.xml"; //"test2_cefepime.xml";
-
-    std::cout << "\033[1;36m"
-              << "Test name : FlatRequestsTest.Test1"
-              << "\033[0m" << std::endl;
-
     srv->waitPeriod(waitTimeLong);
 
     auto* client = new Tucuxi::Gui::FlatRequest::FlatRequestFileClient(srv->m_mainWindowController);
-    client->setListFile(flatFile);
+    client->setListString(QString::fromStdString(flatString));
     srv->m_mainWindowController->getRequestController()->setClient(client);
 
     srv->mouseClickIfPathOk("mainWindow/launchView/pendingRequests/mouseArea");
@@ -60,9 +77,9 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     int nbRequests = srv->m_mainWindowController->getRequestController()->nbRequests();
 
-    int requestIndex = 1;
+    int requestIndex = 0;
 
-    ASSERT_GE(srv->m_mainWindowController->getRequestController()->nbRequests(), 2);
+    //ASSERT_GE(srv->m_mainWindowController->getRequestController()->nbRequests(), 2);
 
     auto request = srv->m_mainWindowController->getRequestController()->getPartialRequest(requestIndex);
 
@@ -70,7 +87,7 @@ TEST(FlatRequestsTest, DISABLED_Test1)
               << request->patient()->externalId().toStdString() << " . Drug "
               << request->drug()->getSubstanceId().toStdString() << std::endl;
 
-    srv->m_mainWindowController->getRequestController()->queryRequestByIdSignal(requestIndex);
+    emit srv->m_mainWindowController->getRequestController()->queryRequestByIdSignal(requestIndex);
     srv->waitPeriod(waitTimeLong * 3);
 
     //--------------------------------------------------------------------------------------------------------------------
@@ -144,6 +161,14 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     ASSERT_EQ(srv->getCurrentTabIndex(), measuresTab);
 
+    auto* interpretation = srv->m_mainWindowController->getInterpretationController()->getInterpretation();
+    ASSERT_GE(interpretation->getRequest()->getTreatment()->getMeasures()->size(), 3);
+    auto* measure = interpretation->getRequest()->getTreatment()->getMeasures()->at(2);
+    ASSERT_EQ(measure->getUncastedValues()->size(), 1);
+
+    measure = interpretation->getRequest()->getTreatment()->getMeasures()->at(1);
+    ASSERT_EQ(measure->getUncastedValues()->size(), 1);
+
     srv->mouseClickIfPathOk("mainWindow/flowView/measureButton");
     srv->synchronize();
     srv->waitPeriod(waitTime1);
@@ -205,9 +230,5 @@ TEST(FlatRequestsTest, DISABLED_Test1)
 
     //--------------------------------------------------------------------------------------------------------------------
 
-#define PRINT_SUCCESS(x) (std::cout << "\033[1;32m" << x << "\033[0m" << std::endl)
-    std::cout << "\033[1;36m"
-              << "End of program ..."
-              << "\033[0m" << std::endl;
     srv->waitPeriod(waitTimeLong * 3);
 }

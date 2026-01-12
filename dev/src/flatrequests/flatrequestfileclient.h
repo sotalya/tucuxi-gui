@@ -37,6 +37,7 @@ public:
     ~FlatRequestFileClient() Q_DECL_OVERRIDE;
 
     void setListFile(const QString& fileName);
+    void setListString(const QString& listString);
 
 public slots:
     void queryList(
@@ -48,6 +49,7 @@ public slots:
 
 private:
     QString m_listFileName;
+    QString m_listString;
 
     void constructFileFromDB();
 };

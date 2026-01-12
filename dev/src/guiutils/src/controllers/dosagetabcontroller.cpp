@@ -144,22 +144,25 @@ int Tucuxi::Gui::GuiUtils::DosageTabController::getRelativeRouteValue(int index)
 
     return 0;
 }
+*/
 
 void Tucuxi::Gui::GuiUtils::DosageTabController::setRouteValue(int index, int routeValue)
 {
     if (!isIndexValid(index)) return;
 
-    Tucuxi::Gui::Core::DMAdmin::Route route;
     Tucuxi::Gui::Core::DMAdminList* adminList = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel()->getAdme()->getIntakes();
     if (routeValue > adminList->size()) return;
 
-    route = adminList->at(routeValue)->getRoute();
-    if ( _dosages->at(index)->getRoute()->getRoute() == route) return;
+    auto dosageRoute = _dosages->at(index)->getRoute();
+    // Get the formulation and route of index routeValue
+    auto form = adminList->at(routeValue)->getFormulationAndRoute();
+    // If already set, do not modify it
+    if (form.isCompatible(dosageRoute->getFormulationAndRoute())) return;
 
-    _dosages->at(index)->getRoute()->setRoute(route);
-    _dosages->at(index)->getRoute()->setFormulationAndRoute(adminList->at(routeValue)->getFormulationAndRoute());
+    // Set it to the right dosage
+    dosageRoute->setFormulationAndRoute(Tucuxi::Core::FormulationAndRoute(form.getFormulation(), form.getAdministrationRoute(), form.getAdministrationName()));
 }
-*/
+
 
 void Tucuxi::Gui::GuiUtils::DosageTabController::setHasEndDate(int index, bool hasEndDate)
 {

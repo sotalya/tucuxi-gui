@@ -41,7 +41,6 @@ class CoreMeasureList;
 class IdentifiableAmount;
 class OperableAmount;
 class UncastedValueList;
-class ADME;
 class ValidDoses;
 class ValidInfusions;
 class ValidIntervals;
@@ -70,7 +69,6 @@ public:
     void save(Tucuxi::Gui::Core::TargetList* list);
     void save(Tucuxi::Gui::Core::CoreMeasureList* list);
     void save(Tucuxi::Gui::Core::UncastedValueList* list);
-    void save(Tucuxi::Gui::Core::ADME* adme);
     void save(Tucuxi::Gui::Core::ValidDoses* doses);
     void save(Tucuxi::Gui::Core::ValidInfusions* infusions);
     void save(Tucuxi::Gui::Core::ValidIntervals* intervals);

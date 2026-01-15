@@ -14,7 +14,6 @@ set(REST_HEADER_FILES
     builders/queryrequestmessagebuilder.h
     builders/replylistmessagebuilder.h
     builders/replyrequestmessagebuilder.h
-    builders/routetranslator.h
     builders/xmlmessagebuilder.h
 
     importexport/interpretationrequesttoxmlrest.h
@@ -63,7 +62,6 @@ set(REST_SOURCE_FILES
     builders/queryrequestmessagebuilder.cpp
     builders/replylistmessagebuilder.cpp
     builders/replyrequestmessagebuilder.cpp
-    builders/routetranslator.cpp
     builders/xmlmessagebuilder.cpp
 
     importexport/interpretationrequesttoxmlrest.cpp

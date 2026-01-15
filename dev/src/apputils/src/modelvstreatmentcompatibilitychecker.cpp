@@ -51,7 +51,7 @@ bool ModelVsTreatmentCompatibilityChecker::check(
                 //    ok = true;
                 //}
 
-                if (dosage->getRoute()->getAdministrationRoute() == possibleRoute->getAdministrationRoute()) {
+                if (dosage->getRoute()->getAdministrationRouteString() == possibleRoute->getAdministrationRoute()) {
                     ok = true;
                 }
             }

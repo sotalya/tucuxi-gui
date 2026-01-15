@@ -24,9 +24,9 @@
 
 #include "core/dal/drug/adme.h"
 
-#include "core/core.h"
+//#include "core/core.h"
 #include "core/dal/drug/translatablestring.h"
-#include "core/definitionmanager.h"
+//#include "core/definitionmanager.h"
 
 
 namespace Tucuxi {
@@ -40,16 +40,6 @@ AUTO_PROPERTY_IMPL(ADME, QString, elimination, Elimination)
 AUTO_PROPERTY_IMPL(ADME, DMAdminList*, intakes, Intakes)
 
 AUTO_PROPERTY_IMPL(ADME, TranslatableString*, comments, Comments)
-
-//QString ADME::toString(Route route)
-//{
-//    switch(route) {
-//    case BOLUS    : return tr("Bolus");
-//    case INFUSION : return tr("Infusion");
-//    case EXTRA    : return tr("Extravascular");
-//    default       : return tr("Unknown route of administration");
-//    }
-//}
 
 bool ADME::isValid()
 {
@@ -141,53 +131,18 @@ QString formulationAndRoutedescription(const Tucuxi::Core::FormulationAndRoute& 
 
 void Admin::setFormulationAndRoute(Tucuxi::Core::FormulationAndRoute formulationAndRoute)
 {
+    auto oldInfusion = _formulationAndRoute.hasInfusion();
     _formulationAndRoute = formulationAndRoute;
-    /*
-    // Here we update the route. Important for a correct display by the QML DialogTab
-    switch (formulationAndRoute.getAbsorptionModel()) {
-    case Tucuxi::Core::AbsorptionModel::Extravascular : {
-        setRoute(DMAdmin::Route::EXTRA);
-    } break;
-    case Tucuxi::Core::AbsorptionModel::ExtravascularLag : {
-        setRoute(DMAdmin::Route::EXTRALAG);
-    } break;
-    case Tucuxi::Core::AbsorptionModel::Infusion : {
-        setRoute(DMAdmin::Route::INFUSION);
-    } break;
-    case Tucuxi::Core::AbsorptionModel::Intravascular : {
-        setRoute(DMAdmin::Route::BOLUS);
-    } break;
-    case Tucuxi::Core::AbsorptionModel::Undefined : {
-        setRoute(DMAdmin::Route::UNVALID);
-    }
-    }
-*/
     setDescription(formulationAndRoutedescription(_formulationAndRoute));
+    auto newInfusion = _formulationAndRoute.hasInfusion();
+    if (oldInfusion != newInfusion) {
+        emit hasInfusionChanged(newInfusion);
+    }
 }
 
 void DMAdmin::setFormulationAndRoute(Tucuxi::Core::DMFormulationAndRoute formulationAndRoute)
 {
     _formulationAndRoute = formulationAndRoute;
-
-    // Here we update the route. Important for a correct display by the QML DialogTab
-    switch (formulationAndRoute.getAbsorptionModel()) {
-    case Tucuxi::Core::AbsorptionModel::Extravascular: {
-        setRoute(DMAdmin::Route::EXTRA);
-    } break;
-    case Tucuxi::Core::AbsorptionModel::ExtravascularLag: {
-        setRoute(DMAdmin::Route::EXTRALAG);
-    } break;
-    case Tucuxi::Core::AbsorptionModel::Infusion: {
-        setRoute(DMAdmin::Route::INFUSION);
-    } break;
-    case Tucuxi::Core::AbsorptionModel::Intravascular: {
-        setRoute(DMAdmin::Route::BOLUS);
-    } break;
-    case Tucuxi::Core::AbsorptionModel::Undefined: {
-        setRoute(DMAdmin::Route::UNVALID);
-    }
-    }
-
     setDescription(formulationAndRoutedescription(_formulationAndRoute));
 }
 

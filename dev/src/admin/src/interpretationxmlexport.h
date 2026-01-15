@@ -42,7 +42,6 @@ class DrugResponseAnalysis;
 class DrugTreatment;
 class TargetList;
 class UncastedValueList;
-class ADME;
 class OperationList;
 class IdentifiableAmount;
 class OperableAmount;
@@ -91,7 +90,6 @@ protected:
     bool save(Tucuxi::Gui::Core::TargetList* list);
     bool save(Tucuxi::Gui::Core::CoreMeasureList* list);
     bool save(Tucuxi::Gui::Core::UncastedValueList* list);
-    bool save(Tucuxi::Gui::Core::ADME* adme);
     bool save(Tucuxi::Gui::Core::OperationList* list);
 
     bool saveIdentifiableAmount(const QString& tagName, Tucuxi::Gui::Core::IdentifiableAmount* amount);

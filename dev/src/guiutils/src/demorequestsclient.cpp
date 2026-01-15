@@ -25,18 +25,13 @@
 #include "admin/src/adminfactory.h"
 #include "admin/src/dal/partialrequest.h"
 #include "admin/src/dal/person.h"
-#include "admin/src/stdadminrepository.h"
-#include "apputils/src/appcore.h"
-#include "apputils/src/apputilsfactory.h"
+#include "admin/src/dal/measure.h"
 #include "apputils/src/apputilsrepository.h"
-#include "apputils/src/drugmanager.h"
 #include "core/core.h"
 #include "core/corefactory.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/uncastedvalue.h"
 #include "core/utils/units.h"
-#include "models/partialrequestlistmodel.h"
-#include "models/sortfilterentitylistproxymodel.h"
 
 
 using namespace Tucuxi::Gui::Admin;
@@ -468,18 +463,6 @@ QList<Email*> DemoInterpretationRequestBuilder::buildEmails(const QString& rootK
     }
 
     return emails;
-}
-
-DMAdmin::Route DemoInterpretationRequestBuilder::toDosageRoute(const QString& route)
-{
-    if (route == "bolus")
-        return Tucuxi::Gui::Core::DMAdmin::BOLUS;
-    if (route == "infu")
-        return Tucuxi::Gui::Core::DMAdmin::INFUSION;
-    if (route == "extra")
-        return Tucuxi::Gui::Core::DMAdmin::EXTRA;
-
-    Q_UNREACHABLE();
 }
 
 PhoneType DemoInterpretationRequestBuilder::toPhoneType(const QString& type)

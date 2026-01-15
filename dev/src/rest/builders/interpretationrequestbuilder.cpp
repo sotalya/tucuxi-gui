@@ -35,7 +35,6 @@
 #include "covariateidtranslator.h"
 #include "drugidtranslator.h"
 #include "formulationandroutetranslator.h"
-#include "routetranslator.h"
 
 using namespace Tucuxi::Gui::Admin;
 

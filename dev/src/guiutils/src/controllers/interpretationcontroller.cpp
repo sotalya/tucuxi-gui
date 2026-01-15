@@ -739,7 +739,6 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
 
     bool foundDrugModel = false;
 
-    QList<Tucuxi::Gui::Core::DMAdmin::Route> defaultRoutes;
     QList<Tucuxi::Gui::Core::DMAdmin*> defaultAdmins;
 
     for (int i = 0; i < _drugs->size(); ++i) {
@@ -747,7 +746,6 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
             if (_drugs->at(i)->getDrugModelId() != "ch.heig-vd.ezechiel.unknown") {
                 // Another check in pending request mode, as the dosage history is known before the model is choosen
                 if (checker.check(_drugs->at(i), _interpretation->getDrugResponseAnalysis()->getTreatment())) {
-                    defaultRoutes.append(_drugs->at(i)->getAdme()->getDefaultIntake()->getRoute());
                     defaultAdmins.append(_drugs->at(i)->getAdme()->getDefaultIntake());
                     _drugModelsForCurrentSubstance->append(_drugs->at(i));
                     foundDrugModel = true;
@@ -766,8 +764,8 @@ void Tucuxi::Gui::GuiUtils::InterpretationController::startInterpretationRequest
         return;
     }
 
-    if (defaultRoutes.size() != 0) {
-        if (defaultRoutes.size() != defaultRoutes.count(defaultRoutes[0])) {
+    if (defaultAdmins.size() != 0) {
+        if (defaultAdmins.size()!= defaultAdmins.count(defaultAdmins[0])) {
             // There are at least two default routes
             // We do not manage this case
         }
@@ -1545,52 +1543,11 @@ bool Tucuxi::Gui::GuiUtils::InterpretationController::associateFormulationToRout
         for (int j = 0; j < adminList->size(); j++) {
             Tucuxi::Gui::Core::DMAdmin* a = adminList->at(j);
 
-            if (a->getAdministrationRoute() == d->getAdministrationRoute()) {
+            if (a->getAdministrationRoute() == d->getAdministrationRouteString()) {
                 found = true;
                 d->setFormulationAndRoute(a->getFormulationAndRoute().getTreatmentFormulationAndRoute());
             }
-
-            /*
-            if (a->getFormulationAndRoute().getAbsorptionModel() == Tucuxi::Core::AbsorptionModel::Infusion) {
-                if (d->getRoute() == Tucuxi::Gui::Core::Admin::Route::INFUSION) {
-                    found = true;
-                    d->setFormulationAndRoute(a->getFormulationAndRoute());
-                }
-            }
-
-            if (a->getFormulationAndRoute().getAbsorptionModel() == Tucuxi::Core::AbsorptionModel::Extravascular) {
-                if (d->getRoute() == Tucuxi::Gui::Core::Admin::Route::EXTRA) {
-                    found = true;
-                    d->setFormulationAndRoute(a->getFormulationAndRoute());
-                }
-            }
-
-            if (a->getFormulationAndRoute().getAbsorptionModel() == Tucuxi::Core::AbsorptionModel::ExtravascularLag) {
-                if (d->getRoute() == Tucuxi::Gui::Core::Admin::Route::EXTRALAG) {
-                    found = true;
-                    d->setFormulationAndRoute(a->getFormulationAndRoute());
-                }
-            }
-
-            if (a->getFormulationAndRoute().getAbsorptionModel() == Tucuxi::Core::AbsorptionModel::Intravascular) {
-                if (d->getRoute() == Tucuxi::Gui::Core::Admin::Route::BOLUS) {
-                    found = true;
-                    d->setFormulationAndRoute(a->getFormulationAndRoute());
-                }
-            }*/
         }
-        /*
-        if (!found) {
-            for (int j = 0; j < adminList->size(); j++) {
-                Tucuxi::Gui::Core::Admin *a = adminList->at(j);
-
-                if (a->getAdministrationRoute() == d->getAdministrationRoute()) {
-                    found = true;
-                    d->setFormulationAndRoute(a->getFormulationAndRoute());
-                }
-            }
-        }
-*/
         if (!found) {
             std::cout << "Can not create a formulation and route";
             return false;
@@ -2401,7 +2358,7 @@ QByteArray Tucuxi::Gui::GuiUtils::InterpretationController::interpretationToJson
     Dosage* lastDosage = _interpretation->getDrugResponseAnalysis()->getTreatment()->getDosages()->lastDosage();
     if (lastDosage != nullptr) {
         interpretation.insert("currentInfusionTime", lastDosage->getTinf().toHours());
-        interpretation.insert("currentRoute", lastDosage->getRoute()->getAdministrationRoute());
+        interpretation.insert("currentRoute", lastDosage->getRoute()->getAdministrationRouteString());
     }
     else {
         interpretation.insert("currentRoute", "");

@@ -44,7 +44,6 @@ class CoreMeasureList;
 class IdentifiableAmount;
 class OperableAmount;
 class UncastedValueList;
-class ADME;
 class ValidDoses;
 class ValidInfusions;
 class ValidIntervals;
@@ -100,7 +99,6 @@ protected:
     Tucuxi::Gui::Core::PatientVariate* loadPatientVariate(const QString& tagName, QObject* parent);
     Tucuxi::Gui::Core::DosageHistory* loadDosageHistory(const QString& tagName, QObject* parent);
     Tucuxi::Gui::Core::Dosage* loadDosage(const QString& tagName, QObject* parent);
-    Tucuxi::Gui::Core::ADME* loadAdme(const QString& tagName, QObject* parent);
     Tucuxi::Gui::Core::TargetList* loadTargets(const QString& tagName, QObject* parent);
 
     Tucuxi::Gui::Core::Target* loadTarget(const QString& tagName, QObject* parent);

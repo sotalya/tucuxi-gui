@@ -263,12 +263,12 @@ Rectangle {
                         }
                     }
                     EntityLabel { text: "Infusion:";
-                        visible: dosage.model ? (dosage.model.route.label === "INFUSION") : false
+                        visible: dosage.model ? (dosage.model.route.hasInfusion) : false
                         Layout.preferredWidth: 100
                     }
                     EntitySpinBox {
                         id: infusionInput
-                        visible: dosage.model ? (dosage.model.route.label === "INFUSION") : false
+                        visible: dosage.model ? (dosage.model.route.hasInfusion) : false
                         suffix: " minutes"
                         value: dosage.model? dosage.model.dbtinf : -1
                         onEditingFinished: {

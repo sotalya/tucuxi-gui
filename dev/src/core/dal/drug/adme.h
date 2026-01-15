@@ -28,100 +28,37 @@
 #include "tucucore/drugmodel/formulationandroute.h"
 
 #include "core/dal/entity.h"
-#include "core/utils/ezutils.h"
-
-Q_MOC_INCLUDE("core/dal/drug/translatablestring.h")
+#include "core/dal/drug/translatablestring.h"
 
 namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
-
-class CommentSet;
-class TranslatableString;
-
-
-
 class DMAdmin : public Entity
 {
     Q_OBJECT
     ENTITY_UTILS(DMAdmin)
-    Q_PROPERTY(Route route READ getRoute WRITE setRoute NOTIFY routeChanged)
 
-    Q_PROPERTY(QString label READ getLabel WRITE setLabel NOTIFY labelChanged)
-    Q_PROPERTY(int value READ getValue WRITE setValue NOTIFY valueChanged)
+    Q_PROPERTY(bool hasInfusion READ hasInfusion NOTIFY hasInfusionChanged)
 
     Q_PROPERTY(QString description READ getDescription WRITE setDescription NOTIFY descriptionChanged)
 public:
-    enum Route
-    {
-        BOLUS = 0,
-        INFUSION,
-        EXTRA,
-        EXTRALAG,
-        DEFAULT,
-        UNVALID
-    };
-    Q_ENUM(Route)
 
     Q_INVOKABLE DMAdmin(AbstractRepository* repository, QObject* parent = nullptr)
-        : Entity(repository, parent), _route(EXTRA), _formulationAndRoute(Tucuxi::Core::AbsorptionModel::Undefined)
+        : Entity(repository, parent), _formulationAndRoute(Tucuxi::Core::AbsorptionModel::Undefined)
     {
     }
 
     Q_INVOKABLE DMAdmin(AbstractRepository* repository, QObject* parent, DMAdmin* admin)
-        : Entity(repository, parent), _route(admin->getRoute()),
+        : Entity(repository, parent),
           _formulationAndRoute(Tucuxi::Core::AbsorptionModel::Undefined)
     {
         setFormulationAndRoute(admin->_formulationAndRoute);
     }
 
-    [[nodiscard]] QString getLabel() const
+    [[nodiscard]] bool hasInfusion() const
     {
-        return QMetaEnum::fromType<Route>().key(_route);
-    }
-    void setLabel(QString label)
-    {
-        QMetaEnum menum = QMetaEnum::fromType<Route>();
-        _route = static_cast<Route>(menum.keyToValue(&label.toStdString()[0]));
-        emit valueChanged(menum.keyToValue(menum.key(_route)));
-        emit labelChanged(menum.key(_route));
-    }
-
-    [[nodiscard]] QString getLabelString() const
-    {
-        switch (_route) {
-        case BOLUS:
-            return "Bolus";
-        case INFUSION:
-            return "Infusion";
-        case EXTRA:
-            return "Extravascular";
-        case EXTRALAG:
-            return "Extravascular with lag time";
-        case DEFAULT:
-            return "Default route";
-        case UNVALID:
-            return "Invalid";
-        }
-    }
-
-    [[nodiscard]] int getValue() const
-    {
-        QMetaEnum menum = QMetaEnum::fromType<Route>();
-        return menum.keyToValue(menum.key(_route));
-    }
-
-    void setValue(int value)
-    {
-        auto newRoute = static_cast<Route>(value);
-        if (newRoute != _route) {
-            _route = newRoute;
-            QMetaEnum menum = QMetaEnum::fromType<Route>();
-            emit valueChanged(value);
-            //                emit valueChanged(menum.keyToValue(menum.key(_route)));
-            emit labelChanged(menum.key(_route));
-        }
+        return _formulationAndRoute.hasInfusion();
     }
 
     void setDescription(QString description)
@@ -134,23 +71,12 @@ public:
         return _description;
     }
 
-    void setRoute(Route route)
-    {
-        _route = route;
-        emit routeChanged(_route);
-    }
-    [[nodiscard]] Route getRoute() const
-    {
-        return _route;
-    }
-    Q_SIGNAL void labelChanged(QString value);
-    Q_SIGNAL void valueChanged(int value);
-    Q_SIGNAL void routeChanged(Route route);
     Q_SIGNAL void descriptionChanged(QString description);
+    Q_SIGNAL void hasInfusionChanged(bool value);
 
     bool isValid() override
     {
-        return _route != Route::UNVALID;
+        return _formulationAndRoute.getAdministrationRoute() != Tucuxi::Core::AdministrationRoute::Undefined;
     }
 
     [[nodiscard]] Tucuxi::Core::DMFormulationAndRoute getFormulationAndRoute() const
@@ -190,8 +116,19 @@ public:
         return QString::fromStdString(m.at(_formulationAndRoute.getAdministrationRoute()));
     }
 
+    [[nodiscard]] Q_INVOKABLE QString getAbsorptionModelString()  const
+    {
+        static std::map<Tucuxi::Core::AbsorptionModel, std::string> m = {
+            {Tucuxi::Core::AbsorptionModel::Extravascular, "Extravascular"},
+            {Tucuxi::Core::AbsorptionModel::ExtravascularLag, "Extravascular with lag time"},
+            {Tucuxi::Core::AbsorptionModel::Infusion, "Infusion"},
+            {Tucuxi::Core::AbsorptionModel::Intravascular, "Bolus"},
+            {Tucuxi::Core::AbsorptionModel::Undefined, "Undefined"},
+                };
+        return QString::fromStdString(m.at(_formulationAndRoute.getAbsorptionModel()));
+    }
+
 private:
-    Route _route;
     QString _description;
 
     Tucuxi::Core::DMFormulationAndRoute _formulationAndRoute;
@@ -204,10 +141,6 @@ class Admin : public Entity
 {
     Q_OBJECT
     ENTITY_UTILS(Admin)
-    // Q_PROPERTY(DMAdmin::Route route READ getRoute WRITE setRoute NOTIFY routeChanged)
-
-    //Q_PROPERTY(QString label READ getLabel WRITE setLabel NOTIFY labelChanged)
-    //Q_PROPERTY(int value READ getValue WRITE setValue NOTIFY valueChanged)
 
     Q_PROPERTY(QString description READ getDescription WRITE setDescription NOTIFY descriptionChanged)
     Q_PROPERTY(double hasInfusion READ hasInfusion NOTIFY hasInfusionChanged)
@@ -215,63 +148,30 @@ class Admin : public Entity
 public:
     Q_INVOKABLE Admin(AbstractRepository* repository, QObject* parent = nullptr)
         : Entity(repository, parent),
-          //_route(DMAdmin::EXTRA),
           _formulationAndRoute()
     {
     }
 
     Q_INVOKABLE Admin(AbstractRepository* repository, QObject* parent, Admin* admin)
         : Entity(repository, parent),
-          //_route(admin->getRoute()),
           _formulationAndRoute()
     {
         setFormulationAndRoute(admin->_formulationAndRoute);
     }
-    /*
-    QString getLabel () const {
-        return QMetaEnum::fromType<DMAdmin::Route>().key(_route);
-    }
-    void setLabel(QString label) {
-        QMetaEnum menum = QMetaEnum::fromType<DMAdmin::Route>();
-        _route = static_cast<DMAdmin::Route>(menum.keyToValue(&label.toStdString()[0]));
-        emit valueChanged(menum.keyToValue(menum.key(_route)));
-        emit labelChanged(menum.key(_route));
-    }
 
-    int getValue () const {
-        QMetaEnum menum = QMetaEnum::fromType<DMAdmin::Route>();
-        return menum.keyToValue(menum.key(_route));
-    }
-
-    void setValue(int value) {
-        DMAdmin::Route newRoute = static_cast<DMAdmin::Route>(value);
-        if (newRoute != _route) {
-            _route = newRoute;
-            QMetaEnum menum = QMetaEnum::fromType<DMAdmin::Route>();
-            emit valueChanged(value);
-            //                emit valueChanged(menum.keyToValue(menum.key(_route)));
-            emit labelChanged(menum.key(_route));
-        }
-    }
-*/
     void setDescription(QString description)
     {
         _description = description;
         emit descriptionChanged(description);
     }
+
     [[nodiscard]] QString getDescription() const
     {
         return _description;
     }
 
-    //    void setRoute(DMAdmin::Route route) { _route = route; emit routeChanged(_route); }
-    //    DMAdmin::Route getRoute() const { return _route; }
-    Q_SIGNAL void labelChanged(QString value);
-    //    Q_SIGNAL void valueChanged (int value);
-    //    Q_SIGNAL void routeChanged (DMAdmin::Route route);
     Q_SIGNAL void descriptionChanged(QString description);
 
-    // bool isValid() { return _route != DMAdmin::Route::UNVALID;}
     bool isValid() override
     {
         return _formulationAndRoute.getAdministrationRoute() != Tucuxi::Core::AdministrationRoute::Undefined;
@@ -287,6 +187,7 @@ public:
     {
         return QString::fromStdString(_formulationAndRoute.getAdministrationName());
     }
+
     [[nodiscard]] Q_INVOKABLE QString getFormulationString() const
     {
         static std::map<Tucuxi::Core::Formulation, std::string> map = {
@@ -304,7 +205,7 @@ public:
 
     Q_SIGNAL void hasInfusionChanged(bool infusion);
 
-    [[nodiscard]] Q_INVOKABLE QString getAdministrationRoute() const
+    [[nodiscard]] Q_INVOKABLE QString getAdministrationRouteString() const
     {
         static std::map<Tucuxi::Core::AdministrationRoute, std::string> m = {
                 {Tucuxi::Core::AdministrationRoute::Undefined, "undefined"},
@@ -322,7 +223,6 @@ public:
     }
 
 private:
-    // DMAdmin::Route _route;
     QString _description;
 
     Tucuxi::Core::FormulationAndRoute _formulationAndRoute;
@@ -330,21 +230,14 @@ private:
 
 QML_POINTERLIST_CLASS_DECL(AdminList, Admin)
 
-
-
-
-
-
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::Admin*)
-//Q_DECLARE_METATYPE(Tucuxi::Gui::Core::Admin::Route)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Core::Admin*>)
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::DMAdmin*)
-Q_DECLARE_METATYPE(Tucuxi::Gui::Core::DMAdmin::Route)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Core::DMAdmin*>)
 
 namespace Tucuxi {
@@ -366,19 +259,13 @@ public:
 
     AUTO_PROPERTY_DECL(TranslatableString*, comments, Comments)
 
-public:
-    //    static QString toString(Route route);
-
-    //    Q_INVOKABLE QString routeToString(QVariant route) {return toString(Route(route.toInt()));}
-
 protected:
     Q_INVOKABLE ADME(AbstractRepository* repository, QObject* parent = nullptr)
         : Entity(repository, parent), _defaultIntake(CoreFactory::createEntity<DMAdmin>(repository, this)),
           _intakes(nullptr), _comments(nullptr)
     {
     }
-    //    Q_INVOKABLE ADME(AbstractRepository *repository, QObject * parent, const QString &intake, const QString &distribution, const QString &elimination)
-    //        : Entity(repository, parent), _intake(intake), _distribution(distribution), _elimination(elimination) {}
+
 public:
     bool isValid() override;
 };

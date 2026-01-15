@@ -540,7 +540,7 @@ Rectangle {
                             },
                             EntityListDelegateItem {
                                 color: manualAdjustmentListDelegate.mousearea.hovered ? manualAdjustmentList.rowBackgroundHover : (manualAdjustmentListDelegate.ListView.isCurrentItem ? manualAdjustmentList.rowBackgroundSelected : manualAdjustmentList.rowBackground)
-                                label.text: modelData.route.label === "INFUSION" ? modelData.dbtinf + " min" : "-"
+                                label.text: modelData.route.hasInfusion ? modelData.dbtinf + " min" : "-"
                                 Layout.preferredWidth: 80
                                 label.color: manualAdjustmentListDelegate.mousearea.hovered ? manualAdjustmentList.rowForegroundHover : (manualAdjustmentListDelegate.ListView.isCurrentItem ? manualAdjustmentList.rowForegroundSelected : manualAdjustmentList.rowForeground)
                             },

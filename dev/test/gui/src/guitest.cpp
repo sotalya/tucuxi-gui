@@ -1417,8 +1417,8 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation* inte
     map["dosageSteadyStateLastDoseDate"] = dosage->getSteadyStateLastDoseDate().toString(Qt::ISODate);
     map["dosageTinf"] = QString::number(dosage->getTinf().toMinutes());
     map["dosageInterval"] = QString::number(dosage->getInterval().toMinutes());
-
-    map["dosageAdministrationRoute"] = dosageRoute->getAdministrationRoute();
+    
+    map["dosageAdministrationRoute"] = dosageRoute->getAdministrationRouteString();
     map["dosageAdministrationName"] = dosageRoute->getAdministrationName();
     map["dosageFormulation"] = dosageRoute->getFormulationString();
     // map["dosageLabel"]                = dosageRoute->getLabelString();
@@ -1494,8 +1494,8 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation* inte
     map["adjustmentsEndTime"] = adjustments->getEndTime().toString(Qt::ISODate);
     map["adjustmentsTinf"] = QString::number(adjustments->getTinf().toMinutes());
     map["adjustmentsInterval"] = QString::number(adjustments->getInterval().toMinutes());
-
-    map["adjustmentsAdministrationRoute"] = adjustmentsRoute->getAdministrationRoute();
+    
+    map["adjustmentsAdministrationRoute"] = adjustmentsRoute->getAdministrationRouteString();
     map["adjustmentsAdministrationName"] = adjustmentsRoute->getAdministrationName();
     map["adjustmentsFormulation"] = adjustmentsRoute->getFormulationString();
     // map["adjustmentsLabel"]                = adjustmentsRoute->getLabelString();

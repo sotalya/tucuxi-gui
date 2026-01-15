@@ -47,7 +47,6 @@ SOURCES += \
     builders/drugidtranslator.cpp \
     restlogger.cpp \
     restrequestsclient.cpp \
-    builders/routetranslator.cpp \
     requestsclientprocessing.cpp \
     builders/covariateidtranslator.cpp
 
@@ -90,7 +89,6 @@ HEADERS += \
     builders/drugidtranslator.h \
     restlogger.h \
     restrequestsclient.h \
-    builders/routetranslator.h \
     requestsclientprocessing.h \
     builders/covariateidtranslator.h
 

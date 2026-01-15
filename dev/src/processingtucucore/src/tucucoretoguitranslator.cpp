@@ -22,17 +22,25 @@
 
 #include "tucucoretoguitranslator.h"
 
+#include "tucucommon/translatablestring.h"
+
 #include "tucucore/dosage.h"
+#include "tucucore/drugmodel/covariatedefinition.h"
+#include "tucucore/drugmodel/drugmodel.h"
 #include "tucucore/drugmodel/formulationandroute.h"
 #include "tucucore/drugmodel/parameterdefinition.h"
 #include "tucucore/targetevaluationresult.h"
 
+#include "core/dal/drug/doses.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drug/drugvariate.h"
+#include "core/dal/drug/infusions.h"
+#include "core/dal/drug/intervals.h"
+#include "core/dal/drug/translatablestring.h"
 #include "core/dal/adjustment.h"
 #include "core/dal/dosage.h"
 #include "core/dal/drug/standardtreatment.h"
 #include "core/dal/drug/target.h"
-
-using namespace Tucuxi::Gui::Processing;
 
 namespace Tucuxi {
 namespace Gui {
@@ -151,41 +159,6 @@ QString TucucoreToGuiTranslator::description(const Tucuxi::Core::FormulationAndR
     return result;
 }
 
-} // namespace Processing
-} // namespace Gui
-} // namespace Tucuxi
-/*
-Tucuxi::Gui::Core::DMAdmin::Route TucucoreToGuiTranslator::translateFormulationAndRoute(const Tucuxi::Core::FormulationAndRoute& _formulationAndRoute)
-{
-    switch (_formulationAndRoute.getAbsorptionModel()) {
-    case Tucuxi::Core::AbsorptionModel::Extravascular: return Tucuxi::Gui::Core::DMAdmin::Route::EXTRA;
-    case Tucuxi::Core::AbsorptionModel::ExtravascularLag: return Tucuxi::Gui::Core::DMAdmin::Route::EXTRALAG;
-    case Tucuxi::Core::AbsorptionModel::Infusion: return Tucuxi::Gui::Core::DMAdmin::Route::INFUSION;
-    case Tucuxi::Core::AbsorptionModel::Intravascular: return Tucuxi::Gui::Core::DMAdmin::Route::BOLUS;
-    case Tucuxi::Core::AbsorptionModel::Undefined: return Tucuxi::Gui::Core::DMAdmin::Route::UNVALID;
-    }
-    return Tucuxi::Gui::Core::DMAdmin::Route::UNVALID;
-}
-*/
-
-Tucuxi::Gui::Core::DMAdmin::Route TucucoreToGuiTranslator::translateAbsorptionModel(
-        Tucuxi::Core::AbsorptionModel _absorptionModel)
-{
-    switch (_absorptionModel) {
-    case Tucuxi::Core::AbsorptionModel::Extravascular:
-        return Tucuxi::Gui::Core::DMAdmin::Route::EXTRA;
-    case Tucuxi::Core::AbsorptionModel::ExtravascularLag:
-        return Tucuxi::Gui::Core::DMAdmin::Route::EXTRALAG;
-    case Tucuxi::Core::AbsorptionModel::Infusion:
-        return Tucuxi::Gui::Core::DMAdmin::Route::INFUSION;
-    case Tucuxi::Core::AbsorptionModel::Intravascular:
-        return Tucuxi::Gui::Core::DMAdmin::Route::BOLUS;
-    case Tucuxi::Core::AbsorptionModel::Undefined:
-        return Tucuxi::Gui::Core::DMAdmin::Route::UNVALID;
-    }
-    return Tucuxi::Gui::Core::DMAdmin::Route::UNVALID;
-}
-
 bool TucucoreToGuiTranslator::buildDosageHistory(
         const Tucuxi::Core::DosageHistory& dosageHistory, Tucuxi::Gui::Core::DosageHistory* newHistory)
 {
@@ -263,18 +236,6 @@ bool TucucoreToGuiTranslator::buildDosageHistory(
 }
 
 
-#include "tucucommon/translatablestring.h"
-
-#include "tucucore/drugmodel/covariatedefinition.h"
-#include "tucucore/drugmodel/drugmodel.h"
-
-#include "core/dal/drug/doses.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/drug/drugvariate.h"
-#include "core/dal/drug/infusions.h"
-#include "core/dal/drug/intervals.h"
-#include "core/dal/drug/translatablestring.h"
-
 Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(
         const Tucuxi::Core::DrugModel* drugModel, const QString filePath)
 {
@@ -322,7 +283,7 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(
 
     {
         QStringList atcs;
-        for (auto atc : drugModel->getMetadata().getAtcs()) {
+        for (auto &atc : drugModel->getMetadata().getAtcs()) {
             atcs << QString::fromStdString(atc);
         }
         activeSubstance->setAtc(atcs);
@@ -346,20 +307,16 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(
 
     auto* adme = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ADME>(ABSTRACTREPO, newModel);
     auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adme);
-    admin->setRoute(translateAbsorptionModel(
-            drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute().getAbsorptionModel()));
     admin->setFormulationAndRoute(drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute());
     admin->setDescription(description(drugModel->getFormulationAndRoutes()
                                               .getDefault()
                                               ->getFormulationAndRoute()
                                               .getTreatmentFormulationAndRoute()));
-    admin->setFormulationAndRoute(drugModel->getFormulationAndRoutes().getDefault()->getFormulationAndRoute());
     adme->setDefaultIntake(admin);
 
     auto* adminList = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdminList>(ABSTRACTREPO, adme);
     for (auto& formulation : drugModel->getFormulationAndRoutes()) {
         auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adminList);
-        admin->setRoute(translateAbsorptionModel(formulation->getFormulationAndRoute().getAbsorptionModel()));
         admin->setFormulationAndRoute(formulation->getFormulationAndRoute());
         auto f = formulation->getFormulationAndRoute();
         Tucuxi::Core::DMFormulationAndRoute dmf(
@@ -744,3 +701,7 @@ Tucuxi::Gui::Core::TranslatableString* TucucoreToGuiTranslator::translate(
     newString->insert("en", QString::fromStdString(str.getString("en")));
     return newString;
 }
+
+} // namespace Processing
+} // namespace Gui
+} // namespace Tucuxi

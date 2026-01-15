@@ -27,18 +27,21 @@
 #include "admin/src/dal/email.h"
 #include "admin/src/dal/institute.h"
 #include "admin/src/dal/interpretationrequest.h"
-#include "admin/src/dal/measure.h"
 #include "admin/src/dal/patient.h"
 #include "admin/src/dal/phone.h"
 #include "admin/src/dal/practician.h"
 #include "admin/src/requestsclient.h"
 #include "core/dal/covariate.h"
 #include "core/dal/dosage.h"
-#include "core/dal/drug/drug.h"
-#include "core/dal/prediction.h"
 
 namespace Tucuxi {
+
 namespace Gui {
+
+namespace Core {
+class CoreMeasureList;
+}
+
 namespace GuiUtils {
 
 class DemoInterpretationRequestBuilder
@@ -67,8 +70,6 @@ private:
     QList<SharedPhone> buildPhones(const QString& rootKey);
     Tucuxi::Gui::Admin::PhoneList* buildPhoneList(const QString& rootKey);
     QList<Tucuxi::Gui::Admin::Email*> buildEmails(const QString& rootKey);
-
-    Tucuxi::Gui::Core::DMAdmin::Route toDosageRoute(const QString& route);
 
     Tucuxi::Gui::Admin::PhoneType toPhoneType(const QString& type);
     Tucuxi::Gui::Admin::EmailType toEmailType(const QString& type);

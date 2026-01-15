@@ -31,22 +31,18 @@
 #include "core/dal/dosage.h"
 #include "core/dal/drug/adme.h"
 #include "core/dal/drug/bsv.h"
-#include "core/dal/drug/concentrations.h"
 #include "core/dal/drug/doses.h"
 #include "core/dal/drug/drug.h"
 #include "core/dal/drug/drugvariate.h"
-#include "core/dal/drug/editors.h"
 #include "core/dal/drug/errormodel.h"
 #include "core/dal/drug/halflife.h"
 #include "core/dal/drug/infusions.h"
 #include "core/dal/drug/intervals.h"
-#include "core/dal/drug/metadata.h"
 #include "core/dal/drug/operation.h"
 #include "core/dal/drug/parameters.h"
-#include "core/dal/drug/references.h"
-#include "core/dal/drug/results.h"
 #include "core/dal/drug/standardtreatment.h"
 #include "core/dal/drug/target.h"
+#include "core/dal/drug/translatablestring.h"
 #include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/predictionspec.h"
@@ -441,13 +437,6 @@ Tucuxi::Gui::Core::DrugModel* PredictionSpecImporter::loadDrugModel(const QStrin
                 drugModel->setDrugModelId(extractor());
             if (name == "pkModelId")
                 drugModel->setPkModelId(extractor());
-            else if (name == "adme") {
-                drugModel->setAdme(loadAdme("adme", drugModel));
-                //            }else if(name == "halflife"){
-                //                isOk = loadHalflife(drugModel);
-                //            }else if(name == "conversions"){
-                //                isOk = loadConversions(drugModel);
-            }
             else if (name == "standardTreatment") {
                 drugModel->setStandardTreatment(loadStandardTreatment("standardTreatement", drugModel));
             }
@@ -546,56 +535,6 @@ Tucuxi::Gui::Core::StandardTreatment* PredictionSpecImporter::loadStandardTreatm
 
     return treatment;
 }
-
-Tucuxi::Gui::Core::ADME* PredictionSpecImporter::loadAdme(const QString& tagName, QObject* parent)
-{
-    auto* adme = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::ADME>(ABSTRACTREPO, parent);
-
-    WHILE_NOT_END_ELEM(tagName)
-    {
-        if (reader.readNextStartElement()) {
-            QString name = reader.name().toString();
-            if (name == "defaultIntake") {
-                auto* def =
-                        Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(ABSTRACTREPO, adme);
-                def->setLabel(extractor());
-                adme->setDefaultIntake(def);
-            }
-            else if (name == "intakes") {
-                auto* intakes = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdminList>(
-                        ABSTRACTREPO, adme);
-
-
-                WHILE_NOT_END_ELEM("intakes")
-                {
-                    if (reader.readNextStartElement()) {
-                        QString name = reader.name().toString();
-                        if (name == "intake") {
-                            auto* def = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DMAdmin>(
-                                    ABSTRACTREPO, adme);
-                            def->setLabel(extractor());
-                            intakes->append(def);
-                        }
-                    }
-                }
-
-                adme->setIntakes(intakes);
-            }
-            else if (name == "distribution") {
-                adme->setDistribution(extractor());
-            }
-            else if (name == "elimination") {
-                adme->setElimination(extractor());
-            }
-        }
-    }
-
-    checkReaderError();
-
-    return adme;
-}
-
-
 
 Tucuxi::Gui::Core::ValidDoses* PredictionSpecImporter::loadValidDoses(const QString& tagName, QObject* parent)
 {

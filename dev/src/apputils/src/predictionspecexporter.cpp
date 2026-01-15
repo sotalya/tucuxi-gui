@@ -241,7 +241,6 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugModel* model)
 
     writer->writeTextElement("drugModelId", model->getDrugModelId());
     writer->writeTextElement("pkModelId", model->getPkModelId());
-    save(model->getAdme());
     // Halflife?
 
     // Concentrations?
@@ -277,20 +276,6 @@ void PredictionSpecExporter::save(Tucuxi::Gui::Core::DrugModel* model)
     writer->writeTextElement("proportional", QString("%1").arg(model->getErrorModel()->getProportional()));
     writer->writeEndElement();
 
-    writer->writeEndElement();
-}
-
-void PredictionSpecExporter::save(Tucuxi::Gui::Core::ADME* adme)
-{
-    writer->writeStartElement("adme");
-    writer->writeTextElement("defaultIntake", adme->getDefaultIntake()->getLabel());
-    writer->writeTextElement("distribution", adme->getDistribution());
-    writer->writeTextElement("elimination", adme->getElimination());
-    writer->writeStartElement("intakes");
-    foreach (Tucuxi::Gui::Core::DMAdmin* admin, adme->getIntakes()->getList()) {
-        writer->writeTextElement("intake", admin->getLabel());
-    }
-    writer->writeEndElement();
     writer->writeEndElement();
 }
 

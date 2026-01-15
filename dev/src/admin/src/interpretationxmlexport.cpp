@@ -28,7 +28,6 @@
 #include "core/dal/coremeasure.h"
 #include "core/dal/covariate.h"
 #include "core/dal/dosage.h"
-#include "core/dal/drug/adme.h"
 #include "core/dal/drug/drug.h"
 #include "core/dal/drug/drugvariate.h"
 #include "core/dal/drug/parameters.h"
@@ -549,21 +548,6 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::TargetList* list)
         saveOperableAmount("mic", target->getMic());
         writer.writeEndElement();
     }
-    writer.writeEndElement();
-    return true;
-}
-
-bool InterpretationXmlExport::save(Tucuxi::Gui::Core::ADME* adme)
-{
-    writer.writeStartElement("adme");
-    writer.writeTextElement("defaultIntake", adme->getDefaultIntake()->getLabel());
-    writer.writeTextElement("distribution", adme->getDistribution());
-    writer.writeTextElement("elimination", adme->getElimination());
-    writer.writeStartElement("intakes");
-    foreach (Tucuxi::Gui::Core::DMAdmin* admin, adme->getIntakes()->getList()) {
-        writer.writeTextElement("intake", admin->getLabel());
-    }
-    writer.writeEndElement();
     writer.writeEndElement();
     return true;
 }

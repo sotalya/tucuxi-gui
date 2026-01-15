@@ -86,12 +86,12 @@ QString DrugToHtml::drugToHtml(const Tucuxi::Gui::Core::DrugModel* drug)
         if (drug->getAdme()->getIntakes()->size() == 0)
             desc += "<tr><td>Absorption: </td><td>Undefined</td></tr>";
         else if (drug->getAdme()->getIntakes()->size() == 1)
-            desc += "<tr><td>Absorption: </td><td>" + drug->getAdme()->getIntakes()->at(0)->getLabelString()
+            desc += "<tr><td>Absorption: </td><td>" + drug->getAdme()->getIntakes()->at(0)->getAbsorptionModelString()
                     + "</td></tr>";
         else {
             desc += "<tr><td>Absorption: </td><td>";
             for (int i = 0; i < drug->getAdme()->getIntakes()->size(); i++) {
-                desc += drug->getAdme()->getIntakes()->at(i)->getLabelString();
+                desc += drug->getAdme()->getIntakes()->at(i)->getAbsorptionModelString();
                 if (i != drug->getAdme()->getIntakes()->size() - 1)
                     desc += ", ";
             }
@@ -217,12 +217,12 @@ QString DrugToHtml::drugToHtml(const Tucuxi::Gui::Core::DrugModel* drug)
         if (drug->getAdme()->getIntakes()->size() == 0)
             desc += "<tr><td>Absorption: </td><td>Undefined</td></tr>";
         else if (drug->getAdme()->getIntakes()->size() == 1)
-            desc += "<tr><td>Absorption: </td><td>" + drug->getAdme()->getIntakes()->at(0)->getLabelString()
+            desc += "<tr><td>Absorption: </td><td>" + drug->getAdme()->getIntakes()->at(0)->getAbsorptionModelString()
                     + "</td></tr>";
         else {
             desc += "<tr><td>Absorption: </td><td>";
             for (int i = 0; i < drug->getAdme()->getIntakes()->size(); i++) {
-                desc += drug->getAdme()->getIntakes()->at(i)->getLabelString();
+                desc += drug->getAdme()->getIntakes()->at(i)->getAbsorptionModelString();
                 if (i != drug->getAdme()->getIntakes()->size() - 1)
                     desc += ", ";
             }

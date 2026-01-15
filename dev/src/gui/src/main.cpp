@@ -226,7 +226,6 @@ int main(int argc, char* argv[])
     qRegisterMetaType<Tucuxi::Gui::Admin::Patient*>("Patient*");
     qRegisterMetaType<Tucuxi::Gui::Core::Descriptor>("Descriptor");
     qRegisterMetaType<QMetaType::Type>("QMetaType::Type");
-    //    qRegisterMetaType<Tucuxi::Gui::Core::QStringTranslation>("QStringTranslation");
     qRegisterMetaType<Tucuxi::Gui::Core::TranslatableString*>("TranslatableString*");
     qRegisterMetaType<Tucuxi::Gui::Admin::Person*>("Person*");
     qRegisterMetaType<Tucuxi::Gui::Admin::Location*>("Location*");
@@ -259,14 +258,11 @@ int main(int argc, char* argv[])
     qRegisterMetaType<Tucuxi::Gui::Core::AdminList*>("AdminList*");
     qRegisterMetaType<Tucuxi::Gui::Core::DMAdmin*>("DMAdmin*");
     qRegisterMetaType<Tucuxi::Gui::Core::DMAdminList*>("DMAdminList*");
-    //qRegisterMetaType<Tucuxi::Gui::Core::Admin::Route>("ADME::Route");
-    qRegisterMetaType<Tucuxi::Gui::Core::DMAdmin::Route>("ADME::Route");
     qRegisterMetaType<Tucuxi::Gui::Core::Amount>("Amount");
     qRegisterMetaType<Tucuxi::Gui::Core::Reference*>("Reference*");
     qRegisterMetaType<Tucuxi::Gui::Core::ReferenceList*>("ReferenceList*");
     qRegisterMetaType<Tucuxi::Gui::Core::Editor*>("Editor*");
     qRegisterMetaType<Tucuxi::Gui::Core::EditorList*>("EditorList*");
-    // qRegisterMetaType<Tucuxi::Gui::Core::EditorSet*>("EditorSet*");
     qRegisterMetaType<Tucuxi::Gui::Core::IdentifiableAmount*>("IdentifiableAmount*");
     qRegisterMetaType<Tucuxi::Gui::Core::Halflife*>("Halflife*");
     qRegisterMetaType<Tucuxi::Gui::Core::Concentrations*>("Concentrations*");
@@ -305,8 +301,6 @@ int main(int argc, char* argv[])
     qRegisterMetaType<Tucuxi::Gui::Core::OperationList*>("OperationList*");
     qRegisterMetaType<Tucuxi::Gui::Core::UncastedValue*>("UncastedValue*");
     qRegisterMetaType<Tucuxi::Gui::Core::UncastedValueList*>("UncastedValueList*");
-    //qRegisterMetaType<Tucuxi::Gui::Core::Admin::Route>("Route");
-    qRegisterMetaType<Tucuxi::Gui::Core::DMAdmin::Route>("Route");
     qRegisterMetaType<Tucuxi::Gui::Admin::ValidationStatus::StatusType>("StatusType");
     qRegisterMetaType<Tucuxi::Gui::Admin::ClinicalSet*>("ClinicalSet*");
     qRegisterMetaType<Tucuxi::Gui::Admin::Interpretation*>("Interpretation*");

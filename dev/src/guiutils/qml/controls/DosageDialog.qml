@@ -178,7 +178,7 @@ DialogBase {
     function refresh()
     {
         var route = root.availableRoutes.objlist[routeComboBox.currentIndex];
-        infusionRow.visible = route.label === "INFUSION";
+        infusionRow.visible = route.hasInfusion;
     }
 
 

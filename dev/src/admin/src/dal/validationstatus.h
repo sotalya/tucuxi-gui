@@ -37,9 +37,6 @@ class ValidationStatus : public Tucuxi::Gui::Core::Entity
     Q_OBJECT
 
     ADMIN_ENTITY_UTILS(ValidationStatus)
-    Q_PROPERTY(bool enable READ getEnable WRITE setEnable NOTIFY enableChanged)
-    Q_PROPERTY(StatusType status READ getStatus WRITE setStatus NOTIFY statusChanged)
-    //    Q_PROPERTY(ValidationStatusType validationStatus READ getValidationStatus WRITE setValidationStatus NOTIFY validationStatusChanged)
 
 public:
     Q_INVOKABLE ValidationStatus(
@@ -64,22 +61,8 @@ public:
         UnValidated = 0,
         Validated
     };
-    /// \todo remove the next 4 functions
-    StatusType getStatus()
-    {
-        return StatusType::Invalid;
-    }
-    void setStatus(StatusType type) {}
-
-    bool getEnable()
-    {
-        return true;
-    }
-    void setEnable(bool type) {}
 
     [[nodiscard]] Q_INVOKABLE StatusType getStatus(Tucuxi::Gui::Admin::StepType::Enum step) const;
-    //    Q_INVOKABLE void setStatus(StepType step, StatusType type);
-
     [[nodiscard]] Q_INVOKABLE DataStatusType getDataStatus(Tucuxi::Gui::Admin::StepType::Enum step) const;
     [[nodiscard]] Q_INVOKABLE ValidationStatusType getValidationStatus(Tucuxi::Gui::Admin::StepType::Enum step) const;
     Q_INVOKABLE void setDataStatus(Tucuxi::Gui::Admin::StepType::Enum step, DataStatusType type);

@@ -41,23 +41,8 @@ ValidationStatus::StatusType ValidationStatus::getStatus(StepType::Enum step) co
     if (_dataStatus[step] == DataStatusType::InvalidData)
         return StatusType::Invalid;
     return StatusType::Valid;
-    /*
-    if (_dataStatus[step] == DataStatusType::InvalidData)
-        return StatusType::Invalid;
-    if (_validationStatus[step] == ValidationStatusType::UnValidated)
-        return StatusType::Valid;
-    return StatusType::FullyValidated;
-    */
 }
 
-/*
-#include <iostream>
-
-void ValidationStatus::setStatus(StepType step, StatusType type)
-{
-    std::cerr << "Error";
-}
-*/
 
 void ValidationStatus::setDataStatus(StepType::Enum step, DataStatusType type)
 {

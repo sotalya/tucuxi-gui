@@ -74,12 +74,6 @@ public:
             const Tucuxi::Gui::Core::PointsTraits traits,
             Tucuxi::Gui::Core::PredictionResult& prediction) override;
 
-    Tucuxi::ProcessingResult point(
-            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
-            const Tucuxi::Gui::Core::PointTraits traits,
-            Tucuxi::Gui::Core::Amount& amount,
-            Tucuxi::Gui::Core::PredictionResult& prediction) override;
-
     Tucuxi::ProcessingResult percentiles(
             const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
             const Tucuxi::Gui::Core::PercentilesTraits traits,

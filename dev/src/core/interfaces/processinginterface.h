@@ -70,20 +70,6 @@ public:
             Tucuxi::Gui::Core::PredictionResult& pred) = 0;
 
     /**
-     * Single points are calculated here in contrast to a series of contiguous points @see points
-     * The difference is that this method only calculates residuals until/between the point(s) of interest
-     * @param analysis the drugresponseanalysis with information from a drug and a patient
-     * @param traits information about the points to calculate
-     * @param amount holds a single point of interest (obsolete)
-     * @param pred prediction to hold the state of the point(s)
-     */
-    virtual ProcessingResult point(
-            const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
-            const Tucuxi::Gui::Core::PointTraits traits,
-            Tucuxi::Gui::Core::Amount& amount,
-            Tucuxi::Gui::Core::PredictionResult& pred) = 0;
-
-    /**
      * Percentiles are calculated here for apriori and population
      * @param analysis the drugresponseanalysis with information from a drug and a patient
      * @param traits information about the points to calculate

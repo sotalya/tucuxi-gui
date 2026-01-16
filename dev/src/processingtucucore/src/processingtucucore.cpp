@@ -323,16 +323,6 @@ Tucuxi::ProcessingResult ProcessingTucucore::points(
     return Tucuxi::ProcessingResult::Failure;
 }
 
-Tucuxi::ProcessingResult ProcessingTucucore::point(
-        const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
-        const Tucuxi::Gui::Core::PointTraits traits,
-        Tucuxi::Gui::Core::Amount& amount,
-        Tucuxi::Gui::Core::PredictionResult& prediction)
-{
-    // TODO : To be implemented
-    return Tucuxi::ProcessingResult::Success;
-}
-
 Tucuxi::ProcessingResult ProcessingTucucore::percentiles(
         const Tucuxi::Gui::Core::DrugResponseAnalysis* analysis,
         const Tucuxi::Gui::Core::PercentilesTraits traits,

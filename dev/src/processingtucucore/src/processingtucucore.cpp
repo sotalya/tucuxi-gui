@@ -183,23 +183,15 @@ Tucuxi::ProcessingResult ProcessingTucucore::points(
     if (iCore != nullptr) {
         m_requestID++;
 
-        // The list of traits
-        std::unique_ptr<Tucuxi::Core::ComputingTraits> traits = std::make_unique<Tucuxi::Core::ComputingTraits>();
-
         // The traits for the curve prediction
         std::unique_ptr<Tucuxi::Core::ComputingTrait> computingTrait =
                 std::make_unique<Tucuxi::Core::ComputingTraitConcentration>(
                         std::to_string(m_requestID), startDate, endDate, nbPointsPerHour, options);
 
-        //traits->addTrait(std::move(computingTrait));
-
         // The traits for the prediction at measure times
         std::unique_ptr<Tucuxi::Core::ComputingTrait> computingTraitAtMeasure =
                 std::make_unique<Tucuxi::Core::ComputingTraitAtMeasures>(std::to_string(m_requestID), options);
 
-        //traits->addTrait(std::move(computingTraitAtMeasure));
-
-        // TODO : Split that correctly
         Tucuxi::Core::ComputingRequest request(
                 std::to_string(m_requestID), *drugModel, *drugTreatment, std::move(computingTrait));
         std::unique_ptr<Tucuxi::Core::ComputingResponse> response =
@@ -525,7 +517,6 @@ Tucuxi::ProcessingResult ProcessingTucucore::computeSuggestedAdjustments(
     }
     m_requestID++;
 
-    // TODO : Construct the adjustment traits object
     Tucuxi::Core::RequestResponseId requestResponseId = std::to_string(m_requestID);
     Tucuxi::Common::DateTime start = translator.buildDateTime(traits.start);
     Tucuxi::Common::DateTime end = translator.buildDateTime(traits.end);

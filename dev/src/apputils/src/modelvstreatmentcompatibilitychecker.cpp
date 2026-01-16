@@ -37,23 +37,12 @@ bool ModelVsTreatmentCompatibilityChecker::check(
         ok = false;
         Tucuxi::Gui::Core::DMAdminList* possibleRouteList = model->getAdme()->getIntakes();
 
-        // This check with DEFAULT is meant to be a bit laxist in case the information system connected
-        // through the REST interface does not embed the route of administration
-        // if (dosage->getRoute()->getRoute() == Tucuxi::Gui::Core::DMAdmin::Route::DEFAULT) {
-        if (false) {
-            ok = true;
-        }
-        else {
-            foreach (Tucuxi::Gui::Core::DMAdmin* possibleRoute, possibleRouteList->getList()) {
-                // We need at least a possible route for each dosage
-                // TODO: Check if this check is relevant after all. The next one seems more apropriate
-                //if (dosage->getRoute()->getRoute() == possibleRoute->getRoute() ) {
-                //    ok = true;
-                //}
+        foreach (Tucuxi::Gui::Core::DMAdmin* possibleRoute, possibleRouteList->getList()) {
+            // We need at least a possible route for each dosage
 
-                if (dosage->getRoute()->getAdministrationRouteString() == possibleRoute->getAdministrationRoute()) {
-                    ok = true;
-                }
+            if (dosage->getRoute()->getFormulationAndRoute().isCompatible(
+                        possibleRoute->getFormulationAndRoute().getTreatmentFormulationAndRoute())) {
+                ok = true;
             }
         }
         if (!ok)

@@ -67,24 +67,6 @@ Tucuxi::Core::AdministrationRoute extractAdministrationRoute(QString s)
     return Tucuxi::Core::AdministrationRoute::Undefined;
 }
 
-Tucuxi::Core::AbsorptionModel extractAbsorptionModel(QString s)
-{
-
-    static std::map<std::string, Tucuxi::Core::AbsorptionModel> m = {
-            {"undefined", Tucuxi::Core::AbsorptionModel::Undefined},
-            {"bolus", Tucuxi::Core::AbsorptionModel::Intravascular},
-            {"extra", Tucuxi::Core::AbsorptionModel::Extravascular},
-            {"extra.lag", Tucuxi::Core::AbsorptionModel::ExtravascularLag},
-            {"infusion", Tucuxi::Core::AbsorptionModel::Infusion}};
-
-    auto it = m.find(s.toStdString());
-    if (it != m.end()) {
-        return it->second;
-    }
-
-    return Tucuxi::Core::AbsorptionModel::Undefined;
-}
-
 ChuvFormulationAndRouteTranslator::ChuvFormulationAndRouteTranslator()
 {
     {
@@ -150,7 +132,6 @@ Tucuxi::Core::FormulationAndRoute ExternalFormulationAndRouteTranslator::restToI
 
     Tucuxi::Core::Formulation formulation = Tucuxi::Core::Formulation::Undefined;
     Tucuxi::Core::AdministrationRoute administrationRoute = Tucuxi::Core::AdministrationRoute::Undefined;
-    Tucuxi::Core::AbsorptionModel absorptionModel = Tucuxi::Core::AbsorptionModel::Undefined;
     std::string administrationName = "";
 
     settingsFile.beginGroup(drugId + "/" + intake);
@@ -164,9 +145,6 @@ Tucuxi::Core::FormulationAndRoute ExternalFormulationAndRouteTranslator::restToI
             administrationName = settingsFile.value(childKey).toString().toStdString();
         else if (childKey == "administrationRoute")
             administrationRoute = extractAdministrationRoute(settingsFile.value(childKey).toString());
-        else if (childKey == "absorptionModel")
-            // Not used anymore
-            absorptionModel = extractAbsorptionModel(settingsFile.value(childKey).toString());
     }
 
     settingsFile.endGroup();

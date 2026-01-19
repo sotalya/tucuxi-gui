@@ -176,29 +176,16 @@ Tucuxi::Gui::Core::DosageHistory* InterpretationRequestBuilder::buildDosages(con
         Tucuxi::Core::FormulationAndRoute formulationAndRoute =
                 translatorFormulationAndRoute->restToInternalFormulationAndRoute(drugId, restRoute);
         delete translatorFormulationAndRoute;
-        /*
-        switch (formulationAndRoute.getAbsorptionModel()) {
-        case Tucuxi::Core::AbsorptionModel::Extravascular: admin->setRoute(Tucuxi::Gui::Core::DMAdmin::EXTRA); break;
-        case Tucuxi::Core::AbsorptionModel::ExtravascularLag: admin->setRoute(Tucuxi::Gui::Core::DMAdmin::EXTRALAG); break;
-        case Tucuxi::Core::AbsorptionModel::Infusion: admin->setRoute(Tucuxi::Gui::Core::DMAdmin::INFUSION); break;
-        case Tucuxi::Core::AbsorptionModel::Intravascular: admin->setRoute(Tucuxi::Gui::Core::DMAdmin::BOLUS); break;
-        case Tucuxi::Core::AbsorptionModel::Undefined: {
-            admin->setRoute(Tucuxi::Gui::Core::DMAdmin::UNVALID);
+
+        if (formulationAndRoute.isUndefined()) {
             EXLOG(QtWarningMsg, Tucuxi::Gui::Core::DATAERROR, QObject::tr("The applied intake: %1 was not parsed into a valid intake").arg(restRoute));
             Tucuxi::Gui::Core::UncastedValue *uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
             uncasted->setField("intake");
             uncasted->setText(restRoute);
             uncasted->setComment("The applied intake was not parsed into a valid intake.");
             dosage->getUncastedValues()->append(uncasted);
-        } break;
         }
-*/
-        Tucuxi::Core::FormulationAndRoute dmf(
-                formulationAndRoute.getFormulation(),
-                formulationAndRoute.getAdministrationRoute(),
-                formulationAndRoute.getAdministrationName());
-
-        admin->setFormulationAndRoute(dmf);
+        admin->setFormulationAndRoute(formulationAndRoute);
         dosage->setRoute(admin);
 
         {

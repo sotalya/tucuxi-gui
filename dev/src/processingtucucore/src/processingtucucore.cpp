@@ -32,20 +32,14 @@
 #include "core/core.h"
 #include "core/corerepository.h"
 #include "core/dal/coremeasure.h"
-#include "core/dal/drug/doses.h"
 #include "core/dal/drug/drug.h"
-#include "core/dal/drug/errormodel.h"
-#include "core/dal/drug/infusions.h"
-#include "core/dal/drug/intervals.h"
 #include "core/dal/drug/parameters.h"
-#include "core/dal/drug/target.h"
-#include "core/dal/drug/translatablestring.h"
 #include "core/dal/drugresponseanalysis.h"
 #include "core/dal/drugtreatment.h"
 #include "core/dal/predictionresult.h"
-#include "core/utils/errorenums.h"
 #include "core/utils/logging.h"
 #include "guiutils/src/calculationcontroller.h"
+#include "core/dal/coremeasure.h"
 
 //#include "tucucommon/loggerhelper.h"
 #include "tucucommon/componentmanager.h"
@@ -56,9 +50,7 @@
 #include "tucucore/computingservice/computingresponse.h"
 #include "tucucore/computingservice/computingtrait.h"
 #include "tucucore/computingservice/icomputingservice.h"
-#include "tucucore/cyclestatisticscalculator.h"
 #include "tucucore/drugdomainconstraintsevaluator.h"
-#include "tucucore/operation.h"
 #include "tucucore/overloadevaluator.h"
 
 using namespace Tucuxi::Gui::Processing;
@@ -157,6 +149,16 @@ Tucuxi::ProcessingResult ProcessingTucucore::points(
             Tucuxi::Core::RetrieveCovariatesOption::RetrieveCovariates,
             Tucuxi::Core::ForceUgPerLiterOption::Force);
 
+
+    Tucuxi::Core::ComputingOption optionsForSamples(
+            _type,
+            Tucuxi::Core::CompartmentsOption::MainCompartment,
+            Tucuxi::Core::RetrieveStatisticsOption::RetrieveStatistics,
+            Tucuxi::Core::RetrieveParametersOption::RetrieveParameters,
+            Tucuxi::Core::RetrieveCovariatesOption::RetrieveCovariates,
+            Tucuxi::Core::ForceUgPerLiterOption::Force,
+            Tucuxi::Core::ComputeGoodnessOfFitOption::ComputeGoodnessOfFit);
+
     bool validDates = true;
     if (!traits.start.isValid()) {
         validDates = false;
@@ -190,7 +192,7 @@ Tucuxi::ProcessingResult ProcessingTucucore::points(
 
         // The traits for the prediction at measure times
         std::unique_ptr<Tucuxi::Core::ComputingTrait> computingTraitAtMeasure =
-                std::make_unique<Tucuxi::Core::ComputingTraitAtMeasures>(std::to_string(m_requestID), options);
+                std::make_unique<Tucuxi::Core::ComputingTraitAtMeasures>(std::to_string(m_requestID), optionsForSamples);
 
         Tucuxi::Core::ComputingRequest request(
                 std::to_string(m_requestID), *drugModel, *drugTreatment, std::move(computingTrait));
@@ -220,18 +222,63 @@ Tucuxi::ProcessingResult ProcessingTucucore::points(
                     dynamic_cast<const Tucuxi::Core::SinglePointsData*>(response1->getData());
             if (pPredictionAtSampleTime != nullptr) {
 
-                Tucuxi::Gui::Core::FancyPoints* pointsAtMeasures = prediction.getPredictive()->getPointsAtMeasures();
+
+                auto gof = prediction.getPredictive()->getGoodnessOfFit();
+                auto tucucoreGof = pPredictionAtSampleTime->getGof();
+                if (pPredictionAtSampleTime->getGof() != nullptr) {
+                    gof->setMAE(tucucoreGof->getMae());
+                    gof->setMAPE(tucucoreGof->getMape());
+                    gof->setMSE(tucucoreGof->getMse());
+                    gof->setR2(tucucoreGof->getRSquared());
+                    gof->setRMSE(tucucoreGof->getRmse());
+                    gof->setRMSLE(tucucoreGof->getRmsle());
+                    gof->setRRMSE(tucucoreGof->getRrmse());
+                    gof->setUnit(QString::fromStdString(tucucoreGof->getUnit().toString()));
+                }
+
+                auto gofMeasures = gof->getMeasures();
+
+                int sId = 1;
+                for (const auto& coreStat: tucucoreGof->getPredErrors()) {
+                    auto gofMeasure = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::GoFMeasure>(
+                            ABSTRACTREPO, gofMeasures);
+                    gofMeasure->setValue(coreStat.getPrediction());
+                    gofMeasure->setsampleValue(coreStat.getMeasure());
+                    gofMeasure->setPercentAbsoluteError(coreStat.getAbsPredErrorPct());
+                    gofMeasure->setAbsError(coreStat.getPredictionError());
+                    gofMeasure->setSampleID(QString("%1").arg(sId));
+                    // gofMeasure->setSampleID(m->sampleID());
+                    sId++;
+                    gof->getMeasures()->append(gofMeasure);
+                }
+
+                Tucuxi::Gui::Core::FancyPointMeasures* pointsAtMeasures = prediction.getPredictive()->getPointsAtMeasures();
 
                 for (size_t i = 0; i < pPredictionAtSampleTime->m_times.size(); i++) {
-                    auto* fpt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::FancyPoint>(
+                    auto* fpt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::FancyPointMeasure>(
                             ABSTRACTREPO, pointsAtMeasures);
 
                     fpt->setTime(
                             tuToEzTranslator.buildDateTime(pPredictionAtSampleTime->m_times[i]).toMSecsSinceEpoch()
                             / 1000.0);
                     fpt->setValue(pPredictionAtSampleTime->m_concentrations[0][i]);
+
+                    auto ms = analysis->getTreatment()->getMeasures();
+
+                    for (int i = 0; i < ms->size(); i++) {
+                        auto m = dynamic_cast<Tucuxi::Gui::Core::CoreMeasure*>(ms->at(i));
+                        if (fpt->getTime() == (m->getMoment().toMSecsSinceEpoch() / 1000.0)) {
+                            auto predValue = fpt->getValue();
+                            auto sampleValue = m->getConcentration()->getDbvalue();
+                            fpt->setsampleValue(sampleValue);
+                            fpt->setPercentAbsoluteError(std::abs((predValue - sampleValue)/sampleValue) * 100.0);
+                            fpt->setAbsError(predValue - sampleValue);
+                        }
+                    }
+
                     pointsAtMeasures->append(fpt);
                 }
+
             }
 
             const auto* pSinglePred = dynamic_cast<const Tucuxi::Core::SinglePredictionData*>(response->getData());
@@ -640,7 +687,7 @@ Tucuxi::ProcessingResult ProcessingTucucore::computeSuggestedAdjustments(
         auto* fpts = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::FancyPoints>(
                 ABSTRACTREPO, adjustment->getPredictionData());
 
-        for (Tucuxi::Core::CycleData cycleData : fullDosage.getData()) {
+        for (const Tucuxi::Core::CycleData& cycleData : fullDosage.getData()) {
             for (size_t i = 0; i < cycleData.m_concentrations[0].size(); i++) {
                 auto* fpt =
                         Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::FancyPoint>(ABSTRACTREPO, fpts);

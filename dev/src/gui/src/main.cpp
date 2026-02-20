@@ -290,6 +290,9 @@ int main(int argc, char* argv[])
     qRegisterMetaType<Tucuxi::Gui::Core::Adjustments*>("Adjustments*");
     qRegisterMetaType<Tucuxi::Gui::Core::FancyPoint*>("FancyPoint*");
     qRegisterMetaType<Tucuxi::Gui::Core::FancyPoints*>("FancyPoints*");
+    qRegisterMetaType<Tucuxi::Gui::Core::GoodnessOfFit*>("GoodnessOfFit*");
+    qRegisterMetaType<Tucuxi::Gui::Core::GoFMeasure*>("GoFMeasure*");
+    qRegisterMetaType<Tucuxi::Gui::Core::GoFMeasures*>("GoFMeasures*");
     qRegisterMetaType<Tucuxi::Gui::Core::ErrorModel*>("ErrorModel*");
     qRegisterMetaType<Tucuxi::Gui::Core::MetaData*>("MetaData*");
     qRegisterMetaType<Tucuxi::Gui::Core::Prediction*>("Prediction*");

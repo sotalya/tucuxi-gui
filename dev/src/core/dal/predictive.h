@@ -34,6 +34,41 @@ namespace Tucuxi {
 namespace Gui {
 namespace Core {
 
+class GoFMeasure : public Entity
+{
+    Q_OBJECT
+    ENTITY_UTILS(GoFMeasure)
+    AUTO_PROPERTY_DECL(QString, sampleID, SampleID);
+    AUTO_PROPERTY_DECL(double, time, Time)
+    AUTO_PROPERTY_DECL(double, value, Value)
+    AUTO_PROPERTY_DECL(double, sampleValue, sampleValue)
+    AUTO_PROPERTY_DECL(double, absError, AbsError)
+    AUTO_PROPERTY_DECL(double, percentAbsoluteError, PercentAbsoluteError)
+
+public:
+    explicit GoFMeasure(AbstractRepository* repository, QObject* parent = nullptr);
+
+};
+
+QML_POINTERLIST_CLASS_DECL(GoFMeasures, GoFMeasure)
+
+class GoodnessOfFit : public Entity
+{
+    Q_OBJECT
+    ENTITY_UTILS(GoodnessOfFit)
+    AMOUNT_PROPERTY_DECL(double, MAE, MAE)
+    AMOUNT_PROPERTY_DECL(double, MAPE, MAPE)
+    AMOUNT_PROPERTY_DECL(double, MSE, MSE)
+    AMOUNT_PROPERTY_DECL(double, r2, R2)
+    AMOUNT_PROPERTY_DECL(double, RMSE, RMSE)
+    AMOUNT_PROPERTY_DECL(double, RMSLE, RMSLE)
+    AMOUNT_PROPERTY_DECL(double, RRMSE, RRMSE)
+    AUTO_PROPERTY_DECL(GoFMeasures*, measures, Measures)
+    AUTO_PROPERTY_DECL(QString, unit, Unit)
+
+public:
+    explicit GoodnessOfFit(AbstractRepository* repository, QObject* parent = nullptr);
+};
 
 class Predictive : public Entity
 {
@@ -42,7 +77,9 @@ class Predictive : public Entity
     AUTO_PROPERTY_DECL(PredictionData*, predictionData, PredictionData)
     AUTO_PROPERTY_DECL(PercentileDataList*, percentilePairs, PercentileDataList)
 
-    AUTO_PROPERTY_DECL(FancyPoints*, pointsAtMeasures, PointsAtMeasures)
+    AUTO_PROPERTY_DECL(FancyPointMeasures*, pointsAtMeasures, PointsAtMeasures)
+
+    AUTO_PROPERTY_DECL(GoodnessOfFit*, goodnessOfFit, GoodnessOfFit)
 public:
     explicit Predictive(AbstractRepository* repository, QObject* parent = nullptr);
 
@@ -63,4 +100,8 @@ public slots:
 
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::Predictive*)
 Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Core::Predictive*>)
+
+Q_DECLARE_METATYPE(Tucuxi::Gui::Core::GoodnessOfFit*)
+Q_DECLARE_METATYPE(Tucuxi::Gui::Core::GoFMeasure*)
+Q_DECLARE_METATYPE(QList<Tucuxi::Gui::Core::GoFMeasure*>)
 #endif // PREDICTIVE_H

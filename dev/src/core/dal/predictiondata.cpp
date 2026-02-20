@@ -100,6 +100,17 @@ void PredictionData::findLociAtPoint(FancyPoint& pt)
     }
 }
 
+FancyPointMeasure::FancyPointMeasure(AbstractRepository* repository, QObject* parent)
+    : FancyPoint(repository, parent), _sampleValue(0.0), _absError(0), _percentAbsoluteError(0)
+{
+}
+
+AUTO_PROPERTY_IMPL(FancyPointMeasure, double, sampleValue, sampleValue)
+AUTO_PROPERTY_IMPL(FancyPointMeasure, double, absError, AbsError)
+AUTO_PROPERTY_IMPL(FancyPointMeasure, double, percentAbsoluteError, PercentAbsoluteError)
+
+QML_POINTERLIST_CLASS_IMPL(FancyPointMeasures, FancyPointMeasure)
+
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi

@@ -79,6 +79,7 @@
         <file>SampleTimePredictionDialog.qml</file>
         <file alias="SentenceShortcutDialog.qml">controls/SentenceShortcutDialog.qml</file>
         <file alias="EntityCheckBox.qml">controls/EntityCheckBox.qml</file>
+        <file>GoodnessOfFitDialog.qml</file>
     </qresource>
     <qresource prefix="/windows">
         <file alias="MainWindow.qml">windows/MainWindow.qml</file>

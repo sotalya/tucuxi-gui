@@ -97,6 +97,21 @@ public:
 
 QML_POINTERLIST_CLASS_DECL(FancyPoints, FancyPoint)
 
+class FancyPointMeasure : public FancyPoint
+{
+    Q_OBJECT
+    ENTITY_UTILS(FancyPointMeasure)
+    AUTO_PROPERTY_DECL(double, sampleValue, sampleValue)
+    AUTO_PROPERTY_DECL(double, absError, AbsError)
+    AUTO_PROPERTY_DECL(double, percentAbsoluteError, PercentAbsoluteError)
+
+public:
+    explicit FancyPointMeasure(AbstractRepository* repository, QObject* parent = nullptr);
+
+};
+
+QML_POINTERLIST_CLASS_DECL(FancyPointMeasures, FancyPointMeasure)
+
 } // namespace Core
 } // namespace Gui
 } // namespace Tucuxi

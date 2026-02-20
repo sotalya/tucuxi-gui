@@ -676,6 +676,12 @@ Canvas {
             objectName: "sampleTimePredictionDialog"
         }
 
+
+        GoodnessOfFitDialog {
+            id: goodnessOfFitDialog
+            objectName: "goodnessOfFitDialog"
+        }
+
         onPressed: (mouse)=> {
             if (mouse.button  == Qt.RightButton) {
                 // TODO (JRP) : The popup() call won't work on current Windows version
@@ -810,8 +816,22 @@ Canvas {
 
                 onTriggered: {
                     // Open a dialog
-                    sampleTimePredictionDialog.init()
+                    sampleTimePredictionDialog.init(chartData.popPred.predictive.goodnessOfFit,
+                                                    chartData.aprPred.predictive.goodnessOfFit,
+                                                    chartData.apoPred.predictive.goodnessOfFit)
                     sampleTimePredictionDialog.open(true)
+                }
+            }
+
+            MenuItem {
+                text: "Goodness of fit"
+
+                onTriggered: {
+                    // Open a dialog
+                    goodnessOfFitDialog.init(chartData.popPred.predictive.goodnessOfFit,
+                                             chartData.aprPred.predictive.goodnessOfFit,
+                                             chartData.apoPred.predictive.goodnessOfFit)
+                    goodnessOfFitDialog.open(true)
                 }
             }
         }

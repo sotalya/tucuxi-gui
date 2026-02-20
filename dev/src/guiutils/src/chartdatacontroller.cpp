@@ -593,6 +593,11 @@ void ChartDataController::dosageUpdated(bool bShowPerc, bool computeRev)
 void ChartDataController::measureUpdated(bool bShowPerc)
 {
     initiateUpdateApoPred();
+
+    // We relaunch the pop and priori computations, just to get the goodness of fit
+    initiateUpdatePopPred();
+    initiateUpdateAprPred();
+
     initiateUpdateRevPred();
     if (bShowPerc) {
         initiateUpdateApoPerc();

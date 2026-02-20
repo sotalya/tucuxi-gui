@@ -225,7 +225,7 @@ Tucuxi::ProcessingResult ProcessingTucucore::points(
 
                 auto gof = prediction.getPredictive()->getGoodnessOfFit();
                 auto tucucoreGof = pPredictionAtSampleTime->getGof();
-                if (pPredictionAtSampleTime->getGof() != nullptr) {
+                if (tucucoreGof != nullptr) {
                     gof->setMAE(tucucoreGof->getMae());
                     gof->setMAPE(tucucoreGof->getMape());
                     gof->setMSE(tucucoreGof->getMse());
@@ -234,22 +234,22 @@ Tucuxi::ProcessingResult ProcessingTucucore::points(
                     gof->setRMSLE(tucucoreGof->getRmsle());
                     gof->setRRMSE(tucucoreGof->getRrmse());
                     gof->setUnit(QString::fromStdString(tucucoreGof->getUnit().toString()));
-                }
 
-                auto gofMeasures = gof->getMeasures();
+                    auto gofMeasures = gof->getMeasures();
 
-                int sId = 1;
-                for (const auto& coreStat: tucucoreGof->getPredErrors()) {
-                    auto gofMeasure = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::GoFMeasure>(
-                            ABSTRACTREPO, gofMeasures);
-                    gofMeasure->setValue(coreStat.getPrediction());
-                    gofMeasure->setsampleValue(coreStat.getMeasure());
-                    gofMeasure->setPercentAbsoluteError(coreStat.getAbsPredErrorPct());
-                    gofMeasure->setAbsError(coreStat.getPredictionError());
-                    gofMeasure->setSampleID(QString("%1").arg(sId));
-                    // gofMeasure->setSampleID(m->sampleID());
-                    sId++;
-                    gof->getMeasures()->append(gofMeasure);
+                    int sId = 1;
+                    for (const auto& coreStat: tucucoreGof->getPredErrors()) {
+                        auto gofMeasure = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::GoFMeasure>(
+                                ABSTRACTREPO, gofMeasures);
+                        gofMeasure->setValue(coreStat.getPrediction());
+                        gofMeasure->setsampleValue(coreStat.getMeasure());
+                        gofMeasure->setPercentAbsoluteError(coreStat.getAbsPredErrorPct());
+                        gofMeasure->setAbsError(coreStat.getPredictionError());
+                        gofMeasure->setSampleID(QString("%1").arg(sId));
+                        // gofMeasure->setSampleID(m->sampleID());
+                        sId++;
+                        gof->getMeasures()->append(gofMeasure);
+                    }
                 }
 
                 Tucuxi::Gui::Core::FancyPointMeasures* pointsAtMeasures = prediction.getPredictive()->getPointsAtMeasures();

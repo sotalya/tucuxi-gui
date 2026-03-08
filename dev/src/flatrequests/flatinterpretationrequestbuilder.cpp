@@ -390,6 +390,8 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     detailElement = reportNode.firstChildElement(flatRequestParameters->detailsListNameXml())
                             .firstChildElement(flatRequestParameters->detailsNameXml());
 
+    QDomElement firstElement = detailElement;
+
     //Take the encounter id each details element have the same encounter id for the current interpretation
     patient->externalId(detailElement.attribute(flatRequestParameters->encounteridNameXml()));
 
@@ -603,7 +605,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
 
             // Find duration (Tinf corresponding to dosage)
-            Tucuxi::Gui::Core::Duration tinf = findDuration(detailElement);
+            Tucuxi::Gui::Core::Duration tinf = findDuration(firstElement);
             if (tinf.isEmpty()) {
                 // Oral with lag time
                 //admin->setRoute(Tucuxi::Gui::Core::DMAdmin::EXTRA);

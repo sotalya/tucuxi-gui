@@ -401,6 +401,8 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     //Build measure to be filled when parsing the file
     auto* measures = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO);
 
+    QList<Measure*> allMeasures;
+
     //Build covariate list when parsing the file
     auto* covariates =
             Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, patient);
@@ -495,7 +497,6 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             auto* amt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
                     ABSTRACTREPO, measure);
 
-
             //Concentration value
             {
                 bool ok = true;
@@ -521,6 +522,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
 
             QString sUnit = detailElement.attribute(flatRequestParameters->unitNameXml(), "mg/l");
+            sUnit = sUnit.toLower();
             if (Common::UnitManager::isKnown(TucuUnit(sUnit.toStdString()))) {
                 amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
             }
@@ -543,7 +545,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
             measure->setConcentration(amt);
 
-            measures->append(measure);
+            allMeasures.append(measure);
         }
         else if (nameTranslator->nameToInternalId(dataType) == "FLOW_RATE") {
 
@@ -658,6 +660,11 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     //Prediction dosage
     treatment->setDosages(dosages);
     treatment->getDosages()->setParent(treatment);
+
+    std::sort(allMeasures.begin(), allMeasures.end(), [](Measure* a, Measure *b){return a->getMoment() < b->getMoment();});
+    for(size_t i = 0; i < allMeasures.size(); i++) {
+        measures->append(allMeasures[i]);
+    }
 
     //Prediction samples
     treatment->setMeasures(measures);

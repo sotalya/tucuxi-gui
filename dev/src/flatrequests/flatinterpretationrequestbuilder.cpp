@@ -106,7 +106,7 @@ void FlatInterpretationRequestBuilder::createUncastedIntervalValue(Tucuxi::Gui::
 }
 
 void FlatInterpretationRequestBuilder::createUncastedDosageValue(
-        Tucuxi::Gui::Core::Dosage* dosage, QString field, QString text, QString comment)
+        Tucuxi::Gui::Core::Dosage* dosage, const QString& field, const QString& text, const QString& comment)
 {
     auto* uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
     uncasted->setField(field);
@@ -132,7 +132,7 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
         // Check if next dosage exist and overlap
         next = it + 1;
         if ((next != dosages->getList().end()) && ((*next)->getApplied() < end)) {
-            // The dosages ovelap so we add both to the map and skip
+            // The dosages overlap so we add both to the map and skip
             // the next as we just added it in the map
             QList<Tucuxi::Gui::Core::Dosage*> multipleDosages;
             multipleDosages.append(*it);
@@ -151,7 +151,7 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
     // Reset the dosage history list
     dosages->clear();
 
-    // Iterate throught the list and treat overlaping dosage (if any)
+    // Iterate through the list and treat overlapping dosage (if any)
     for (auto& overlapingDosage : overlapingDosages) {
         // Cannot be empty and greater than 2
         Q_ASSERT(!overlapingDosage.isEmpty() && (overlapingDosage.size() <= 2));
@@ -218,7 +218,7 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
                     QString msg = "This dose was automatically computed from 2 dosages given at "
                                   + overlapingDosage.first()->getApplied().toString("dd/MM/yy hh:mm");
                     createUncastedDosageValue(firstDosage, "Dose", QString::number(totalDosageValue), msg);
-                    //Second dosage warning messag
+                    //Second dosage warning message
                     msg = "This applied time was automatically adjusted";
                     createUncastedDosageValue(
                             secondDosage, "From", secondDosage->getApplied().toString("dd/MM/yy hh:mm"), msg);
@@ -231,6 +231,9 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
                 // Applied date are different
             }
             else {
+                QDateTime minEnd = end1 < end2 ? end1 : end2;
+                QDateTime maxEnd = end1 < end2 ? end2 : end1;
+
                 // The first dosage infusion time finish when second dosage begin (overlapping part)
                 overlapingDosage.first()->setTinf(Duration(0, 0, 0, applied1.msecsTo(applied2)));
 
@@ -240,7 +243,7 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
 
                 // Correct the second dosage to be the fully overlapping part of both dosages
                 overlapingDosage.last()->getQuantity()->setValue(totalDosageValue);
-                overlapingDosage.last()->setTinf(Duration(0, 0, 0, applied2.msecsTo(end1 < end2 ? end1 : end2)));
+                overlapingDosage.last()->setTinf(Duration(0, 0, 0, applied2.msecsTo(minEnd)));
 
                 // Warning messages
                 // First dosage
@@ -265,18 +268,18 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
                     dosage->setRoute(overlapingDosage.last()->getRoute());
                     dosage->setIsAtSteadyState(overlapingDosage.last()->getIsAtSteadyState());
 
-                    dosage->setApplied(end1 < end2 ? end1 : end2);
-                    // End date is currently the same as applied date because the end date is corrected later on the xml flat import processus
+                    dosage->setApplied(minEnd);
+                    // End date is currently the same as applied date because the end date is corrected later on the xml flat import process
                     dosage->setEndTime(dosage->getApplied());
 
                     dosage->getQuantity()->setUnit(
                             Tucuxi::Gui::Core::Unit(overlapingDosage.last()->getQuantity()->getUnitstring()));
                     dosage->getQuantity()->setValue(lastDosageValue);
 
-                    dosage->setTinf(Duration(0, 0, 0, dosage->getApplied().msecsTo(end1 < end2 ? end2 : end1)));
+                    dosage->setTinf(Duration(0, 0, 0, dosage->getApplied().msecsTo(maxEnd)));
 
                     //Warning
-                    msg = "This is an automaticaly created dosage representing the end of a previous dosage";
+                    msg = "This is an automatically created dosage representing the end of a previous dosage";
                     createUncastedDosageValue(dosage, "Dose", QString::number(lastDosageValue), msg);
                     createUncastedDosageValue(dosage, "From", dosage->getApplied().toString("dd/MM/yy hh:mm"), msg);
                     createUncastedDosageValue(dosage, "Infusion", dosage->getTinf().toString(), msg);
@@ -292,7 +295,7 @@ void FlatInterpretationRequestBuilder::setDosageEndDateInterval(Tucuxi::Gui::Cor
 {
     //Sort the dosages by applied date
     dosages->sort(compareDosageAppliedDate);
-    //Iterate the dosages to corectly set interval time and end date
+    //Iterate the dosages to correctly set interval time and end date
     QList<Tucuxi::Gui::Core::Dosage*>::iterator next;
     qint64 interval_sec = -1;
     for (QList<Tucuxi::Gui::Core::Dosage*>::iterator it = dosages->getList().begin(); it != dosages->getList().end();
@@ -336,10 +339,10 @@ void FlatInterpretationRequestBuilder::groupDosage(Tucuxi::Gui::Core::DosageHist
     QList<Tucuxi::Gui::Core::Dosage*> groupedDosages;
     QList<Tucuxi::Gui::Core::Dosage*>::iterator next;
 
-    //Sort the dosages by applies date
+    //Sort the dosages by applied date
     dosages->sort(compareDosageAppliedDate);
 
-    //Iterate the dosages to group dosages that follows each otherwith same interval and infusion time
+    //Iterate the dosages to group dosages that follow each other with same interval and infusion time
     for (QList<Tucuxi::Gui::Core::Dosage*>::iterator it = dosages->getList().begin(); it != dosages->getList().end();
          ++it) {
         //Initiate the groupedDosage with the first dosage
@@ -526,7 +529,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             if (Common::UnitManager::isKnown(TucuUnit(sUnit.toStdString()))) {
                 amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
             }
-            else if (sUnit.toLower() == "none"){
+            else if (sUnit.toLower() == "none") {
                 sUnit = "ug/l";
                 amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
             }
@@ -662,8 +665,8 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     treatment->getDosages()->setParent(treatment);
 
     std::sort(allMeasures.begin(), allMeasures.end(), [](Measure* a, Measure *b){return a->getMoment() < b->getMoment();});
-    for(size_t i = 0; i < allMeasures.size(); i++) {
-        measures->append(allMeasures[i]);
+    for (auto* measure : allMeasures) {
+        measures->append(measure);
     }
 
     //Prediction samples

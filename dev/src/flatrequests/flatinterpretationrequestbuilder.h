@@ -57,7 +57,7 @@ private:
     static bool compareDosageAppliedDate(const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b);
     Tucuxi::Gui::Core::Duration findDuration(const QDomElement& currentElement);
     void createUncastedIntervalValue(Tucuxi::Gui::Core::Dosage* dosage, int interval_sec);
-    void createUncastedDosageValue(Tucuxi::Gui::Core::Dosage* dosage, QString field, QString text, QString comment);
+    void createUncastedDosageValue(Tucuxi::Gui::Core::Dosage* dosage, const QString& field, const QString& text, const QString& comment);
     void splitOverlappingDosage(Tucuxi::Gui::Core::DosageHistory* dosages);
     void setDosageEndDateInterval(Tucuxi::Gui::Core::DosageHistory* dosages);
     void groupDosage(Tucuxi::Gui::Core::DosageHistory* dosages);

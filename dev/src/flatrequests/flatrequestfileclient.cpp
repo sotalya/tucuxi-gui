@@ -27,7 +27,7 @@
 
 #include "flatrequestfileclient.h"
 
-#include "flatrequestparameters.h"
+#include "flatrequestxmlnames.h"
 // #include "LoginDialog.h"
 
 using namespace Tucuxi::Gui::FlatRequest;
@@ -99,8 +99,6 @@ void FlatRequestFileClient::setListString(const QString& listString)
 
 void FlatRequestFileClient::queryList(QDateTime from, QDateTime to, bool state)
 {
-    FlatRequestParameters* flatRequestParam = FlatRequestParameters::getInstance();
-
     // If no file is already set then construct a file from a DB request
     if (m_listFileName.isEmpty() && m_listString.isEmpty()) {
         constructFileFromDB();
@@ -154,42 +152,40 @@ void FlatRequestFileClient::queryRequest(const QString& requestId, const QString
     }
     QDomDocument filtredDoc;
 
-    FlatRequestParameters* flatRequestParam = FlatRequestParameters::getInstance();
-
-    QDomElement reportElement = doc.documentElement().firstChildElement(flatRequestParam->reportNameXml());
+    QDomElement reportElement = doc.documentElement().firstChildElement(FlatRequestXmlNames::report);
     QString reportName;
 
     //Find the correct report for the selected drugId
     while (!reportElement.isNull()) {
-        reportName = reportElement.attribute(flatRequestParam->fullDataNameXml());
+        reportName = reportElement.attribute(FlatRequestXmlNames::fullData);
         if (reportName == drugId) {
             break;
         }
 
-        reportElement = reportElement.nextSiblingElement(flatRequestParam->reportNameXml());
+        reportElement = reportElement.nextSiblingElement(FlatRequestXmlNames::report);
     }
 
-    QDomElement detailCollectionElement = reportElement.firstChildElement(flatRequestParam->detailsListNameXml());
+    QDomElement detailCollectionElement = reportElement.firstChildElement(FlatRequestXmlNames::detailsList);
 
-    QDomElement detailElement = detailCollectionElement.firstChildElement(flatRequestParam->detailsNameXml());
+    QDomElement detailElement = detailCollectionElement.firstChildElement(FlatRequestXmlNames::details);
 
     // Construct a filtred xml doc containing only the seleted patient, by using patienId as criteria
-    QDomElement filtredRootElement = filtredDoc.createElement(flatRequestParam->reportNameXml());
-    filtredRootElement.setAttribute(flatRequestParam->fullDataNameXml(), reportName);
+    QDomElement filtredRootElement = filtredDoc.createElement(FlatRequestXmlNames::report);
+    filtredRootElement.setAttribute(FlatRequestXmlNames::fullData, reportName);
     filtredDoc.appendChild(filtredRootElement);
 
     QDomElement filtredTabElement = filtredRootElement;
 
-    QDomElement filtredDetailCollectionElement = filtredDoc.createElement(flatRequestParam->detailsListNameXml());
+    QDomElement filtredDetailCollectionElement = filtredDoc.createElement(FlatRequestXmlNames::detailsList);
     filtredTabElement.appendChild(filtredDetailCollectionElement);
 
     // Take only details element with the selected encounterid (=patientId)
     while (!detailElement.isNull()) {
-        if (detailElement.attribute(flatRequestParam->encounteridNameXml()) == patientId) {
+        if (detailElement.attribute(FlatRequestXmlNames::encounterId) == patientId) {
             filtredDetailCollectionElement.appendChild(detailElement.cloneNode());
         }
 
-        detailElement = detailElement.nextSiblingElement(flatRequestParam->detailsNameXml());
+        detailElement = detailElement.nextSiblingElement(FlatRequestXmlNames::details);
     }
 
     QTextStream informer(stdout);

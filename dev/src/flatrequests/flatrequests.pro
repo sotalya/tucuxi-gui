@@ -15,7 +15,7 @@ HEADERS	+= \
     flatinterpretationrequestbuilder.h \
     flatrequestfileclient.h \
     flatrequestnametranslator.h \
-    flatrequestparameters.h \
+    flatrequestxmlnames.h \
     flatrequestsclientprocessing.h
 
 CODECFORTR      += UTF-8
@@ -29,7 +29,6 @@ SOURCES += \
     flatinterpretationrequestbuilder.cpp \
     flatrequestfileclient.cpp \
     flatrequestnametranslator.cpp \
-    flatrequestparameters.cpp \
     flatrequestsclientprocessing.cpp
 
 #Libraries that must be linked into the project (LIBS) and that the target depends on (PRE_TARGETDEPS)

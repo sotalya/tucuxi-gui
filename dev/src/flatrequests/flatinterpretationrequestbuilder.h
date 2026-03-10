@@ -29,7 +29,6 @@
 #include "admin/src/dal/interpretationrequest.h"
 #include "core/dal/dosage.h"
 #include "flatrequestnametranslator.h"
-#include "flatrequestparameters.h"
 
 
 namespace Tucuxi {
@@ -63,7 +62,6 @@ private:
     QDomDocument content;
     QDomElement reportNode;
 
-    FlatRequestParameters* flatRequestParameters;
     FlatrequestNameTranslator* nameTranslator;
 
     static bool compareDosageAppliedDate(const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b);

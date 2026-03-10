@@ -33,7 +33,7 @@
 #include "core/dal/drugtreatment.h"
 #include "flatinterpretationrequestbuilder.h"
 #include "flatrequestnametranslator.h"
-#include "flatrequestparameters.h"
+#include "flatrequestxmlnames.h"
 
 using namespace Tucuxi::Gui::Core;
 using namespace Tucuxi::Gui::Admin;
@@ -47,20 +47,19 @@ int FlatRequestsClientProcessing::analyzeList(const QString& xmlList, QString& c
     QDomDocument doc;
     QDomElement reportElement;
     QList<SharedPartialRequest> requests;
-    FlatRequestParameters* flatRequestParam = FlatRequestParameters::getInstance();
     FlatrequestNameTranslator* nameTranslator = FlatrequestNameTranslator::getInstance();
 
     if (!doc.setContent(xmlList))
         return 0;
 
-    reportElement = doc.documentElement().firstChildElement(flatRequestParam->reportNameXml());
+    reportElement = doc.documentElement().firstChildElement(FlatRequestXmlNames::report);
 
     // XML file can have more than one report, one report is for one specific drug
     while (!reportElement.isNull()) {
-        QDomElement detailCollectionElement = reportElement.firstChildElement(flatRequestParam->detailsListNameXml());
-        QDomElement detailElement = detailCollectionElement.firstChildElement(flatRequestParam->detailsNameXml());
+        QDomElement detailCollectionElement = reportElement.firstChildElement(FlatRequestXmlNames::detailsList);
+        QDomElement detailElement = detailCollectionElement.firstChildElement(FlatRequestXmlNames::details);
 
-        QString substanceID = reportElement.attribute(flatRequestParam->fullDataNameXml());
+        QString substanceID = reportElement.attribute(FlatRequestXmlNames::fullData);
         Tucuxi::Gui::Core::ActiveSubstance* substance = nullptr;
 
         std::set<QString> notFound;
@@ -68,7 +67,7 @@ int FlatRequestsClientProcessing::analyzeList(const QString& xmlList, QString& c
 
         // Go through elements to identify each patient and search for a first dosage (for each patient)
         while (!detailElement.isNull()) {
-            QString patientID = detailElement.attribute(flatRequestParam->encounteridNameXml());
+            QString patientID = detailElement.attribute(FlatRequestXmlNames::encounterId);
 
             // Verify if patient already have been parsed. Also imply that patient details are grouped by encouderid in the XML.
             if (!patientsVisited.contains(patientID)) {
@@ -110,20 +109,20 @@ int FlatRequestsClientProcessing::analyzeList(const QString& xmlList, QString& c
 
                 // Find first concentration element for measure (if any)
                 while (!detailElementCurrentPatient.isNull()) { // && currentPatientID == patientID) {
-                    if (detailElementCurrentPatient.attribute(flatRequestParam->encounteridNameXml()) == patientID) {
+                    if (detailElementCurrentPatient.attribute(FlatRequestXmlNames::encounterId) == patientID) {
                         if (nameTranslator->nameToInternalId(
-                                    detailElementCurrentPatient.attribute(flatRequestParam->dataNameXml()))
+                                    detailElementCurrentPatient.attribute(FlatRequestXmlNames::data))
                             == "DRUG_MEASURE") {
                             sampleDate = QDateTime::fromString(
-                                    detailElementCurrentPatient.attribute(flatRequestParam->timeNameXml()),
+                                    detailElementCurrentPatient.attribute(FlatRequestXmlNames::time),
                                     Qt::ISODate);
                             if (sampleDate > lastSampleDate) {
                                 lastSampleDate = sampleDate;
                                 QString valueString =
-                                        detailElementCurrentPatient.attribute(flatRequestParam->valueNameXml());
+                                        detailElementCurrentPatient.attribute(FlatRequestXmlNames::value);
                                 valueString.replace(',', '.');
                                 concentration = valueString.toDouble();
-                                unit = detailElementCurrentPatient.attribute(flatRequestParam->unitNameXml(), "mg/l");
+                                unit = detailElementCurrentPatient.attribute(FlatRequestXmlNames::unit, "mg/l");
                                 unit = unit.toLower();
                                 sampleID = patientID;
                             }
@@ -132,7 +131,7 @@ int FlatRequestsClientProcessing::analyzeList(const QString& xmlList, QString& c
 
 
                     detailElementCurrentPatient =
-                            detailElementCurrentPatient.nextSiblingElement(flatRequestParam->detailsNameXml());
+                            detailElementCurrentPatient.nextSiblingElement(FlatRequestXmlNames::details);
                 }
 
                 auto measure = static_cast<Measure*>(request->sample());
@@ -149,10 +148,10 @@ int FlatRequestsClientProcessing::analyzeList(const QString& xmlList, QString& c
                 ADMINREPO->setPartialRequest(request);
             }
 
-            detailElement = detailElement.nextSiblingElement(flatRequestParam->detailsNameXml());
+            detailElement = detailElement.nextSiblingElement(FlatRequestXmlNames::details);
         }
 
-        reportElement = reportElement.nextSiblingElement(flatRequestParam->reportNameXml());
+        reportElement = reportElement.nextSiblingElement(FlatRequestXmlNames::report);
     }
 
     emit requestListReady(requests);

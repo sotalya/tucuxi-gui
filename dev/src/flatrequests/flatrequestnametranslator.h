@@ -22,21 +22,25 @@
 #ifndef FLATREQUESTNAMETRANSLATOR_H
 #define FLATREQUESTNAMETRANSLATOR_H
 
-#include <QMap>
 #include <QString>
 
+/// \brief The FlatrequestNameTranslator class is a singleton class that provides a method to translate names from the flat request to internal ids used in Tucuxi
+/// This is useful to avoid having to update the map for each new name added in the flat request
+/// For example, if the flat request contains a name "Sexe", it will be translated to "
 class FlatrequestNameTranslator
 {
 public:
     static FlatrequestNameTranslator* getInstance();
 
+    /// Translates a name from the flat request to an internal id used in Tucuxi
+    /// If the name is not found in the map, it returns the original name
+    /// This is useful to avoid having to update the map for each new name added in the flat request
+    /// \param name the name to translate
+    /// \return the internal id corresponding to the name, or the original name if not found
     QString nameToInternalId(QString name);
 
 private:
     FlatrequestNameTranslator();
-    static FlatrequestNameTranslator* instance;
-
-    QMap<QString, QString> map;
 };
 
 #endif // FLATREQUESTNAMETRANSLATOR_H

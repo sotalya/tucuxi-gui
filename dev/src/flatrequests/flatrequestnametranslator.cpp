@@ -19,28 +19,15 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#include <QMap>
+
 #include "flatrequestnametranslator.h"
 
-FlatrequestNameTranslator* FlatrequestNameTranslator::instance = nullptr;
-
-FlatrequestNameTranslator::FlatrequestNameTranslator()
-{
-    map.insert("Sexe", "SEX");
-    map.insert("DDN", "BIRTH_DATE");
-    map.insert("poids", "BODY_WEIGHT");
-    map.insert("Dosage creat", "CREATININE_MEASURE");
-    map.insert("Dosage vanco", "DRUG_MEASURE");
-    map.insert("Dosage cefepime", "DRUG_MEASURE");
-    map.insert("Dosage tacrolimus", "DRUG_MEASURE");
-    map.insert("Dosage Residuel cefepime", "DRUG_MEASURE");
-    map.insert("Tx Vorico", "DRUG_MEASURE");
-    map.insert("debit", "FLOW_RATE");
-    map.insert("dose", "DOSAGE");
-    map.insert("durée", "DURATION");
-}
+FlatrequestNameTranslator::FlatrequestNameTranslator() = default;
 
 FlatrequestNameTranslator* FlatrequestNameTranslator::getInstance()
 {
+    static FlatrequestNameTranslator* instance = nullptr;
     if (instance == nullptr) {
         instance = new FlatrequestNameTranslator();
     }
@@ -49,5 +36,19 @@ FlatrequestNameTranslator* FlatrequestNameTranslator::getInstance()
 
 QString FlatrequestNameTranslator::nameToInternalId(QString name)
 {
-    return map.value(name);
+    static const QMap<QString, QString> map{
+        {"Sexe", "SEX"},
+        {"DDN", "BIRTH_DATE"},
+        {"poids", "BODY_WEIGHT"},
+        {"Dosage creat", "CREATININE_MEASURE"},
+        {"Dosage vanco", "DRUG_MEASURE"},
+        {"Dosage cefepime", "DRUG_MEASURE"},
+        {"Dosage tacrolimus", "DRUG_MEASURE"},
+        {"Dosage Residuel cefepime", "DRUG_MEASURE"},
+        {"Tx Vorico", "DRUG_MEASURE"},
+        {"debit", "FLOW_RATE"},
+        {"dose", "DOSAGE"},
+        {"durée", "DURATION"},
+    };
+    return map.value(name, name);
 }

@@ -70,6 +70,7 @@ Tucuxi::Gui::Core::Duration FlatInterpretationRequestBuilder::findDuration(const
 
     // Find the first "durée" element, a duration of 0 will be returned if no duration found
     while (!element.isNull()) {
+        // The translation shouldn't be necessary with the durrent dbConnect
         if (nameTranslator->nameToInternalId(element.attribute(flatRequestParameters->dataNameXml())) == "DURATION") {
             QString unit = element.attribute(flatRequestParameters->unitNameXml());
             QString duree = element.attribute(flatRequestParameters->valueNameXml());
@@ -597,6 +598,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
     //Iterate through all details element to built an interpretation request
     while (!detailElement.isNull()) {
+        // The translation shouldn't be necessary with the durrent dbConnect
         QString internalId = nameTranslator->nameToInternalId(
                 detailElement.attribute(flatRequestParameters->dataNameXml()));
 

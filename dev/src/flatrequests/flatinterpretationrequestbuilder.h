@@ -34,6 +34,11 @@
 
 namespace Tucuxi {
 namespace Gui {
+
+namespace Core {
+class PatientVariate;
+} // Core
+
 namespace FlatRequest {
 
 class FlatInterpretationRequestBuilder
@@ -58,6 +63,8 @@ private:
     Tucuxi::Gui::Core::Duration findDuration(const QDomElement& currentElement);
     void createUncastedIntervalValue(Tucuxi::Gui::Core::Dosage* dosage, int interval_sec);
     void createUncastedDosageValue(Tucuxi::Gui::Core::Dosage* dosage, const QString& field, const QString& text, const QString& comment);
+    Tucuxi::Gui::Core::PatientVariate* createCovariate(
+            const QDomElement& element, const QString& covariateId, const QString& defaultUnit);
     void splitOverlappingDosage(Tucuxi::Gui::Core::DosageHistory* dosages);
     void setDosageEndDateInterval(Tucuxi::Gui::Core::DosageHistory* dosages);
     void groupDosage(Tucuxi::Gui::Core::DosageHistory* dosages);

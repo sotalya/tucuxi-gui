@@ -115,8 +115,34 @@ void FlatInterpretationRequestBuilder::createUncastedDosageValue(
     dosage->getUncastedValues()->append(uncasted);
 }
 
+Tucuxi::Gui::Core::PatientVariate* FlatInterpretationRequestBuilder::createCovariate(
+        const QDomElement& element, const QString& covariateId, const QString& defaultUnit)
+{
+    auto* covariate =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
+    covariate->setCovariateId(covariateId);
+
+    QString dateString = element.attribute(flatRequestParameters->timeNameXml());
+    QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
+    covariate->setDate(date);
+
+    QString valueString = element.attribute(flatRequestParameters->valueNameXml());
+    QString unit = element.attribute(flatRequestParameters->unitNameXml(), defaultUnit);
+    double value = valueString.toDouble();
+    covariate->getQuantity()->setValue(value);
+    covariate->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
+
+    covariate->setType(QMetaType::Double);
+
+    return covariate;
+}
+
 void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core::DosageHistory* dosages)
 {
+    // TODO : The overlap grouping logic advances by 2 when it finds an overlap, 
+    // so if three consecutive dosages overlap, the third won't be grouped with the second.
+    //  This may be intentional but is worth verifying.
+    
     // Build a list of list of Dosages that overlap
     QList<QList<Tucuxi::Gui::Core::Dosage*>> overlapingDosages;
 
@@ -432,46 +458,10 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             patient->person()->birthday(date);
         }
         else if (nameTranslator->nameToInternalId(dataType) == "BODY_WEIGHT") {
-
-            auto* covariate =
-                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
-            QString covariateId = "bodyweight";
-            covariate->setCovariateId(covariateId);
-
-            QString dateString = detailElement.attribute(flatRequestParameters->timeNameXml());
-            QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
-            covariate->setDate(date);
-
-            QString valueString = detailElement.attribute(flatRequestParameters->valueNameXml());
-            QString unit = detailElement.attribute(flatRequestParameters->unitNameXml(), "kg");
-            double value = valueString.toDouble();
-            covariate->getQuantity()->setValue(value);
-            covariate->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
-
-            covariate->setType(QMetaType::Double);
-
-            covariates->append(covariate);
+            covariates->append(createCovariate(detailElement, "bodyweight", "kg"));
         }
         else if (nameTranslator->nameToInternalId(dataType) == "CREATININE_MEASURE") {
-
-            auto* covariate =
-                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
-            QString covariateId = "creatinine";
-            covariate->setCovariateId(covariateId);
-
-            QString dateString = detailElement.attribute(flatRequestParameters->timeNameXml());
-            QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
-            covariate->setDate(date);
-
-            QString valueString = detailElement.attribute(flatRequestParameters->valueNameXml());
-            QString unit = detailElement.attribute(flatRequestParameters->unitNameXml(), "µmol/l");
-            double value = valueString.toDouble();
-            covariate->getQuantity()->setValue(value);
-            covariate->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
-
-            covariate->setType(QMetaType::Double);
-
-            covariates->append(covariate);
+            covariates->append(createCovariate(detailElement, "creatinine", "µmol/l"));
         }
         else if (nameTranslator->nameToInternalId(dataType) == "DRUG_MEASURE") {
 
@@ -631,11 +621,6 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
                 admin->setFormulationAndRoute(formulationAndRoute);
                 dosage->setRoute(admin);
                 dosage->setTinf(tinf);
-                // If no tinf found add a warning
-                if (tinf.isEmpty()) {
-                    createUncastedDosageValue(
-                            dosage, "Infusion", dosage->getTinf().toString(), "No correct infusion time found");
-                }
             }
 
 

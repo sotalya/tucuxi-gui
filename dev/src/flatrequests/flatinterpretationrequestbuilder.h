@@ -36,8 +36,15 @@ namespace Tucuxi {
 namespace Gui {
 
 namespace Core {
+class CoreMeasure;
 class PatientVariate;
+class PatientVariateList;
+class CoreMeasureList;
 } // Core
+
+namespace Admin {
+class Measure;
+} // Admin
 
 namespace FlatRequest {
 
@@ -60,11 +67,21 @@ private:
     FlatrequestNameTranslator* nameTranslator;
 
     static bool compareDosageAppliedDate(const Tucuxi::Gui::Core::Dosage* a, const Tucuxi::Gui::Core::Dosage* b);
+    static bool compareMeasureMoment(const Tucuxi::Gui::Core::CoreMeasure* a, const Tucuxi::Gui::Core::CoreMeasure* b);
     Tucuxi::Gui::Core::Duration findDuration(const QDomElement& currentElement);
     void createUncastedIntervalValue(Tucuxi::Gui::Core::Dosage* dosage, int interval_sec);
     void createUncastedDosageValue(Tucuxi::Gui::Core::Dosage* dosage, const QString& field, const QString& text, const QString& comment);
-    Tucuxi::Gui::Core::PatientVariate* createCovariate(
-            const QDomElement& element, const QString& covariateId, const QString& defaultUnit);
+    void createCovariate(
+            const QDomElement& element, const QString& covariateId, const QString& defaultUnit,
+            Tucuxi::Gui::Core::PatientVariateList* covariates);
+    void createMeasure(
+            const QDomElement& element, const QString& activeSubstanceId,
+            Tucuxi::Gui::Core::CoreMeasureList* measures);
+    void createFlowRateDosage(
+            const QDomElement& element, Tucuxi::Gui::Core::DosageHistory* dosages);
+    void createDosage(
+            const QDomElement& element, const QDomElement& firstElement,
+            Tucuxi::Gui::Core::DosageHistory* dosages);
     void splitOverlappingDosage(Tucuxi::Gui::Core::DosageHistory* dosages);
     void setDosageEndDateInterval(Tucuxi::Gui::Core::DosageHistory* dosages);
     void groupDosage(Tucuxi::Gui::Core::DosageHistory* dosages);

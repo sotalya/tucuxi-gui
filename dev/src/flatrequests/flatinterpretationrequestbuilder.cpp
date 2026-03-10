@@ -59,6 +59,12 @@ bool FlatInterpretationRequestBuilder::compareDosageAppliedDate(
     return (a->getApplied() < b->getApplied());
 }
 
+bool FlatInterpretationRequestBuilder::compareMeasureMoment(
+        const Tucuxi::Gui::Core::CoreMeasure* a, const Tucuxi::Gui::Core::CoreMeasure* b)
+{
+    return (a->getMoment() < b->getMoment());
+}
+
 Tucuxi::Gui::Core::Duration FlatInterpretationRequestBuilder::findDuration(const QDomElement& currentElement)
 {
     QDomElement element = currentElement.nextSiblingElement(flatRequestParameters->detailsNameXml());
@@ -115,11 +121,12 @@ void FlatInterpretationRequestBuilder::createUncastedDosageValue(
     dosage->getUncastedValues()->append(uncasted);
 }
 
-Tucuxi::Gui::Core::PatientVariate* FlatInterpretationRequestBuilder::createCovariate(
-        const QDomElement& element, const QString& covariateId, const QString& defaultUnit)
+void FlatInterpretationRequestBuilder::createCovariate(
+        const QDomElement& element, const QString& covariateId, const QString& defaultUnit,
+        Tucuxi::Gui::Core::PatientVariateList* covariates)
 {
     auto* covariate =
-            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO);
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, covariates);
     covariate->setCovariateId(covariateId);
 
     QString dateString = element.attribute(flatRequestParameters->timeNameXml());
@@ -134,7 +141,177 @@ Tucuxi::Gui::Core::PatientVariate* FlatInterpretationRequestBuilder::createCovar
 
     covariate->setType(QMetaType::Double);
 
-    return covariate;
+    covariates->append(covariate);
+}
+
+void FlatInterpretationRequestBuilder::createMeasure(
+        const QDomElement& element, const QString& activeSubstanceId,
+        Tucuxi::Gui::Core::CoreMeasureList* measures)
+{
+    auto* measure = AdminFactory::createEntity<Measure>(ABSTRACTREPO, measures);
+
+    measure->setAnalyteId(activeSubstanceId);
+
+    QString dateString = element.attribute(flatRequestParameters->timeNameXml());
+    QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
+    if (date.isValid()) {
+        measure->arrivalDate(date);
+        measure->setMoment(date);
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, measure->getUncastedValues());
+        uncasted->setField("arrivalDate");
+        uncasted->setText(dateString);
+        measure->getUncastedValues()->append(uncasted);
+        measure->setEnable(false);
+    }
+
+    auto* amt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
+            ABSTRACTREPO, measure);
+
+    //Concentration value
+    {
+        bool ok = true;
+        QString valueString = element.attribute(flatRequestParameters->valueNameXml());
+        valueString.replace(',', '.');
+        double value = valueString.toDouble(&ok);
+        if (ok)
+            amt->setValue(value);
+        else {
+            EXLOG(QtWarningMsg,
+                  Tucuxi::Gui::Core::DATAERROR,
+                  QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
+            auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                    ABSTRACTREPO, measure->getUncastedValues());
+            uncasted->setField("concentration value");
+            uncasted->setText(valueString);
+            uncasted->setComment(
+                    QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
+            measure->getUncastedValues()->append(uncasted);
+            measure->setEnable(false);
+        }
+    }
+
+
+    QString sUnit = element.attribute(flatRequestParameters->unitNameXml(), "mg/l");
+    sUnit = sUnit.toLower();
+    if (Common::UnitManager::isKnown(TucuUnit(sUnit.toStdString()))) {
+        amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
+    }
+    else if (sUnit.toLower() == "none") {
+        sUnit = "ug/l";
+        amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, measure->getUncastedValues());
+        uncasted->setField("unit value");
+        uncasted->setText(sUnit);
+        uncasted->setComment(QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
+        measure->getUncastedValues()->append(uncasted);
+        measure->setEnable(false);
+    }
+
+    measure->setConcentration(amt);
+
+    measures->append(measure);
+}
+
+void FlatInterpretationRequestBuilder::createFlowRateDosage(
+        const QDomElement& element, Tucuxi::Gui::Core::DosageHistory* dosages)
+{
+    auto* dosage =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
+
+    auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
+
+    Tucuxi::Core::FormulationAndRoute formulationAndRoute(
+            Tucuxi::Core::Formulation::ParenteralSolution,
+            Tucuxi::Core::AdministrationRoute::IntravenousDrip,
+            "");
+
+    admin->setFormulationAndRoute(formulationAndRoute);
+
+    dosage->setRoute(admin);
+
+    QString dateString = element.attribute(flatRequestParameters->timeNameXml());
+    QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
+    dosage->setApplied(appl);
+
+    QDateTime end = appl.addSecs(3599);
+    dosage->setEndTime(end);
+
+    //Calculate a dosage but we have flow rate
+    QString valueString = element.attribute(flatRequestParameters->valueNameXml());
+    double value = valueString.toDouble();
+    dosage->getQuantity()->setValue(value);
+    dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit("ml/h"));
+
+    //Set 60 minutes infusion and interval
+    dosage->setInterval(Tucuxi::Gui::Core::Duration(0, 60));
+    dosage->setTinf(Tucuxi::Gui::Core::Duration(0, 60));
+
+    dosage->setIsAtSteadyState(false);
+
+    dosages->append(dosage);
+}
+
+void FlatInterpretationRequestBuilder::createDosage(
+        const QDomElement& element, const QDomElement& firstElement,
+        Tucuxi::Gui::Core::DosageHistory* dosages)
+{
+    auto* dosage =
+            Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
+
+    auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
+
+    QString dateString = element.attribute(flatRequestParameters->timeNameXml());
+    QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
+    // Get rid of milliseconds, else it generates issues during computation
+    appl.setSecsSinceEpoch(appl.toSecsSinceEpoch());
+    dosage->setApplied(appl);
+
+    dosage->setEndTime(appl);
+
+    QString valueString = element.attribute(flatRequestParameters->valueNameXml());
+    valueString.replace(',', '.');
+    QString unit = element.attribute(flatRequestParameters->unitNameXml(), "g");
+    double value = valueString.toDouble();
+    dosage->getQuantity()->setValue(value);
+    dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
+
+    // Find duration (Tinf corresponding to dosage)
+    Tucuxi::Gui::Core::Duration tinf = findDuration(firstElement);
+    if (tinf.isEmpty()) {
+        // Oral with lag time
+        Tucuxi::Core::FormulationAndRoute formulationAndRoute(
+                Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::Oral, "");
+
+        admin->setFormulationAndRoute(formulationAndRoute);
+        dosage->setRoute(admin);
+    }
+    else {
+        // Infusion
+        Tucuxi::Core::FormulationAndRoute formulationAndRoute(
+                Tucuxi::Core::Formulation::ParenteralSolution,
+                Tucuxi::Core::AdministrationRoute::IntravenousDrip,
+                "");
+
+        admin->setFormulationAndRoute(formulationAndRoute);
+        dosage->setRoute(admin);
+        dosage->setTinf(tinf);
+    }
+
+    dosage->setIsAtSteadyState(false);
+
+    dosages->append(dosage);
 }
 
 void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core::DosageHistory* dosages)
@@ -405,7 +582,6 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     auto* treatment = interpretationRequest->getTreatment();
     treatment->setParent(interpretationRequest);
 
-
     //Build patient
     SharedPatient shpatient = AdminFactory::createEntity<Patient>(ABSTRACTREPO);
     //Patient data
@@ -413,13 +589,11 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
     QString activeSubstanceId = reportNode.attribute(flatRequestParameters->fullDataNameXml());
 
-    QDomElement detailElement;
-
-    //Take the first details element
-    detailElement = reportNode.firstChildElement(flatRequestParameters->detailsListNameXml())
+    //Take the first element
+    QDomElement firstElement = reportNode.firstChildElement(flatRequestParameters->detailsListNameXml())
                             .firstChildElement(flatRequestParameters->detailsNameXml());
 
-    QDomElement firstElement = detailElement;
+    QDomElement detailElement = firstElement;
 
     //Take the encounter id each details element have the same encounter id for the current interpretation
     patient->externalId(detailElement.attribute(flatRequestParameters->encounteridNameXml()));
@@ -429,8 +603,6 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
     //Build measure to be filled when parsing the file
     auto* measures = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::CoreMeasureList>(ABSTRACTREPO);
-
-    QList<Measure*> allMeasures;
 
     //Build covariate list when parsing the file
     auto* covariates =
@@ -458,175 +630,22 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             patient->person()->birthday(date);
         }
         else if (nameTranslator->nameToInternalId(dataType) == "BODY_WEIGHT") {
-            covariates->append(createCovariate(detailElement, "bodyweight", "kg"));
+            createCovariate(detailElement, "bodyweight", "kg", covariates);
         }
         else if (nameTranslator->nameToInternalId(dataType) == "CREATININE_MEASURE") {
-            covariates->append(createCovariate(detailElement, "creatinine", "µmol/l"));
+            createCovariate(detailElement, "creatinine", "µmol/l", covariates);
         }
         else if (nameTranslator->nameToInternalId(dataType) == "DRUG_MEASURE") {
 
-            auto* measure = AdminFactory::createEntity<Measure>(ABSTRACTREPO, measures);
-
-            measure->setAnalyteId(activeSubstanceId);
-
-            QString dateString = detailElement.attribute(flatRequestParameters->timeNameXml());
-            QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
-            if (date.isValid()) {
-                measure->arrivalDate(date);
-                measure->setMoment(date);
-            }
-            else {
-                EXLOG(QtWarningMsg,
-                      Tucuxi::Gui::Core::DATAERROR,
-                      QObject::tr("The date: %1 was not parsed into a valid QDateTime").arg(dateString));
-                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
-                        ABSTRACTREPO, measure->getUncastedValues());
-                uncasted->setField("arrivalDate");
-                uncasted->setText(dateString);
-                measure->getUncastedValues()->append(uncasted);
-                measure->setEnable(false);
-            }
-
-            auto* amt = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::IdentifiableAmount>(
-                    ABSTRACTREPO, measure);
-
-            //Concentration value
-            {
-                bool ok = true;
-                QString valueString = detailElement.attribute(flatRequestParameters->valueNameXml());
-                valueString.replace(',', '.');
-                double value = valueString.toDouble(&ok);
-                if (ok)
-                    amt->setValue(value);
-                else {
-                    EXLOG(QtWarningMsg,
-                          Tucuxi::Gui::Core::DATAERROR,
-                          QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
-                    auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
-                            ABSTRACTREPO, measure->getUncastedValues());
-                    uncasted->setField("concentration value");
-                    uncasted->setText(valueString);
-                    uncasted->setComment(
-                            QObject::tr("The value: %1 was not parsed into a valid double").arg(valueString));
-                    measure->getUncastedValues()->append(uncasted);
-                    measure->setEnable(false);
-                }
-            }
-
-
-            QString sUnit = detailElement.attribute(flatRequestParameters->unitNameXml(), "mg/l");
-            sUnit = sUnit.toLower();
-            if (Common::UnitManager::isKnown(TucuUnit(sUnit.toStdString()))) {
-                amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
-            }
-            else if (sUnit.toLower() == "none") {
-                sUnit = "ug/l";
-                amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
-            }
-            else {
-                EXLOG(QtWarningMsg,
-                      Tucuxi::Gui::Core::DATAERROR,
-                      QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
-                auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
-                        ABSTRACTREPO, measure->getUncastedValues());
-                uncasted->setField("unit value");
-                uncasted->setText(sUnit);
-                uncasted->setComment(QObject::tr("The unit: %1 is not tolerated by Tucuxi").arg(sUnit));
-                measure->getUncastedValues()->append(uncasted);
-                measure->setEnable(false);
-            }
-
-            measure->setConcentration(amt);
-
-            allMeasures.append(measure);
+            createMeasure(detailElement, activeSubstanceId, measures);
         }
         else if (nameTranslator->nameToInternalId(dataType) == "FLOW_RATE") {
 
-            auto* dosage =
-                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
-
-            auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
-
-            Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                    Tucuxi::Core::Formulation::ParenteralSolution,
-                    Tucuxi::Core::AdministrationRoute::IntravenousDrip,
-                    "");
-
-            admin->setFormulationAndRoute(formulationAndRoute);
-
-            dosage->setRoute(admin);
-
-            QString dateString = detailElement.attribute(flatRequestParameters->timeNameXml());
-            QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
-            dosage->setApplied(appl);
-
-            QDateTime end = appl.addSecs(3599);
-            dosage->setEndTime(end);
-
-            //Calculate a dosage but we have flow rate
-            QString valueString = detailElement.attribute(flatRequestParameters->valueNameXml());
-            double value = valueString.toDouble();
-            dosage->getQuantity()->setValue(value);
-            dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit("ml/h"));
-
-            //Set 60 minutes infusion and interval
-            dosage->setInterval(Tucuxi::Gui::Core::Duration(0, 60));
-            dosage->setTinf(Tucuxi::Gui::Core::Duration(0, 60));
-
-            dosage->setIsAtSteadyState(false);
-
-            dosages->append(dosage);
+            createFlowRateDosage(detailElement, dosages);
         }
         else if (nameTranslator->nameToInternalId(dataType) == "DOSAGE") {
 
-            auto* dosage =
-                    Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Dosage>(ABSTRACTREPO, dosages);
-
-            auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
-
-            QString dateString = detailElement.attribute(flatRequestParameters->timeNameXml());
-            QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
-            // Get rid of millisecondes, else it generates issues during computation
-            appl.setSecsSinceEpoch(appl.toSecsSinceEpoch());
-            dosage->setApplied(appl);
-
-            dosage->setEndTime(appl);
-
-            QString valueString = detailElement.attribute(flatRequestParameters->valueNameXml());
-            valueString.replace(',', '.');
-            QString unit = detailElement.attribute(flatRequestParameters->unitNameXml(), "g");
-            double value = valueString.toDouble();
-            dosage->getQuantity()->setValue(value);
-            dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
-
-            // Find duration (Tinf corresponding to dosage)
-            Tucuxi::Gui::Core::Duration tinf = findDuration(firstElement);
-            if (tinf.isEmpty()) {
-                // Oral with lag time
-                //admin->setRoute(Tucuxi::Gui::Core::DMAdmin::EXTRA);
-
-                Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                        Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::Oral, "");
-
-                admin->setFormulationAndRoute(formulationAndRoute);
-                dosage->setRoute(admin);
-            }
-            else {
-                // Infusion
-                Tucuxi::Core::FormulationAndRoute formulationAndRoute(
-                        Tucuxi::Core::Formulation::ParenteralSolution,
-                        Tucuxi::Core::AdministrationRoute::IntravenousDrip,
-                        "");
-
-                admin->setFormulationAndRoute(formulationAndRoute);
-                dosage->setRoute(admin);
-                dosage->setTinf(tinf);
-            }
-
-
-            dosage->setIsAtSteadyState(false);
-
-            dosages->append(dosage);
+            createDosage(detailElement, firstElement, dosages);
         }
 
         detailElement = detailElement.nextSiblingElement(flatRequestParameters->detailsNameXml());
@@ -649,10 +668,8 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     treatment->setDosages(dosages);
     treatment->getDosages()->setParent(treatment);
 
-    std::sort(allMeasures.begin(), allMeasures.end(), [](Measure* a, Measure *b){return a->getMoment() < b->getMoment();});
-    for (auto* measure : allMeasures) {
-        measures->append(measure);
-    }
+    // Sort the measures chronologicaly
+    measures->sort(compareMeasureMoment);
 
     //Prediction samples
     treatment->setMeasures(measures);

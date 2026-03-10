@@ -20,8 +20,6 @@
  */
 
 
-#include <QMessageBox>
-
 #include "flatinterpretationrequestbuilder.h"
 
 #include "admin/src/adminfactory.h"
@@ -92,23 +90,12 @@ Tucuxi::Gui::Core::Duration FlatInterpretationRequestBuilder::findDuration(const
 
 void FlatInterpretationRequestBuilder::createUncastedIntervalValue(Tucuxi::Gui::Core::Dosage* dosage, int interval_sec)
 {
-    auto* uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
-    uncasted->setField("Interval");
-    uncasted->setText(QString::number(interval_sec));
-    uncasted->setComment("Interval was computed to 0 and therefore replaced by default value");
-    dosage->getUncastedValues()->append(uncasted);
-
-    uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
-    uncasted->setField("From");
-    uncasted->setText(dosage->getApplied().toString("dd/MM/yy hh:mm"));
-    uncasted->setComment("Verify if the date is not overlapping another dosage");
-    dosage->getUncastedValues()->append(uncasted);
-
-    uncasted = CoreFactory::createEntity<UncastedValue>(ABSTRACTREPO, dosage->getUncastedValues());
-    uncasted->setField("To");
-    uncasted->setText(dosage->getEndTime().toString("dd/MM/yy hh:mm"));
-    uncasted->setComment("Verify if the date is not overlapping another dosage");
-    dosage->getUncastedValues()->append(uncasted);
+    createUncastedDosageValue(dosage, "Interval", QString::number(interval_sec),
+            "Interval was computed to 0 and therefore replaced by default value");
+    createUncastedDosageValue(dosage, "From", dosage->getApplied().toString("dd/MM/yy hh:mm"),
+            "Verify if the date is not overlapping another dosage");
+    createUncastedDosageValue(dosage, "To", dosage->getEndTime().toString("dd/MM/yy hh:mm"),
+            "Verify if the date is not overlapping another dosage");
 }
 
 void FlatInterpretationRequestBuilder::createUncastedDosageValue(
@@ -371,7 +358,7 @@ void FlatInterpretationRequestBuilder::splitOverlappingDosage(Tucuxi::Gui::Core:
             QDateTime applied2 = overlapingDosage.last()->getApplied();
             QDateTime end2 = applied2.addMSecs(overlapingDosage.last()->getTinf().mSecs());
 
-            // Add the two dosage value for the ovelapping part
+            // Add the two dosage value for the overlapping part
             double totalDosageValue = overlapingDosage.first()->getQuantity()->getDbvalue()
                                       + overlapingDosage.last()->getQuantity()->getDbvalue();
 
@@ -538,7 +525,7 @@ void FlatInterpretationRequestBuilder::groupDosage(Tucuxi::Gui::Core::DosageHist
         return;
     }
 
-    //Build a list for groupped Dosages
+    //Build a list for grouped Dosages
     QList<Tucuxi::Gui::Core::Dosage*> groupedDosages;
     QList<Tucuxi::Gui::Core::Dosage*>::iterator next;
 
@@ -609,42 +596,34 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariateList>(ABSTRACTREPO, patient);
 
     //Iterate through all details element to built an interpretation request
-    QString dataType;
     while (!detailElement.isNull()) {
-        dataType = detailElement.attribute(flatRequestParameters->dataNameXml());
+        QString internalId = nameTranslator->nameToInternalId(
+                detailElement.attribute(flatRequestParameters->dataNameXml()));
 
-        if (nameTranslator->nameToInternalId(dataType) == "SEX") {
-
+        if (internalId == "SEX") {
             patient->person()->gender(
                     detailElement.attribute(flatRequestParameters->valueNameXml()).toLower() == "masculin"
                             ? Person::Male
                             : Person::Female);
         }
-        else if (nameTranslator->nameToInternalId(dataType) == "BIRTH_DATE") {
-
+        else if (internalId == "BIRTH_DATE") {
             QString dateString = detailElement.attribute(flatRequestParameters->valueNameXml());
-            QDate date;
-
-            date = QDateTime::fromString(dateString, "MM-dd-yyyy hh:mm:ss").date();
-
+            QDate date = QDateTime::fromString(dateString, "MM-dd-yyyy hh:mm:ss").date();
             patient->person()->birthday(date);
         }
-        else if (nameTranslator->nameToInternalId(dataType) == "BODY_WEIGHT") {
+        else if (internalId == "BODY_WEIGHT") {
             createCovariate(detailElement, "bodyweight", "kg", covariates);
         }
-        else if (nameTranslator->nameToInternalId(dataType) == "CREATININE_MEASURE") {
+        else if (internalId == "CREATININE_MEASURE") {
             createCovariate(detailElement, "creatinine", "µmol/l", covariates);
         }
-        else if (nameTranslator->nameToInternalId(dataType) == "DRUG_MEASURE") {
-
+        else if (internalId == "DRUG_MEASURE") {
             createMeasure(detailElement, activeSubstanceId, measures);
         }
-        else if (nameTranslator->nameToInternalId(dataType) == "FLOW_RATE") {
-
+        else if (internalId == "FLOW_RATE") {
             createFlowRateDosage(detailElement, dosages);
         }
-        else if (nameTranslator->nameToInternalId(dataType) == "DOSAGE") {
-
+        else if (internalId == "DOSAGE") {
             createDosage(detailElement, firstElement, dosages);
         }
 

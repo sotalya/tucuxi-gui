@@ -258,17 +258,46 @@ void FlatInterpretationRequestBuilder::createFlowRateDosage(
 
     dosage->setRoute(admin);
 
+    // Date validation
     QString dateString = element.attribute(FlatRequestXmlNames::AttrTime);
     QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
-    dosage->setApplied(appl);
+    if (appl.isValid()) {
+        dosage->setApplied(appl);
+        dosage->setEndTime(appl.addSecs(3600));
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The flow rate dosage date: %1 was not parsed into a valid QDateTime").arg(dateString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, dosage->getUncastedValues());
+        uncasted->setField("applied date");
+        uncasted->setText(dateString);
+        uncasted->setComment(
+                QObject::tr("The flow rate dosage date: %1 was not parsed into a valid QDateTime").arg(dateString));
+        dosage->getUncastedValues()->append(uncasted);
+    }
 
-    QDateTime end = appl.addSecs(3599);
-    dosage->setEndTime(end);
-
-    //Calculate a dosage but we have flow rate
+    // Value validation
     QString valueString = element.attribute(FlatRequestXmlNames::AttrValue);
-    double value = valueString.toDouble();
-    dosage->getQuantity()->setValue(value);
+    valueString.replace(',', '.');
+    bool ok = false;
+    double value = valueString.toDouble(&ok);
+    if (ok) {
+        dosage->getQuantity()->setValue(value);
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The flow rate value: %1 was not parsed into a valid double").arg(valueString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, dosage->getUncastedValues());
+        uncasted->setField("flow rate value");
+        uncasted->setText(valueString);
+        uncasted->setComment(
+                QObject::tr("The flow rate value: %1 was not parsed into a valid double").arg(valueString));
+        dosage->getUncastedValues()->append(uncasted);
+    }
     dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit("ml/h"));
 
     //Set 60 minutes infusion and interval

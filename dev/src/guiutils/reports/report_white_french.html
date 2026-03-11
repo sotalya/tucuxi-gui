@@ -211,7 +211,7 @@
             "<td class='measurelabel'>Concentration<br/> estimée</td>" +
             "</tr>");
 
-        function extractMeasure(value, index, array) {
+        function processMeasure(value) {
 
             samplesLineElement.append("<tr>" +
             "<td class='measuredata'><span id='sampleDate'>" + formatDateTime(value.sampleDate) + "</span></td>" +
@@ -219,8 +219,11 @@
             "<td class='measuredata'><span id='samplePredicted'>" + value.predictedValue + "</span></td>" +
             "</tr>");
         }
-
-        data.measures.forEach(extractMeasure);
+        
+        // Only display the last 6 measures
+        for (let i = Math.max(0, data.measures.length - 6); i < data.measures.length ; i++) {
+            processMeasure(data.measures[i]);
+        }
 
 
         var phoneElement = $("#analystPhones");

@@ -41,12 +41,12 @@ class AbstractEntityListModel : public AbstractEntityModel
 public:
     explicit AbstractEntityListModel(QObject* parent = nullptr);
     explicit AbstractEntityListModel(QUndoStack* undoStack, QObject* parent = nullptr);
-    ~AbstractEntityListModel() Q_DECL_OVERRIDE = 0;
+    ~AbstractEntityListModel() override = 0;
 
     Q_INVOKABLE virtual void updateRow(int row, const QVector<int>& roles = QVector<int>());
 
-    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex& parent = QModelIndex()) Q_DECL_OVERRIDE;
-    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex& parent = QModelIndex()) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex& parent = QModelIndex()) override;
+    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex& parent = QModelIndex()) override;
 
 private:
     virtual void insertRowsImpl(
@@ -63,8 +63,8 @@ public:
     InsertRowsCommand(int row, int count, AbstractEntityListModel* model);
     ~InsertRowsCommand() override;
 
-    void redo() Q_DECL_OVERRIDE;
-    void undo() Q_DECL_OVERRIDE;
+    void redo() override;
+    void undo() override;
 
 private:
     AbstractEntityListModel* _model;
@@ -79,8 +79,8 @@ public:
     RemoveRowsCommand(int row, int count, AbstractEntityListModel* model);
     ~RemoveRowsCommand() override;
 
-    void redo() Q_DECL_OVERRIDE;
-    void undo() Q_DECL_OVERRIDE;
+    void redo() override;
+    void undo() override;
 
 private:
     AbstractEntityListModel* _model;

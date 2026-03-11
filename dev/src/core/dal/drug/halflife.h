@@ -53,7 +53,7 @@ class Halflife : public Entity
 
     AUTO_PROPERTY_DECL(TranslatableString*, comments, Comments)
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

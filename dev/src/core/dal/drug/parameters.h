@@ -118,7 +118,7 @@ protected:
     Parameter(AbstractRepository* repository, QObject* parent, Parameter* _p);
 
 public:
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }
@@ -173,7 +173,7 @@ public:
     //! Create a parameter set from another parameter set.
     ParameterSet(AbstractRepository* repository, QObject* parent, ParameterSet* other);
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

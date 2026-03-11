@@ -56,7 +56,7 @@ public:
 
     Q_INVOKABLE explicit ProxyModelFilter(QObject* parent = nullptr);
     Q_INVOKABLE ProxyModelFilter(int role, QVariant value, Operation operation = Equal, QObject* parent = nullptr);
-    Q_INVOKABLE ~ProxyModelFilter() Q_DECL_OVERRIDE;
+    Q_INVOKABLE ~ProxyModelFilter() override;
 
     [[nodiscard]] Q_INVOKABLE int role() const;
     Q_INVOKABLE void setRole(int role);
@@ -123,12 +123,12 @@ public:
     explicit SortFilterEntityListProxyModel(QObject* parent = nullptr);
     ~SortFilterEntityListProxyModel() override;
 
-    void setSourceModel(QAbstractItemModel* sourceModel) Q_DECL_OVERRIDE;
+    void setSourceModel(QAbstractItemModel* sourceModel) override;
 
-    Q_INVOKABLE void sort(int role, Qt::SortOrder order) Q_DECL_OVERRIDE;
+    Q_INVOKABLE void sort(int role, Qt::SortOrder order) override;
 
-    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex& parent = QModelIndex()) Q_DECL_OVERRIDE;
-    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex& parent = QModelIndex()) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex& parent = QModelIndex()) override;
+    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex& parent = QModelIndex()) override;
 
     Q_INVOKABLE virtual bool appendRows(int count, const QModelIndex& parent = QModelIndex());
     Q_INVOKABLE virtual bool prependRows(int count, const QModelIndex& parent = QModelIndex());
@@ -137,7 +137,7 @@ public:
     Q_INVOKABLE virtual void setFilter(ProxyModelFilter* filter);
 
 protected:
-    [[nodiscard]] bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const Q_DECL_OVERRIDE;
+    [[nodiscard]] bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const override;
 
 protected slots:
     virtual void filterChanged();

@@ -36,10 +36,10 @@ class ReplyRequestMessageBuilder : public XmlMessageBuilder
 
 public:
     explicit ReplyRequestMessageBuilder(QObject* parent = nullptr);
-    ~ReplyRequestMessageBuilder() Q_DECL_OVERRIDE;
+    ~ReplyRequestMessageBuilder() override;
 
-    [[nodiscard]] Message* message() const Q_DECL_OVERRIDE;
-    [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message* message() const override;
+    [[nodiscard]] MessageContent messageContent() const override;
 };
 
 } // namespace Rest

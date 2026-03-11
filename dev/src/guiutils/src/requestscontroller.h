@@ -49,7 +49,7 @@ class RequestsController : public QObject
 
 public:
     explicit RequestsController(QObject* parent = nullptr);
-    ~RequestsController() Q_DECL_OVERRIDE;
+    ~RequestsController() override;
 
     Q_INVOKABLE virtual QAbstractItemModel* model();
 

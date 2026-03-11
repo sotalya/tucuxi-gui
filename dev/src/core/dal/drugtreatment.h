@@ -65,7 +65,7 @@ class DrugTreatment : public Entity
     AUTO_PROPERTY_DECL(TargetList*, targets, Targets)
 
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

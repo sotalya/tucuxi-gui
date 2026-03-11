@@ -67,9 +67,9 @@ class MainWindowController : public QQuickView
 
 public:
     explicit MainWindowController(QObject* parent = nullptr);
-    ~MainWindowController() Q_DECL_OVERRIDE;
+    ~MainWindowController() override;
 
-    bool event(QEvent* event) Q_DECL_OVERRIDE;
+    bool event(QEvent* event) override;
 
 #ifdef CONFIG_GUITEST
     QQmlContext* m_rootContext;

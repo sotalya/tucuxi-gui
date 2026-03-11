@@ -54,7 +54,7 @@ public:
     void setTypeFromString(const QString& type);
     [[nodiscard]] QString typeToString() const;
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

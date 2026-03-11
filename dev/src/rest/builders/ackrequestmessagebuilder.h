@@ -36,10 +36,10 @@ class AckRequestMessageBuilder : public XmlMessageBuilder
 
 public:
     explicit AckRequestMessageBuilder(QObject* parent = nullptr);
-    ~AckRequestMessageBuilder() Q_DECL_OVERRIDE;
+    ~AckRequestMessageBuilder() override;
 
-    [[nodiscard]] Message* message() const Q_DECL_OVERRIDE;
-    [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message* message() const override;
+    [[nodiscard]] MessageContent messageContent() const override;
 };
 
 } // namespace Rest

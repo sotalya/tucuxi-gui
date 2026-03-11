@@ -35,11 +35,11 @@ class ReplyRequestXmlMessage : public IngoingXmlMessage
 
 public:
     explicit ReplyRequestXmlMessage(QObject* parent = nullptr);
-    ~ReplyRequestXmlMessage() Q_DECL_OVERRIDE;
+    ~ReplyRequestXmlMessage() override;
 
 protected:
-    [[nodiscard]] QString schemaPath() const Q_DECL_OVERRIDE;
-    [[nodiscard]] QString messageType() const Q_DECL_OVERRIDE;
+    [[nodiscard]] QString schemaPath() const override;
+    [[nodiscard]] QString messageType() const override;
 
 private:
     static const char* const _MESSAGE_TYPE;

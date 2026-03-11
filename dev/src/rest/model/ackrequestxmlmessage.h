@@ -38,8 +38,8 @@ public:
     ~AckRequestXmlMessage() override;
 
 protected:
-    [[nodiscard]] QString schemaPath() const Q_DECL_OVERRIDE;
-    [[nodiscard]] QString messageType() const Q_DECL_OVERRIDE;
+    [[nodiscard]] QString schemaPath() const override;
+    [[nodiscard]] QString messageType() const override;
 
 private:
     static const char* const _MESSAGE_TYPE;

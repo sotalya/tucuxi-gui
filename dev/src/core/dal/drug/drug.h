@@ -177,7 +177,7 @@ public: // YTA: To be checked and put protected
     // YTA: Needed by ApputilsFactory which is outside core. Should be solved...
     Q_INVOKABLE DrugModel(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

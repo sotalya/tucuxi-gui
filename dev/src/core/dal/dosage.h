@@ -145,7 +145,7 @@ public:
     Q_INVOKABLE void clear();
     [[nodiscard]] Q_INVOKABLE QObject* objat(int i) const;
     [[nodiscard]] Q_INVOKABLE Dosage* first() const;
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool isValid() override;
     [[nodiscard]] Q_INVOKABLE Dosage* last() const;
     Q_INVOKABLE void append(Dosage* target);
     Q_INVOKABLE void sort(comparator_t cmpFunc)

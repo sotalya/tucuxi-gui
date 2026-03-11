@@ -43,7 +43,7 @@ class Practician : public Tucuxi::Gui::Core::Entity
     AUTO_PROPERTY(Institute*, institute)
     AUTO_PROPERTY(int, institute_id)
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

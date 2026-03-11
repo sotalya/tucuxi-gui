@@ -39,7 +39,7 @@ public:
     explicit WebSocketTransport(QWebSocket* socket);
     ~WebSocketTransport() override;
 
-    void sendMessage(const QJsonObject& message) Q_DECL_OVERRIDE;
+    void sendMessage(const QJsonObject& message) override;
 
 private Q_SLOTS:
     void textMessageReceived(const QString& message);

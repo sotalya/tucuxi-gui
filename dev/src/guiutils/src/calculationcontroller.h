@@ -76,7 +76,7 @@ class CalculationBuffer;
 class TucuxiComputingAborter : public Tucuxi::Core::ComputingAborter
 {
 public:
-    bool shouldAbort() Q_DECL_OVERRIDE
+    bool shouldAbort() override
     {
         return ezechielAborter->shouldAbort();
     }
@@ -121,7 +121,7 @@ public:
     PopPercAborter(CalculationBuffer* b) : MixAborter(b) {}
 
     //! This method simply calls buffer->shouldAbortPopPerc()
-    bool shouldAbort() Q_DECL_OVERRIDE;
+    bool shouldAbort() override;
 };
 
 
@@ -139,7 +139,7 @@ public:
     AprPercAborter(CalculationBuffer* b) : MixAborter(b) {}
 
     //! This method simply calls buffer->shouldAbortAprPerc()
-    bool shouldAbort() Q_DECL_OVERRIDE;
+    bool shouldAbort() override;
 };
 
 
@@ -156,7 +156,7 @@ public:
     ApoPercAborter(CalculationBuffer* b) : MixAborter(b) {}
 
     //! This method simply calls buffer->shouldAbortApoPerc()
-    bool shouldAbort() Q_DECL_OVERRIDE;
+    bool shouldAbort() override;
 };
 /**
  * @brief The AdjPercAborter class
@@ -171,7 +171,7 @@ public:
     AdjPercAborter(CalculationBuffer* b) : MixAborter(b) {}
 
     //! This method simply calls buffer->shouldAbortApoPerc()
-    bool shouldAbort() Q_DECL_OVERRIDE;
+    bool shouldAbort() override;
 };
 
 #else
@@ -189,7 +189,7 @@ public:
     PopPercAborter(CalculationBuffer* b) : buffer(b) {}
 
     //! This method simply calls buffer->shouldAbortPopPerc()
-    bool shouldAbort() Q_DECL_OVERRIDE;
+    bool shouldAbort() override;
 
 protected:
     CalculationBuffer* buffer;
@@ -210,7 +210,7 @@ public:
     AprPercAborter(CalculationBuffer* b) : buffer(b) {}
 
     //! This method simply calls buffer->shouldAbortAprPerc()
-    bool shouldAbort() Q_DECL_OVERRIDE;
+    bool shouldAbort() override;
 
 protected:
     CalculationBuffer* buffer;
@@ -230,7 +230,7 @@ public:
     ApoPercAborter(CalculationBuffer* b) : buffer(b) {}
 
     //! This method simply calls buffer->shouldAbortApoPerc()
-    bool shouldAbort() Q_DECL_OVERRIDE;
+    bool shouldAbort() override;
 
 protected:
     CalculationBuffer* buffer;
@@ -249,7 +249,7 @@ public:
     AdjPercAborter(CalculationBuffer* b) : buffer(b) {}
 
     //! This method simply calls buffer->shouldAbortAdjPerc()
-    bool shouldAbort() Q_DECL_OVERRIDE;
+    bool shouldAbort() override;
 
 protected:
     CalculationBuffer* buffer;
@@ -353,7 +353,7 @@ protected:
     CalculationController* controller;
     CalculationBuffer* buffer;
 
-    void run() Q_DECL_OVERRIDE;
+    void run() override;
 };
 
 

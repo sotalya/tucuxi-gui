@@ -69,7 +69,7 @@ public:
     AUTO_PROPERTY_DECL(Tucuxi::Gui::Core::UncastedValueList*, uncastedValues, UncastedValues)
     AUTO_PROPERTY_DECL(PhoneList*, phones, Phones)
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

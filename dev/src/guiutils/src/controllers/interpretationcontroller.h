@@ -202,7 +202,7 @@ public:
     Q_ENUM(PublicationType)
 
     explicit InterpretationController(QObject* parent = nullptr);
-    ~InterpretationController() Q_DECL_OVERRIDE;
+    ~InterpretationController() override;
 
     void initAfterQmlLoading(QObject* root, QQmlContext* rootContext);
 

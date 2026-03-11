@@ -45,7 +45,7 @@ class XmlMessageBuilder : public MessageBuilder
 
 public:
     explicit XmlMessageBuilder(QObject* parent = nullptr);
-    ~XmlMessageBuilder() Q_DECL_OVERRIDE;
+    ~XmlMessageBuilder() override;
 
 protected:
     virtual QDomElement addDocumentElement(

@@ -83,7 +83,7 @@ class Predictive : public Entity
 public:
     explicit Predictive(AbstractRepository* repository, QObject* parent = nullptr);
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

@@ -35,10 +35,10 @@ class QueryRequestMessageBuilder : public XmlMessageBuilder
 
 public:
     explicit QueryRequestMessageBuilder(QObject* parent = nullptr);
-    ~QueryRequestMessageBuilder() Q_DECL_OVERRIDE;
+    ~QueryRequestMessageBuilder() override;
 
-    [[nodiscard]] Message* message() const Q_DECL_OVERRIDE;
-    [[nodiscard]] MessageContent messageContent() const Q_DECL_OVERRIDE;
+    [[nodiscard]] Message* message() const override;
+    [[nodiscard]] MessageContent messageContent() const override;
 };
 
 } // namespace Rest

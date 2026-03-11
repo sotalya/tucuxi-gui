@@ -35,7 +35,7 @@ class OutgoingXmlMessage : public XmlMessage
 
 public:
     explicit OutgoingXmlMessage(QObject* parent = nullptr);
-    ~OutgoingXmlMessage() Q_DECL_OVERRIDE;
+    ~OutgoingXmlMessage() override;
 };
 
 } // namespace Rest

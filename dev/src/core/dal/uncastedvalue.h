@@ -85,7 +85,7 @@ protected:
     Q_INVOKABLE UncastedValue(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent = nullptr);
 
 public:
-    bool isValid() Q_DECL_OVERRIDE;
+    bool isValid() override;
 };
 
 QML_POINTERLIST_CLASS_DECL(UncastedValueList, UncastedValue)

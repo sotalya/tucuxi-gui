@@ -41,11 +41,11 @@ class AbstractEntityModel : public QAbstractListModel
 public:
     explicit AbstractEntityModel(QObject* parent = nullptr);
     explicit AbstractEntityModel(QUndoStack* undoStack, QObject* parent = nullptr);
-    ~AbstractEntityModel() Q_DECL_OVERRIDE = 0;
+    ~AbstractEntityModel() override = 0;
 
     Q_INVOKABLE virtual bool clearModel();
 
-    Q_INVOKABLE bool setData(const QModelIndex& index, const QVariant& value, int role = Qt::EditRole) Q_DECL_OVERRIDE;
+    Q_INVOKABLE bool setData(const QModelIndex& index, const QVariant& value, int role = Qt::EditRole) override;
 
     [[nodiscard]] QUndoStack* undoStack() const;
     void setUndoStack(QUndoStack* undoStack);
@@ -65,8 +65,8 @@ public:
     SetDataCommand(const QModelIndex& index, const QVariant& value, int role, AbstractEntityModel* model);
     ~SetDataCommand() override;
 
-    void redo() Q_DECL_OVERRIDE;
-    void undo() Q_DECL_OVERRIDE;
+    void redo() override;
+    void undo() override;
 
 private:
     AbstractEntityModel* _model;

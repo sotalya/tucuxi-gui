@@ -40,7 +40,7 @@ class MessageBuilder : public QObject
 
 public:
     explicit MessageBuilder(QObject* parent = nullptr);
-    ~MessageBuilder() Q_DECL_OVERRIDE;
+    ~MessageBuilder() override;
 
     [[nodiscard]] virtual Message* message() const = 0;
     virtual void setMessage(Message* message);

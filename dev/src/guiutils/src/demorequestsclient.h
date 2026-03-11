@@ -84,14 +84,14 @@ class DemoRequestsClient : public Tucuxi::Gui::Admin::RequestsClient
 
 public:
     explicit DemoRequestsClient(QObject* parent = nullptr);
-    ~DemoRequestsClient() Q_DECL_OVERRIDE;
+    ~DemoRequestsClient() override;
 
 public slots:
     void queryList(
             QDateTime from = QDateTime::currentDateTime().addYears(-10),
             QDateTime to = QDateTime::currentDateTime().addYears(10),
-            bool state = true) Q_DECL_OVERRIDE;
-    void queryRequest(const QString& requestId, const QString& patientId, const QString& drugId) Q_DECL_OVERRIDE;
+            bool state = true) override;
+    void queryRequest(const QString& requestId, const QString& patientId, const QString& drugId) override;
 
 private:
 };

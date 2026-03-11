@@ -76,7 +76,7 @@ protected:
 
 private:
 public:
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

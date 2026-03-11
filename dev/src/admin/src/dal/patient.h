@@ -44,7 +44,7 @@ class Patient : public Tucuxi::Gui::Core::CorePatient
     AUTO_PROPERTY(Person*, person)
     AUTO_PROPERTY(int, person_id)
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

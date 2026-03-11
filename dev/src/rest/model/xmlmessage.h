@@ -35,12 +35,12 @@ class XmlMessage : public Message
 
 public:
     explicit XmlMessage(QObject* parent = nullptr);
-    ~XmlMessage() Q_DECL_OVERRIDE = 0;
+    ~XmlMessage() override = 0;
 
-    void setData(QByteArray data) Q_DECL_OVERRIDE;
-    [[nodiscard]] QByteArray data() const Q_DECL_OVERRIDE;
+    void setData(QByteArray data) override;
+    [[nodiscard]] QByteArray data() const override;
 
-    bool isValid() Q_DECL_OVERRIDE;
+    bool isValid() override;
 
 protected:
     [[nodiscard]] virtual QString schemaPath() const = 0;

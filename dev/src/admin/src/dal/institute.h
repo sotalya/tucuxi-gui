@@ -56,7 +56,7 @@ public:
     [[nodiscard]] SharedPhone phone(const PhoneType& type) const;
     [[nodiscard]] Email* email(const EmailType& type) const;
 
-    Q_INVOKABLE bool isValid() Q_DECL_OVERRIDE
+    Q_INVOKABLE bool isValid() override
     {
         return true;
     }

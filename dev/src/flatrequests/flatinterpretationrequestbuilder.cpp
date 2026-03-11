@@ -118,12 +118,42 @@ void FlatInterpretationRequestBuilder::createCovariate(
 
     QString dateString = element.attribute(FlatRequestXmlNames::AttrTime);
     QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
-    covariate->setDate(date);
+    if (date.isValid()) {
+        covariate->setDate(date);
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The covariate date: %1 was not parsed into a valid QDateTime").arg(dateString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, covariate->getUncastedValues());
+        uncasted->setField("date");
+        uncasted->setText(dateString);
+        uncasted->setComment(
+                QObject::tr("The covariate date: %1 was not parsed into a valid QDateTime").arg(dateString));
+        covariate->getUncastedValues()->append(uncasted);
+    }
 
     QString valueString = element.attribute(FlatRequestXmlNames::AttrValue);
+    valueString.replace(',', '.');
     QString unit = element.attribute(FlatRequestXmlNames::AttrUnit, defaultUnit);
-    double value = valueString.toDouble();
-    covariate->getQuantity()->setValue(value);
+    bool ok = false;
+    double value = valueString.toDouble(&ok);
+    if (ok) {
+        covariate->getQuantity()->setValue(value);
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The covariate value: %1 was not parsed into a valid double").arg(valueString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, covariate->getUncastedValues());
+        uncasted->setField("value");
+        uncasted->setText(valueString);
+        uncasted->setComment(
+                QObject::tr("The covariate value: %1 was not parsed into a valid double").arg(valueString));
+        covariate->getUncastedValues()->append(uncasted);
+    }
     covariate->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
 
     covariate->setType(QMetaType::Double);

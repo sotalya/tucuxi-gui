@@ -20,7 +20,7 @@
  */
 
 #include <QCoreApplication>
-#include <QDir>
+#include <QFile>
 #include <QProcess>
 #include <QSettings>
 #include <qmessagebox.h>
@@ -28,9 +28,14 @@
 #include "flatrequestfileclient.h"
 
 #include "flatrequestxmlnames.h"
-// #include "LoginDialog.h"
 
-using namespace Tucuxi::Gui::FlatRequest;
+#ifdef TUCU_LOGINGDIALOG
+#include "LoginDialog.h"
+#endif // TUCU_LOGINGDIALOG
+
+namespace Tucuxi {
+namespace Gui {
+namespace FlatRequest {
 
 FlatRequestFileClient::FlatRequestFileClient(QObject* parent) : FlatRequestsClientProcessing(parent) {}
 
@@ -43,13 +48,13 @@ void FlatRequestFileClient::constructFileFromDB()
     QString password;
 
     // Currently deactivated, can be use if we need a login
-#if 0
+#ifdef TUCU_LOGINGDIALOG
     LoginDialog dialog;
     if (dialog.exec() == QDialog::Accepted) {
         username = dialog.getUsername();
         password = dialog.getPassword();
     }
-#endif
+#endif // TUCU_LOGINGDIALOG
 
     QString configFilename = QCoreApplication::applicationDirPath() + "/flatrequest.ini";
 
@@ -72,10 +77,20 @@ void FlatRequestFileClient::constructFileFromDB()
     // Put the drug in correct parameter format
     QString drugsParameter = drugsList.join(",");
 
-    QString pythonCommand = "dbConnect.exe -o import.xml -d " + drugsParameter + " -u " + username + " -p " + password;
+    QStringList arguments;
+    arguments << "-o" << "import.xml"
+              << "-d" << drugsParameter;
+    if (!username.isEmpty() && !password.isEmpty()) {
+        arguments
+              << "-u" << username
+              << "-p" << password;
+    }
+    QString pythonCommand = "dbConnect.exe";
+    
+    // QString pythonCommand = "dbConnect.exe -o import.xml -d " + drugsParameter + " -u " + username + " -p " + password;
     // QString pythonCommand = "python main.py -r -o import.xml -d cefepime -u " + username + " -p " + password;
 
-    process.startCommand(pythonCommand);
+    process.start(pythonCommand, arguments);
     process.waitForFinished();
 
     QTextStream informer(stdout);
@@ -105,7 +120,6 @@ void FlatRequestFileClient::queryList(QDateTime from, QDateTime to, bool state)
     }
 
     QString list;
-    QString controlId;
 
     // We go through a real file
     if (!m_listFileName.isEmpty()) {
@@ -115,8 +129,6 @@ void FlatRequestFileClient::queryList(QDateTime from, QDateTime to, bool state)
             QMessageBox::warning(nullptr, "Error while loading file", "The xml file could not be loaded");
             return;
         }
-
-        source.seek(0);
         list = QString(source.readAll());
     }
     else if (!m_listString.isEmpty()) {
@@ -125,7 +137,7 @@ void FlatRequestFileClient::queryList(QDateTime from, QDateTime to, bool state)
     else {
         // Something strange here
     }
-    analyzeList(list, controlId);
+    analyzeList(list);
 }
 
 void FlatRequestFileClient::queryRequest(const QString& requestId, const QString& patientId, const QString& drugId)
@@ -152,40 +164,40 @@ void FlatRequestFileClient::queryRequest(const QString& requestId, const QString
     }
     QDomDocument filtredDoc;
 
-    QDomElement reportElement = doc.documentElement().firstChildElement(FlatRequestXmlNames::report);
+    QDomElement reportElement = doc.documentElement().firstChildElement(FlatRequestXmlNames::TagReport);
     QString reportName;
 
     //Find the correct report for the selected drugId
     while (!reportElement.isNull()) {
-        reportName = reportElement.attribute(FlatRequestXmlNames::fullData);
+        reportName = reportElement.attribute(FlatRequestXmlNames::TagFullData);
         if (reportName == drugId) {
             break;
         }
 
-        reportElement = reportElement.nextSiblingElement(FlatRequestXmlNames::report);
+        reportElement = reportElement.nextSiblingElement(FlatRequestXmlNames::TagReport);
     }
 
-    QDomElement detailCollectionElement = reportElement.firstChildElement(FlatRequestXmlNames::detailsList);
+    QDomElement detailCollectionElement = reportElement.firstChildElement(FlatRequestXmlNames::TagDetailsList);
 
-    QDomElement detailElement = detailCollectionElement.firstChildElement(FlatRequestXmlNames::details);
+    QDomElement detailElement = detailCollectionElement.firstChildElement(FlatRequestXmlNames::TagDetails);
 
-    // Construct a filtred xml doc containing only the seleted patient, by using patienId as criteria
-    QDomElement filtredRootElement = filtredDoc.createElement(FlatRequestXmlNames::report);
-    filtredRootElement.setAttribute(FlatRequestXmlNames::fullData, reportName);
+    // Construct a filtered xml doc containing only the selected patient, by using patienId as criteria
+    QDomElement filtredRootElement = filtredDoc.createElement(FlatRequestXmlNames::TagReport);
+    filtredRootElement.setAttribute(FlatRequestXmlNames::TagFullData, reportName);
     filtredDoc.appendChild(filtredRootElement);
 
     QDomElement filtredTabElement = filtredRootElement;
 
-    QDomElement filtredDetailCollectionElement = filtredDoc.createElement(FlatRequestXmlNames::detailsList);
+    QDomElement filtredDetailCollectionElement = filtredDoc.createElement(FlatRequestXmlNames::TagDetailsList);
     filtredTabElement.appendChild(filtredDetailCollectionElement);
 
     // Take only details element with the selected encounterid (=patientId)
     while (!detailElement.isNull()) {
-        if (detailElement.attribute(FlatRequestXmlNames::encounterId) == patientId) {
+        if (detailElement.attribute(FlatRequestXmlNames::AttrEncounterId) == patientId) {
             filtredDetailCollectionElement.appendChild(detailElement.cloneNode());
         }
 
-        detailElement = detailElement.nextSiblingElement(FlatRequestXmlNames::details);
+        detailElement = detailElement.nextSiblingElement(FlatRequestXmlNames::TagDetails);
     }
 
     QTextStream informer(stdout);
@@ -197,3 +209,7 @@ void FlatRequestFileClient::queryRequest(const QString& requestId, const QString
 
     analyzeRequest(filtredDoc.toString());
 }
+
+} // namespace FlatRequest
+} // namespace Gui
+} // namespace Tucuxi

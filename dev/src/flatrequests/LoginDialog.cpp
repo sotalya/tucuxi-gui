@@ -29,7 +29,10 @@
 
 #include "LoginDialog.h"
 
-using namespace Tucuxi::Gui::FlatRequest;
+
+namespace Tucuxi {
+namespace Gui {
+namespace FlatRequest {
 
 LoginDialog::LoginDialog(QWidget* parent) : QDialog(parent)
 {
@@ -72,3 +75,7 @@ QString LoginDialog::getPassword() const
 {
     return passwordEdit->text();
 }
+
+} // namespace FlatRequest
+} // namespace Gui
+} // namespace Tucuxi

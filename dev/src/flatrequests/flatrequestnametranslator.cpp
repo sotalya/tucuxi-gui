@@ -23,6 +23,12 @@
 
 #include "flatrequestnametranslator.h"
 
+
+namespace Tucuxi {
+namespace Gui {
+namespace FlatRequest {
+
+
 FlatrequestNameTranslator::FlatrequestNameTranslator() = default;
 
 FlatrequestNameTranslator* FlatrequestNameTranslator::getInstance()
@@ -34,7 +40,7 @@ FlatrequestNameTranslator* FlatrequestNameTranslator::getInstance()
     return instance;
 }
 
-QString FlatrequestNameTranslator::nameToInternalId(QString name)
+QString FlatrequestNameTranslator::nameToInternalId(const QString& name)
 {
     static const QMap<QString, QString> map{
         {"Sexe", "SEX"},
@@ -52,3 +58,7 @@ QString FlatrequestNameTranslator::nameToInternalId(QString name)
     };
     return map.value(name, name);
 }
+
+} // namespace FlatRequest
+} // namespace Gui
+} // namespace Tucuxi

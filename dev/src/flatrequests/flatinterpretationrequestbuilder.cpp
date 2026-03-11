@@ -41,7 +41,6 @@ namespace Gui {
 namespace FlatRequest {
 
 
-//InterpretationRequestBuilder::InterpretationRequestBuilder(const MessageContent &content) :
 FlatInterpretationRequestBuilder::FlatInterpretationRequestBuilder(const QDomDocument& content)
     : content(content), nameTranslator(FlatrequestNameTranslator::getInstance())
 {
@@ -65,15 +64,15 @@ bool FlatInterpretationRequestBuilder::compareMeasureMoment(
 
 Tucuxi::Gui::Core::Duration FlatInterpretationRequestBuilder::findDuration(const QDomElement& currentElement)
 {
-    QDomElement element = currentElement.nextSiblingElement(FlatRequestXmlNames::details);
+    QDomElement element = currentElement.nextSiblingElement(FlatRequestXmlNames::TagDetails);
     Tucuxi::Gui::Core::Duration duration;
 
     // Find the first "durée" element, a duration of 0 will be returned if no duration found
     while (!element.isNull()) {
         // The translation shouldn't be necessary with the current dbConnect
-        if (nameTranslator->nameToInternalId(element.attribute(FlatRequestXmlNames::data)) == "DURATION") {
-            QString unit = element.attribute(FlatRequestXmlNames::unit);
-            QString duree = element.attribute(FlatRequestXmlNames::value);
+        if (nameTranslator->nameToInternalId(element.attribute(FlatRequestXmlNames::AttrData)) == "DURATION") {
+            QString unit = element.attribute(FlatRequestXmlNames::AttrUnit);
+            QString duree = element.attribute(FlatRequestXmlNames::AttrValue);
 
             // Currently only minutes should be used as unit for duration
             if (unit == "min") {
@@ -82,7 +81,7 @@ Tucuxi::Gui::Core::Duration FlatInterpretationRequestBuilder::findDuration(const
             break;
         }
         else {
-            element = element.nextSiblingElement(FlatRequestXmlNames::details);
+            element = element.nextSiblingElement(FlatRequestXmlNames::TagDetails);
         }
     }
 
@@ -117,12 +116,12 @@ void FlatInterpretationRequestBuilder::createCovariate(
             Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::PatientVariate>(ABSTRACTREPO, covariates);
     covariate->setCovariateId(covariateId);
 
-    QString dateString = element.attribute(FlatRequestXmlNames::time);
+    QString dateString = element.attribute(FlatRequestXmlNames::AttrTime);
     QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
     covariate->setDate(date);
 
-    QString valueString = element.attribute(FlatRequestXmlNames::value);
-    QString unit = element.attribute(FlatRequestXmlNames::unit, defaultUnit);
+    QString valueString = element.attribute(FlatRequestXmlNames::AttrValue);
+    QString unit = element.attribute(FlatRequestXmlNames::AttrUnit, defaultUnit);
     double value = valueString.toDouble();
     covariate->getQuantity()->setValue(value);
     covariate->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
@@ -140,7 +139,7 @@ void FlatInterpretationRequestBuilder::createMeasure(
 
     measure->setAnalyteId(activeSubstanceId);
 
-    QString dateString = element.attribute(FlatRequestXmlNames::time);
+    QString dateString = element.attribute(FlatRequestXmlNames::AttrTime);
     QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
     if (date.isValid()) {
         measure->arrivalDate(date);
@@ -164,7 +163,7 @@ void FlatInterpretationRequestBuilder::createMeasure(
     //Concentration value
     {
         bool ok = true;
-        QString valueString = element.attribute(FlatRequestXmlNames::value);
+        QString valueString = element.attribute(FlatRequestXmlNames::AttrValue);
         valueString.replace(',', '.');
         double value = valueString.toDouble(&ok);
         if (ok)
@@ -185,12 +184,12 @@ void FlatInterpretationRequestBuilder::createMeasure(
     }
 
 
-    QString sUnit = element.attribute(FlatRequestXmlNames::unit, "mg/l");
+    QString sUnit = element.attribute(FlatRequestXmlNames::AttrUnit, "mg/l");
     sUnit = sUnit.toLower();
     if (Common::UnitManager::isKnown(TucuUnit(sUnit.toStdString()))) {
         amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
     }
-    else if (sUnit.toLower() == "none") {
+    else if (sUnit == "none") {
         sUnit = "ug/l";
         amt->setUnit(Tucuxi::Gui::Core::Unit(sUnit));
     }
@@ -229,7 +228,7 @@ void FlatInterpretationRequestBuilder::createFlowRateDosage(
 
     dosage->setRoute(admin);
 
-    QString dateString = element.attribute(FlatRequestXmlNames::time);
+    QString dateString = element.attribute(FlatRequestXmlNames::AttrTime);
     QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
     dosage->setApplied(appl);
 
@@ -237,7 +236,7 @@ void FlatInterpretationRequestBuilder::createFlowRateDosage(
     dosage->setEndTime(end);
 
     //Calculate a dosage but we have flow rate
-    QString valueString = element.attribute(FlatRequestXmlNames::value);
+    QString valueString = element.attribute(FlatRequestXmlNames::AttrValue);
     double value = valueString.toDouble();
     dosage->getQuantity()->setValue(value);
     dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit("ml/h"));
@@ -260,7 +259,7 @@ void FlatInterpretationRequestBuilder::createDosage(
 
     auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
 
-    QString dateString = element.attribute(FlatRequestXmlNames::time);
+    QString dateString = element.attribute(FlatRequestXmlNames::AttrTime);
     QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
     // Get rid of milliseconds, else it generates issues during computation
     appl.setSecsSinceEpoch(appl.toSecsSinceEpoch());
@@ -268,9 +267,9 @@ void FlatInterpretationRequestBuilder::createDosage(
 
     dosage->setEndTime(appl);
 
-    QString valueString = element.attribute(FlatRequestXmlNames::value);
+    QString valueString = element.attribute(FlatRequestXmlNames::AttrValue);
     valueString.replace(',', '.');
-    QString unit = element.attribute(FlatRequestXmlNames::unit, "g");
+    QString unit = element.attribute(FlatRequestXmlNames::AttrUnit, "g");
     double value = valueString.toDouble();
     dosage->getQuantity()->setValue(value);
     dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
@@ -575,16 +574,16 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     //Patient data
     auto* patient = static_cast<Patient*>(shpatient);
 
-    QString activeSubstanceId = reportNode.attribute(FlatRequestXmlNames::fullData);
+    QString activeSubstanceId = reportNode.attribute(FlatRequestXmlNames::TagFullData);
 
     //Take the first element
-    QDomElement firstElement = reportNode.firstChildElement(FlatRequestXmlNames::detailsList)
-                            .firstChildElement(FlatRequestXmlNames::details);
+    QDomElement firstElement = reportNode.firstChildElement(FlatRequestXmlNames::TagDetailsList)
+                                       .firstChildElement(FlatRequestXmlNames::TagDetails);
 
     QDomElement detailElement = firstElement;
 
     //Take the encounter id each details element have the same encounter id for the current interpretation
-    patient->externalId(detailElement.attribute(FlatRequestXmlNames::encounterId));
+    patient->externalId(detailElement.attribute(FlatRequestXmlNames::AttrEncounterId));
 
     //Build dosages to be filled when parsing the file
     auto* dosages = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::DosageHistory>(ABSTRACTREPO);
@@ -600,16 +599,16 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
     while (!detailElement.isNull()) {
         // The translation shouldn't be necessary with the current dbConnect
         QString internalId = nameTranslator->nameToInternalId(
-                detailElement.attribute(FlatRequestXmlNames::data));
+                detailElement.attribute(FlatRequestXmlNames::AttrData));
 
         if (internalId == "SEX") {
             patient->person()->gender(
-                    detailElement.attribute(FlatRequestXmlNames::value).toLower() == "masculin"
+                    detailElement.attribute(FlatRequestXmlNames::AttrValue).toLower() == "masculin"
                             ? Person::Male
                             : Person::Female);
         }
         else if (internalId == "BIRTH_DATE") {
-            QString dateString = detailElement.attribute(FlatRequestXmlNames::value);
+            QString dateString = detailElement.attribute(FlatRequestXmlNames::AttrValue);
             QDate date = QDateTime::fromString(dateString, "MM-dd-yyyy hh:mm:ss").date();
             patient->person()->birthday(date);
         }
@@ -629,7 +628,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
             createDosage(detailElement, firstElement, dosages);
         }
 
-        detailElement = detailElement.nextSiblingElement(FlatRequestXmlNames::details);
+        detailElement = detailElement.nextSiblingElement(FlatRequestXmlNames::TagDetails);
     }
 
     //Prediction patient

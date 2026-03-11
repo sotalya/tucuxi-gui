@@ -39,7 +39,7 @@ public:
     FlatRequestsClientProcessing(QObject* parent);
 
 protected:
-    int analyzeList(const QString& xmlList, QString& controlId);
+    int analyzeList(const QString& xmlList);
 
     int analyzeRequest(const QString& xmlRequest);
 };

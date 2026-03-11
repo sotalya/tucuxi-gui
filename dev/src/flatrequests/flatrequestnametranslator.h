@@ -24,9 +24,13 @@
 
 #include <QString>
 
+namespace Tucuxi {
+namespace Gui {
+namespace FlatRequest {
+
 /// \brief The FlatrequestNameTranslator class is a singleton class that provides a method to translate names from the flat request to internal ids used in Tucuxi
 /// This is useful to avoid having to update the map for each new name added in the flat request
-/// For example, if the flat request contains a name "Sexe", it will be translated to "
+/// For example, if the flat request contains a name "Sexe", it will be translated to "SEX".
 class FlatrequestNameTranslator
 {
 public:
@@ -37,10 +41,14 @@ public:
     /// This is useful to avoid having to update the map for each new name added in the flat request
     /// \param name the name to translate
     /// \return the internal id corresponding to the name, or the original name if not found
-    QString nameToInternalId(QString name);
+    QString nameToInternalId(const QString& name);
 
 private:
     FlatrequestNameTranslator();
 };
+
+} // namespace FlatRequest
+} // namespace Gui
+} // namespace Tucuxi
 
 #endif // FLATREQUESTNAMETRANSLATOR_H

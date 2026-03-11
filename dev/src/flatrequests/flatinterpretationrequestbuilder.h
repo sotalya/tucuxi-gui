@@ -51,14 +51,12 @@ class FlatInterpretationRequestBuilder
 {
 
 public:
-    //    explicit InterpretationRequestBuilder(const MessageContent &content);
     explicit FlatInterpretationRequestBuilder(const QDomDocument& content);
     ~FlatInterpretationRequestBuilder();
 
     Tucuxi::Gui::Admin::InterpretationRequest* buildInterpretationRequest();
 
 private:
-    //    MessageContent content;
     QDomDocument content;
     QDomElement reportNode;
 

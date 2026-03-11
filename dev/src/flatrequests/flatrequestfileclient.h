@@ -34,7 +34,7 @@ class FlatRequestFileClient : public Tucuxi::Gui::FlatRequest::FlatRequestsClien
 
 public:
     explicit FlatRequestFileClient(QObject* parent = nullptr);
-    ~FlatRequestFileClient() Q_DECL_OVERRIDE;
+    ~FlatRequestFileClient() override;
 
     void setListFile(const QString& fileName);
     void setListString(const QString& listString);

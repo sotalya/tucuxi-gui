@@ -201,7 +201,7 @@ Tucuxi::Core::DrugTreatment* GuiToTucucoreTranslator::buildTreatment(
     while (itSamples != sampleList.end()) {
         Tucuxi::Gui::Core::CoreMeasure* sample = *itSamples++;
 
-        QString mess = QString("AnalyteId: %1").arg(sample->getAnalyteId());
+        // QString mess = QString("AnalyteId: %1").arg(sample->getAnalyteId());
 
 #define LLOG(ERRTYPE, ERROR, MSG)                                                            \
     {                                                                                        \

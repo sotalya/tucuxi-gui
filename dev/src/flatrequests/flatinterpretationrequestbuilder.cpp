@@ -318,19 +318,49 @@ void FlatInterpretationRequestBuilder::createDosage(
 
     auto* admin = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::Admin>(ABSTRACTREPO, dosage);
 
+    // Date validation
     QString dateString = element.attribute(FlatRequestXmlNames::AttrTime);
     QDateTime appl = QDateTime::fromString(dateString, Qt::ISODate);
-    // Get rid of milliseconds, else it generates issues during computation
-    appl.setSecsSinceEpoch(appl.toSecsSinceEpoch());
-    dosage->setApplied(appl);
+    if (appl.isValid()) {
+        // Get rid of milliseconds, else it generates issues during computation
+        appl.setSecsSinceEpoch(appl.toSecsSinceEpoch());
+        dosage->setApplied(appl);
+        dosage->setEndTime(appl);
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The dosage date: %1 was not parsed into a valid QDateTime").arg(dateString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, dosage->getUncastedValues());
+        uncasted->setField("applied date");
+        uncasted->setText(dateString);
+        uncasted->setComment(
+                QObject::tr("The dosage date: %1 was not parsed into a valid QDateTime").arg(dateString));
+        dosage->getUncastedValues()->append(uncasted);
+    }
 
-    dosage->setEndTime(appl);
-
+    // Value validation
     QString valueString = element.attribute(FlatRequestXmlNames::AttrValue);
     valueString.replace(',', '.');
     QString unit = element.attribute(FlatRequestXmlNames::AttrUnit, "g");
-    double value = valueString.toDouble();
-    dosage->getQuantity()->setValue(value);
+    bool ok = false;
+    double value = valueString.toDouble(&ok);
+    if (ok) {
+        dosage->getQuantity()->setValue(value);
+    }
+    else {
+        EXLOG(QtWarningMsg,
+              Tucuxi::Gui::Core::DATAERROR,
+              QObject::tr("The dosage value: %1 was not parsed into a valid double").arg(valueString));
+        auto* uncasted = Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::UncastedValue>(
+                ABSTRACTREPO, dosage->getUncastedValues());
+        uncasted->setField("dosage value");
+        uncasted->setText(valueString);
+        uncasted->setComment(
+                QObject::tr("The dosage value: %1 was not parsed into a valid double").arg(valueString));
+        dosage->getUncastedValues()->append(uncasted);
+    }
     dosage->getQuantity()->setUnit(Tucuxi::Gui::Core::Unit(unit));
 
     // Find duration (Tinf corresponding to dosage)
@@ -339,9 +369,7 @@ void FlatInterpretationRequestBuilder::createDosage(
         // Oral with lag time
         Tucuxi::Core::FormulationAndRoute formulationAndRoute(
                 Tucuxi::Core::Formulation::ParenteralSolution, Tucuxi::Core::AdministrationRoute::Oral, "");
-
         admin->setFormulationAndRoute(formulationAndRoute);
-        dosage->setRoute(admin);
     }
     else {
         // Infusion
@@ -349,11 +377,10 @@ void FlatInterpretationRequestBuilder::createDosage(
                 Tucuxi::Core::Formulation::ParenteralSolution,
                 Tucuxi::Core::AdministrationRoute::IntravenousDrip,
                 "");
-
         admin->setFormulationAndRoute(formulationAndRoute);
-        dosage->setRoute(admin);
         dosage->setTinf(tinf);
     }
+    dosage->setRoute(admin);
 
     dosage->setIsAtSteadyState(false);
 

@@ -208,7 +208,7 @@ Tucuxi::Core::DrugTreatment* GuiToTucucoreTranslator::buildTreatment(
         Tucuxi::logging::Logger::log<ERROR>(ERRTYPE, MSG, __FILE__, __LINE__, __FUNCTION__); \
     }
 
-        LLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, mess)
+        // LLOG(QtWarningMsg, Tucuxi::Gui::Core::NOEZERROR, mess)
 
         newTreatment->addSample(std::make_unique<Tucuxi::Core::Sample>(
                 buildDateTime(sample->getMoment()), // date,

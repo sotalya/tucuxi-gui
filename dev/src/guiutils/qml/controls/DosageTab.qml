@@ -33,6 +33,27 @@ Rectangle {
     signal currentIndexChanged(int index)
     signal reset()
 
+    function fullyValid(modelData) {
+        if (modelData.uncastedValues.isEmpty()) {
+            return true;
+        }
+        for (var i = 0; i < modelData.uncastedValues.size(); i++) {
+            if (!modelData.uncastedValues.at(i).validated) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function colorData(modelData) {
+        for (var i = 0; i < modelData.uncastedValues.size(); i++) {
+            if (!modelData.uncastedValues.at(i).ispartiallycasted) {
+                return "#FF6658";
+            }
+        }
+        return "#FFD25C";
+    }
+
     onIndexChanged:  {
         currentIndexChanged(index)
     }
@@ -121,31 +142,31 @@ Rectangle {
                         rowlayout.children: [
                             EntityListDelegateItem {
                                 Layout.preferredWidth:115
-                                color: dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)
+                                color: fullyValid(modelData) ? (dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)) : colorData(modelData)
                                 label.text: modelData.isAtSteadyState ? "steady state" : Qt.formatDateTime(modelData.applied, "dd/MM/yyyy hh:mm")
                                 label.color: dosageListDelegate.mousearea.hovered ? dosageList.rowForegroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowForegroundSelected : dosageList.rowForeground)
                             },
                             EntityListDelegateItem {
                                 Layout.preferredWidth:115
-                                color: dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)
+                                color: fullyValid(modelData) ? (dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)) : colorData(modelData)
                                 label.text: modelData.isAtSteadyState ? "steady state" : Qt.formatDateTime(modelData.endtime, "dd/MM/yyyy hh:mm")
                                 label.color: dosageListDelegate.mousearea.hovered ? dosageList.rowForegroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowForegroundSelected : dosageList.rowForeground)
                             },
                             EntityListDelegateItem {
                                 Layout.fillWidth: true
-                                color: dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)
+                                color: fullyValid(modelData) ? (dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)) : colorData(modelData)
                                 label.text: modelData.quantity.dbvalue + " " + modelData.quantity.unitstring
                                 label.color: dosageListDelegate.mousearea.hovered ? dosageList.rowForegroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowForegroundSelected : dosageList.rowForeground)
                             },
                             EntityListDelegateItem {
                                 Layout.preferredWidth:85
-                                color: dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)
+                                color: fullyValid(modelData) ? (dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)) : colorData(modelData)
                                 label.text: modelData.dbinterval + " hours"
                                 label.color: dosageListDelegate.mousearea.hovered ? dosageList.rowForegroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowForegroundSelected : dosageList.rowForeground)
                             },
                             EntityListDelegateItem {
                                 Layout.preferredWidth:85
-                                color: dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)
+                                color: fullyValid(modelData) ? (dosageListDelegate.mousearea.hovered ? dosageList.rowBackgroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)) : colorData(modelData)
                                 label.text: modelData.route.hasInfusion ? modelData.dbtinf + " min" : "-"
                                 label.color: dosageListDelegate.mousearea.hovered ? dosageList.rowForegroundHover : (dosageListDelegate.ListView.isCurrentItem ? dosageList.rowForegroundSelected : dosageList.rowForeground)
                             },

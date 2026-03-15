@@ -121,6 +121,8 @@ QtObject {
             readonly property string row_selected: "#5bbcdd" // "#6b7585"
             readonly property string header:       "#fff" // "#eee"  // "#383d46"
             readonly property string table:        "#fff"
+            readonly property string partiallyCasted: "FFD25C"
+            readonly property string uncasted: "#FF6658"
         }
 
         property QtObject foreground: QtObject {

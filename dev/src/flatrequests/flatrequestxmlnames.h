@@ -42,6 +42,14 @@ inline const QString AttrUnit = QStringLiteral("unit");
 inline const QString AttrValue = QStringLiteral("value");
 inline const QString AttrData = QStringLiteral("data");
 inline const QString AttrEncounterId = QStringLiteral("encounterid");
+inline const QString ValueTypeSex = QStringLiteral("SEX");
+inline const QString ValueTypeBirthDate = QStringLiteral("BIRTH_DATE");
+inline const QString ValueTypeBodyWeight = QStringLiteral("BODY_WEIGHT");
+inline const QString ValueTypeCreatinine = QStringLiteral("CREATININE_MEASURE");
+inline const QString ValueTypeSample = QStringLiteral("DRUG_MEASURE");
+inline const QString ValueTypeFlowRate = QStringLiteral("FLOW_RATE");
+inline const QString ValueTypeDosage = QStringLiteral("DOSAGE");
+inline const QString ValueTypeDuration = QStringLiteral("DURATION");
 } // namespace FlatRequestXmlNames
 
 } // namespace FlatRequest

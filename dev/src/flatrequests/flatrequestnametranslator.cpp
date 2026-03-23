@@ -22,6 +22,7 @@
 #include <QMap>
 
 #include "flatrequestnametranslator.h"
+#include "flatrequestxmlnames.h"
 
 
 namespace Tucuxi {
@@ -43,18 +44,19 @@ FlatrequestNameTranslator* FlatrequestNameTranslator::getInstance()
 QString FlatrequestNameTranslator::nameToInternalId(const QString& name)
 {
     static const QMap<QString, QString> map{
-        {"Sexe", "SEX"},
-        {"DDN", "BIRTH_DATE"},
-        {"poids", "BODY_WEIGHT"},
-        {"Dosage creat", "CREATININE_MEASURE"},
-        {"Dosage vanco", "DRUG_MEASURE"},
-        {"Dosage cefepime", "DRUG_MEASURE"},
-        {"Dosage tacrolimus", "DRUG_MEASURE"},
-        {"Dosage Residuel cefepime", "DRUG_MEASURE"},
-        {"Tx Vorico", "DRUG_MEASURE"},
-        {"debit", "FLOW_RATE"},
-        {"dose", "DOSAGE"},
-        {"durée", "DURATION"},
+        {"Sexe", FlatRequestXmlNames::ValueTypeSex},
+        {"DDN", FlatRequestXmlNames::ValueTypeBirthDate},
+        {"poids", FlatRequestXmlNames::ValueTypeBodyWeight},
+        {"Dosage creat", FlatRequestXmlNames::ValueTypeCreatinine},
+        {"Dosage", FlatRequestXmlNames::ValueTypeSample},
+        {"Dosage vanco", FlatRequestXmlNames::ValueTypeSample},
+        {"Dosage cefepime", FlatRequestXmlNames::ValueTypeSample},
+        {"Dosage tacrolimus", FlatRequestXmlNames::ValueTypeSample},
+        {"Dosage Residuel cefepime", FlatRequestXmlNames::ValueTypeSample},
+        {"Tx Vorico", FlatRequestXmlNames::ValueTypeSample},
+        {"debit", FlatRequestXmlNames::ValueTypeFlowRate},
+        {"dose", FlatRequestXmlNames::ValueTypeDosage},
+        {"durée", FlatRequestXmlNames::ValueTypeDuration},
     };
     return map.value(name, name);
 }

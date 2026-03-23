@@ -653,12 +653,11 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 {
     auto* interpretationRequest = Tucuxi::Gui::Core::CoreFactory::createEntity<InterpretationRequest>(ABSTRACTREPO);
     auto* treatment = interpretationRequest->getTreatment();
-    treatment->setParent(interpretationRequest);
 
     //Build patient
     SharedPatient shpatient = AdminFactory::createEntity<Patient>(ABSTRACTREPO);
     //Patient data
-    auto* patient = static_cast<Patient*>(shpatient);
+    auto* patient = dynamic_cast<Patient*>(shpatient);
 
     QString activeSubstanceId = reportNode.attribute(FlatRequestXmlNames::TagFullData);
 
@@ -687,30 +686,30 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
         QString internalId = nameTranslator->nameToInternalId(
                 detailElement.attribute(FlatRequestXmlNames::AttrData));
 
-        if (internalId == "SEX") {
+        if (internalId == FlatRequestXmlNames::ValueTypeSex) {
             patient->person()->gender(
                     detailElement.attribute(FlatRequestXmlNames::AttrValue).toLower() == "masculin"
                             ? Person::Male
                             : Person::Female);
         }
-        else if (internalId == "BIRTH_DATE") {
+        else if (internalId == FlatRequestXmlNames::ValueTypeBirthDate) {
             QString dateString = detailElement.attribute(FlatRequestXmlNames::AttrValue);
             QDate date = QDateTime::fromString(dateString, "MM-dd-yyyy hh:mm:ss").date();
             patient->person()->birthday(date);
         }
-        else if (internalId == "BODY_WEIGHT") {
+        else if (internalId == FlatRequestXmlNames::ValueTypeBodyWeight) {
             createCovariate(detailElement, "bodyweight", "kg", covariates);
         }
-        else if (internalId == "CREATININE_MEASURE") {
+        else if (internalId == FlatRequestXmlNames::ValueTypeCreatinine) {
             createCovariate(detailElement, "creatinine", "µmol/l", covariates);
         }
-        else if (internalId == "DRUG_MEASURE") {
+        else if (internalId == FlatRequestXmlNames::ValueTypeSample) {
             createMeasure(detailElement, activeSubstanceId, measures);
         }
-        else if (internalId == "FLOW_RATE") {
+        else if (internalId == FlatRequestXmlNames::ValueTypeFlowRate) {
             createFlowRateDosage(detailElement, dosages);
         }
-        else if (internalId == "DOSAGE") {
+        else if (internalId == FlatRequestXmlNames::ValueTypeDosage) {
             createDosage(detailElement, firstElement, dosages);
         }
 
@@ -719,7 +718,7 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
     //Prediction patient
     treatment->setPatient(shpatient);
-    treatment->getPatient()->setParent(treatment);
+    patient->setParent(treatment);
 
     treatment->setActiveSubstanceId(activeSubstanceId);
 
@@ -732,17 +731,18 @@ InterpretationRequest* FlatInterpretationRequestBuilder::buildInterpretationRequ
 
     //Prediction dosage
     treatment->setDosages(dosages);
-    treatment->getDosages()->setParent(treatment);
+    dosages->setParent(treatment);
 
     // Sort the measures chronologicaly
     measures->sort(compareMeasureMoment);
 
     //Prediction samples
     treatment->setMeasures(measures);
-    treatment->getMeasures()->setParent(treatment);
+    measures->setParent(treatment);
 
     //Prediction covariates
     treatment->setCovariates(covariates);
+    covariates->setParent(treatment);
 
     return interpretationRequest;
 }

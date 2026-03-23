@@ -29,14 +29,14 @@ using namespace Tucuxi::Gui::Admin;
 Institute::Institute(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
     : Entity(repository, parent), _location_id(-1), _name(), _externalId(), _logo(), _location(), _phones(), _emails()
 {
-    _location = AdminFactory::createEntity<Location>(repository);
+    _location = AdminFactory::createEntity<Location>(repository, this);
 }
 
 Institute::Institute(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
     : Entity(repository, id, parent), _location_id(-1), _name(), _externalId(), _logo(), _location(), _phones(),
       _emails()
 {
-    auto* _loc = AdminFactory::createEntity<Location>(repository);
+    auto* _loc = AdminFactory::createEntity<Location>(repository, this);
     location(_loc);
 }
 

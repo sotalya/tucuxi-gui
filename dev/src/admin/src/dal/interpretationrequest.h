@@ -76,6 +76,12 @@ protected:
 
 private:
 public:
+
+    ~InterpretationRequest() override {
+        delete _clinicals;
+    }
+
+
     Q_INVOKABLE bool isValid() override
     {
         return true;

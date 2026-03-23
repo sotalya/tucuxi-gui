@@ -50,7 +50,7 @@ AUTO_PROPERTY_IMPL(DrugTreatment, TargetList*, targets, Targets)
 #define PNA_MAX 100
 
 DrugTreatment::DrugTreatment(AbstractRepository* repository, QObject* parent)
-    : Entity(repository), _patient(nullptr),
+    : Entity(repository, parent), _patient(nullptr),
       _dosages(Tucuxi::Gui::Core::CoreFactory::createEntity<DosageHistory>(repository, this)),
       _adjustments(Tucuxi::Gui::Core::CoreFactory::createEntity<DosageHistory>(repository, this)),
       _covariates(CoreFactory::createEntity<PatientVariateList>(repository, this)),

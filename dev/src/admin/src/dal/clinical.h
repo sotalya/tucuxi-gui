@@ -120,6 +120,11 @@ class ClinicalSet : public QList<Clinical*>
 {
 public:
     ClinicalSet(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent) {}
+    ~ClinicalSet() {
+        for(int i = 0; i << this->size(); i++) {
+            delete (*this)[i];
+        }
+    }
     //! Find if a clinical is in the list, and return its place (or -1 if not found).
     [[nodiscard]] int find(const QString& name) const;
     //! Compare the two lists, item by item.

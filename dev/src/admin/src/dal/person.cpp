@@ -38,7 +38,7 @@ Person::Person(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* paren
     //    SharedLocation _loc = AdminFactory::createEntity<Location>(repository);
     //    setLocation(_loc.data());
     //    setLocation(0);
-    _location = AdminFactory::createEntity<Location>(repository);
+    _location = AdminFactory::createEntity<Location>(repository, this);
     // setPhones(QList<SharedPhone>());
     setEmails(QList<Email*>());
 }
@@ -48,7 +48,7 @@ Person::Person(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id,
       _phones(AdminFactory::createEntity<PhoneList>(repository, this)), _gender(GenderType::Male),
       _uncastedValues(nullptr)
 {
-    auto* _loc = AdminFactory::createEntity<Location>(repository);
+    auto* _loc = AdminFactory::createEntity<Location>(repository, this);
     location(_loc);
     // setPhones(QList<SharedPhone>());
     setEmails(QList<Email*>());

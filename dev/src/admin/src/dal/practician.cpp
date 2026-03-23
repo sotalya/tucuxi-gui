@@ -31,16 +31,16 @@ using namespace Tucuxi::Gui::Admin;
 Practician::Practician(Tucuxi::Gui::Core::AbstractRepository* repository, QObject* parent)
     : Entity(repository, parent), _externalId(), _title(), _role(), _person_id(-1), _institute_id(-1)
 {
-    _institute = AdminFactory::createEntity<Institute>(repository);
-    _person = AdminFactory::createEntity<Person>(repository);
+    _institute = AdminFactory::createEntity<Institute>(repository, this);
+    _person = AdminFactory::createEntity<Person>(repository, this);
 }
 
 Practician::Practician(Tucuxi::Gui::Core::AbstractRepository* repository, const int& id, QObject* parent)
     : Entity(repository, parent), _externalId(), _title(), _role(), _person_id(-1), _institute_id(-1)
 {
-    auto _ins = AdminFactory::createEntity<Institute>(repository);
+    auto _ins = AdminFactory::createEntity<Institute>(repository, this);
     institute(_ins);
-    auto _pers = AdminFactory::createEntity<Person>(repository);
+    auto _pers = AdminFactory::createEntity<Person>(repository, this);
     person(_pers);
 }
 

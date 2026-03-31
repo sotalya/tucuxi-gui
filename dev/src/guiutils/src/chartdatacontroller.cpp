@@ -174,10 +174,12 @@ void ChartDataController::initiateUpdatePopPred()
 
 void ChartDataController::receiveResultsPopPred(Tucuxi::Gui::Core::PredictionResult* pred)
 {
-    pred->setParent(chartData);
-    // Here we set the prediction result, and as a result, it erases the percentiles.
-    // It is a side effect that could be handled differently. There is also a memory leak here.
-    chartData->setPopPred(pred);
+    // We just get the relevant data from the PredictionResult
+    chartData->getPopPred()->setDomainMessage(pred->getDomainMessage());
+    chartData->getPopPred()->setIsValidDomain(pred->getIsValidDomain());
+    auto existingPred = chartData->getPopPred()->getPredictive();
+    existingPred->setPredictionData(pred->getPredictive()->getPredictionData());
+    existingPred->getPredictionData()->setParent(existingPred);
 }
 
 void ChartDataController::initiateUpdatePopPerc()
@@ -284,8 +286,12 @@ void ChartDataController::initiateUpdateAprPred()
 
 void ChartDataController::receiveResultsAprPred(Tucuxi::Gui::Core::PredictionResult* pred)
 {
-    pred->setParent(chartData);
-    chartData->setAprPred(pred);
+    // We just get the relevant data from the PredictionResult
+    chartData->getAprPred()->setDomainMessage(pred->getDomainMessage());
+    chartData->getAprPred()->setIsValidDomain(pred->getIsValidDomain());
+    auto existingPred = chartData->getAprPred()->getPredictive();
+    existingPred->setPredictionData(pred->getPredictive()->getPredictionData());
+    existingPred->getPredictionData()->setParent(existingPred);
 }
 
 void ChartDataController::initiateUpdateAprPerc()

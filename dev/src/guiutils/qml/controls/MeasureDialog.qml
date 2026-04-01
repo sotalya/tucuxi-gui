@@ -10,7 +10,7 @@ import ezechiel
 
 DialogBase {
     id: measureDialog
-    title: "Measure parameters"
+    title: qsTr("Measure parameters")
     width: 500
     height: 280
 
@@ -127,14 +127,14 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Sample ID:"
+                    text: qsTr("Sample ID:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.measureDialog.sampleId
                 }
                 EntityTextField {
                     id: sampleIdField
                     objectName: "sampleIdField"
-                    placeholderText: "sample id"
+                    placeholderText: qsTr("sample id")
                     Layout.preferredWidth: 200
                 }
             }
@@ -142,7 +142,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Value:"
+                    text: qsTr("Value:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.measureDialog.value
                 }
@@ -164,7 +164,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Measured:"
+                    text: qsTr("Measured:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.measureDialog.date
                 }
@@ -174,7 +174,7 @@ DialogBase {
                     onEditingFinished: { measureDialog.validate() }
                 }
                 EntityLabel {
-                    text: "at:"
+                    text: qsTr("at:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 50
                 }
@@ -189,7 +189,7 @@ DialogBase {
                 spacing: 2
                 id: receivedRow
                 EntityLabel {
-                    text: "Received:"
+                    text: qsTr("Received:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.measureDialog.arrivalDate
                 }
@@ -198,7 +198,7 @@ DialogBase {
                     onEditingFinished: { measureDialog.validate() }
                 }
                 EntityLabel {
-                    text: "at:"
+                    text: qsTr("at:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 50
                 }
@@ -211,7 +211,7 @@ DialogBase {
             RowLayout {
                 Button {
                     id: acceptBtn
-                    text: "Ok"
+                    text: qsTr("Ok")
                     objectName: "okMeasure"
                     Layout.preferredWidth: 145
                     onClicked: function() {
@@ -222,7 +222,7 @@ DialogBase {
                 }
                 Button {
                     id: cancelBtn
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     objectName: "cancelMeasure"
                     Layout.preferredWidth: 145
                     onClicked: function() {

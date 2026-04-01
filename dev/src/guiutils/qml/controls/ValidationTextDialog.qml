@@ -47,7 +47,7 @@ DialogBase {
 
             TextArea.flickable: TextArea {
                 id: expectednessInput
-                placeholderText: "Please fill in"
+                placeholderText: qsTr("Please fill in")
                 clip: true
                 anchors.margins:1
                 wrapMode: TextArea.Wrap

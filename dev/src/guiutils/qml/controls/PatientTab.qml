@@ -68,8 +68,8 @@ Rectangle {
 
     MessageDialog {
         id: messageDialog
-        title: "Demo version"
-        text: "Adding or removing a new patient is not possible in the demo version"
+        title: qsTr("Demo version")
+        text: qsTr("Adding or removing a new patient is not possible in the demo version")
         buttons: MessageDialog.Close
     }
 
@@ -78,7 +78,7 @@ Rectangle {
         anchors.margins: 5
 
         EntityTitle {
-            label.text: "Patients List"
+            label.text: qsTr("Patients List")
             id: patientsListExpandHeader
             visible : false
         }
@@ -98,20 +98,20 @@ Rectangle {
 
                     EntityListHeaderItem {
                         Layout.preferredWidth: 50
-                        label.text: "ID"
+                        label.text: qsTr("ID")
                     }
 
                     EntityListHeaderItem {
                         Layout.preferredWidth: 150
-                        label.text: "First Name"
+                        label.text: qsTr("First Name")
                     }
                     EntityListHeaderItem {
                         Layout.preferredWidth: 150
-                        label.text: "Last Name"
+                        label.text: qsTr("Last Name")
                     }
                     EntityListHeaderItem {
                         Layout.fillWidth: true
-                        label.text: "Birth Date"
+                        label.text: qsTr("Birth Date")
                     }
                     EntityListHeaderImage {
                         image.source: "qrc:/icons/buttons/add.png"
@@ -212,7 +212,7 @@ Rectangle {
         }
 
         EntityTitle {
-            label.text: "Patient Required Information"
+            label.text: qsTr("Patient Required Information")
             id: patientRequiredExpandHeader
             visible: patientRequired.model ? 1 : 0
         }
@@ -246,7 +246,7 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "First name:"
+                        text: qsTr("First name:")
                     }
 
                     EntityTextField {
@@ -258,16 +258,16 @@ Rectangle {
                             if (!patientRequired.model) {return;}
                             patientRequired.model.person.firstname = text
                         }
-                        placeholderText: "first name"
+                        placeholderText: qsTr("first name")
                     }
                     EntityLabel {
-                        text: "Last name:"
+                        text: qsTr("Last name:")
                         Layout.preferredWidth: 100
                     }
                     EntityTextField {
                         id: patientLastNameId
                         objectName: "patientLastName"
-                        placeholderText: "last name"
+                        placeholderText: qsTr("last name")
                         text: patientRequired.model ? patientRequired.model.person.name : ""
                         onTextChanged: {
                             if (!patientRequired.model) {return;}
@@ -283,7 +283,7 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "Birth date:"
+                        text: qsTr("Birth date:")
                         tooltipText : ToolTips.patientTab.birthdate
                     }
                     DatePicker {
@@ -298,7 +298,7 @@ Rectangle {
                     }
 
                     EntityLabel {
-                        text: "Gender:"
+                        text: qsTr("Gender:")
                         Layout.preferredWidth: 100
                         tooltipText: ToolTips.patientTab.gender
                     }
@@ -308,7 +308,7 @@ Rectangle {
                     RadioButton {
                         id: maleRadioInput
                         objectName: "maleRadioInput"
-                        text: "Male"
+                        text: qsTr("Male")
                         //exclusiveGroup: genderGroup
                         //Binding { target: maleRadioInput; property: "checked"; value: patientRequired.model ? (patientRequired.model.person.gender === 0 ? true : false) : false}
                         onClicked: {
@@ -331,7 +331,7 @@ Rectangle {
                     RadioButton {
                         id: femaleRadioInput
                         objectName: "femaleRadioInput"
-                        text: "Female"
+                        text: qsTr("Female")
                         //exclusiveGroup: genderGroup
                         //Binding { target: femaleRadioInput; property: "checked"; value: patientRequired.model ? (patientRequired.model.person.gender === 1 ? true : false) : false }
                         onClicked: {
@@ -354,7 +354,7 @@ Rectangle {
                     RadioButton {
                         id: unknownRadioInput
                         objectName: "unknownRadioInput"
-                        text: "Unknown"
+                        text: qsTr("Unknown")
                         onClicked: {
                             patientRequired.model.person.gender = 2                 // gender enum : 2 = Unknown sex
                             interpretationController.updateSexAndAgeCovariates()
@@ -393,7 +393,7 @@ Rectangle {
 */
 
         EntityTitle {
-            label.text: "Patient Extra Informations"
+            label.text: qsTr("Patient Extra Informations")
             id: patientExtraExpandHeader
             expanded: false     // modified in extPatientData for GUI-tests
             visible : patientRequired.model ? 1 : 0
@@ -416,25 +416,25 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "Identifier:"
+                        text: qsTr("Identifier:")
                     }
                     EntityTextField {
                         id: patientIdentifierId
                         objectName: "patientIdentifier"
-                        placeholderText: "id"
+                        placeholderText: qsTr("id")
                         text: patientExtra.model ? patientExtra.model.externalId: ""
                         onTextChanged: patientExtra.model.externalId = text
                         Layout.fillWidth:  true
                     }
 
                     EntityLabel {
-                        text: "Stay number:"
+                        text: qsTr("Stay number:")
                         Layout.preferredWidth: 100
                     }
                     EntityTextField {
                         id: patientStayNumberId
                         objectName: "patientStayNumber"
-                        placeholderText: "stay number"
+                        placeholderText: qsTr("stay number")
                         text: patientExtra.model ? patientExtra.model.stayNumber : ""
                         onTextChanged: patientExtra.model.stayNumber = text
                         Layout.fillWidth:  true
@@ -448,12 +448,12 @@ Rectangle {
 
                     EntityLabel {
                         Layout.preferredWidth: 75
-                        text: "Address:"
+                        text: qsTr("Address:")
                     }
                     EntityTextField {
                         id: patientAddressId
                         Layout.fillWidth:  true
-                        placeholderText: "address"
+                        placeholderText: qsTr("address")
                         text: patientExtra.model ? patientExtra.model.person.location.address : ""
                         onTextChanged: {
                             if (!patientExtra.model) {return;}
@@ -468,12 +468,12 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "City:"
+                        text: qsTr("City:")
                     }
                     EntityTextField {
                         id: patientCityId
                         Layout.fillWidth:  true
-                        placeholderText: "city"
+                        placeholderText: qsTr("city")
                         text: patientExtra.model ? patientExtra.model.person.location.city : ""
                         onTextChanged: {
                             if (!patientExtra.model) {return;}
@@ -482,13 +482,13 @@ Rectangle {
                     }
 
                     EntityLabel {
-                        text: "Postcode:"
+                        text: qsTr("Postcode:")
                         Layout.preferredWidth: 100
                     }
                     EntityTextField {
                         id: patientPostcodeId
                         Layout.fillWidth:  true
-                        placeholderText: "postcode"
+                        placeholderText: qsTr("postcode")
                         text: patientExtra.model ? patientExtra.model.person.location.postcode : ""
                         onTextChanged: {
                             if (!patientExtra.model) {return;}
@@ -503,12 +503,12 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "State:"
+                        text: qsTr("State:")
                     }
                     EntityTextField {
                         id: patientStateId
                         Layout.fillWidth:  true
-                        placeholderText: "state"
+                        placeholderText: qsTr("state")
                         text: patientExtra.model ? patientExtra.model.person.location.state : ""
                         onTextChanged: {
                             if (!patientExtra.model) {return;}
@@ -517,13 +517,13 @@ Rectangle {
                     }
 
                     EntityLabel {
-                        text: "Country:"
+                        text: qsTr("Country:")
                         Layout.preferredWidth: 100
                     }
                     EntityTextField {
                         id: patientCountryId
                         Layout.fillWidth:  true
-                        placeholderText: "country"
+                        placeholderText: qsTr("country")
                         text: patientExtra.model ? patientExtra.model.person.location.country : ""
                         onTextChanged: {
                             if (!patientExtra.model) {return;}
@@ -542,7 +542,7 @@ Rectangle {
         }
 
         EntityTitle {
-            label.text: "Physician in charge"
+            label.text: qsTr("Physician in charge")
             id: physicianInChargeHeader
             expanded: false         // modified in extPatientData
             visible : patientRequired.model ? 1 : 0
@@ -565,12 +565,12 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "Title:"
+                        text: qsTr("Title:")
                     }
                     EntityTextField {
                         id: titlePhyId
                         objectName: "titlePhy"
-                        placeholderText: "title"
+                        placeholderText: qsTr("title")
                         text: interpretation.request.practician ? interpretation.request.practician.title : ""
                         onTextChanged: interpretation.request.practician.title = text
                         Layout.fillWidth:  true
@@ -583,7 +583,7 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "First name:"
+                        text: qsTr("First name:")
                     }
 
                     EntityTextField {
@@ -595,16 +595,16 @@ Rectangle {
                             if (!interpretation.request.practician) {return;}
                             interpretation.request.practician.person.firstname = text
                         }
-                        placeholderText: "first name"
+                        placeholderText: qsTr("first name")
                     }
                     EntityLabel {
-                        text: "Last name:"
+                        text: qsTr("Last name:")
                         Layout.preferredWidth: 100
                     }
                     EntityTextField {
                         id: lastNamePhyId
                         objectName: "lastNamePhy"
-                        placeholderText: "last name"
+                        placeholderText: qsTr("last name")
                         text: interpretation.request.practician ? interpretation.request.practician.person.name : ""
                         onTextChanged: {
                             if (!interpretation.request.practician) {return;}
@@ -621,12 +621,12 @@ Rectangle {
 
                     EntityLabel {
                         Layout.preferredWidth: 75
-                        text: "Affiliation:"
+                        text: qsTr("Affiliation:")
                     }
                     EntityTextField {
                         id: affiliationPhyId
                         Layout.fillWidth:  true
-                        placeholderText: "affiliation"
+                        placeholderText: qsTr("affiliation")
                         text: interpretation.request.practician ? interpretation.request.practician.institute.name : ""
                         onTextChanged: {
                             if (!patientExtra.model) {return;}
@@ -642,12 +642,12 @@ Rectangle {
 
                     EntityLabel {
                         Layout.preferredWidth: 75
-                        text: "Address:"
+                        text: qsTr("Address:")
                     }
                     EntityTextField {
                         id: addressPhyId
                         Layout.fillWidth:  true
-                        placeholderText: "address"
+                        placeholderText: qsTr("address")
                         text: interpretation.request.practician ? interpretation.request.practician.institute.location.address : ""
                         onTextChanged: {
                             if (!patientExtra.model) {return;}
@@ -662,12 +662,12 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "City:"
+                        text: qsTr("City:")
                     }
                     EntityTextField {
                         id: cityPhyId
                         Layout.fillWidth:  true
-                        placeholderText: "city"
+                        placeholderText: qsTr("city")
                         text: interpretation.request.practician ? interpretation.request.practician.person.location.city : ""
                         onTextChanged: {
                             if (!interpretation.request.practician) {return;}
@@ -676,13 +676,13 @@ Rectangle {
                     }
 
                     EntityLabel {
-                        text: "Postcode:"
+                        text: qsTr("Postcode:")
                         Layout.preferredWidth: 100
                     }
                     EntityTextField {
                         id: postcodePhyId
                         Layout.fillWidth:  true
-                        placeholderText: "postcode"
+                        placeholderText: qsTr("postcode")
                         text: interpretation.request.practician ? interpretation.request.practician.person.location.postcode : ""
                         onTextChanged: {
                             if (!interpretation.request.practician) {return;}
@@ -697,12 +697,12 @@ Rectangle {
                     spacing: 2
 
                     EntityLabel {
-                        text: "State:"
+                        text: qsTr("State:")
                     }
                     EntityTextField {
                         id: statePhyId
                         Layout.fillWidth:  true
-                        placeholderText: "state"
+                        placeholderText: qsTr("state")
                         text: interpretation.request.practician ? interpretation.request.practician.person.location.state : ""
                         onTextChanged: {
                             if (!interpretation.request.practician) {return;}
@@ -711,13 +711,13 @@ Rectangle {
                     }
 
                     EntityLabel {
-                        text: "Country:"
+                        text: qsTr("Country:")
                         Layout.preferredWidth: 100
                     }
                     EntityTextField {
                         id: countryPhyId
                         Layout.fillWidth:  true
-                        placeholderText: "country"
+                        placeholderText: qsTr("country")
                         text: interpretation.request.practician ? interpretation.request.practician.person.location.country : ""
                         onTextChanged: {
                             if (!interpretation.request.practician) {return;}

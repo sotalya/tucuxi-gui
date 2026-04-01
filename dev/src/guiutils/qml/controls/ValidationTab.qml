@@ -207,7 +207,7 @@ Rectangle {
         **********************************************************************/
 
         EntityTitle {
-            label.text: "Parameters"
+            label.text: qsTr("Parameters")
             id: parameterListExpandHeader
             tooltipText: ToolTips.validationTab.parametersListTitle
         }
@@ -227,13 +227,14 @@ Rectangle {
                     EntityListHeaderItem {
                         Layout.minimumHeight: 20;
                         Layout.preferredWidth: 120;
-                        label.text: "Pk Parameters"}
+                        label.text: qsTr("Pk Parameters")
+                    }
 
                     EntityListHeaderItem {
                         Layout.minimumHeight: 20;
                         Layout.preferredWidth: 120;
                         Layout.fillWidth: true
-                        label.text: "Typical patient"
+                        label.text: qsTr("Typical patient")
 
                         MouseArea {
                             id: popMousearea
@@ -255,7 +256,7 @@ Rectangle {
                         Layout.minimumHeight: 20;
                         Layout.preferredWidth: 120;
                         Layout.fillWidth: true
-                        label.text: "A priori"
+                        label.text: qsTr("A priori")
 
                         MouseArea {
                             id: aprMousearea
@@ -277,7 +278,7 @@ Rectangle {
                         Layout.minimumHeight: 20;
                         Layout.preferredWidth: 120;
                         Layout.fillWidth: true
-                        label.text: "A posteriori"
+                        label.text: qsTr("A posteriori")
 
                         MouseArea {
                             id: apostMousearea
@@ -372,7 +373,7 @@ Rectangle {
 //        }
 
         EntityTitle {
-            label.text: "Validation"
+            label.text: qsTr("Validation")
             id: validationExpandHeader
         }
 
@@ -426,7 +427,7 @@ Rectangle {
                         Text {
                             id: posologyLabel
                             Layout.preferredWidth: 100
-                            text: "Dosage:"
+                            text: qsTr("Dosage:")
                             elide: Text.ElideRight
                             color: analysis.labelForeground
                             font.family:    analysis.labelFontFamily
@@ -453,7 +454,7 @@ Rectangle {
                         Text {
                             id: nextControlLabel
                             Layout.preferredWidth: 100
-                            text: "Next control:"
+                            text: qsTr("Next control:")
                             elide: Text.ElideRight
                             color: analysis.labelForeground
                             font.family:    analysis.labelFontFamily
@@ -488,7 +489,7 @@ Rectangle {
                         Text {
                             id: expectednessLabel
                             Layout.preferredWidth: 100
-                            text: "Expectedness "
+                            text: qsTr("Expectedness ")
                             elide: Text.ElideRight
                             color: analysis.labelForeground
                             font.family:    analysis.labelFontFamily
@@ -510,7 +511,7 @@ Rectangle {
                                 TextArea.flickable: TextArea {
                                     id: expectednessInput
                                     objectName: "expectednessInput"
-                                    placeholderText: "Please fill in"
+                                    placeholderText: qsTr("Please fill in")
                                     clip: true
                                     anchors.margins:1
                                     wrapMode: TextArea.Wrap
@@ -599,7 +600,7 @@ Rectangle {
 
                                 TextArea.flickable: TextArea {
                                     id: suitabilityInput
-                                    placeholderText: "Please fill in"
+                                    placeholderText: qsTr("Please fill in")
                                     anchors.margins: 1
                                     clip: true
                                     wrapMode: TextEdit.WordWrap
@@ -667,7 +668,7 @@ Rectangle {
                         Text {
                             id: predictionLabel
                             Layout.preferredWidth: 100
-                            text: "Prediction "
+                            text: qsTr("Prediction ")
                             elide: Text.ElideRight
                             color: analysis.labelForeground
                             font.family:    analysis.labelFontFamily
@@ -688,7 +689,7 @@ Rectangle {
 
                                 TextArea.flickable: TextArea {
                                     id: predictionInput
-                                    placeholderText: "Please fill in"
+                                    placeholderText: qsTr("Please fill in")
                                     anchors.margins: 1
                                     clip: true
                                     wrapMode: TextEdit.WordWrap
@@ -754,7 +755,7 @@ Rectangle {
                         Text {
                             id: remonitoringLabel
                             Layout.preferredWidth: 100
-                            text: "Remonitoring "
+                            text: qsTr("Remonitoring ")
                             elide: Text.ElideRight
                             color: analysis.labelForeground
                             font.family:    analysis.labelFontFamily
@@ -775,7 +776,7 @@ Rectangle {
 
                                 TextArea.flickable: TextArea {
                                     id: remonitoringInput
-                                    placeholderText: "Please fill in"
+                                    placeholderText: qsTr("Please fill in")
                                     anchors.margins: 1
                                     clip: true
                                     wrapMode: TextEdit.WordWrap
@@ -841,7 +842,7 @@ Rectangle {
                         Text {
                             id: warningLabel
                             Layout.preferredWidth: 100
-                            text: "Warning "
+                            text: qsTr("Warning ")
                             elide: Text.ElideRight
                             color: analysis.labelForeground
                             font.family:    analysis.labelFontFamily
@@ -862,7 +863,7 @@ Rectangle {
 
                                 TextArea.flickable: TextArea {
                                     id: warningInput
-                                    placeholderText: "Please fill in"
+                                    placeholderText: qsTr("Please fill in")
                                     anchors.margins: 1
                                     clip: true
                                     wrapMode: TextEdit.WordWrap
@@ -927,7 +928,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.preferredHeight: analysis.rowHeight
                         Layout.minimumHeight:   analysis.rowHeight
-                        text: "Validate"
+                        text: qsTr("Validate")
                         onClicked: {
                             interpretationController.isInterpretationValidated = true;
                         }

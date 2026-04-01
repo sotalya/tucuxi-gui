@@ -32,7 +32,7 @@ Rectangle {
         anchors.margins: 5
 
         EntityTitle {
-            label.text: "Ambiguous Imported Values List"
+            label.text: qsTr("Ambiguous Imported Values List")
             id: uncastedListExpandHeader
             tooltipText: ToolTips.uncastedList.listTitle
         }

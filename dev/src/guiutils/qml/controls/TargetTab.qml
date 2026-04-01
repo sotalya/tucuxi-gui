@@ -28,7 +28,7 @@ Rectangle {
 
 
         EntityTitle {
-            label.text: "Targets List"
+            label.text: qsTr("Targets List")
             id: targetsListExpandHeader
             tooltipText: ToolTips.targetTab.listTitle
         }
@@ -43,23 +43,23 @@ Rectangle {
 
                 EntityListHeader {
                     EntityListHeaderItem {
-                        label.text: "Type"
+                        label.text: qsTr("Type")
                         Layout.preferredWidth: 80
                         tooltipText: ToolTips.targetTab.type
                     }
                     EntityListHeaderItem {
-                        label.text: "Min"
+                        label.text: qsTr("Min")
                         Layout.preferredWidth: 90
                         tooltipText: ToolTips.targetTab.cMin
                     }
                     EntityListHeaderItem {
-                        label.text: "Best"
+                        label.text: qsTr("Best")
                         Layout.preferredWidth: 90
                         tooltipText: ToolTips.targetTab.cBest
                     }
                     EntityListHeaderItem {
                         Layout.fillWidth: true
-                        label.text: "Max"
+                        label.text: qsTr("Max")
                         tooltipText: ToolTips.targetTab.cMax
                     }
                     EntityListHeaderImage {

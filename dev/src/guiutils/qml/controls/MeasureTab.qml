@@ -28,7 +28,7 @@ Rectangle {
         anchors.margins: 5
 
         EntityTitle {
-            label.text: "Measures List"
+            label.text: qsTr("Measures List")
             id: measuresListExpandHeader
             tooltipText: ToolTips.measureTab.listTitle
         }
@@ -44,27 +44,27 @@ Rectangle {
                 EntityListHeader {
                     EntityListHeaderItem {
                         Layout.preferredWidth: 80
-                        label.text: "Enable"
+                        label.text: qsTr("Enable")
                         tooltipText : ToolTips.measureTab.enable
                     }
                     EntityListHeaderItem {
                         Layout.preferredWidth: 50
-                        label.text: "ID"
+                        label.text: qsTr("ID")
                         tooltipText : ToolTips.measureTab.id
                     }
                     EntityListHeaderItem {
                         Layout.preferredWidth: 80
-                        label.text: "Value"
+                        label.text: qsTr("Value")
                         tooltipText : ToolTips.measureTab.value
                     }
                     EntityListHeaderItem {
                         Layout.preferredWidth: 115
-                        label.text: "Sample date"
+                        label.text: qsTr("Sample date")
                         tooltipText : ToolTips.measureTab.sampleDate
                     }
                     EntityListHeaderItem {
                         Layout.fillWidth: true
-                        label.text: "Arrival date"
+                        label.text: qsTr("Arrival date")
                         tooltipText : ToolTips.measureTab.arrivalDate
                     }
                     EntityListHeaderImage {

@@ -11,7 +11,7 @@ import ezechiel
 
 DialogBase {
     id: root
-    title: "Target parameters"
+    title: qsTr("Target parameters")
     width: 450
     height: 450
 
@@ -150,7 +150,7 @@ DialogBase {
                 spacing: 2
                 EntityLabel {
                     id: typeLabel
-                    text: "TargetType:"
+                    text: qsTr("TargetType:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.targetDialog.targetType
                 }
@@ -177,7 +177,7 @@ DialogBase {
             }
 
             EntityLabel {
-                text: "Target values:"
+                text: qsTr("Target values:")
                 Layout.preferredWidth: 100
                 tooltipText: ToolTips.targetDialog.concentrations
             }
@@ -186,7 +186,7 @@ DialogBase {
                 spacing: 2
                 EntityLabel {
                     id: cMinLabel
-                    text: "Min:"
+                    text: qsTr("Min:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.targetDialog.cMin
@@ -203,7 +203,7 @@ DialogBase {
                 spacing: 2
                 EntityLabel {
                     id: cBestLabel
-                    text: "Best:"
+                    text: qsTr("Best:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.targetDialog.cBest
@@ -221,7 +221,7 @@ DialogBase {
                 spacing: 2
                 EntityLabel {
                     id: cMaxLabel
-                    text: "Max:"
+                    text: qsTr("Max:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.targetDialog.cMax
@@ -236,7 +236,7 @@ DialogBase {
 
             }
             EntityLabel {
-                text: "Times:"
+                text: qsTr("Times:")
                 Layout.preferredWidth: 100
                 visible: typeInput.currentText === "Peak";
                 tooltipText: ToolTips.targetDialog.times
@@ -249,7 +249,7 @@ DialogBase {
                     id: tMinLabel
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 100
-                    text: "Min:"
+                    text: qsTr("Min:")
                     tooltipText: ToolTips.targetDialog.tMin
                 }
                 EntitySpinBox {
@@ -266,7 +266,7 @@ DialogBase {
                 visible: typeInput.currentText === "Peak";
                 EntityLabel {
                     id: tBestLabel
-                    text: "Best:"
+                    text: qsTr("Best:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.targetDialog.tBest
@@ -285,7 +285,7 @@ DialogBase {
                 visible: typeInput.currentText === "Peak";
                 EntityLabel {
                     id: tMaxLabel
-                    text: "Max:"
+                    text: qsTr("Max:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.targetDialog.tMax
@@ -305,7 +305,7 @@ DialogBase {
                 visible: typeInput.currentIndex > 5;
                 EntityLabel {
                     id: micLabel
-                    text: "MIC:"
+                    text: qsTr("MIC:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.targetDialog.mic
@@ -321,7 +321,7 @@ DialogBase {
             RowLayout {
                 Button {                    
                     id: acceptBtn
-                    text: "Ok"
+                    text: qsTr("Ok")
                     objectName: "okTarget"
                     Layout.preferredWidth: 150
                     onClicked: function() {
@@ -332,7 +332,7 @@ DialogBase {
                 }
                 Button {
                     id: cancelBtn
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     objectName: "cancelTarget"
                     Layout.preferredWidth: 150
                     onClicked: function() {

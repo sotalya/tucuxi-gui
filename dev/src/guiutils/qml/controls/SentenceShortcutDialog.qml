@@ -9,7 +9,7 @@ import guiutils.qml.controls
 
 DialogBase {
     id: root
-    title: "Sentences shorcuts"
+    title: qsTr("Sentences shorcuts")
     width: 550
     height: 350
 
@@ -335,7 +335,7 @@ DialogBase {
                     id: checkBoxesLabel
                     Layout.fillWidth: true
                     Layout.fillHeight:  true
-                    text: "Select a keys combination for the shortcut"
+                    text: qsTr("Select a keys combination for the shortcut")
                     font.family: Style.form.font.label
                     font.pixelSize: Style.form.size.label
                     color: Style.form.foreground.label
@@ -462,7 +462,7 @@ DialogBase {
                     Text {
                         id: shortcutIsGlobalInfo
                         anchors.fill: parent
-                        text: "The selected key combination is not available because it is part of the global ones"
+                        text: qsTr("The selected key combination is not available because it is part of the global ones")
                         color: "red"
                         font.bold: true
                         font.pixelSize: Style.form.size.input
@@ -476,7 +476,7 @@ DialogBase {
                     Text {
                         id: shortcutIsLocalInfo
                         anchors.fill: parent
-                        text: "The selected key combination is already used for another sentence in this section"
+                        text: qsTr("The selected key combination is already used for another sentence in this section")
                         color: "red"
                         font.bold: true
                         font.pixelSize: Style.form.size.input
@@ -490,7 +490,7 @@ DialogBase {
                     Text {
                         id: textAlreadyExist
                         anchors.fill: parent
-                        text: "The choosen text already exist"
+                        text: qsTr("The choosen text already exist")
                         color: "red"
                         font.bold: true
                         font.pixelSize: Style.form.size.input
@@ -510,7 +510,7 @@ DialogBase {
                     id: saveBtn
                     objectName: "sentencesSaveButton"
                     Layout.alignment: Qt.AlignLeft
-                    text: "Save"
+                    text: qsTr("Save")
                     Layout.preferredWidth: 125
 
                     enabled: saveIsEnabled
@@ -544,7 +544,7 @@ DialogBase {
                     id: cancelBtn
                     objectName: "sentencesCancelButton"
                     Layout.alignment: Qt.AlignRight
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         reset()
@@ -559,7 +559,7 @@ DialogBase {
     MessageDialog {
         id: messageNoValidShortcut
         title: "Shortcut"
-        text: "The shortcut choosen is not available as it's already in use"
+        text: qsTr("The shortcut choosen is not available as it's already in use")
         buttons: MessageDialog.Close
     }
 }

@@ -9,25 +9,25 @@ import guiutils.qml.controls
 import ezechiel
 
 DialogBase {
-    title: "Graph settings parameter"
+    title: qsTr("Graph settings parameter")
     width: 600
     height: 600
     property var self
 
     //Constants
-    property string populationText:    "Typical patient prediction";
-    property string popPercText:       "Typical patient percentiles"
-    property string aprioriText:       "A priori prediction";
-    property string aprPercText:       "A priori percentiles"
-    property string aposterioriText:   "A posteriori prediction";
-    property string apoPercText:       "A posteriori percentiles"
-    property string reverseText:       "Suggested adjustments";
-    property string adjustmentText:    "Adjustments";
-    property string targetText:        "Targets";
-    property string measureText:       "Measures";
-    property string currentTimeText:   "Current time";
-    property string covariateChangeText: "Covariate change";
-    property string liveAnnotationsText: "Live annotations";
+    property string populationText:    qsTr("Typical patient prediction");
+    property string popPercText:       qsTr("Typical patient percentiles");
+    property string aprioriText:       qsTr("A priori prediction");
+    property string aprPercText:       qsTr("A priori percentiles");
+    property string aposterioriText:   qsTr("A posteriori prediction");
+    property string apoPercText:       qsTr("A posteriori percentiles");
+    property string reverseText:       qsTr("Suggested adjustments");
+    property string adjustmentText:    qsTr("Adjustments");
+    property string targetText:        qsTr("Targets");
+    property string measureText:       qsTr("Measures");
+    property string currentTimeText:   qsTr("Current time");
+    property string covariateChangeText: qsTr("Covariate change");
+    property string liveAnnotationsText: qsTr("Live annotations");
 
     property var currentPopPred;
     property var currentPopPerc;
@@ -475,7 +475,7 @@ DialogBase {
                 width: graphSettingsGB.width
                 Button {
                     id: acceptBtn
-                    text: "Save and Close"
+                    text: qsTr("Save and Close")
                     objectName: "okDosage"
                     Layout.preferredWidth: 125
                     onClicked: function() {
@@ -489,7 +489,7 @@ DialogBase {
 
                 Button {
                     id: cancelBtn
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         restore();

@@ -52,6 +52,9 @@ Thumbs.db*
 #Clion IDE config files
 .idea/
 
+#VSCode IDE config files
+.vscode/
+
 
 dev/setup.exe
 dev/Tucuxi.zip

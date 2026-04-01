@@ -93,6 +93,9 @@ public:
     void setCdssOnly(bool cdssOnly);
     Q_PROPERTY(bool cdssOnly READ cdssOnly WRITE setCdssOnly NOTIFY cdssOnlyChanged);
 
+    Q_INVOKABLE QString getLanguage();
+    Q_INVOKABLE void setLanguage(QString lang);
+
 signals:
     void cdssOnlyChanged();
 

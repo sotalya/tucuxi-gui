@@ -281,3 +281,13 @@ void AppGlobals::saveAnalystSettings()
 
     SETTINGS.set(Tucuxi::Gui::Core::Module::GUI, "analyst/institute/name", m_analyst->institute()->name());
 }
+
+QString AppGlobals::getLanguage()
+{
+    return CORE->language();
+}
+
+void AppGlobals::setLanguage(QString lang)
+{
+    CORE->setLanguage(lang);
+}

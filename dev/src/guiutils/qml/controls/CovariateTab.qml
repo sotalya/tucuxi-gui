@@ -33,15 +33,15 @@ Rectangle {
 
     MessageDialog {
         id: messageNoAgeDialog
-        title: "Covariates"
-        text: "The age is automatically calculated based on the birthdate."
+        title: qsTr("Covariates")
+        text: qsTr("The age is automatically calculated based on the birthdate.")
         buttons: MessageDialog.Close
     }
 
     MessageDialog {
         id: messageNoSexDialog
-        title: "Covariates"
-        text: "The sex is based on patient's data."
+        title: qsTr("Covariates")
+        text: qsTr("The sex is based on patient's data.")
         buttons: MessageDialog.Close
     }
 
@@ -55,7 +55,7 @@ Rectangle {
         **********************************************************************/
 
         EntityTitle {
-            label.text: "Drug covariates list"
+            label.text: qsTr("Drug covariates list")
             id: drugVariatesListExpandHeader
             tooltipText: ToolTips.covariateTab.drugVariateList
         }
@@ -74,21 +74,21 @@ Rectangle {
                 //DrugVariateList header
                 EntityListHeader {
                     EntityListHeaderItem {
-                        label.text: "Name"
+                        label.text: qsTr("Name")
                         Layout.preferredWidth: 200
 
                         tooltipText : ToolTips.covariateTab.name
                     }
                     EntityListHeaderItem {
                         Layout.fillWidth: true
-                        label.text: "Default value"
+                        label.text: qsTr("Default value")
                         Layout.preferredWidth: 200
 
                         tooltipText : ToolTips.covariateTab.defaultValue
                     }
                     EntityListHeaderItem {
                         Layout.fillWidth: true
-                        label.text: "Current value"
+                        label.text: qsTr("Current value")
                         Layout.preferredWidth: 200
 
                         tooltipText : ToolTips.covariateTab.currentValue
@@ -132,17 +132,17 @@ Rectangle {
                                 label.text: {
                                     if (modelData.name === "Sex" || modelData.name === "sex" || modelData.name === "Gender" || modelData.name === "gender") {
                                         switch (modelData.defaultValue.dbvalue) {
-                                        case 1:  return "Male";
-                                        case 0:  return "Female";
-                                        case 0.5:  return "Unknown";
-                                        default: return "Undefined"
+                                        case 1:  return qsTr("Male");
+                                        case 0:  return qsTr("Female");
+                                        case 0.5:  return qsTr("Unknown");
+                                        default: return qsTr("Undefined")
                                         }
                                     }
                                     if (modelData.typeToQString() === "bool") {
                                         switch (modelData.defaultValue.dbvalue) {
-                                        case 0:  return "False";
-                                        case 1:  return "True";
-                                        default: return "Undefined"
+                                        case 0:  return qsTr("False");
+                                        case 1:  return qsTr("True");
+                                        default: return qsTr("Undefined")
                                         }
                                     }
 
@@ -156,17 +156,17 @@ Rectangle {
                                 label.text: {
                                     if (modelData.name === "Sex" || modelData.name === "sex" || modelData.name === "Gender" || modelData.name === "gender") {
                                         switch (modelData.actualValue.dbvalue) {
-                                        case 1:  return "Male";
-                                        case 0:  return "Female";
-                                        case 0.5:  return "Unknown";
-                                        default: return "Undefined"
+                                        case 1:  return qsTr("Male");
+                                        case 0:  return qsTr("Female");
+                                        case 0.5:  return qsTr("Unknown");
+                                        default: return qsTr("Undefined")
                                         }
                                     }
                                     if (modelData.typeToQString() === "bool") {
                                         switch (modelData.actualValue.dbvalue) {
-                                        case 0:  return "False";
-                                        case 1:  return "True";
-                                        default: return "Undefined"
+                                        case 0:  return qsTr("False");
+                                        case 1:  return qsTr("True");
+                                        default: return qsTr("Undefined")
                                         }
                                     }
                                     return modelData.actualValue.dbvalue + " " + modelData.actualValue.unitstring;
@@ -200,7 +200,7 @@ Rectangle {
         **********************************************************************/
 
         EntityTitle {
-            label.text: "Patient covariate history : %1".arg( (drugVariateListView.currentIndex != -1) ? drugVariateListView.drugVariates.objlist[drugVariateListView.currentIndex].name : "?")
+            label.text: qsTr("Patient covariate history : %1").arg( (drugVariateListView.currentIndex != -1) ? drugVariateListView.drugVariates.objlist[drugVariateListView.currentIndex].name : "?")
             id: patientVariatesListExpandHeader
             visible : true
             tooltipText: ToolTips.covariateTab.patientVariateList
@@ -221,18 +221,18 @@ Rectangle {
 
                 EntityListHeader {
                     EntityListHeaderItem {
-                        label.text: "Name"
+                        label.text: qsTr("Name")
                         Layout.preferredWidth: 200
                         tooltipText : ToolTips.covariateTab.name
                     }
                     EntityListHeaderItem {
                         Layout.preferredWidth: 150
-                        label.text: "Value"
+                        label.text: qsTr("Value")
                         tooltipText : ToolTips.covariateTab.value
                     }
                     EntityListHeaderItem {
                         Layout.fillWidth: true
-                        label.text: "Date"
+                        label.text: qsTr("Date")
                         tooltipText : ToolTips.covariateTab.date
                     }
                     EntityListHeaderImage {
@@ -297,17 +297,17 @@ Rectangle {
                                 label.text: {
                                     if (modelData.name === "Sex" || modelData.name === "sex" || modelData.name === "Gender" || modelData.name === "gender") {
                                         switch (modelData.quantity.dbvalue) {
-                                        case 1:  return "Male";
-                                        case 0:  return "Female";
-                                        case 0.5:  return "Unknown";
-                                        default: return "Undefined"
+                                        case 1:  return qsTr("Male");
+                                        case 0:  return qsTr("Female");
+                                        case 0.5:  return qsTr("Unknown");
+                                        default: return qsTr("Undefined")
                                         }
                                     }
                                     if (modelData.typeToQString() === "bool") {
                                         switch (modelData.quantity.dbvalue) {
-                                        case 0:  return "False";
-                                        case 1:  return "True";
-                                        default: return "Undefined"
+                                        case 0:  return qsTr("False");
+                                        case 1:  return qsTr("True");
+                                        default: return qsTr("Undefined")
                                         }
                                     }
                                     return modelData.quantity.dbvalue + " " + modelData.quantity.unitstring;

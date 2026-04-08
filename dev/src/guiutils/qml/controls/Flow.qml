@@ -166,7 +166,7 @@ ColumnLayout {
             objectName: "patientButton"
             // These 200 should depend on informationPanel instead
             Layout.preferredWidth: menu.buttonWidth
-            legend: (width > 100) ? "Patient" : "Pat."
+            legend: (width > 100) ? qsTr("Patient") : "Pat."
             icon:          "qrc:/icons/flow/patient.png"
             icon_disabled: "qrc:/icons/flow/patient_disabled.png"
             icon_hovered:  "qrc:/icons/flow/patient_hover.png"
@@ -188,7 +188,7 @@ ColumnLayout {
             id: drugButton
             objectName : "drugButton"
             Layout.preferredWidth: menu.buttonWidth
-            legend: "Drugs"
+            legend: qsTr("Drugs")
             icon:          "qrc:/icons/flow/drugs.png"
             icon_disabled: "qrc:/icons/flow/drugs_disabled.png"
             icon_hovered:  "qrc:/icons/flow/drugs_hover.png"
@@ -210,7 +210,7 @@ ColumnLayout {
             id: dosageButton
             objectName : "dosageButton"
             Layout.preferredWidth: menu.buttonWidth
-            legend: (width > 100) ? "Dosages" : "Dos."
+            legend: (width > 100) ? qsTr("Dosages") : "Dos."
             icon:          "qrc:/icons/flow/dosages.png"
             icon_disabled: "qrc:/icons/flow/dosages_disabled.png"
             icon_hovered:  "qrc:/icons/flow/dosages_hover.png"
@@ -232,7 +232,7 @@ ColumnLayout {
             id: covariateButton
             objectName: "covariateButton"
             Layout.preferredWidth: menu.buttonWidth
-            legend: (width > 100) ? "Covariates" : "Cov."
+            legend: (width > 100) ? qsTr("Covariates") : "Cov."
             icon:          "qrc:/icons/flow/covariates.png"
             icon_disabled: "qrc:/icons/flow/covariates_disabled.png"
             icon_hovered:  "qrc:/icons/flow/covariates_hover.png"
@@ -253,7 +253,7 @@ ColumnLayout {
             id: measureButton
             objectName: "measureButton"
             Layout.preferredWidth: menu.buttonWidth
-            legend: (width > 100) ? "Measures" : "Meas."
+            legend: (width > 100) ? qsTr("Measures") : "Meas."
             icon:          "qrc:/icons/flow/measures.png"
             icon_disabled: "qrc:/icons/flow/measures_disabled.png"
             icon_hovered:  "qrc:/icons/flow/measures_hover.png"
@@ -275,7 +275,7 @@ ColumnLayout {
             id: targetButton
             objectName: "targetButton"
             Layout.preferredWidth: menu.buttonWidth
-            legend: (width > 100) ? "Targets" : "Tar."
+            legend: (width > 100) ? qsTr("Targets") : "Tar."
             icon:          "qrc:/icons/flow/targets.png"
             icon_disabled: "qrc:/icons/flow/targets_disabled.png"
             icon_hovered:  "qrc:/icons/flow/targets_hover.png"
@@ -298,7 +298,7 @@ ColumnLayout {
             objectName: "adjustmentButton"
             isLast : appGlobals.cdssOnly
             Layout.preferredWidth: menu.buttonWidth
-            legend: (width > 100) ? "Adjustments" : "Adj."
+            legend: (width > 100) ? qsTr("Adjustments") : "Adj."
             icon:          "qrc:/icons/flow/adjustments.png"
             icon_disabled: "qrc:/icons/flow/adjustments_disabled.png"
             icon_hovered:  "qrc:/icons/flow/adjustments_hover.png"
@@ -320,7 +320,7 @@ ColumnLayout {
             id: validationButton
             objectName: "validationButton"
             Layout.preferredWidth: menu.buttonWidth
-            legend: (width > 100) ? "Validation" : "Val."
+            legend: (width > 100) ? qsTr("Validation") : "Val."
             icon:          "qrc:/icons/flow/validation.png"
             icon_disabled: "qrc:/icons/flow/validation_disabled.png"
             icon_hovered:  "qrc:/icons/flow/validation_hover.png"
@@ -343,7 +343,7 @@ ColumnLayout {
             objectName: "reportButton"
             Layout.preferredWidth: menu.buttonWidth
             isLast : !appGlobals.cdssOnly // This is the last button, so don't draw the arrow
-            legend: (width > 100) ? "Reports" : "Rep."
+            legend: (width > 100) ? qsTr("Reports") : "Rep."
             icon:          "qrc:/icons/toolbar/file.png"
             icon_disabled: "qrc:/icons/toolbar/file_disabled.png"
             icon_hovered:  "qrc:/icons/toolbar/file_hover.png"

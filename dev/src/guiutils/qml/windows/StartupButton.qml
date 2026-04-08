@@ -63,5 +63,8 @@ Item
         font.family:    Style.splash.buttons.font.family
         font.pixelSize: Style.splash.buttons.font.size
         font.bold: true
+        width: btnBox.width
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.WordWrap
     }
 }

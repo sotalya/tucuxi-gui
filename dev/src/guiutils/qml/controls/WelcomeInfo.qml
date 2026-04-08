@@ -69,8 +69,7 @@ Item {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             verticalAlignment: Text.AlignVCenter
-            text: "<center>
-         Graphs of predicted concentrations will be shown here.</center>"
+            text: "<center>" + qsTr("Graphs of predicted concentrations will be shown here.") + "</center>"
             textFormat: TextEdit.RichText
             font.family: "Helvetica"
             font.pointSize: 18

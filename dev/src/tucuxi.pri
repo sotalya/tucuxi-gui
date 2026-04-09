@@ -22,6 +22,10 @@ config_guitest {
     DEFINES += CONFIG_GUITEST
 }
 
+config_unittest {
+    DEFINES += CONFIG_UNITTEST
+}
+
 # saves preprocessor output to .ii files in build dir
 config_view_preproc {
     QMAKE_CXXFLAGS += -save-temps

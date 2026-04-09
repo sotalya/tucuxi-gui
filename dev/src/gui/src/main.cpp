@@ -68,7 +68,6 @@
 #include "core/utils/logging.h"
 #include "errors_gui.h"
 #include "guiutils/src/requestscontroller.h"
-#include "rest/network/mirthrequest.h"
 #include "rest/network/networkaccessmanager.h"
 #include "restconfigdialog.h"
 
@@ -95,7 +94,6 @@
 #include "guiutils/src/startupscreen.h"
 #endif // NOSTARTUPSCREEN
 
-#include "core/utils/logging.h"
 #include "guiutils/src/startupwindow.h"
 #include "processingtucucore/src/tqflogger.h"
 
@@ -115,6 +113,13 @@
 
 void parseOptions();
 void initResources();
+<<<<<<< HEAD
+void registerMetaTypes();
+void registerQmlUncreatableTypes();
+void registerQmlTypes();
+=======
+void initLanguage();
+>>>>>>> 600b0a9dc2b8d1ed3f88c285fc5448f7facb75b2
 
 #ifdef CONFIG_CONNECTED
 void initRestConfig();
@@ -123,6 +128,11 @@ void initRestConfig();
 #ifdef CONFIG_GUITEST
 #include "../test/gui/src/guitest.h"
 #endif // CONFIG_GUITEST
+
+#ifdef CONFIG_UNITTEST
+#include <gtest/gtest.h>
+#endif // CONFIG_UNITTEST
+
 
 // YTA: Demo of a subclass outside core that uses the factory
 /*
@@ -159,6 +169,13 @@ int main(int argc, char* argv[])
     signal(SIGSEGV, signalHandler);
     signal(SIGFPE, signalHandler);
 */
+
+
+#ifdef CONFIG_UNITTEST
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+#endif // CONFIG_UNITTEST
+
 
     QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts, true);
 
@@ -213,8 +230,159 @@ int main(int argc, char* argv[])
 
     CORE->setRunningMode(Tucuxi::Gui::Core::Core::GUI);
 
+    registerMetaTypes();
+    registerQmlUncreatableTypes();
+    registerQmlTypes();
+
+    Q_INIT_RESOURCE(core);
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Core.");
+    //    Q_INIT_RESOURCE(report);
+    //    EXLOG(QtDebugMsg, Tucuxi::gui::NOEZERROR, "Initialized Report.");
+    Q_INIT_RESOURCE(rest);
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Rest.");
+    Q_INIT_RESOURCE(qml);
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Qml.");
+    Q_INIT_RESOURCE(guiutils);
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Guiutils.");
+    //    Q_INIT_RESOURCE(report);
+    //    EXLOG(QtDebugMsg, Tucuxi::gui::NOEZERROR, "Initialized Report.");
+
+    // Let's create CORE, to modify paths from the options
+    Tucuxi::Gui::Core::Core::setInstance(new Tucuxi::Gui::AppUtils::AppCore());
+    parseOptions();
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Options.");
+    initResources();
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Resources.");
+#ifdef CONFIG_CONNECTED
+    initRestConfig();
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized REST configuration.");
+#endif // CONFIG_CONNECTED
+
+    //QtWebEngine::initialize();
+
+    std::string path = QCoreApplication::applicationDirPath().toStdString();
+#ifdef WITHLICENSE
+    path += "/license.txt";
+    Tucuxi::Common::LicenseError licResult = Tucuxi::Common::LicenseManager::checkLicenseFile(path);
+    if (licResult != Tucuxi::Common::LicenseError::VALID_LICENSE) {
+        std::string request;
+        Tucuxi::Common::LicenseError reqResult = Tucuxi::Common::LicenseManager::generateRequestString(request, "1.0");
+        if (reqResult != Tucuxi::Common::LicenseError::REQUEST_SUCCESSFUL) {
+            return -1;
+        }
+        LicenseDialog dlg(request.c_str());
+        int dlgResult = dlg.exec();
+        if (QDialog::Accepted != dlgResult) {
+            return -2;
+        }
+        std::string license = dlg.getLicense();
+        if (license.size() == 0) {
+            return -3;
+        }
+        Tucuxi::Common::LicenseManager::installLicense(license, path);
+        Tucuxi::Common::LicenseError licResult = Tucuxi::Common::LicenseManager::checkLicenseFile(path);
+        if (licResult != Tucuxi::Common::LicenseError::VALID_LICENSE) {
+            return -4;
+        }
+    }
+#endif
+
+#ifndef NOSTARTUPSCREEN
+    Tucuxi::Gui::GuiUtils::StartupScreen startupScreen;
+    if (startupScreen.exec() != QDialog::Accepted)
+        return 0;
+#endif // NOSTARTUPSCREEN
+
+    auto* mainWindow = new Tucuxi::Gui::GuiUtils::MainWindowController(&app);
+#ifndef CONFIG_GUITEST
+    mainWindow->setResizeMode(QQuickView::SizeRootObjectToView);
+    mainWindow->setMinimumSize(QSize(800, 680));
+    mainWindow->show();
+#endif // CONFIG_GUITEST
+
+    //    InterpretationController* irc = new InterpretationController(&app);
+
+    //    irc->startUpScreen();
+
+    //    irc->setResizeMode(QQuickView::SizeRootObjectToView);
+    //    irc->show();
+
+    /*
+
+    RestRequestsClient *client = new RestRequestsClient();
+
+
+    client->queryList();
+*/
+
+#ifdef CONFIG_GUITEST
+    // Instantiate and run tests
+    //GuiTests tests(mainWindow->getWindow());
+    SpixGTest tests(mainWindow, mainWindow->getWindow(), argc, argv);
+    auto bot = new spix::QtQmlBot();
+    bot->runTestServer(tests);
+#endif // CONFIG_GUITEST
+
+    int result = app.exec();
+
+#ifdef CONFIG_GUITEST
+    return tests.testResult();
+#else
+    return result;
+#endif
+}
+
+void registerQmlTypes()
+{
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Registering model objects.");
+
+    //#ifdef CONFIG_CONNECTED
+    //qmlRegisterUncreatableType<Tucuxi::Gui::GuiUtils::PartialRequestListModel>("ezechiel", 1, 0, "PartialRequestListModel", QObject::tr("Cannot instantiate type 'PartialRequestListModel'"));
+    qmlRegisterType<Tucuxi::Gui::GuiUtils::PartialRequestListModel>("ezechiel", 1, 0, "PartialRequestListModel");
+//#endif // CONFIG_CONNECTED
+//    qmlRegisterUncreatableType<PracticianListModel>("ezechiel", 1, 0, "PracticianListModel", QObject::tr("Cannot instantiate type 'PracticianListModel'"));
+
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Registering other types.");
+    qmlRegisterType<Tucuxi::Gui::GuiUtils::ProxyModelFilter>("ezechiel", 1, 0, "ProxyModelFilter");
+
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Registering QML singletons.");
+    qmlRegisterSingletonType(QUrl("qrc:/controls/Status.qml"), "guiutils.qml.controls", 1, 0, "Status");
+    qmlRegisterSingletonType(QUrl("qrc:/controls/ToolTips.qml"), "guiutils.qml.controls", 1, 0, "ToolTips");
+    qmlRegisterSingletonType(QUrl("qrc:/styles/Style.qml"), "guiutils.qml.styles", 1, 0, "Style");
+
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Registering QML components.");
+    qmlRegisterType(QUrl("qrc:/windows/MainWindow.qml"), "guiutils.qml.windows", 1, 0, "MainWindow");
+    qmlRegisterType(QUrl("qrc:/windows/StartupWindow.qml"), "guiutils.qml.windows", 1, 0, "StartupWindow");
+    qmlRegisterType(QUrl("qrc:/controls/AdjustmentTab.qml"), "guiutils.qml.controls", 1, 0, "AdjustmentTab");
+    qmlRegisterType(QUrl("qrc:/controls/ApplicationBar.qml"), "guiutils.qml.controls", 1, 0, "ApplicationBar");
+    qmlRegisterType(
+            QUrl("qrc:/controls/ApplicationBarButton.qml"), "guiutils.qml.controls", 1, 0, "ApplicationBarButton");
+    qmlRegisterType(QUrl("qrc:/controls/Chart.qml"), "guiutils.qml.controls", 1, 0, "Chart");
+    qmlRegisterType(QUrl("qrc:/controls/CovariateTab.qml"), "guiutils.qml.controls", 1, 0, "CovariateTab");
+    qmlRegisterType(QUrl("qrc:/controls/DatePicker.qml"), "guiutils.qml.controls", 1, 0, "DatePicker");
+    qmlRegisterType(QUrl("qrc:/controls/DemoBanner.qml"), "guiutils.qml.controls", 1, 0, "DemoBanner");
+    qmlRegisterType(QUrl("qrc:/controls/DosageTab.qml"), "guiutils.qml.controls", 1, 0, "DosageTab");
+    qmlRegisterType(QUrl("qrc:/controls/DrugTab.qml"), "guiutils.qml.controls", 1, 0, "DrugTab");
+    qmlRegisterType(
+            QUrl("qrc:/controls/FlowInformationPanel.qml"), "guiutils.qml.controls", 1, 0, "FlowInformationPanel");
+    qmlRegisterType(QUrl("qrc:/controls/Flow.qml"), "guiutils.qml.controls", 1, 0, "Flow");
+    qmlRegisterType(QUrl("qrc:/controls/StartupScreen.qml"), "guiutils.qml.controls", 1, 0, "Launch");
+    qmlRegisterType(QUrl("qrc:/controls/FlowMenu.qml"), "guiutils.qml.controls", 1, 0, "FlowMenu");
+    qmlRegisterType(QUrl("qrc:/controls/FlowMenuButton.qml"), "guiutils.qml.controls", 1, 0, "FlowMenuButton");
+    qmlRegisterType(QUrl("qrc:/controls/MeasureTab.qml"), "guiutils.qml.controls", 1, 0, "MeasureTab");
+    qmlRegisterType(QUrl("qrc:/controls/PatientTab.qml"), "guiutils.qml.controls", 1, 0, "PatientTab");
+    //#ifdef CONFIG_CONNECTED
+    qmlRegisterType(QUrl("qrc:/controls/RequestList.qml"), "guiutils.qml.controls", 1, 0, "RequestList");
+    //#endif // CONFIG_CONNECTED
+    qmlRegisterType(QUrl("qrc:/controls/TargetTab.qml"), "guiutils.qml.controls", 1, 0, "TargetTab");
+    qmlRegisterType(QUrl("qrc:/controls/TimePicker.qml"), "guiutils.qml.controls", 1, 0, "TimePicker");
+    qmlRegisterType(QUrl("qrc:/controls/ValidationTab.qml"), "guiutils.qml.controls", 1, 0, "ValidationTab");
+}
+
+void registerMetaTypes()
+{
     qRegisterMetaType<Tucuxi::Gui::Core::PredictionResult*>("PredictionResult*");
-    qRegisterMetaType<Tucuxi::Gui::Core::PercentileData*>("PercentilePair*");
+    qRegisterMetaType<Tucuxi::Gui::Core::PercentileData*>("PercentileData*");
     qRegisterMetaType<Tucuxi::Gui::Core::PercentileDataList*>("PercentileDataList*");
     qRegisterMetaType<Tucuxi::Gui::Core::Predictive*>("Predictive*");
     qRegisterMetaType<Tucuxi::Gui::Core::PredictionData*>("PredictionData*");
@@ -234,7 +402,7 @@ int main(int argc, char* argv[])
     qRegisterMetaType<Tucuxi::Gui::Admin::InterpretationAnalysis*>("InterpretationAnalysis*");
     qRegisterMetaType<Tucuxi::Gui::Core::TargetList*>("TargetList*");
     qRegisterMetaType<Tucuxi::Gui::Core::Unit>("Unit");
-    qRegisterMetaType<Tucuxi::Gui::Core::DrugModelList*>("DrugList*");
+    qRegisterMetaType<Tucuxi::Gui::Core::DrugModelList*>("DrugModelList*");
     qRegisterMetaType<Tucuxi::Gui::Core::ActiveSubstance*>("ActiveSubstance*");
     qRegisterMetaType<Tucuxi::Gui::Core::ActiveSubstanceList*>("ActiveSubstanceList*");
     qRegisterMetaType<Tucuxi::Gui::Core::LightActiveSubstance*>("LightActiveSubstance*");
@@ -279,8 +447,7 @@ int main(int argc, char* argv[])
     qRegisterMetaType<Tucuxi::Gui::Core::Bsv*>("Bsv*");
     qRegisterMetaType<Tucuxi::Gui::Core::Parameter*>("Parameter*");
     qRegisterMetaType<Tucuxi::Gui::Core::ParameterSet*>("ParameterSet*");
-    qRegisterMetaType<Tucuxi::Gui::Core::Parameters*>("ParameterList*");
-    qRegisterMetaType<Tucuxi::Gui::Core::DrugTreatment*>("DrugTreatment*");
+    qRegisterMetaType<Tucuxi::Gui::Core::Parameters*>("Parameters*");
     qRegisterMetaType<Tucuxi::Gui::Core::StandardTreatment*>("StandardTreatment*");
     qRegisterMetaType<Tucuxi::Gui::GuiUtils::DrugVariateInfo*>("DrugVariateInfo*");
     qRegisterMetaType<Tucuxi::Gui::GuiUtils::DrugVariateInfoList*>("DrugVariateInfoList*");
@@ -296,7 +463,7 @@ int main(int argc, char* argv[])
     qRegisterMetaType<Tucuxi::Gui::Core::ErrorModel*>("ErrorModel*");
     qRegisterMetaType<Tucuxi::Gui::Core::MetaData*>("MetaData*");
     qRegisterMetaType<Tucuxi::Gui::Core::Prediction*>("Prediction*");
-    qRegisterMetaType<Tucuxi::Gui::Core::DrugResponseAnalysis*>("Analysis*");
+    qRegisterMetaType<Tucuxi::Gui::Core::DrugResponseAnalysis*>("DrugResponseAnalysis*");
     qRegisterMetaType<Tucuxi::Gui::Core::OperableAmount*>("OperableAmount*");
     qRegisterMetaType<Tucuxi::Gui::Core::OperationType>("OperationType");
     qRegisterMetaType<Tucuxi::Gui::Core::OperableValue*>("OperableValue*");
@@ -320,14 +487,16 @@ int main(int argc, char* argv[])
     qRegisterMetaType<Tucuxi::Gui::Admin::SentencesPalettes*>("SentencesPalettes*");
     qRegisterMetaType<Tucuxi::Gui::Admin::Section*>("Section*");
     //qRegisterMetaType<QList<Section*>*>("QList<Section*>*");
+    qRegisterMetaType<Tucuxi::Gui::Core::IntList>("IntList");
+}
 
+void registerQmlUncreatableTypes()
+{
     qmlRegisterUncreatableType<Tucuxi::Gui::Admin::SentencesPalettes>(
             "ezechiel", 1, 0, "SentencesPalettes", QObject::tr("Cannot instantiate type 'SentencesPalettes'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Admin::Section>(
             "ezechiel", 1, 0, "Section", QObject::tr("Cannot instantiate type 'Section'"));
     //qmlRegisterUncreatableType<QList<Section*>>("ezechiel", 1, 0, "QList<Section*>", QObject::tr("Cannot instantiate type 'QList<Section*>'"));
-
-    qRegisterMetaType<Tucuxi::Gui::Core::IntList>("IntList");
     qmlRegisterUncreatableType<Tucuxi::Gui::Admin::InterpretationRequest>(
             "ezechiel", 1, 0, "InterpretationRequest", QObject::tr("Cannot instantiate type 'InterpretationRequest'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Admin::Patient>(
@@ -444,14 +613,6 @@ int main(int argc, char* argv[])
             "ezechiel", 1, 0, "DrugTabController", QObject::tr("Cannot instantiate type 'DrugTabController'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::GuiUtils::MainWindowController>(
             "ezechiel", 1, 0, "MainWindowController", QObject::tr("Cannot instantiate type 'MainWindowController'"));
-
-    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Registering model objects.");
-
-    //#ifdef CONFIG_CONNECTED
-    //qmlRegisterUncreatableType<Tucuxi::Gui::GuiUtils::PartialRequestListModel>("ezechiel", 1, 0, "PartialRequestListModel", QObject::tr("Cannot instantiate type 'PartialRequestListModel'"));
-    qmlRegisterType<Tucuxi::Gui::GuiUtils::PartialRequestListModel>("ezechiel", 1, 0, "PartialRequestListModel");
-//#endif // CONFIG_CONNECTED
-//    qmlRegisterUncreatableType<PracticianListModel>("ezechiel", 1, 0, "PracticianListModel", QObject::tr("Cannot instantiate type 'PracticianListModel'"));
 #ifdef CONFIG_CONNECTED
     qmlRegisterUncreatableType<Tucuxi::Gui::GuiUtils::RequestsController>(
             "ezechiel", 1, 0, "RequestsController", QObject::tr("Cannot instantiate type 'RequestsController'"));
@@ -467,13 +628,12 @@ int main(int argc, char* argv[])
     //    qmlRegisterUncreatableType<TargetListModel>("ezechiel", 1, 0, "TargetListModel", QObject::tr("Cannot instantiate type 'TargetListModel'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::GuiUtils::StartupWindow>(
             "ezechiel", 1, 0, "StartupWindow", QObject::tr("Cannot instantiate type 'StartupWindow'"));
-
     qmlRegisterUncreatableType<Tucuxi::Gui::Core::PredictionResult>(
             "ezechiel", 1, 0, "PredictionResult", QObject::tr("Cannot instantiate type 'PredictionResult'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Core::PercentileData>(
-            "ezechiel", 1, 0, "PercentilePair", QObject::tr("Cannot instantiate type 'PercentilePair'"));
+            "ezechiel", 1, 0, "PercentilePair", QObject::tr("Cannot instantiate type 'PercentileData'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Core::PercentileDataList>(
-            "ezechiel", 1, 0, "PercentileDataList", QObject::tr("Cannot instantiate type 'PecentilePairs'"));
+            "ezechiel", 1, 0, "PercentileDataList", QObject::tr("Cannot instantiate type 'PercentileDataList'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Core::Predictive>(
             "ezechiel", 1, 0, "Predictive", QObject::tr("Cannot instantiate type 'Predictive'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Core::PredictionData>(
@@ -482,12 +642,12 @@ int main(int argc, char* argv[])
             "ezechiel", 1, 0, "Points", QObject::tr("Cannot instantiate type 'Points'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Core::ChartData>(
             "ezechiel", 1, 0, "ChartData", QObject::tr("Cannot instantiate type 'ChartData'"));
-    qmlRegisterUncreatableType<Tucuxi::Gui::Core::CorePatient>(
-            "ezechiel", 1, 0, "CorePatient", QObject::tr("Cannot instantiate type 'CorePatient'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Admin::ValidationStatus>(
             "ezechiel", 1, 0, "Status", QObject::tr("Cannot instantiate type 'Status'"));
     qmlRegisterUncreatableType<Tucuxi::Gui::Admin::StepType>(
             "ezechiel", 1, 0, "StepType", QObject::tr("Cannot instantiate type 'StepType'"));
+<<<<<<< HEAD
+=======
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Registering other types.");
     qmlRegisterType<Tucuxi::Gui::GuiUtils::ProxyModelFilter>("ezechiel", 1, 0, "ProxyModelFilter");
@@ -545,6 +705,8 @@ int main(int argc, char* argv[])
     EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Options.");
     initResources();
     EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Resources.");
+    initLanguage();
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Language.");
 #ifdef CONFIG_CONNECTED
     initRestConfig();
     EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized REST configuration.");
@@ -623,6 +785,7 @@ int main(int argc, char* argv[])
     // delete mainWindow;
     return result;
 #endif
+>>>>>>> 600b0a9dc2b8d1ed3f88c285fc5448f7facb75b2
 }
 
 void parseOptions()
@@ -630,82 +793,79 @@ void parseOptions()
     QCommandLineParser parser;
     parser.setApplicationDescription("Tucuxi is a TDM software for pharmacologists");
 
+<<<<<<< HEAD
+    //const QCommandLineOption standaloneOption(
+    //        QStringList() << "a"
+    //                      << "standalone",
+    //        QCoreApplication::translate(
+    //                "main",
+    //                "Run Tucuxi as a standalone software, effectively disabling any feature relying on retrieving medical data from a server."));
+=======
     const QCommandLineOption standaloneOption(
-            QStringList() << "a"
-                          << "standalone",
+            QStringList() << "a" << "standalone",
             QCoreApplication::translate(
                     "main",
                     "Run Tucuxi as a standalone software, effectively disabling any feature relying on retrieving medical data from a server."));
+>>>>>>> 600b0a9dc2b8d1ed3f88c285fc5448f7facb75b2
     const QCommandLineOption basePathOption(
-            QStringList() << "b"
-                          << "base-path",
+            QStringList() << "b" << "base-path",
             QCoreApplication::translate(
                     "main",
-                    "Set the base path of the medical institution's server from which interpretion request can be retrieved."),
+                    "Set the base path of the medical institution's server from which interpretation request can be retrieved."),
             "path",
             "/services");
     const QCommandLineOption cdssOnlyOption(
-            QStringList() << "c"
-                          << "cdssonly",
-            QCoreApplication::translate("main", "Run Tucuxi in CDSS-only mode."));
+            QStringList() << "c" << "cdssonly", QCoreApplication::translate("main", "Run Tucuxi in CDSS-only mode."));
     const QCommandLineOption drugsPathOption(
-            QStringList() << "d"
-                          << "drugspath",
+            QStringList() << "d" << "drugspath",
             QCoreApplication::translate("main", "Drug files path."),
             "drugspath",
             CORE->path(Tucuxi::Gui::Core::Core::Drugs2));
     const QCommandLineOption listFileOption(
-            QStringList() << "f"
-                          << "listfile",
+            QStringList() << "f" << "listfile",
             QCoreApplication::translate(
                     "main",
                     "Set the file containing a list of pending requests. This option allows to try pending requests stored locally instead of by connecting to a REST server."),
             "listfile",
             "");
     const QCommandLineOption flatFileOption(
-            QStringList() << "i"
-                          << "flatfile",
+            QStringList() << "i" << "flatfile",
             QCoreApplication::translate(
                     "main",
                     "Set the file containing flat request. This option allows to start the software with flat requests"),
             "flatfile",
             "");
     const QCommandLineOption logRestOption(
-            QStringList() << "l"
-                          << "logrest",
+            QStringList() << "l" << "logrest",
             QCoreApplication::translate("main", "Set the path in which the REST logs will be stored."),
             "logrest",
             QApplication::applicationDirPath());
     const QCommandLineOption portOption(
-            QStringList() << "p"
-                          << "port",
+            QStringList() << "p" << "port",
             QCoreApplication::translate(
                     "main",
-                    "Set the port number of the medical institution's server from which interpretion request can be retrieved."),
+                    "Set the port number of the medical institution's server from which interpretation request can be retrieved."),
             "port",
             QString::number(8889));
     const QCommandLineOption requestFileOption(
-            QStringList() << "r"
-                          << "requestfile",
+            QStringList() << "r" << "requestfile",
             QCoreApplication::translate(
                     "main",
                     "Set the file containing single request. This option allows to start the software with a single request."),
             "requestfile",
             "");
     const QCommandLineOption schemeOption(
-            QStringList() << "s"
-                          << "scheme",
+            QStringList() << "s" << "scheme",
             QCoreApplication::translate(
                     "main",
-                    "Set the scheme of the medical institution's server from which interpretion request can be retrieved."),
+                    "Set the scheme of the medical institution's server from which interpretation request can be retrieved."),
             "scheme",
             "https");
     const QCommandLineOption hostOption(
-            QStringList() << "t"
-                          << "host",
+            QStringList() << "t" << "host",
             QCoreApplication::translate(
                     "main",
-                    "Set the host name of the medical institution's server from which interpretion request can be retrieved."),
+                    "Set the host name of the medical institution's server from which interpretation request can be retrieved."),
             "host",
             "ezecs1");
     const QCommandLineOption logMessagesInFileOption(
@@ -723,6 +883,10 @@ void parseOptions()
     const QCommandLineOption noGroupIntakeOption(
             QStringList() << "nogroupintake",
             QCoreApplication::translate("main", "Do not group intake when imported from flat request file"));
+    const QCommandLineOption appLanguage(
+            QStringList() << "lang",
+            QCoreApplication::translate("main", "Set the application language"),
+            QCoreApplication::translate("main", "language"));
 
     parser.addOption(basePathOption);
     parser.addOption(cdssOnlyOption);
@@ -739,6 +903,7 @@ void parseOptions()
     parser.addOption(drugsPathOption);
     parser.addOption(tqfLoggerOption);
     parser.addOption(noGroupIntakeOption);
+    parser.addOption(appLanguage);
     const QCommandLineOption versionOption = parser.addVersionOption();
 
     parser.parse(QCoreApplication::arguments());
@@ -770,7 +935,7 @@ void parseOptions()
 
     //ToDo: set the standalone option in the settings, and disable request list
     //and other network related features
-    Q_UNUSED(standaloneOption);
+    // Q_UNUSED(standaloneOption);
 
     Tucuxi::Gui::GuiUtils::AppGlobals* appGlobals = Tucuxi::Gui::GuiUtils::AppGlobals::getInstance();
 
@@ -784,6 +949,11 @@ void parseOptions()
     }
     if (parser.isSet(cdssOnlyOption)) {
         appGlobals->setCdssOnly(true);
+    }
+
+    if (parser.isSet(appLanguage)) {
+        QString lang = parser.value(appLanguage);
+        CORE->setLanguage(lang);
     }
 
 
@@ -854,3 +1024,21 @@ void initRestConfig()
     delete restConfig;
 }
 #endif // CONFIG_CONNECTED
+
+void initLanguage()
+{
+    // Set the path to the translation files
+    // translation files are available as resources in the i18n prefix
+    CORE->setPath(Tucuxi::Gui::Core::Core::PathType::Translations, ":/i18n/");
+
+    // Set language and load translators for the given language
+    QDir translationDir(":/i18n");
+    QStringList translationFiles = translationDir.entryList(QStringList({"*_" + CORE->language() + ".qm"}));
+
+    for (auto filename_i = translationFiles.begin(); filename_i != translationFiles.end(); ++filename_i) {
+        auto c_index = (*filename_i).indexOf("_");
+        *filename_i = (*filename_i).left(c_index);
+    }
+
+    CORE->setTranslators(translationFiles, CORE->language());
+}

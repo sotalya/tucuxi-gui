@@ -520,8 +520,9 @@ DialogBase {
                             }
 
                             EntityLabel {
-                                Layout.preferredWidth: 180
+                                Layout.preferredWidth: 250
                                 text: qsTr("(Restart application to apply)")
+                                wrapMode: Text.WordWrap
                             }
                         }
                     }

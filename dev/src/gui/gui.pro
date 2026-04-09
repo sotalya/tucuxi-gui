@@ -43,6 +43,10 @@ config_guitest {
     QT += testlib
 }
 
+config_unittest {
+    include($$PWD/../../test/unit/tucuxi-gui-unittest.pri)
+}
+
 include($${TUCUXIROOTDIR}/make/qtcreator/includepaths.pri)
 
 SOURCES += src/main.cpp \

@@ -33,7 +33,7 @@ Item {
         anchors.left: parent.left
         anchors.topMargin:  topMargin
         anchors.leftMargin: leftMargin
-        text: patientName === "" ? "select a patient..." : patientName
+        text: patientName === "" ? qsTr("select a patient...") : patientName
         elide: Text.ElideRight
         color: Style.flow.foreground.information
         font.family:    Style.flow.font.information
@@ -81,7 +81,7 @@ Item {
         anchors.left:    parent.left
         anchors.bottomMargin: bottomMargin
         anchors.leftMargin:   leftMargin
-        text: drugName === "" ? "select a drug..." : drugName
+        text: drugName === "" ? qsTr("select a drug...") : drugName
         elide: Text.ElideRight
         color: Style.flow.foreground.information
         font.family:    Style.flow.font.information

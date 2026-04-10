@@ -13,7 +13,7 @@ Window {
     id: calendarWindow
     visible: false
     modality: Qt.ApplicationModal
-    title: "Calendar"
+    title: qsTr("Calendar")
     flags: Qt.Window | Qt.WindowTitleHint | Qt.CustomizeWindowHint | Qt.MSWindowsFixedSizeDialogHint
     width: 350
     height: 300
@@ -138,7 +138,7 @@ Window {
 
             Button {
                 Layout.fillWidth:  true
-                text: "Ok"
+                text: qsTr("Ok")
                 onClicked: {
                     accepted(new Date(datePicker.selectedTime))
                     close()
@@ -146,7 +146,7 @@ Window {
             }
             Button {
                 Layout.fillWidth:  true
-                text: "Cancel"
+                text: qsTr("Cancel")
                 onClicked: {
                     close()
                 }

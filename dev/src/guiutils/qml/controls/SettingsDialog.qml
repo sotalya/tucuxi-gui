@@ -13,7 +13,7 @@ import ezechiel
 
 DialogBase {
     id: root
-    title: "Application settings"
+    title: qsTr("Application settings")
     width: 600
     height: 440
 
@@ -81,6 +81,8 @@ DialogBase {
             else {
                 appGlobals.cdssOnly = false;
             }
+
+            appGlobals.setLanguage(language.currentValue);
         }
     }
 
@@ -121,6 +123,8 @@ DialogBase {
 
         pathChanged = false
         cdssPathChanged = false
+
+        language.currentValue = appGlobals.getLanguage();
     }
 
     function loadAnalyst()
@@ -208,12 +212,12 @@ DialogBase {
                             spacing: 2
 
                             EntityLabel {
-                                text: "Title:"
+                                text: qsTr("Title:")
                             }
                             EntityTextField {
                                 id: analystTitle
                                 objectName: "analystTitle"
-                                placeholderText: "title"
+                                placeholderText: qsTr("title")
                                 Layout.maximumWidth: 40
                                 onTextChanged: interpretation.analyst.title = text
                             }
@@ -231,23 +235,23 @@ DialogBase {
                             spacing: 2
 
                             EntityLabel {
-                                text: "First name:"
+                                text: qsTr("First name:")
                             }
 
                             EntityTextField {
                                 id: analystFirstname
                                 objectName: "analystFirstname"
                                 Layout.fillWidth:  true
-                                placeholderText: "first name"
+                                placeholderText: qsTr("first name")
                             }
                             EntityLabel {
-                                text: "Last name:"
+                                text: qsTr("Last name:")
                                 Layout.preferredWidth: 100
                             }
                             EntityTextField {
                                 id: analystLastname
                                 objectName: "analystLastname"
-                                placeholderText: "last name"
+                                placeholderText: qsTr("last name")
                                 Layout.fillWidth:  true
                             }
                         }
@@ -259,24 +263,24 @@ DialogBase {
                             spacing: 2
 
                             EntityLabel {
-                                text: "Role:"
+                                text: qsTr("Role:")
                             }
                             EntityTextField {
                                 id: analystRole
                                 objectName: "analystRole"
                                 Layout.fillWidth:  true
-                                placeholderText: "role"
+                                placeholderText: qsTr("role")
                             }
 
                             EntityLabel {
-                                text: "Phone number:"
+                                text: qsTr("Phone number:")
                                 Layout.preferredWidth: 100
                             }
                             EntityTextField {
                                 id: analystPhone
                                 objectName: "analystPhone"
                                 Layout.fillWidth:  true
-                                placeholderText: "phone"
+                                placeholderText: qsTr("phone")
                             }
                         }
 
@@ -288,7 +292,7 @@ DialogBase {
 
                             EntityLabel {
                                 Layout.preferredWidth: 75
-                                text: "Affiliation:"
+                                text: qsTr("Affiliation:")
                             }
                             EntityTextField {
                                 id: analystAffiliation
@@ -307,7 +311,7 @@ DialogBase {
 
                             EntityLabel {
                                 Layout.preferredWidth: 75
-                                text: "Address:"
+                                text: qsTr("Address:")
                             }
                             EntityTextField {
                                 id: analystAddress
@@ -325,7 +329,7 @@ DialogBase {
                             spacing: 2
 
                             EntityLabel {
-                                text: "City:"
+                                text: qsTr("City:")
                             }
                             EntityTextField {
                                 id: analystCity
@@ -335,14 +339,14 @@ DialogBase {
                             }
 
                             EntityLabel {
-                                text: "Postcode:"
+                                text: qsTr("Postcode:")
                                 Layout.preferredWidth: 100
                             }
                             EntityTextField {
                                 id: analystPostcode
                                 objectName: "analystPostcode"
                                 Layout.fillWidth:  true
-                                placeholderText: "postcode"
+                                placeholderText: qsTr("postcode")
                             }
                         }
 
@@ -352,24 +356,24 @@ DialogBase {
                             spacing: 2
 
                             EntityLabel {
-                                text: "State:"
+                                text: qsTr("State:")
                             }
                             EntityTextField {
                                 id: analystState
                                 objectName: "analystState"
                                 Layout.fillWidth:  true
-                                placeholderText: "state"
+                                placeholderText: qsTr("state")
                             }
 
                             EntityLabel {
-                                text: "Country:"
+                                text: qsTr("Country:")
                                 Layout.preferredWidth: 100
                             }
                             EntityTextField {
                                 id: analystCountry
                                 objectName: "analystCountry"
                                 Layout.fillWidth:  true
-                                placeholderText: "country"
+                                placeholderText: qsTr("country")
                             }
                         }
                     }
@@ -399,11 +403,11 @@ DialogBase {
                         Layout.column:1
                         width: parent.width
                         height: parent.height
-
+            
                         RowLayout {
                             CheckBox {
                                 id: showProcessingTime
-                                text: "Show interpretation processing time when you validate?"
+                                text: qsTr("Show interpretation processing time when you validate?")
                                 checked: false // true
                                 enabled: !appMode.isDemo()
 
@@ -423,21 +427,21 @@ DialogBase {
 
                         CheckBox {
                             id: autoCalculation
-                            text: "Enable automatic computation?"
+                            text: qsTr("Enable automatic computation?")
                             checked: false // true
                             enabled: !appMode.isDemo()
                         }
 
                         CheckBox {
                             id: percentileCalculation
-                            text: "Enable percentile computation?"
+                            text: qsTr("Enable percentile computation?")
                             checked: false // true
                             enabled: !appMode.isDemo()
                         }
 
                         CheckBox {
                             id: cdssOnly
-                            text: "Cdss-only interface"
+                            text: qsTr("Cdss-only interface")
                             checked: false // true
                             enabled: !appMode.isDemo()
                         }
@@ -448,7 +452,7 @@ DialogBase {
 
                             EntityLabel {
                                 Layout.preferredWidth: 180
-                                text: "Template Report File Path"
+                                text: qsTr("Template Report File Path")
                             }
                             EntityTextField {
                                 id: templateReportPath
@@ -475,7 +479,7 @@ DialogBase {
 
                             EntityLabel {
                                 Layout.preferredWidth: 180
-                                text: "CDSS Reports Path"
+                                text: qsTr("CDSS Reports Path")
                             }
                             EntityTextField {
                                 id: cdssReportPath
@@ -493,6 +497,32 @@ DialogBase {
                             FolderDialog {
                                 id: folderDialog
                                 onAccepted: cdssReportPath.text = currentFolder.toString().substring(7)
+                            }
+                        }
+
+                        RowLayout {
+                            width: parent.width
+                            spacing: 2
+
+                            EntityLabel {
+                                Layout.preferredWidth: 180
+                                text: qsTr("Application Language")
+                            }
+
+                            ComboBox {
+                                id: language
+                                model: [
+                                    { value: "en", text: qsTr("English") },
+                                    { value: "fr", text: qsTr("French") }
+                                ]
+                                textRole: "text"
+                                valueRole: "value"
+                            }
+
+                            EntityLabel {
+                                Layout.preferredWidth: 250
+                                text: qsTr("(Restart application to apply)")
+                                wrapMode: Text.WordWrap
                             }
                         }
                     }
@@ -529,7 +559,7 @@ DialogBase {
 
                             EntityLabel {
                                 Layout.preferredWidth: 180
-                                text: "Sentences XML file saving path"
+                                text: qsTr("Sentences XML file saving path")
                             }
                             EntityTextField {
                                 id: xmlPathETF
@@ -542,7 +572,7 @@ DialogBase {
 
                         Button{
                             Layout.alignment: Qt.AlignHCenter
-                            text: "Import sentences"
+                            text: qsTr("Import sentences")
                             onClicked: {
                                 fileDialog.open();
                             }
@@ -594,7 +624,7 @@ DialogBase {
             }
             Button {
                 id: acceptBtn
-                text: "Ok"
+                text: qsTr("Ok")
                 objectName: "okSettings"
                 onClicked: {
                     if (pathChanged){
@@ -611,7 +641,7 @@ DialogBase {
             Button {
                 id: applyBtn
                 objectName: "applySettings"
-                text: "Apply"
+                text: qsTr("Apply")
                 onClicked: function() {
                     if (pathChanged){
                         if (sentencesPalettes.isPathExisting(xmlPathETF.text)){
@@ -623,7 +653,7 @@ DialogBase {
 
             Button {
                 id: cancelBtn
-                text: "Cancel"
+                text: qsTr("Cancel")
                 onClicked: function() {
                     self.exit(false);
                 }
@@ -635,8 +665,8 @@ DialogBase {
 
             MessageDialog {
                 id: messageDialog
-                title: "Warning"
-                text: "The path you want to use is already used. If you continue, the older file will be overwritten."
+                title: qsTr("Warning")
+                text: qsTr("The path you want to use is already used. If you continue, the older file will be overwritten.")
                 buttons: MessageDialog.Abort| MessageDialog.Yes
 
                 onAccepted: {
@@ -661,7 +691,7 @@ DialogBase {
 
     FileDialog {
         id: fileDialog
-        title: "Import"
+        title: qsTr("Import")
         folder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
         modality: Qt.WindowModal
         nameFilters: "*.xml"

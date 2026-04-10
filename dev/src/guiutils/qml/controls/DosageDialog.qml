@@ -11,7 +11,7 @@ import ezechiel
 
 DialogBase {
     id: root
-    title: "Dosage definition"
+    title: qsTr("Dosage definition")
     width: 600
     height: 400
 
@@ -209,7 +209,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Dose:"
+                    text: qsTr("Dose:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.dosageDialog.dose
                 }
@@ -227,7 +227,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Interval:"
+                    text: qsTr("Interval:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.dosageDialog.interval
                 }
@@ -246,7 +246,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Route:"
+                    text: qsTr("Route:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.dosageDialog.route
                 }
@@ -274,7 +274,7 @@ DialogBase {
                 id: infusionRow
                 spacing: 2
                 EntityLabel {
-                    text: "Infusion:"
+                    text: qsTr("Infusion:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.dosageDialog.infusion
                 }
@@ -294,7 +294,7 @@ DialogBase {
                 CheckBox {
                     id: atSteadyState
                     objectName: "atSteadyState"
-                    text: "At steady state?"
+                    text: qsTr("At steady state?")
                     checked: true
 
                     // For testing
@@ -323,7 +323,7 @@ DialogBase {
                 spacing: 2
                 EntityLabel {
                     Layout.preferredWidth: 100
-                    text: atSteadyState.checked ? "Last dose:" : "From:"
+                    text: atSteadyState.checked ? qsTr("Last dose:") : qsTr("From:")
                     tooltipText: atSteadyState.checked ? ToolTips.dosageDialog.date : ToolTips.dosageDialog.from
                 }
                 DatePicker {
@@ -335,7 +335,7 @@ DialogBase {
                     }
                 }
                 EntityLabel {
-                    text: "at:"
+                    text: qsTr("at:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 50
                 }
@@ -357,7 +357,7 @@ DialogBase {
 
                 EntityLabel {
                     Layout.preferredWidth: 100
-                    text: "To:"
+                    text: qsTr("To:")
                     tooltipText: ToolTips.dosageDialog.to
                 }
 /*
@@ -381,7 +381,7 @@ DialogBase {
                             //isEnabled: noEndDateRadio.checked === false
                         }
                         EntityLabel {
-                            text: "at:"
+                            text: qsTr("at:")
                             horizontalAlignment: Text.AlignRight
                             Layout.preferredWidth: 50
                         }
@@ -402,7 +402,7 @@ DialogBase {
             EntityLabel {
                 id: overlappingLabel
                 Layout.preferredWidth: 200
-                text: "Dates overlapping an other dosages"
+                text: qsTr("Dates overlapping an other dosages")
                 visible: false
                 color: "red"
             }
@@ -411,7 +411,7 @@ DialogBase {
                 spacing: 10
                 Button {
                     id: acceptBtn
-                    text: "Ok"
+                    text: qsTr("Ok")
                     objectName: "okDosage"
                     Layout.preferredWidth: 125
                     onClicked: function() {
@@ -423,7 +423,7 @@ DialogBase {
                 Button {
                     id: applyBtn
                     objectName: "applyDosage"
-                    text: "Apply"
+                    text: qsTr("Apply")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         root.apply()
@@ -432,7 +432,7 @@ DialogBase {
                 Button {
                     id: cancelBtn
                     objectName: "cancelDosage"
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         root.exit(false);

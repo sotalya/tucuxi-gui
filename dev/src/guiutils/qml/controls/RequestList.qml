@@ -55,13 +55,13 @@ Item {
                         Layout.maximumWidth: 50
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
-                        text: "Drug:"
+                        text: qsTr("Drug:")
                     }
 
                     TextField {
                         Layout.fillWidth: true
                         verticalAlignment: Text.AlignVCenter
-                        placeholderText: "drug"
+                        placeholderText: qsTr("drug")
                         onTextChanged: drugFilter.setRegExp(text)
                     }
 
@@ -93,7 +93,7 @@ Item {
                         Layout.maximumWidth: 75
                         horizontalAlignment: Text.Center
                         verticalAlignment: Text.AlignVCenter
-                        text: "refresh..."
+                        text: qsTr("refresh...")
                         color: "blue"
                         font.underline: true
 
@@ -112,7 +112,7 @@ Item {
                         Layout.maximumWidth: 75
                         horizontalAlignment: Text.Center
                         verticalAlignment: Text.AlignVCenter
-                        text: "more filters..."
+                        text: qsTr("more filters...")
                         color: "blue"
                         font.underline: true
 
@@ -152,14 +152,14 @@ Item {
                         Layout.maximumWidth: 50
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
-                        text: "ID:"
+                        text: qsTr("ID:")
                     }
 
                     TextField {
                         Layout.minimumWidth: 75
                         Layout.maximumWidth: 75
                         verticalAlignment: Text.AlignVCenter
-                        placeholderText : "request id"
+                        placeholderText : qsTr("request id")
                         onTextChanged: requestIdFilter.setRegExp(text)
                     }
 
@@ -168,14 +168,14 @@ Item {
                         Layout.maximumWidth: 75
                         verticalAlignment: Text.AlignVCenter
                         horizontalAlignment: Text.AlignRight
-                        text: "First Name:"
+                        text: qsTr("First Name:")
                     }
 
                     TextField {
                         Layout.minimumWidth: 75
                         Layout.maximumWidth: 75
                         verticalAlignment: Text.AlignVCenter
-                        placeholderText : "first name"
+                        placeholderText : qsTr("first name")
                         onTextChanged: firstNameFilter.setRegExp(text)
                     }
 
@@ -184,14 +184,14 @@ Item {
                         Layout.maximumWidth: 75
                         verticalAlignment: Text.AlignVCenter
                         horizontalAlignment: Text.AlignRight
-                        text: "Last Name:"
+                        text: qsTr("Last Name:")
                     }
 
                     TextField {
                         Layout.minimumWidth: 75
                         Layout.maximumWidth: 75
                         verticalAlignment: Text.AlignVCenter
-                        placeholderText : "last name"
+                        placeholderText : qsTr("last name")
                         onTextChanged: lastNameFilter.setRegExp(text)
                     }
 
@@ -200,14 +200,14 @@ Item {
                         Layout.maximumWidth: 75
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
-                        text: "Institute:"
+                        text: qsTr("Institute:")
                     }
 
                     TextField {
                         Layout.minimumWidth: 100
                         Layout.maximumWidth: 100
                         verticalAlignment: Text.AlignVCenter
-                        placeholderText : "institute"
+                        placeholderText : qsTr("institute")
                         onTextChanged: instituteFilter.setRegExp(text)
                     }
 
@@ -216,13 +216,13 @@ Item {
                         Layout.maximumWidth: 50
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
-                        text: "Status:"
+                        text: qsTr("Status:")
                     }
 
                     TextField {
                         Layout.fillWidth: true
                         verticalAlignment: Text.AlignVCenter
-                        placeholderText : "status"
+                        placeholderText : qsTr("status")
                         onTextChanged: statusFilter.setRegExp(text)
                     }
                 }
@@ -236,7 +236,7 @@ Item {
                     opacity: 0
 
                     EntityLabel {
-                        text: "From:"
+                        text: qsTr("From:")
                     }
                     DatePicker {
                         id: fromDateInput
@@ -248,7 +248,7 @@ Item {
                     }
 
                     EntityLabel {
-                        text: "To:"
+                        text: qsTr("To:")
                     }
                     DatePicker {
                         id: toDateInput

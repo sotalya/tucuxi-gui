@@ -63,7 +63,7 @@ Rectangle {
         anchors.margins: 5
 
         EntityTitle {
-            label.text: "Active substance"
+            label.text: qsTr("Active substance")
             id: drugListExpandHeader
             tooltipText: ToolTips.drugTab.activeSubstanceTitle
         }
@@ -136,7 +136,7 @@ Rectangle {
         }
 
         EntityTitle {
-            label.text: "Domain"
+            label.text: qsTr("Domain")
             id: domainListExpandHeader
             tooltipText: ToolTips.drugTab.domainTitle
         }
@@ -199,7 +199,7 @@ Rectangle {
         }
 
         EntityTitle {
-            label.text: "Study"
+            label.text: qsTr("Study")
             id: studyListExpandHeader
             tooltipText: ToolTips.drugTab.studyTitle
         }

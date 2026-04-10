@@ -131,7 +131,7 @@ Rectangle {
 
 
                                 EntityLabel {
-                                    text: "Adjust at:"
+                                    text: qsTr("Adjust at:")
                                     Layout.preferredWidth: 75
                                     tooltipText : ToolTips.adjustmentTab.adjustmentTime
                                 }
@@ -201,7 +201,7 @@ Rectangle {
                             Button {
                                 id: launchCdssButton
                                 Layout.alignment: Qt.AlignTop
-                                text: "Launch Report Generation"
+                                text: qsTr("Launch Report Generation")
                                 implicitWidth: 200
                                 onClicked: interpretationController.launchCdss()
                                 visible: appGlobals.cdssOnly
@@ -217,7 +217,7 @@ Rectangle {
                                     id: withLoadingDose
                                     objectName: "withLoadingDose"
 
-                                    text: "Loading dose?"
+                                    text: qsTr("Loading dose?")
                                     checked: adjustmentTabController.adjustmentWithLoadingDose
                                     onCheckStateChanged: adjustmentTabController.adjustmentWithLoadingDose = checked
 
@@ -240,7 +240,7 @@ Rectangle {
                                 CheckBox {
                                     id: withRestPeriod
                                     objectName: "withRestPeriod"
-                                    text: "Rest period?"
+                                    text: qsTr("Rest period?")
                                     checked: adjustmentTabController.adjustmentWithRestPeriod
                                     onCheckStateChanged: adjustmentTabController.adjustmentWithRestPeriod = checked
 
@@ -272,7 +272,7 @@ Rectangle {
         *******************************************************************************/
 
         EntityTitle {
-            label.text: "Suggested Adjustments"
+            label.text: qsTr("Suggested Adjustments")
             id: suggestedExpandHeader
             expanded: true
             tooltipText : ToolTips.adjustmentTab.suggestedListTitle
@@ -291,16 +291,16 @@ Rectangle {
 
                 EntityListHeader {
                     id: adjustmentListHeaders
-                    EntityListHeaderItem { Layout.preferredWidth: 115; label.text: "From"; tooltipText : ToolTips.adjustmentTab.from }
-                    EntityListHeaderItem { Layout.preferredWidth: 115; Layout.fillWidth: true; label.text: "To"; tooltipText : ToolTips.adjustmentTab.to }
-                    EntityListHeaderItem { Layout.preferredWidth: 85; label.text: "Dose"; tooltipText : ToolTips.adjustmentTab.dose }
-                    EntityListHeaderItem { Layout.preferredWidth: 85; label.text: "Interval"; tooltipText : ToolTips.adjustmentTab.interval }
-                    EntityListHeaderItem { Layout.preferredWidth: 85; label.text: "Infusion"; tooltipText : ToolTips.adjustmentTab.infusion }
+                    EntityListHeaderItem { Layout.preferredWidth: 115; label.text: qsTr("From"); tooltipText : ToolTips.adjustmentTab.from }
+                    EntityListHeaderItem { Layout.preferredWidth: 115; Layout.fillWidth: true; label.text: qsTr("To"); tooltipText : ToolTips.adjustmentTab.to }
+                    EntityListHeaderItem { Layout.preferredWidth: 85; label.text: qsTr("Dose"); tooltipText : ToolTips.adjustmentTab.dose }
+                    EntityListHeaderItem { Layout.preferredWidth: 85; label.text: qsTr("Interval"); tooltipText : ToolTips.adjustmentTab.interval }
+                    EntityListHeaderItem { Layout.preferredWidth: 85; label.text: qsTr("Infusion"); tooltipText : ToolTips.adjustmentTab.infusion }
                     /*
                     EntityListHeaderItem { Layout.preferredWidth: 85; label.text: "Value" }
                     EntityListHeaderItem { Layout.preferredWidth: 85; label.text: "Score" }
                     */
-                    EntityListHeaderItem { Layout.preferredWidth: 30; label.text: "Info"; tooltipText : ToolTips.adjustmentTab.info }
+                    EntityListHeaderItem { Layout.preferredWidth: 30; label.text: qsTr("Info"); tooltipText : ToolTips.adjustmentTab.info }
                     EntityListHeaderItem { Layout.preferredWidth: 30 }
                 },
 
@@ -423,7 +423,7 @@ Rectangle {
 
                     MessageDialog {
                          id: messageDialog
-                         title: "Target details"
+                         title: qsTr("Target details")
                          text: ""
                      }
 
@@ -449,7 +449,7 @@ Rectangle {
         Adjustments list
         *******************************************************************************/
         EntityTitle {
-            label.text: "Adjustment"
+            label.text: qsTr("Adjustment")
             id: manualExpandHeader
             expanded: true
             tooltipText: ToolTips.adjustmentTab.adjustmentListTitle
@@ -467,12 +467,12 @@ Rectangle {
                 RowLayout {
                     id: manualAdjustmentListHeaders
                     spacing: 2
-                    EntityListHeaderItem { Layout.preferredWidth: 80; label.text: "Type"; tooltipText: ToolTips.adjustmentTab.type }
-                    EntityListHeaderItem { Layout.preferredWidth: 115; label.text: "From"; tooltipText: ToolTips.adjustmentTab.from }
-                    EntityListHeaderItem { Layout.preferredWidth: 115; Layout.fillWidth: true; label.text: "To"; tooltipText: ToolTips.adjustmentTab.to }
-                    EntityListHeaderItem { Layout.preferredWidth: 60; label.text: "Dose"; tooltipText: ToolTips.adjustmentTab.dose }
-                    EntityListHeaderItem { Layout.preferredWidth: 80; label.text: "Interval"; tooltipText: ToolTips.adjustmentTab.interval }
-                    EntityListHeaderItem { Layout.preferredWidth: 80; label.text: "Duration"; tooltipText: ToolTips.adjustmentTab.infusion }
+                    EntityListHeaderItem { Layout.preferredWidth: 80; label.text: qsTr("Type"); tooltipText: ToolTips.adjustmentTab.type }
+                    EntityListHeaderItem { Layout.preferredWidth: 115; label.text: qsTr("From"); tooltipText: ToolTips.adjustmentTab.from }
+                    EntityListHeaderItem { Layout.preferredWidth: 115; Layout.fillWidth: true; label.text: qsTr("To"); tooltipText: ToolTips.adjustmentTab.to }
+                    EntityListHeaderItem { Layout.preferredWidth: 60; label.text: qsTr("Dose"); tooltipText: ToolTips.adjustmentTab.dose }
+                    EntityListHeaderItem { Layout.preferredWidth: 80; label.text: qsTr("Interval"); tooltipText: ToolTips.adjustmentTab.interval }
+                    EntityListHeaderItem { Layout.preferredWidth: 80; label.text: qsTr("Duration"); tooltipText: ToolTips.adjustmentTab.infusion }
                     EntityListHeaderImage { }
                     EntityListHeaderImage {
                         objectName: "addAdjustment"

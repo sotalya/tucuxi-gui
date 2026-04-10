@@ -92,6 +92,81 @@ set(GUIUTILS_FORM_FILES
     src/widgets/validatedrugdialog.ui
 )
 
+set(GUIUTILS_QML_FILES
+    qml/controls/AdjustmentDialog.qml
+    qml/controls/AdjustmentTab.qml
+    qml/controls/ApplicationBarButton.qml
+    qml/controls/ApplicationBar.qml
+    qml/controls/Chart.qml
+    qml/controls/CovariateDialog.qml
+    qml/controls/CovariateTab.qml
+    qml/controls/DatePicker.qml
+    qml/controls/DemoBanner.qml
+    qml/controls/DialogBase.qml
+    qml/controls/DosageDialog.qml
+    qml/controls/DosageTab.qml
+    qml/controls/DrugInfo.qml
+    qml/controls/DrugTab.qml
+    qml/controls/EntityBlockEnd.qml
+    qml/controls/EntityBlock.qml
+    qml/controls/EntityCheckBox.qml
+    qml/controls/EntityComboBox.qml
+    qml/controls/EntityHeaderEnd.qml
+    qml/controls/EntityLabel.qml
+    qml/controls/EntityListDelegateItem.qml
+    qml/controls/EntityListDelegate.qml
+    qml/controls/EntityListHeaderImage.qml
+    qml/controls/EntityListHeaderItem.qml
+    qml/controls/EntityListHeader.qml
+    qml/controls/EntityListImage.qml
+    qml/controls/EntityList.qml
+    qml/controls/EntityListView.qml
+    qml/controls/EntitySpinBoxList.qml
+    qml/controls/EntitySpinBox.qml
+    qml/controls/EntityTextField.qml
+    qml/controls/EntityTitle.qml
+    qml/controls/EntityToolTip.qml
+    qml/controls/EntityView.qml
+    qml/controls/FlowInformationPanel.qml
+    qml/controls/FlowMenuButton.qml
+    qml/controls/FlowMenu.qml
+    qml/controls/Flow.qml
+    qml/controls/GraphSettingsDialog.qml
+    qml/controls/MeasureDialog.qml
+    qml/controls/MeasureTab.qml
+    qml/controls/PatientTab.qml
+    qml/controls/RawRequest.qml
+    qml/controls/ReportTab.qml
+    qml/controls/RequestList.qml
+    qml/controls/SentencePaletteDialog.qml
+    qml/controls/SentenceShortcutDialog.qml
+    qml/controls/SettingsDialog.qml
+    qml/controls/Status.qml
+    qml/controls/TargetDialog.qml
+    qml/controls/TargetTab.qml
+    qml/controls/TimePicker.qml
+    qml/controls/TooltipArea.qml
+    qml/controls/ToolTips.qml
+    qml/controls/TucuButton.qml
+    qml/controls/TucuCalendar.qml
+    qml/controls/UncastedListView.qml
+    qml/controls/ValidationTab.qml
+    qml/controls/ValidationTextDialog.qml
+    qml/controls/WelcomeInfo.qml
+
+    qml/styles/Style.qml
+
+    qml/windows/MainWindowGuiTest.qml
+    qml/windows/MainWindow.qml
+    qml/windows/StartupButton.qml
+    qml/windows/StartupScreen.qml
+    qml/windows/StartupWindow.qml
+
+    qml/EntityTextValueEntry.qml
+    qml/GoodnessOfFitDialog.qml
+    qml/SampleTimePredictionDialog.qml
+)
+
 if(config_externalreport)
     # TODO Add externalreport configs
 endif(config_externalreport)
@@ -129,7 +204,7 @@ target_include_directories(guiutils
 set(translation_files
       trans/guiutils_fr.ts
 )
-qt_add_translations(guiutils TS_FILES ${translation_files})
+qt_add_translations(guiutils SOURCES ${GUIUTILS_QML_FILES} TS_FILES ${translation_files})
 
 target_link_libraries(guiutils
                 PRIVATE

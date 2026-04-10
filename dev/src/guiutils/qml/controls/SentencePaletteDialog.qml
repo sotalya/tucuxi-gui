@@ -135,7 +135,7 @@ DialogBase {
                             RowLayout{
                                 width: parent.width
                                 Label{
-                                    text: "Global"
+                                    text: qsTr("Global")
 
                                 }
                                 Rectangle{
@@ -145,7 +145,7 @@ DialogBase {
                                 CheckBox{
                                     id:globalCB
                                     checked: true
-                                    text: "Overall"
+                                    text: qsTr("Overall")
                                     visible: false
                                     enabled: false
                                 }
@@ -423,7 +423,7 @@ DialogBase {
                 Button {
                     id: closeBtn
                     objectName: "validationCloseButton"
-                    text: "Close"
+                    text: qsTr("Close")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         sentencesPalettes.exportToXml();
@@ -433,7 +433,7 @@ DialogBase {
 
                 Button {
                     id: cancelBtn
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         if (inputText) {

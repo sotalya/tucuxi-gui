@@ -113,6 +113,7 @@
 
 void parseOptions();
 void initResources();
+void initLanguage();
 void registerMetaTypes();
 void registerQmlUncreatableTypes();
 void registerQmlTypes();
@@ -249,6 +250,8 @@ int main(int argc, char* argv[])
     EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Options.");
     initResources();
     EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Resources.");
+    initLanguage();
+    EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized Language.");
 #ifdef CONFIG_CONNECTED
     initRestConfig();
     EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Initialized REST configuration.");
@@ -335,8 +338,8 @@ void registerQmlTypes()
     //#ifdef CONFIG_CONNECTED
     //qmlRegisterUncreatableType<Tucuxi::Gui::GuiUtils::PartialRequestListModel>("ezechiel", 1, 0, "PartialRequestListModel", QObject::tr("Cannot instantiate type 'PartialRequestListModel'"));
     qmlRegisterType<Tucuxi::Gui::GuiUtils::PartialRequestListModel>("ezechiel", 1, 0, "PartialRequestListModel");
-//#endif // CONFIG_CONNECTED
-//    qmlRegisterUncreatableType<PracticianListModel>("ezechiel", 1, 0, "PracticianListModel", QObject::tr("Cannot instantiate type 'PracticianListModel'"));
+    //#endif // CONFIG_CONNECTED
+    //qmlRegisterUncreatableType<PracticianListModel>("ezechiel", 1, 0, "PracticianListModel", QObject::tr("Cannot instantiate type 'PracticianListModel'"));
 
     EXLOG(QtDebugMsg, Tucuxi::Gui::NOEZERROR, "Registering other types.");
     qmlRegisterType<Tucuxi::Gui::GuiUtils::ProxyModelFilter>("ezechiel", 1, 0, "ProxyModelFilter");
@@ -656,72 +659,61 @@ void parseOptions()
     //                "main",
     //                "Run Tucuxi as a standalone software, effectively disabling any feature relying on retrieving medical data from a server."));
     const QCommandLineOption basePathOption(
-            QStringList() << "b"
-                          << "base-path",
+            QStringList() << "b" << "base-path",
             QCoreApplication::translate(
                     "main",
                     "Set the base path of the medical institution's server from which interpretation request can be retrieved."),
             "path",
             "/services");
     const QCommandLineOption cdssOnlyOption(
-            QStringList() << "c"
-                          << "cdssonly",
-            QCoreApplication::translate("main", "Run Tucuxi in CDSS-only mode."));
+            QStringList() << "c" << "cdssonly", QCoreApplication::translate("main", "Run Tucuxi in CDSS-only mode."));
     const QCommandLineOption drugsPathOption(
-            QStringList() << "d"
-                          << "drugspath",
+            QStringList() << "d" << "drugspath",
             QCoreApplication::translate("main", "Drug files path."),
             "drugspath",
             CORE->path(Tucuxi::Gui::Core::Core::Drugs2));
     const QCommandLineOption listFileOption(
-            QStringList() << "f"
-                          << "listfile",
+            QStringList() << "f" << "listfile",
             QCoreApplication::translate(
                     "main",
                     "Set the file containing a list of pending requests. This option allows to try pending requests stored locally instead of by connecting to a REST server."),
             "listfile",
             "");
     const QCommandLineOption flatFileOption(
-            QStringList() << "i"
-                          << "flatfile",
+            QStringList() << "i" << "flatfile",
             QCoreApplication::translate(
                     "main",
                     "Set the file containing flat request. This option allows to start the software with flat requests"),
             "flatfile",
             "");
     const QCommandLineOption logRestOption(
-            QStringList() << "l"
-                          << "logrest",
+            QStringList() << "l" << "logrest",
             QCoreApplication::translate("main", "Set the path in which the REST logs will be stored."),
             "logrest",
             QApplication::applicationDirPath());
     const QCommandLineOption portOption(
-            QStringList() << "p"
-                          << "port",
+            QStringList() << "p" << "port",
             QCoreApplication::translate(
                     "main",
                     "Set the port number of the medical institution's server from which interpretation request can be retrieved."),
             "port",
             QString::number(8889));
     const QCommandLineOption requestFileOption(
-            QStringList() << "r"
-                          << "requestfile",
+            QStringList() << "r" << "requestfile",
             QCoreApplication::translate(
                     "main",
                     "Set the file containing single request. This option allows to start the software with a single request."),
             "requestfile",
             "");
     const QCommandLineOption schemeOption(
-            QStringList() << "s"
-                          << "scheme",
+            QStringList() << "s" << "scheme",
             QCoreApplication::translate(
                     "main",
                     "Set the scheme of the medical institution's server from which interpretation request can be retrieved."),
             "scheme",
             "https");
     const QCommandLineOption hostOption(
-            QStringList() << "t"
-                          << "host",
+            QStringList() << "t" << "host",
             QCoreApplication::translate(
                     "main",
                     "Set the host name of the medical institution's server from which interpretation request can be retrieved."),
@@ -742,6 +734,10 @@ void parseOptions()
     const QCommandLineOption noGroupIntakeOption(
             QStringList() << "nogroupintake",
             QCoreApplication::translate("main", "Do not group intake when imported from flat request file"));
+    const QCommandLineOption appLanguage(
+            QStringList() << "lang",
+            QCoreApplication::translate("main", "Set the application language"),
+            QCoreApplication::translate("main", "language"));
 
     parser.addOption(basePathOption);
     parser.addOption(cdssOnlyOption);
@@ -758,6 +754,7 @@ void parseOptions()
     parser.addOption(drugsPathOption);
     parser.addOption(tqfLoggerOption);
     parser.addOption(noGroupIntakeOption);
+    parser.addOption(appLanguage);
     const QCommandLineOption versionOption = parser.addVersionOption();
 
     parser.parse(QCoreApplication::arguments());
@@ -803,6 +800,11 @@ void parseOptions()
     }
     if (parser.isSet(cdssOnlyOption)) {
         appGlobals->setCdssOnly(true);
+    }
+
+    if (parser.isSet(appLanguage)) {
+        QString lang = parser.value(appLanguage);
+        CORE->setLanguage(lang);
     }
 
 
@@ -873,3 +875,21 @@ void initRestConfig()
     delete restConfig;
 }
 #endif // CONFIG_CONNECTED
+
+void initLanguage()
+{
+    // Set the path to the translation files
+    // translation files are available as resources in the i18n prefix
+    CORE->setPath(Tucuxi::Gui::Core::Core::PathType::Translations, ":/i18n/");
+
+    // Set language and load translators for the given language
+    QDir translationDir(":/i18n");
+    QStringList translationFiles = translationDir.entryList(QStringList({"*_" + CORE->language() + ".qm"}));
+
+    for (auto filename_i = translationFiles.begin(); filename_i != translationFiles.end(); ++filename_i) {
+        auto c_index = (*filename_i).indexOf("_");
+        *filename_i = (*filename_i).left(c_index);
+    }
+
+    CORE->setTranslators(translationFiles, CORE->language());
+}

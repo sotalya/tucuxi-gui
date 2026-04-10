@@ -46,7 +46,7 @@ Item {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             verticalAlignment: Text.AlignVCenter
-            text: "<center>Welcome to Tucuxi!</center>"
+            text: qsTr("<center>Welcome to Tucuxi!</center>")
             textFormat: TextEdit.RichText
             font.family: "Helvetica"
             font.pointSize: 18
@@ -69,8 +69,7 @@ Item {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             verticalAlignment: Text.AlignVCenter
-            text: "<center>
-         Graphs of predicted concentrations will be shown here.</center>"
+            text: "<center>" + qsTr("Graphs of predicted concentrations will be shown here.") + "</center>"
             textFormat: TextEdit.RichText
             font.family: "Helvetica"
             font.pointSize: 18
@@ -92,7 +91,7 @@ Item {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             verticalAlignment: Text.AlignVCenter
-            text: "<center>Tooltips can be toggled using CTRL+SHIFT+T.<br/> They can be useful to guide you through the software features.</center>"
+            text: qsTr("<center>Tooltips can be toggled using CTRL+SHIFT+T.<br/> They can be useful to guide you through the software features.</center>")
             textFormat: TextEdit.RichText
             font.family: "Helvetica"
             font.pointSize: 18

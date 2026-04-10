@@ -202,7 +202,7 @@ Rectangle {
             id: printbutton
             objectName: "printButton"
             Layout.fillWidth: true
-            text: "Generate pdf"
+            text: qsTr("Generate pdf")
             enabled: false
             //        onClicked: publishReport(InterpretationController.Pdf)
             onClicked: {
@@ -218,7 +218,7 @@ Rectangle {
 
         FileDialog {
             id: fileDialog
-            title: "Generate pdf report..."
+            title: qsTr("Generate pdf report...")
             fileMode: FileDialog.SaveFile
             folder : StandardPaths.standardLocations(StandardPaths.HomeLocation)[0]
             modality: Qt.WindowModal

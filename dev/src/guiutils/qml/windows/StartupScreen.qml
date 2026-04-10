@@ -39,7 +39,7 @@ Rectangle
             Layout.minimumHeight: Style.splash.buttons.height
 
             StartupButton {
-                title: "New Patient"
+                title: qsTr("New Patient")
                 objectName: "newPatient"
                 icon: Style.splash.buttons.icon.add
                 iconHover: Style.splash.buttons.icon.add_hover
@@ -48,14 +48,14 @@ Rectangle
             }
             StartupButton {
                 // title: "Patients"
-                title: "Load interpretation"
+                title: qsTr("Load interpretation")
                 icon: Style.splash.buttons.icon.folder
                 iconHover: Style.splash.buttons.icon.folder_hover
                 onSelected: optionSelected(StartupWindow.LoadRequest)
                 tooltipText: ToolTips.startupScreen.load
             }
             StartupButton {
-                title: "Pending requests"
+                title: qsTr("Pending requests")
                 objectName: "pendingRequests"
                 icon: Style.splash.buttons.icon.requests
                 iconHover: Style.splash.buttons.icon.requests_hover
@@ -64,7 +64,7 @@ Rectangle
                 tooltipText: ToolTips.startupScreen.pending
             }
             StartupButton {
-                title: "Shutdown"
+                title: qsTr("Shutdown")
                 icon: Style.splash.buttons.icon.shutdown
                 iconHover: Style.splash.buttons.icon.shutdown_hover
                 onSelected: optionSelected(StartupWindow.Shutdown)

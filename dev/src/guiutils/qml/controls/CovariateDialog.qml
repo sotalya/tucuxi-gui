@@ -10,7 +10,7 @@ import ezechiel 1.0
 
 DialogBase {
     id: covariateDialog
-    title: "Covariate parameters"
+    title: qsTr("Covariate parameters")
     width: 500
     height: 230
 
@@ -185,7 +185,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Type:"
+                    text: qsTr("Type:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.covariateDialog.type
                 }
@@ -199,7 +199,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Value:"
+                    text: qsTr("Value:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.covariateDialog.value
                 }
@@ -277,7 +277,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Date:"
+                    text: qsTr("Date:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.covariateDialog.date
                 }
@@ -287,7 +287,7 @@ DialogBase {
                     onEditingFinished: { covariateDialog.validate() }
                 }
                 EntityLabel {
-                    text: "at:"
+                    text: qsTr("at:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 50
                 }
@@ -301,7 +301,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Description:"
+                    text: qsTr("Description:")
                     Layout.preferredWidth: 100
                 }
                 EntityLabel {
@@ -314,7 +314,7 @@ DialogBase {
                 Button {
                     id: acceptBtn
                     objectName: "okCovariate"
-                    text: "Ok"
+                    text: qsTr("Ok")
                     Layout.preferredWidth: 145
                     onClicked: function() {
                         if (covariateDialog.apply()) {
@@ -325,7 +325,7 @@ DialogBase {
                 Button {
                     id: cancelBtn
                     objectName: "cancelCovariate"
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     Layout.preferredWidth: 145
                     onClicked: function() {
                         covariateDialog.exit(false);

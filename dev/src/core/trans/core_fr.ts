@@ -1464,313 +1464,312 @@ Line %2, column %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="326"/>
+        <location filename="../../gui/src/main.cpp" line="495"/>
         <source>Cannot instantiate type &apos;SentencesPalettes&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="328"/>
+        <location filename="../../gui/src/main.cpp" line="497"/>
         <source>Cannot instantiate type &apos;Section&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="333"/>
+        <location filename="../../gui/src/main.cpp" line="500"/>
         <source>Cannot instantiate type &apos;InterpretationRequest&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="335"/>
+        <location filename="../../gui/src/main.cpp" line="502"/>
         <source>Cannot instantiate type &apos;Patient&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="337"/>
+        <location filename="../../gui/src/main.cpp" line="504"/>
         <source>Cannot instantiate type &apos;Phone&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="339"/>
+        <location filename="../../gui/src/main.cpp" line="506"/>
         <source>Cannot instantiate type &apos;Person&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="341"/>
+        <location filename="../../gui/src/main.cpp" line="508"/>
         <source>Cannot instantiate type &apos;Location&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="343"/>
+        <location filename="../../gui/src/main.cpp" line="510"/>
         <source>Cannot instantiate type &apos;Practician&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="345"/>
+        <location filename="../../gui/src/main.cpp" line="512"/>
         <source>Cannot instantiate type &apos;DrugModel&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="347"/>
+        <location filename="../../gui/src/main.cpp" line="514"/>
         <source>Cannot instantiate type &apos;ActiveSubstance&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="349"/>
+        <location filename="../../gui/src/main.cpp" line="516"/>
         <source>Cannot instantiate type &apos;Target&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="355"/>
+        <location filename="../../gui/src/main.cpp" line="522"/>
         <source>Cannot instantiate type &apos;TargetEvaluationResult&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="361"/>
+        <location filename="../../gui/src/main.cpp" line="528"/>
         <source>Cannot instantiate type &apos;TargetEvaluationResults&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="363"/>
+        <location filename="../../gui/src/main.cpp" line="530"/>
         <source>Cannot instantiate type &apos;CoreMeasure&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="365"/>
+        <location filename="../../gui/src/main.cpp" line="532"/>
         <source>Cannot instantiate type &apos;PatientVariate&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="367"/>
+        <location filename="../../gui/src/main.cpp" line="534"/>
         <source>Cannot instantiate type &apos;DrugVariate&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="369"/>
+        <location filename="../../gui/src/main.cpp" line="536"/>
         <source>Cannot instantiate type &apos;DrugVariateInfo&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="371"/>
+        <location filename="../../gui/src/main.cpp" line="538"/>
         <source>Cannot instantiate type &apos;Adjustment&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="373"/>
+        <location filename="../../gui/src/main.cpp" line="540"/>
         <source>Cannot instantiate type &apos;Treatment&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="375"/>
+        <location filename="../../gui/src/main.cpp" line="542"/>
         <source>Cannot instantiate type &apos;PredictionSpec&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="377"/>
+        <location filename="../../gui/src/main.cpp" line="544"/>
         <source>Cannot instantiate type &apos;PatientVariateList&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="379"/>
+        <location filename="../../gui/src/main.cpp" line="546"/>
         <source>Cannot instantiate type &apos;Dosage&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="381"/>
+        <location filename="../../gui/src/main.cpp" line="548"/>
         <source>Cannot instantiate type &apos;DosageHistory&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="383"/>
-        <location filename="../../gui/src/main.cpp" line="487"/>
+        <location filename="../../gui/src/main.cpp" line="550"/>
         <source>Cannot instantiate type &apos;CorePatient&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="385"/>
+        <location filename="../../gui/src/main.cpp" line="552"/>
         <source>Cannot instantiate type &apos;ADME&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="387"/>
+        <location filename="../../gui/src/main.cpp" line="554"/>
         <source>Cannot instantiate type &apos;Halflife&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="389"/>
+        <location filename="../../gui/src/main.cpp" line="556"/>
         <source>Cannot instantiate type &apos;Concentrations&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="391"/>
+        <location filename="../../gui/src/main.cpp" line="558"/>
         <source>Cannot instantiate type &apos;Results&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="393"/>
+        <location filename="../../gui/src/main.cpp" line="560"/>
         <source>Cannot instantiate type &apos;ValidDoses&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="395"/>
+        <location filename="../../gui/src/main.cpp" line="562"/>
         <source>Cannot instantiate type &apos;ValidIntervals&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="397"/>
+        <location filename="../../gui/src/main.cpp" line="564"/>
         <source>Cannot instantiate type &apos;ValidInfusions&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="399"/>
+        <location filename="../../gui/src/main.cpp" line="566"/>
         <source>Cannot instantiate type &apos;DrugVariateList&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="401"/>
+        <location filename="../../gui/src/main.cpp" line="568"/>
         <source>Cannot instantiate type &apos;Operation&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="403"/>
+        <location filename="../../gui/src/main.cpp" line="570"/>
         <source>Cannot instantiate type &apos;ParameterSet&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="405"/>
+        <location filename="../../gui/src/main.cpp" line="572"/>
         <source>Cannot instantiate type &apos;ErrorModel&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="407"/>
+        <location filename="../../gui/src/main.cpp" line="574"/>
         <source>Cannot instantiate type &apos;MetaData&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="409"/>
+        <location filename="../../gui/src/main.cpp" line="576"/>
         <source>Cannot instantiate type &apos;Prediction&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="411"/>
+        <location filename="../../gui/src/main.cpp" line="578"/>
         <source>Cannot instantiate type &apos;Analysis&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="413"/>
+        <location filename="../../gui/src/main.cpp" line="580"/>
         <source>Cannot instantiate type &apos;OperableAmount&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="415"/>
+        <location filename="../../gui/src/main.cpp" line="582"/>
         <source>Cannot instantiate type &apos;UncastedValue&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="417"/>
+        <location filename="../../gui/src/main.cpp" line="584"/>
         <source>Cannot instantiate type &apos;UncastedValueList&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="419"/>
+        <location filename="../../gui/src/main.cpp" line="586"/>
         <source>Cannot instantiate type &apos;Interpretation&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="425"/>
+        <location filename="../../gui/src/main.cpp" line="592"/>
         <source>Cannot instantiate type &apos;InterpretationController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="427"/>
+        <location filename="../../gui/src/main.cpp" line="594"/>
         <source>Cannot instantiate type &apos;MeasureTabController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="429"/>
+        <location filename="../../gui/src/main.cpp" line="596"/>
         <source>Cannot instantiate type &apos;TargetTabController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="431"/>
+        <location filename="../../gui/src/main.cpp" line="598"/>
         <source>Cannot instantiate type &apos;DosageTabController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="437"/>
+        <location filename="../../gui/src/main.cpp" line="604"/>
         <source>Cannot instantiate type &apos;CovariateTabController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="443"/>
+        <location filename="../../gui/src/main.cpp" line="610"/>
         <source>Cannot instantiate type &apos;AdjustmentTabController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="445"/>
+        <location filename="../../gui/src/main.cpp" line="612"/>
         <source>Cannot instantiate type &apos;DrugTabController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="447"/>
+        <location filename="../../gui/src/main.cpp" line="614"/>
         <source>Cannot instantiate type &apos;MainWindowController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="458"/>
+        <location filename="../../gui/src/main.cpp" line="617"/>
         <source>Cannot instantiate type &apos;RequestsController&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="466"/>
+        <location filename="../../gui/src/main.cpp" line="625"/>
         <source>Cannot instantiate type &apos;SortFilterEntityListProxyModel&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="470"/>
+        <location filename="../../gui/src/main.cpp" line="629"/>
         <source>Cannot instantiate type &apos;StartupWindow&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="473"/>
+        <location filename="../../gui/src/main.cpp" line="631"/>
         <source>Cannot instantiate type &apos;PredictionResult&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="475"/>
-        <source>Cannot instantiate type &apos;PercentilePair&apos;</source>
+        <location filename="../../gui/src/main.cpp" line="633"/>
+        <source>Cannot instantiate type &apos;PercentileData&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="477"/>
-        <source>Cannot instantiate type &apos;PecentilePairs&apos;</source>
+        <location filename="../../gui/src/main.cpp" line="635"/>
+        <source>Cannot instantiate type &apos;PercentileDataList&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="479"/>
+        <location filename="../../gui/src/main.cpp" line="637"/>
         <source>Cannot instantiate type &apos;Predictive&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="481"/>
+        <location filename="../../gui/src/main.cpp" line="639"/>
         <source>Cannot instantiate type &apos;PredictionData&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="483"/>
+        <location filename="../../gui/src/main.cpp" line="641"/>
         <source>Cannot instantiate type &apos;Points&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="485"/>
+        <location filename="../../gui/src/main.cpp" line="643"/>
         <source>Cannot instantiate type &apos;ChartData&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="489"/>
+        <location filename="../../gui/src/main.cpp" line="645"/>
         <source>Cannot instantiate type &apos;Status&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="491"/>
+        <location filename="../../gui/src/main.cpp" line="647"/>
         <source>Cannot instantiate type &apos;StepType&apos;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2430,27 +2429,27 @@ Line %2, column %3</source>
 <context>
     <name>Tucuxi::Gui::GuiUtils::ChartDataController</name>
     <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="418"/>
+        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="428"/>
         <source>Calculation timedout for Population Percentiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="424"/>
+        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="434"/>
         <source>Calculation timedout for Apriori Percentiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="430"/>
+        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="440"/>
         <source>Calculation timedout for Aposteriori Percentiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="436"/>
+        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="446"/>
         <source>Calculation timedout for adjustment Percentiles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="443"/>
+        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="453"/>
         <source>Toggling percentiles of type: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2581,6 +2580,79 @@ Line %2, column %3</source>
         <location filename="../../guiutils/src/startupscreen.cpp" line="120"/>
         <source>No</source>
         <translation type="unfinished">Non</translation>
+    </message>
+</context>
+<context>
+    <name>Tucuxi::Gui::GuiUtils::TargetTabController</name>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="255"/>
+        <source>Residual</source>
+        <translation type="unfinished">Résiduel</translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="256"/>
+        <source>Peak</source>
+        <translation type="unfinished">Pic</translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="257"/>
+        <source>Mean</source>
+        <translation type="unfinished">Moyenne</translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="258"/>
+        <source>AUC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="259"/>
+        <source>AUC 24h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="260"/>
+        <source>Cumulative AUC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="261"/>
+        <source>AUC divided by MIC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="262"/>
+        <source>AUC 24h divided by MIC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="263"/>
+        <source>AUC over MIC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="264"/>
+        <source>AUC 24h over MIC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="265"/>
+        <source>Peak divided by MIC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="266"/>
+        <source>Time over Mic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="267"/>
+        <source>Residual divided by MIC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="268"/>
+        <source>Fraction of time over MIC</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2912,87 +2984,82 @@ The validator returned the following error:</source>
 <context>
     <name>main</name>
     <message>
-        <location filename="../../gui/src/main.cpp" line="638"/>
-        <source>Run Tucuxi as a standalone software, effectively disabling any feature relying on retrieving medical data from a server.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="643"/>
-        <source>Set the base path of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="649"/>
+        <location filename="../../gui/src/main.cpp" line="669"/>
         <source>Run Tucuxi in CDSS-only mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="652"/>
+        <location filename="../../gui/src/main.cpp" line="672"/>
         <source>Drug files path.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="657"/>
+        <location filename="../../gui/src/main.cpp" line="677"/>
         <source>Set the file containing a list of pending requests. This option allows to try pending requests stored locally instead of by connecting to a REST server.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="664"/>
+        <location filename="../../gui/src/main.cpp" line="684"/>
         <source>Set the file containing flat request. This option allows to start the software with flat requests</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="671"/>
+        <location filename="../../gui/src/main.cpp" line="691"/>
         <source>Set the path in which the REST logs will be stored.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="676"/>
-        <source>Set the port number of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="683"/>
+        <location filename="../../gui/src/main.cpp" line="703"/>
         <source>Set the file containing single request. This option allows to start the software with a single request.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="690"/>
-        <source>Set the scheme of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
+        <location filename="../../gui/src/main.cpp" line="663"/>
+        <source>Set the base path of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="697"/>
-        <source>Set the host name of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
+        <location filename="../../gui/src/main.cpp" line="696"/>
+        <source>Set the port number of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="703"/>
+        <location filename="../../gui/src/main.cpp" line="710"/>
+        <source>Set the scheme of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../gui/src/main.cpp" line="717"/>
+        <source>Set the host name of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../gui/src/main.cpp" line="723"/>
         <source>Save application&apos;s log messages into a file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="706"/>
+        <location filename="../../gui/src/main.cpp" line="726"/>
         <source>Set the file containing the SSL certificate.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="711"/>
+        <location filename="../../gui/src/main.cpp" line="731"/>
         <source>Sets a folder to log the computing requests files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="716"/>
+        <location filename="../../gui/src/main.cpp" line="736"/>
         <source>Do not group intake when imported from flat request file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="719"/>
+        <location filename="../../gui/src/main.cpp" line="739"/>
         <source>Set the application language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="720"/>
+        <location filename="../../gui/src/main.cpp" line="740"/>
         <source>language</source>
         <translation type="unfinished"></translation>
     </message>

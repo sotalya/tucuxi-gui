@@ -70,7 +70,7 @@ Item {
                         Layout.maximumWidth: 100
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
-                        text: "Sample satus:"
+                        text: qsTr("Sample status:")
                     }
 
                     ComboBox {
@@ -81,9 +81,9 @@ Item {
                         valueRole: "value"
                         model: ListModel {
                             id: abnormalSampleModel
-                            ListElement { text: "All";      value: "" }
-                            ListElement { text: "Normal";   value: "false" }
-                            ListElement { text: "Abnormal"; value: "true" }
+                            ListElement { text: qsTr("All");      value: "" }
+                            ListElement { text: qsTr("Normal");   value: "false" }
+                            ListElement { text: qsTr("Abnormal"); value: "true" }
                         }
                         onCurrentIndexChanged: abnormalSampleFilter.setRegExp(abnormalSampleModel.get(currentIndex).value)
                     }
@@ -119,15 +119,15 @@ Item {
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
-                                if (parent.text == "more filters...") {
-                                    parent.text = "less filters..."
+                                if (parent.text == qsTr("more filters...")) {
+                                    parent.text = qsTr("less filters...")
                                     filtersContainer.Layout.minimumHeight = 145
                                     filtersContainer.Layout.maximumHeight = 145
 
                                     filterMidRow.opacity = 1
                                     filterBottomRow.opacity = 1
                                 } else {
-                                    parent.text = "more filters..."
+                                    parent.text = qsTr("more filters...")
                                     filtersContainer.Layout.minimumHeight = 48
                                     filtersContainer.Layout.maximumHeight = 48
 

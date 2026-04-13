@@ -9,7 +9,7 @@ import guiutils.qml.controls
 import ezechiel
 
 DialogBase {
-    title: "Adjustment parameters"
+    title: qsTr("Adjustment parameters")
     width: 600
     height: 350
     id : root
@@ -137,7 +137,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Dose:"
+                    text: qsTr("Dose:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.adjustmentDialog.dose
                 }
@@ -153,7 +153,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Interval:"
+                    text: qsTr("Interval:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.adjustmentDialog.interval
                 }
@@ -162,7 +162,7 @@ DialogBase {
                     objectName: "intervalSpinBoxAdj"
                     Layout.preferredWidth: 250
                     horizontalAlignment: Text.AlignLeft
-                    suffix: " hours"
+                    suffix: qsTr(" hours")
                     onEditingFinished: { root.validate() }
                 }
             }
@@ -170,7 +170,7 @@ DialogBase {
             RowLayout {
                 spacing: 2
                 EntityLabel {
-                    text: "Route:"
+                    text: qsTr("Route:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.adjustmentDialog.route
                 }
@@ -197,13 +197,13 @@ DialogBase {
                 id: infusionRow
                 spacing: 2
                 EntityLabel {
-                    text: "Infusion:"
+                    text: qsTr("Infusion:")
                     Layout.preferredWidth: 100
                     tooltipText: ToolTips.adjustmentDialog.infusion
                 }
                 EntitySpinBox {
                     id: infusionSpinBox
-                    suffix: " minutes"
+                    suffix: qsTr(" minutes")
                     horizontalAlignment: Text.AlignLeft
                     Layout.preferredWidth: 250
                 }
@@ -213,7 +213,7 @@ DialogBase {
                 spacing: 2
                 EntityLabel {
                     Layout.preferredWidth: 100
-                    text: "From:"
+                    text: qsTr("From:")
                     tooltipText: ToolTips.adjustmentDialog.from
                 }
                 DatePicker {
@@ -221,7 +221,7 @@ DialogBase {
                     onEditingFinished: { root.validate() }
                 }
                 EntityLabel {
-                    text: "at:"
+                    text: qsTr("at:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 50
                 }
@@ -239,7 +239,7 @@ DialogBase {
 
                 EntityLabel {
                     Layout.preferredWidth: 100
-                    text: "To:"
+                    text: qsTr("To:")
                     tooltipText: ToolTips.adjustmentDialog.to
                 }
                 DatePicker {
@@ -247,7 +247,7 @@ DialogBase {
                     onEditingFinished: { root.validate() }
                 }
                 EntityLabel {
-                    text: "at:"
+                    text: qsTr("at:")
                     horizontalAlignment: Text.AlignRight
                     Layout.preferredWidth: 50
                 }
@@ -262,7 +262,7 @@ DialogBase {
             EntityLabel {
                 id: overlappingLabel
                 Layout.preferredWidth: 200
-                text: "Dates overlapping an other dosages"
+                text: qsTr("Dates overlapping an other dosages")
                 visible: false
                 color: "red"
             }
@@ -272,7 +272,7 @@ DialogBase {
                 Button {
                     id: acceptBtn
                     objectName: "okAdj"
-                    text: "Ok"
+                    text: qsTr("Ok")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         if (root.apply()) {
@@ -283,7 +283,7 @@ DialogBase {
                 Button {
                     id: applyBtn
                     objectName: "applyAdj"
-                    text: "Apply"
+                    text: qsTr("Apply")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         root.apply()
@@ -292,7 +292,7 @@ DialogBase {
                 Button {
                     id: cancelBtn
                     objectName: "cancelAdj"
-                    text: "Cancel"
+                    text: qsTr("Cancel")
                     Layout.preferredWidth: 125
                     onClicked: function() {
                         root.exit(false);

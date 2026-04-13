@@ -64,7 +64,7 @@ Rectangle {
 
 
         EntityTitle {
-            label.text: "Dosages History"
+            label.text: qsTr("Dosages History")
             id: dosagesListExpandHeader
             tooltipText: ToolTips.dosageTab.dosageHistoryTitle
         }
@@ -82,25 +82,25 @@ Rectangle {
 
                     EntityListHeaderItem {
                         Layout.preferredWidth: 115;
-                        label.text: "From"
+                        label.text: qsTr("From")
                         tooltipText: ToolTips.dosageTab.from
                     }
                     EntityListHeaderItem {
                         Layout.fillWidth: true;
                         Layout.preferredWidth: 85;
-                        label.text: "To"
+                        label.text: qsTr("To")
                         tooltipText: ToolTips.dosageTab.to
                     }
                     EntityListHeaderItem {
-                        label.text: "Dose"
+                        label.text: qsTr("Dose")
                         tooltipText: ToolTips.dosageTab.dose
                     }
                     EntityListHeaderItem {
-                        label.text: "Interval"
+                        label.text: qsTr("Interval")
                         tooltipText: ToolTips.dosageTab.interval
                     }
                     EntityListHeaderItem {
-                        label.text: "Infusion"
+                        label.text: qsTr("Infusion")
                         tooltipText: ToolTips.dosageTab.infusion
                     }
                     EntityListHeaderImage {
@@ -151,13 +151,13 @@ Rectangle {
                             EntityListDelegateItem {
                                 Layout.preferredWidth: 115
                                 color: dosageListDelegate.rowBg
-                                label.text: modelData.isAtSteadyState ? "steady state" : Qt.formatDateTime(modelData.applied, "dd/MM/yyyy hh:mm")
+                                label.text: modelData.isAtSteadyState ? qsTr("steady state") : Qt.formatDateTime(modelData.applied, "dd/MM/yyyy hh:mm")
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListDelegateItem {
                                 Layout.preferredWidth: 115
                                 color: dosageListDelegate.rowBg
-                                label.text: modelData.isAtSteadyState ? "steady state" : Qt.formatDateTime(modelData.endtime, "dd/MM/yyyy hh:mm")
+                                label.text: modelData.isAtSteadyState ? qsTr("steady state") : Qt.formatDateTime(modelData.endtime, "dd/MM/yyyy hh:mm")
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListDelegateItem {
@@ -169,13 +169,13 @@ Rectangle {
                             EntityListDelegateItem {
                                 Layout.preferredWidth: 85
                                 color: dosageListDelegate.rowBg
-                                label.text: modelData.dbinterval + " hours"
+                                label.text: modelData.dbinterval + " " + qsTr("hours")
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListDelegateItem {
                                 Layout.preferredWidth: 85
                                 color: dosageListDelegate.rowBg
-                                label.text: modelData.route.hasInfusion ? modelData.dbtinf + " min" : "-"
+                                label.text: modelData.route.hasInfusion ? modelData.dbtinf + " " + qsTr("min") : "-"
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListImage {

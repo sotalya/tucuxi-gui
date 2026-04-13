@@ -4,7 +4,7 @@ import QtQuick.Window
 Window {
     visible: false
     modality: Qt.ApplicationModal
-    title: "Dosage parameters"
+    title: qsTr("Dosage parameters")
     flags: Qt.Window | Qt.WindowTitleHint | Qt.CustomizeWindowHint | Qt.MSWindowsFixedSizeDialogHint
     width: 500
     height: 250

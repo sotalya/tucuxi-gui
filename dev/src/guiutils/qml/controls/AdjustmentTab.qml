@@ -357,13 +357,13 @@ Rectangle {
                             EntityListDelegateItem {
                                 Layout.preferredWidth:85
                                 color: adjustmentListDelegate.mousearea.hovered ? adjustmentList.rowBackgroundHover : (adjustmentListDelegate.ListView.isCurrentItem ? adjustmentList.rowBackgroundSelected : adjustmentList.rowBackground)
-                                label.text: dosage.dbinterval + " hours"
+                                label.text: dosage.dbinterval + qsTr(" hours")
                                 label.color: adjustmentListDelegate.mousearea.hovered ? adjustmentList.rowForegroundHover : (adjustmentListDelegate.ListView.isCurrentItem ? adjustmentList.rowForegroundSelected : adjustmentList.rowForeground)
                             },
                             EntityListDelegateItem {
                                 Layout.preferredWidth:85
                                 color: adjustmentListDelegate.mousearea.hovered ? adjustmentList.rowBackgroundHover : (adjustmentListDelegate.ListView.isCurrentItem ? adjustmentList.rowBackgroundSelected : adjustmentList.rowBackground)
-                                label.text: dosage.route.hasInfusion ? dosage.dbtinf + " min" : "-"
+                                label.text: dosage.route.hasInfusion ? dosage.dbtinf + qsTr(" min") : "-"
                                 label.color: adjustmentListDelegate.mousearea.hovered ? adjustmentList.rowForegroundHover : (adjustmentListDelegate.ListView.isCurrentItem ? adjustmentList.rowForegroundSelected : adjustmentList.rowForeground)
                             },/*
                             EntityListDelegateItem {
@@ -390,16 +390,16 @@ Rectangle {
                                     id: mousearea
                                     anchors.fill: parent
                                     onClicked: {
-                                        var message = "The target details are the following:\n\n";
+                                        var message = qsTr("The target details are the following:\n\n");
                                         for(var i = 0; i < targetEvaluation.size(); i++) {
                                             // One option is to let the C++ generate the text,
                                             // However it seems better to let QML handle this.
                                             // Not very nice though, we have to find a way to present it better
                                             //message += targetEvaluation.at(i).toHtml();
                                             //message += "\n";
-                                            message += "Target type : " + targetEvaluation.at(i).targetType.label + "\n";
-                                            message += "Value : " + (targetEvaluation.at(i).value).toFixed(2) + " " + targetEvaluation.at(i).unit + "\n";
-                                            message += "Score : " + (targetEvaluation.at(i).score).toFixed(2) + "\n";
+                                            message += qsTr("Target type : ") + targetEvaluation.at(i).targetType.label + "\n";
+                                            message += qsTr("Value : ") + (targetEvaluation.at(i).value).toFixed(2) + " " + targetEvaluation.at(i).unit + "\n";
+                                            message += qsTr("Score : ") + (targetEvaluation.at(i).score).toFixed(2) + "\n";
 
                                         }
 

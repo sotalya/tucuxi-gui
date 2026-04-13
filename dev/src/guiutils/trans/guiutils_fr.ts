@@ -2,6 +2,80 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr_FR">
 <context>
+    <name>AdjustmentDialog</name>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="12"/>
+        <source>Adjustment parameters</source>
+        <translation>Paramètres d'ajustement</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="140"/>
+        <source>Dose:</source>
+        <translation>Dose :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="156"/>
+        <source>Interval:</source>
+        <translation>Intervalle :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="165"/>
+        <source> hours</source>
+        <translation> heures</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="173"/>
+        <source>Route:</source>
+        <translation>Voie :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="200"/>
+        <source>Infusion:</source>
+        <translation>Perfusion :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="206"/>
+        <source> minutes</source>
+        <translation> minutes</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="216"/>
+        <source>From:</source>
+        <translation>Du :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="224"/>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="250"/>
+        <source>at:</source>
+        <translation>à :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="242"/>
+        <source>To:</source>
+        <translation>Au :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="265"/>
+        <source>Dates overlapping an other dosages</source>
+        <translation>Les dates chevauchent d’autres dosages</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="275"/>
+        <source>Ok</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="286"/>
+        <source>Apply</source>
+        <translation>Appliquer</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="295"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+</context>
+<context>
     <name>AdjustmentTab</name>
     <message>
         <location filename="../qml/controls/AdjustmentTab.qml" line="134"/>
@@ -61,6 +135,40 @@
         <location filename="../qml/controls/AdjustmentTab.qml" line="303"/>
         <source>Info</source>
         <translation>Info</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="360"/>
+        <source> hours</source>
+        <translation> heures</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="366"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="393"/>
+        <source>The target details are the following:
+
+</source>
+        <translation>Les détails de la cible sont les suivants :
+
+</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="400"/>
+        <source>Target type : </source>
+        <translation>Type de cible : </translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="401"/>
+        <source>Value : </source>
+        <translation>Valeur : </translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="402"/>
+        <source>Score : </source>
+        <translation>Score : </translation>
     </message>
     <message>
         <location filename="../qml/controls/AdjustmentTab.qml" line="426"/>
@@ -152,6 +260,49 @@
         <location filename="../../core/utils/convert.cpp" line="274"/>
         <source>type</source>
         <translation>type</translation>
+    </message>
+</context>
+<context>
+    <name>CovariateDialog</name>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="13"/>
+        <source>Covariate parameters</source>
+        <translation>Paramètres de covariable</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="188"/>
+        <source>Type:</source>
+        <translation>Type :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="202"/>
+        <source>Value:</source>
+        <translation>Valeur :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="280"/>
+        <source>Date:</source>
+        <translation>Date :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="290"/>
+        <source>at:</source>
+        <translation>à :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="304"/>
+        <source>Description:</source>
+        <translation>Description :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="317"/>
+        <source>Ok</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="328"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -376,11 +527,19 @@
     </message>
 </context>
 <context>
+    <name>DialogBase</name>
+    <message>
+        <location filename="../qml/controls/DialogBase.qml" line="7"/>
+        <source>Dosage parameters</source>
+        <translation>Paramètres de posologie</translation>
+    </message>
+</context>
+<context>
     <name>DosageDialog</name>
     <message>
         <location filename="../qml/controls/DosageDialog.qml" line="14"/>
         <source>Dosage definition</source>
-        <translation>Définition du dosage</translation>
+        <translation>Définition de la posologie</translation>
     </message>
     <message>
         <location filename="../qml/controls/DosageDialog.qml" line="212"/>
@@ -447,6 +606,55 @@
         <location filename="../qml/controls/DosageDialog.qml" line="435"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
+    </message>
+</context>
+<context>
+    <name>DosageTab</name>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="67"/>
+        <source>Dosages History</source>
+        <translation>Historique des posologies</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="85"/>
+        <source>From</source>
+        <translation>Du</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="91"/>
+        <source>To</source>
+        <translation>Au</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="95"/>
+        <source>Dose</source>
+        <translation>Dose</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="99"/>
+        <source>Interval</source>
+        <translation>Intervalle</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="103"/>
+        <source>Infusion</source>
+        <translation>Perfusion</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="154"/>
+        <location filename="../qml/controls/DosageTab.qml" line="160"/>
+        <source>steady state</source>
+        <translation>état d’équilibre</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="172"/>
+        <source>hours</source>
+        <translation>heures</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="178"/>
+        <source>min</source>
+        <translation>min</translation>
     </message>
 </context>
 <context>
@@ -611,7 +819,7 @@
     <message>
         <location filename="../qml/controls/Flow.qml" line="213"/>
         <source>Dosages</source>
-        <translation>Dosages</translation>
+        <translation>Posologies</translation>
     </message>
     <message>
         <location filename="../qml/controls/Flow.qml" line="235"/>
@@ -640,8 +848,8 @@
     </message>
     <message>
         <location filename="../qml/controls/Flow.qml" line="346"/>
-        <source>Reports</source>
-        <translation>Rapports</translation>
+        <source>Report</source>
+        <translation>Rapport</translation>
     </message>
 </context>
 <context>
@@ -1236,313 +1444,320 @@ Ligne %2, colonne %3</translation>
         <translation>Impossible d&apos;enregistrer les réponses REST.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="326"/>
+        <location filename="../../gui/src/main.cpp" line="495"/>
         <source>Cannot instantiate type &apos;SentencesPalettes&apos;</source>
         <translation>Impossible d&apos;instancier le type « SentencesPalettes »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="328"/>
+        <location filename="../../gui/src/main.cpp" line="497"/>
         <source>Cannot instantiate type &apos;Section&apos;</source>
         <translation>Impossible d&apos;instancier le type « Section »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="333"/>
+        <location filename="../../gui/src/main.cpp" line="500"/>
         <source>Cannot instantiate type &apos;InterpretationRequest&apos;</source>
         <translation>Impossible d&apos;instancier le type « InterpretationRequest »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="335"/>
+        <location filename="../../gui/src/main.cpp" line="502"/>
         <source>Cannot instantiate type &apos;Patient&apos;</source>
         <translation>Impossible d&apos;instancier le type « Patient »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="337"/>
+        <location filename="../../gui/src/main.cpp" line="504"/>
         <source>Cannot instantiate type &apos;Phone&apos;</source>
         <translation>Impossible d&apos;instancier le type « Phone »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="339"/>
+        <location filename="../../gui/src/main.cpp" line="506"/>
         <source>Cannot instantiate type &apos;Person&apos;</source>
         <translation>Impossible d&apos;instancier le type « Person »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="341"/>
+        <location filename="../../gui/src/main.cpp" line="508"/>
         <source>Cannot instantiate type &apos;Location&apos;</source>
         <translation>Impossible d&apos;instancier le type « Location »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="343"/>
+        <location filename="../../gui/src/main.cpp" line="510"/>
         <source>Cannot instantiate type &apos;Practician&apos;</source>
         <translation>Impossible d&apos;instancier le type « Practician »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="345"/>
+        <location filename="../../gui/src/main.cpp" line="512"/>
         <source>Cannot instantiate type &apos;DrugModel&apos;</source>
         <translation>Impossible d&apos;instancier le type « DrugModel »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="347"/>
+        <location filename="../../gui/src/main.cpp" line="514"/>
         <source>Cannot instantiate type &apos;ActiveSubstance&apos;</source>
         <translation>Impossible d&apos;instancier le type « ActiveSubstance »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="349"/>
+        <location filename="../../gui/src/main.cpp" line="516"/>
         <source>Cannot instantiate type &apos;Target&apos;</source>
         <translation>Impossible d&apos;instancier le type « Target »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="355"/>
+        <location filename="../../gui/src/main.cpp" line="522"/>
         <source>Cannot instantiate type &apos;TargetEvaluationResult&apos;</source>
         <translation>Impossible d&apos;instancier le type « TargetEvaluationResult »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="361"/>
+        <location filename="../../gui/src/main.cpp" line="528"/>
         <source>Cannot instantiate type &apos;TargetEvaluationResults&apos;</source>
         <translation>Impossible d&apos;instancier le type « TargetEvaluationResults »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="363"/>
+        <location filename="../../gui/src/main.cpp" line="530"/>
         <source>Cannot instantiate type &apos;CoreMeasure&apos;</source>
         <translation>Impossible d&apos;instancier le type « CoreMeasure »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="365"/>
+        <location filename="../../gui/src/main.cpp" line="532"/>
         <source>Cannot instantiate type &apos;PatientVariate&apos;</source>
         <translation>Impossible d&apos;instancier le type « PatientVariate »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="367"/>
+        <location filename="../../gui/src/main.cpp" line="534"/>
         <source>Cannot instantiate type &apos;DrugVariate&apos;</source>
         <translation>Impossible d&apos;instancier le type « DrugVariate »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="369"/>
+        <location filename="../../gui/src/main.cpp" line="536"/>
         <source>Cannot instantiate type &apos;DrugVariateInfo&apos;</source>
         <translation>Impossible d&apos;instancier le type « DrugVariateInfo »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="371"/>
+        <location filename="../../gui/src/main.cpp" line="538"/>
         <source>Cannot instantiate type &apos;Adjustment&apos;</source>
         <translation>Impossible d&apos;instancier le type « Adjustment »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="373"/>
+        <location filename="../../gui/src/main.cpp" line="540"/>
         <source>Cannot instantiate type &apos;Treatment&apos;</source>
         <translation>Impossible d&apos;instancier le type « Treatment »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="375"/>
+        <location filename="../../gui/src/main.cpp" line="542"/>
         <source>Cannot instantiate type &apos;PredictionSpec&apos;</source>
         <translation>Impossible d&apos;instancier le type « PredictionSpec »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="377"/>
+        <location filename="../../gui/src/main.cpp" line="544"/>
         <source>Cannot instantiate type &apos;PatientVariateList&apos;</source>
         <translation>Impossible d&apos;instancier le type « PatientVariateList »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="379"/>
+        <location filename="../../gui/src/main.cpp" line="546"/>
         <source>Cannot instantiate type &apos;Dosage&apos;</source>
         <translation>Impossible d&apos;instancier le type « Dosage »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="381"/>
+        <location filename="../../gui/src/main.cpp" line="548"/>
         <source>Cannot instantiate type &apos;DosageHistory&apos;</source>
         <translation>Impossible d&apos;instancier le type « DosageHistory »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="383"/>
-        <location filename="../../gui/src/main.cpp" line="487"/>
+        <location filename="../../gui/src/main.cpp" line="550"/>
         <source>Cannot instantiate type &apos;CorePatient&apos;</source>
         <translation>Impossible d&apos;instancier le type « CorePatient »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="385"/>
+        <location filename="../../gui/src/main.cpp" line="552"/>
         <source>Cannot instantiate type &apos;ADME&apos;</source>
         <translation>Impossible d&apos;instancier le type « ADME »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="387"/>
+        <location filename="../../gui/src/main.cpp" line="554"/>
         <source>Cannot instantiate type &apos;Halflife&apos;</source>
         <translation>Impossible d&apos;instancier le type « Halflife »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="389"/>
+        <location filename="../../gui/src/main.cpp" line="556"/>
         <source>Cannot instantiate type &apos;Concentrations&apos;</source>
         <translation>Impossible d&apos;instancier le type « Concentrations »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="391"/>
+        <location filename="../../gui/src/main.cpp" line="558"/>
         <source>Cannot instantiate type &apos;Results&apos;</source>
         <translation>Impossible d&apos;instancier le type « Results »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="393"/>
+        <location filename="../../gui/src/main.cpp" line="560"/>
         <source>Cannot instantiate type &apos;ValidDoses&apos;</source>
         <translation>Impossible d&apos;instancier le type « ValidDoses »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="395"/>
+        <location filename="../../gui/src/main.cpp" line="562"/>
         <source>Cannot instantiate type &apos;ValidIntervals&apos;</source>
         <translation>Impossible d&apos;instancier le type « ValidIntervals »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="397"/>
+        <location filename="../../gui/src/main.cpp" line="564"/>
         <source>Cannot instantiate type &apos;ValidInfusions&apos;</source>
         <translation>Impossible d&apos;instancier le type « ValidInfusions »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="399"/>
+        <location filename="../../gui/src/main.cpp" line="566"/>
         <source>Cannot instantiate type &apos;DrugVariateList&apos;</source>
         <translation>Impossible d&apos;instancier le type « DrugVariateList »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="401"/>
+        <location filename="../../gui/src/main.cpp" line="568"/>
         <source>Cannot instantiate type &apos;Operation&apos;</source>
         <translation>Impossible d&apos;instancier le type « Operation »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="403"/>
+        <location filename="../../gui/src/main.cpp" line="570"/>
         <source>Cannot instantiate type &apos;ParameterSet&apos;</source>
         <translation>Impossible d&apos;instancier le type « ParameterSet »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="405"/>
+        <location filename="../../gui/src/main.cpp" line="572"/>
         <source>Cannot instantiate type &apos;ErrorModel&apos;</source>
         <translation>Impossible d&apos;instancier le type « ErrorModel »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="407"/>
+        <location filename="../../gui/src/main.cpp" line="574"/>
         <source>Cannot instantiate type &apos;MetaData&apos;</source>
         <translation>Impossible d&apos;instancier le type « MetaData »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="409"/>
+        <location filename="../../gui/src/main.cpp" line="576"/>
         <source>Cannot instantiate type &apos;Prediction&apos;</source>
         <translation>Impossible d&apos;instancier le type « Prediction »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="411"/>
+        <location filename="../../gui/src/main.cpp" line="578"/>
         <source>Cannot instantiate type &apos;Analysis&apos;</source>
         <translation>Impossible d&apos;instancier le type « Analysis »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="413"/>
+        <location filename="../../gui/src/main.cpp" line="580"/>
         <source>Cannot instantiate type &apos;OperableAmount&apos;</source>
         <translation>Impossible d&apos;instancier le type « OperableAmount »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="415"/>
+        <location filename="../../gui/src/main.cpp" line="582"/>
         <source>Cannot instantiate type &apos;UncastedValue&apos;</source>
         <translation>Impossible d&apos;instancier le type « UncastedValue »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="417"/>
+        <location filename="../../gui/src/main.cpp" line="584"/>
         <source>Cannot instantiate type &apos;UncastedValueList&apos;</source>
         <translation>Impossible d&apos;instancier le type « UncastedValueList »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="419"/>
+        <location filename="../../gui/src/main.cpp" line="586"/>
         <source>Cannot instantiate type &apos;Interpretation&apos;</source>
         <translation>Impossible d&apos;instancier le type « Interpretation »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="425"/>
+        <location filename="../../gui/src/main.cpp" line="592"/>
         <source>Cannot instantiate type &apos;InterpretationController&apos;</source>
         <translation>Impossible d&apos;instancier le type « InterpretationController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="427"/>
+        <location filename="../../gui/src/main.cpp" line="594"/>
         <source>Cannot instantiate type &apos;MeasureTabController&apos;</source>
         <translation>Impossible d&apos;instancier le type « MeasureTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="429"/>
+        <location filename="../../gui/src/main.cpp" line="596"/>
         <source>Cannot instantiate type &apos;TargetTabController&apos;</source>
         <translation>Impossible d&apos;instancier le type « TargetTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="431"/>
+        <location filename="../../gui/src/main.cpp" line="598"/>
         <source>Cannot instantiate type &apos;DosageTabController&apos;</source>
         <translation>Impossible d&apos;instancier le type « DosageTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="437"/>
+        <location filename="../../gui/src/main.cpp" line="604"/>
         <source>Cannot instantiate type &apos;CovariateTabController&apos;</source>
         <translation>Impossible d&apos;instancier le type « CovariateTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="443"/>
+        <location filename="../../gui/src/main.cpp" line="610"/>
         <source>Cannot instantiate type &apos;AdjustmentTabController&apos;</source>
         <translation>Impossible d&apos;instancier le type « AdjustmentTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="445"/>
+        <location filename="../../gui/src/main.cpp" line="612"/>
         <source>Cannot instantiate type &apos;DrugTabController&apos;</source>
         <translation>Impossible d&apos;instancier le type « DrugTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="447"/>
+        <location filename="../../gui/src/main.cpp" line="614"/>
         <source>Cannot instantiate type &apos;MainWindowController&apos;</source>
         <translation>Impossible d&apos;instancier le type « MainWindowController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="458"/>
+        <location filename="../../gui/src/main.cpp" line="617"/>
         <source>Cannot instantiate type &apos;RequestsController&apos;</source>
         <translation>Impossible d&apos;instancier le type « RequestsController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="466"/>
+        <location filename="../../gui/src/main.cpp" line="625"/>
         <source>Cannot instantiate type &apos;SortFilterEntityListProxyModel&apos;</source>
         <translation>Impossible d&apos;instancier le type « SortFilterEntityListProxyModel »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="470"/>
+        <location filename="../../gui/src/main.cpp" line="629"/>
         <source>Cannot instantiate type &apos;StartupWindow&apos;</source>
         <translation>Impossible d&apos;instancier le type « StartupWindow »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="473"/>
+        <location filename="../../gui/src/main.cpp" line="631"/>
         <source>Cannot instantiate type &apos;PredictionResult&apos;</source>
         <translation>Impossible d&apos;instancier le type « PredictionResult »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="475"/>
+        <location filename="../../gui/src/main.cpp" line="633"/>
+        <source>Cannot instantiate type &apos;PercentileData&apos;</source>
+        <translation>Impossible d&apos;instancier le type « PercentileData »</translation>
+    </message>
+    <message>
+        <location filename="../../gui/src/main.cpp" line="635"/>
+        <source>Cannot instantiate type &apos;PercentileDataList&apos;</source>
+        <translation>Impossible d&apos;instancier le type « PercentileDataList »</translation>
+    </message>
+    <message>
         <source>Cannot instantiate type &apos;PercentilePair&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PercentilePair »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PercentilePair »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="477"/>
         <source>Cannot instantiate type &apos;PecentilePairs&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PecentilePairs »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PecentilePairs »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="479"/>
+        <location filename="../../gui/src/main.cpp" line="637"/>
         <source>Cannot instantiate type &apos;Predictive&apos;</source>
         <translation>Impossible d&apos;instancier le type « Predictive »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="481"/>
+        <location filename="../../gui/src/main.cpp" line="639"/>
         <source>Cannot instantiate type &apos;PredictionData&apos;</source>
         <translation>Impossible d&apos;instancier le type « PredictionData »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="483"/>
+        <location filename="../../gui/src/main.cpp" line="641"/>
         <source>Cannot instantiate type &apos;Points&apos;</source>
         <translation>Impossible d&apos;instancier le type « Points »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="485"/>
+        <location filename="../../gui/src/main.cpp" line="643"/>
         <source>Cannot instantiate type &apos;ChartData&apos;</source>
         <translation>Impossible d&apos;instancier le type « ChartData »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="489"/>
+        <location filename="../../gui/src/main.cpp" line="645"/>
         <source>Cannot instantiate type &apos;Status&apos;</source>
         <translation>Impossible d&apos;instancier le type « Status »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="491"/>
+        <location filename="../../gui/src/main.cpp" line="647"/>
         <source>Cannot instantiate type &apos;StepType&apos;</source>
         <translation>Impossible d&apos;instancier le type « StepType »</translation>
     </message>
@@ -1573,14 +1788,41 @@ Ligne %2, colonne %3</translation>
         <translation>médicament</translation>
     </message>
     <message>
+        <location filename="../qml/controls/RequestList.qml" line="73"/>
+        <source>Sample status:</source>
+        <translation>Statut de l’échantillon :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="84"/>
+        <source>All</source>
+        <translation>Tous</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="85"/>
+        <source>Normal</source>
+        <translation>Normale</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="86"/>
+        <source>Abnormal</source>
+        <translation>Anormal</translation>
+    </message>
+    <message>
         <location filename="../qml/controls/RequestList.qml" line="96"/>
         <source>refresh...</source>
         <translation>actualiser...</translation>
     </message>
     <message>
         <location filename="../qml/controls/RequestList.qml" line="115"/>
+        <location filename="../qml/controls/RequestList.qml" line="122"/>
+        <location filename="../qml/controls/RequestList.qml" line="130"/>
         <source>more filters...</source>
         <translation>plus de filtres...</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="123"/>
+        <source>less filters...</source>
+        <translation>moins de filtres...</translation>
     </message>
     <message>
         <location filename="../qml/controls/RequestList.qml" line="155"/>
@@ -1937,42 +2179,42 @@ Ligne %2, colonne %3</translation>
         <translation>(Redémarrer l&apos;application pour appliquer)</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="561"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="562"/>
         <source>Sentences XML file saving path</source>
         <translation>Chemin d&apos;enregistrement du fichier XML de phrases</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="574"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="575"/>
         <source>Import sentences</source>
         <translation>Importer des phrases</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="626"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="627"/>
         <source>Ok</source>
         <translation>Ok</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="643"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="644"/>
         <source>Apply</source>
         <translation>Appliquer</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="655"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="656"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="667"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="668"/>
         <source>Warning</source>
         <translation>Avertissement</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="668"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="669"/>
         <source>The path you want to use is already used. If you continue, the older file will be overwritten.</source>
         <translation>Le chemin que vous souhaitez utiliser est déjà utilisé. Si vous continuez, l&apos;ancien fichier sera écrasé.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="693"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="694"/>
         <source>Import</source>
         <translation>Importer</translation>
     </message>
@@ -2154,11 +2396,11 @@ Ligne %2, colonne %3</translation>
                                 The first dosage can be considered either at steady state or not. Recent dosage changes can be specified by adding new dosages.&lt;br/&gt;
                                 &lt;i&gt;Typical patient percentiles&lt;/i&gt; are then computed, which show the range of likely concentration profiles&lt;br/&gt;
                                 predicted under the defined dosage history in a typical patient.</source>
-        <translation>Cet onglet permet de saisir le dosage actuel et l&apos;historique des dosages. &lt;br/&gt;
-                                Utilisez le bouton &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt; pour introduire une nouvelle spécification de dosage.&lt;br/&gt;
-                                Le premier dosage peut être considéré à l&apos;état d&apos;équilibre ou non. Les changements récents de dosage peuvent être spécifiés en ajoutant de nouveaux dosages.&lt;br/&gt;
+        <translation>Cet onglet permet de saisir la posologie actuelle et l&apos;historique des posologies. &lt;br/&gt;
+                                Utilisez le bouton &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt; pour introduire une nouvelle spécification de posologie.&lt;br/&gt;
+                                La première posologie peut être considérée à l&apos;état d&apos;équilibre ou non. Les changements récents de posologie peuvent être spécifiés en ajoutant de nouvelles posologies.&lt;br/&gt;
                                 Les &lt;i&gt;percentiles du patient typique&lt;/i&gt; sont alors calculés, montrant la plage de profils de concentration probables&lt;br/&gt;
-                                prédits sous l&apos;historique de dosage défini pour un patient typique.</translation>
+                                prédits sous l&apos;historique de posologie défini pour un patient typique.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="33"/>
@@ -2209,7 +2451,7 @@ Ligne %2, colonne %3</translation>
         <translation>Cet onglet affiche un ou plusieurs ajustements proposés, correspondant au mieux aux cibles précédemment définies.&lt;br/&gt;
                                Cliquer sur un ajustement donné affichera sa courbe de prédiction correspondante.&lt;br/&gt;
                                Cliquer sur la colonne intitulée &lt;i&gt;i&lt;/i&gt; affichera les valeurs cibles.&lt;br/&gt;
-                               L&apos;ajustement à appliquer au dosage du patient peut être sélectionné en appuyant sur le bouton &lt;img src=&quot;qrc:/icons/buttons/check.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt;.&lt;br/&gt;
+                               L&apos;ajustement à appliquer a la posologie du patient peut être sélectionné en appuyant sur le bouton &lt;img src=&quot;qrc:/icons/buttons/check.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt;.&lt;br/&gt;
                                Cet ajustement peut encore être édité et modifié en bas du panneau, tout en observant la prédiction résultante de la courbe de concentration</translation>
     </message>
     <message>
@@ -2271,36 +2513,36 @@ Ligne %2, colonne %3</translation>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="84"/>
         <source>Specify a new dosage.</source>
-        <translation>Spécifier un nouveau dosage.</translation>
+        <translation>Spécifier une nouvelle posologie.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="85"/>
         <source>Edit this dosage specification.</source>
-        <translation>Modifier cette spécification de dosage.</translation>
+        <translation>Modifier cette spécification de posologie.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="86"/>
         <source>Remove this dosage specification.</source>
-        <translation>Supprimer cette spécification de dosage.</translation>
+        <translation>Supprimer cette spécification de posologie.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="87"/>
         <source>This list shows the dosage history.&lt;br/&gt;
                                  A new dosage can be added by clicking on the &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt; button.</source>
-        <translation>Cette liste affiche l&apos;historique des dosages.&lt;br/&gt;
-                                 Un nouveau dosage peut être ajouté en cliquant sur le bouton &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt;.</translation>
+        <translation>Cette liste affiche l&apos;historique des posologies.&lt;br/&gt;
+                                 Une nouvelle posologie peut être ajoutée en cliquant sur le bouton &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt;.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="89"/>
         <location filename="../qml/controls/ToolTips.qml" line="103"/>
         <source>Starting date for this dosage</source>
-        <translation>Date de début pour ce dosage</translation>
+        <translation>Date de début pour cette posologie</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="90"/>
         <location filename="../qml/controls/ToolTips.qml" line="104"/>
         <source>Ending date for this dosage</source>
-        <translation>Date de fin pour ce dosage</translation>
+        <translation>Date de fin pour cette posologie</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="91"/>
@@ -2312,7 +2554,7 @@ Ligne %2, colonne %3</translation>
         <location filename="../qml/controls/ToolTips.qml" line="92"/>
         <location filename="../qml/controls/ToolTips.qml" line="99"/>
         <source>Dosing interval (time between two doses)</source>
-        <translation>Intervalle de dosage (temps entre deux doses)</translation>
+        <translation>Intervalle de posologie (temps entre deux doses)</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="93"/>
@@ -2322,7 +2564,7 @@ Ligne %2, colonne %3</translation>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="97"/>
         <source>Indicate here whether the dosage starts at a specific time or is considered at steady state (introduced long ago).</source>
-        <translation>Indiquez ici si le dosage commence à un moment précis ou s&apos;il est considéré à l&apos;état d&apos;équilibre (introduit depuis longtemps).</translation>
+        <translation>Indiquez ici si la posologie commence à un moment précis ou s&apos;il est considéré à l&apos;état d&apos;équilibre (introduit depuis longtemps).</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="100"/>
@@ -2589,25 +2831,25 @@ Ligne %2, colonne %3</translation>
         <location filename="../qml/controls/ToolTips.qml" line="185"/>
         <location filename="../qml/controls/ToolTips.qml" line="199"/>
         <source>Starting date for the adjusted dosage</source>
-        <translation>Date de début pour le dosage ajusté</translation>
+        <translation>Date de début pour la posologie ajustée</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="186"/>
         <location filename="../qml/controls/ToolTips.qml" line="200"/>
         <source>Ending date of for the adjusted dosage</source>
-        <translation>Date de fin pour le dosage ajusté</translation>
+        <translation>Date de fin pour la posologie ajustée</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="187"/>
         <location filename="../qml/controls/ToolTips.qml" line="202"/>
         <source>Unitary dose for the adjusted dosage (with its unit)</source>
-        <translation>Dose unitaire pour le dosage ajusté (avec son unité)</translation>
+        <translation>Dose unitaire pour la posologie ajustée (avec son unité)</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="188"/>
         <location filename="../qml/controls/ToolTips.qml" line="203"/>
         <source>Dosing interval for the adjusted dosage</source>
-        <translation>Intervalle de dosage pour le dosage ajusté</translation>
+        <translation>Intervalle de posologie pour la posologie ajustée</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="190"/>
@@ -2671,13 +2913,14 @@ Ligne %2, colonne %3</translation>
         <source>Comment about the &lt;i&gt;expectedness&lt;/i&gt; of observed concentration measurements &lt;br/&gt;
                                  with regard to the current drug dosage and patient&apos;s characteristics (refer to &lt;i&gt;a priori&lt;/i&gt; concentration percentiles)</source>
         <translation>Commentaire sur le caractère &lt;i&gt;attendu&lt;/i&gt; des mesures de concentration observées &lt;br/&gt;
-                                 au regard du dosage actuel du médicament et des caractéristiques du patient (se référer aux percentiles de concentration &lt;i&gt;a priori&lt;/i&gt;)</translation>
+                                 au regard de la posologie actuelle
+                                  du médicament et des caractéristiques du patient (se référer aux percentiles de concentration &lt;i&gt;a priori&lt;/i&gt;)</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="216"/>
         <source>Comment about the &lt;i&gt;suitability&lt;/i&gt; of concentration exposure under the current dosage &lt;br/&gt;
                                  with respect to the defined targets (compare &lt;i&gt;a posteriori&lt;/i&gt; concentration curves with therapeutic targets)</source>
-        <translation>Commentaire sur l&apos;&lt;i&gt;adéquation&lt;/i&gt; de l&apos;exposition en concentration sous le dosage actuel &lt;br/&gt;
+        <translation>Commentaire sur l&apos;&lt;i&gt;adéquation&lt;/i&gt; de l&apos;exposition en concentration sous la posologie actuelle &lt;br/&gt;
                                  par rapport aux cibles définies (comparer les courbes de concentration &lt;i&gt;a posteriori&lt;/i&gt; avec les cibles thérapeutiques)</translation>
     </message>
     <message>
@@ -3218,27 +3461,27 @@ Ligne %2, colonne %3</translation>
 <context>
     <name>Tucuxi::Gui::GuiUtils::ChartDataController</name>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="418"/>
+        <location filename="../src/chartdatacontroller.cpp" line="428"/>
         <source>Calculation timedout for Population Percentiles</source>
         <translation>Délai de calcul dépassé pour les percentiles de population</translation>
     </message>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="424"/>
+        <location filename="../src/chartdatacontroller.cpp" line="434"/>
         <source>Calculation timedout for Apriori Percentiles</source>
         <translation>Délai de calcul dépassé pour les percentiles a priori</translation>
     </message>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="430"/>
+        <location filename="../src/chartdatacontroller.cpp" line="440"/>
         <source>Calculation timedout for Aposteriori Percentiles</source>
         <translation>Délai de calcul dépassé pour les percentiles a posteriori</translation>
     </message>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="436"/>
+        <location filename="../src/chartdatacontroller.cpp" line="446"/>
         <source>Calculation timedout for adjustment Percentiles</source>
         <translation>Délai de calcul dépassé pour les percentiles d&apos;ajustement</translation>
     </message>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="443"/>
+        <location filename="../src/chartdatacontroller.cpp" line="453"/>
         <source>Toggling percentiles of type: %1</source>
         <translation>Basculement des percentiles de type : %1</translation>
     </message>
@@ -3369,6 +3612,79 @@ Ligne %2, colonne %3</translation>
         <location filename="../src/startupscreen.cpp" line="120"/>
         <source>No</source>
         <translation>Non</translation>
+    </message>
+</context>
+<context>
+    <name>Tucuxi::Gui::GuiUtils::TargetTabController</name>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="255"/>
+        <source>Residual</source>
+        <translation>Résiduel</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="256"/>
+        <source>Peak</source>
+        <translation>Pic</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="257"/>
+        <source>Mean</source>
+        <translation>Moyenne</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="258"/>
+        <source>AUC</source>
+        <translation>ASC</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="259"/>
+        <source>AUC 24h</source>
+        <translation>ASC 24h</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="260"/>
+        <source>Cumulative AUC</source>
+        <translation>ASC cumulée</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="261"/>
+        <source>AUC divided by MIC</source>
+        <translation>ASC divisée par la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="262"/>
+        <source>AUC 24h divided by MIC</source>
+        <translation>ASC 24h divisée par la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="263"/>
+        <source>AUC over MIC</source>
+        <translation>ASC au-dessus de la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="264"/>
+        <source>AUC 24h over MIC</source>
+        <translation>ASC 24h au-dessus de la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="265"/>
+        <source>Peak divided by MIC</source>
+        <translation>Pic divisé par la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="266"/>
+        <source>Time over Mic</source>
+        <translation>Temps au-dessus de la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="267"/>
+        <source>Residual divided by MIC</source>
+        <translation>Résiduel divisé par la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="268"/>
+        <source>Fraction of time over MIC</source>
+        <translation>Fraction du temps au-dessus de la CMI</translation>
     </message>
 </context>
 <context>
@@ -3703,7 +4019,7 @@ Le validateur a retourné l&apos;erreur suivante :</translation>
     <message>
         <location filename="../qml/controls/ValidationTab.qml" line="430"/>
         <source>Dosage:</source>
-        <translation>Dosage :</translation>
+        <translation>Posologie :</translation>
     </message>
     <message>
         <location filename="../qml/controls/ValidationTab.qml" line="457"/>
@@ -3782,87 +4098,102 @@ Le validateur a retourné l&apos;erreur suivante :</translation>
 <context>
     <name>main</name>
     <message>
-        <location filename="../../gui/src/main.cpp" line="638"/>
         <source>Run Tucuxi as a standalone software, effectively disabling any feature relying on retrieving medical data from a server.</source>
-        <translation>Exécuter Tucuxi en mode autonome, désactivant toute fonctionnalité nécessitant la récupération de données médicales depuis un serveur.</translation>
+        <translation type="vanished">Exécuter Tucuxi en mode autonome, désactivant toute fonctionnalité nécessitant la récupération de données médicales depuis un serveur.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="643"/>
         <source>Set the base path of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
-        <translation>Définir le chemin de base du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+        <translation type="vanished">Définir le chemin de base du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="649"/>
+        <location filename="../../gui/src/main.cpp" line="669"/>
         <source>Run Tucuxi in CDSS-only mode.</source>
         <translation>Exécuter Tucuxi en mode CDSS uniquement.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="652"/>
+        <location filename="../../gui/src/main.cpp" line="672"/>
         <source>Drug files path.</source>
         <translation>Chemin des fichiers de médicaments.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="657"/>
+        <location filename="../../gui/src/main.cpp" line="677"/>
         <source>Set the file containing a list of pending requests. This option allows to try pending requests stored locally instead of by connecting to a REST server.</source>
         <translation>Définir le fichier contenant une liste de requêtes en attente. Cette option permet d&apos;essayer les requêtes en attente stockées localement au lieu de se connecter à un serveur REST.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="664"/>
+        <location filename="../../gui/src/main.cpp" line="684"/>
         <source>Set the file containing flat request. This option allows to start the software with flat requests</source>
         <translation>Définir le fichier contenant les requêtes à plat. Cette option permet de démarrer le logiciel avec des requêtes à plat</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="671"/>
+        <location filename="../../gui/src/main.cpp" line="691"/>
         <source>Set the path in which the REST logs will be stored.</source>
         <translation>Définir le chemin dans lequel les journaux REST seront stockés.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="676"/>
         <source>Set the port number of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
-        <translation>Définir le numéro de port du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+        <translation type="vanished">Définir le numéro de port du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="683"/>
+        <location filename="../../gui/src/main.cpp" line="703"/>
         <source>Set the file containing single request. This option allows to start the software with a single request.</source>
         <translation>Définir le fichier contenant une requête unique. Cette option permet de démarrer le logiciel avec une requête unique.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="690"/>
         <source>Set the scheme of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
+        <translation type="vanished">Définir le schéma du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+    </message>
+    <message>
+        <source>Set the host name of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
+        <translation type="vanished">Définir le nom d&apos;hôte du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/src/main.cpp" line="663"/>
+        <source>Set the base path of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
+        <translation>Définir le chemin de base du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/src/main.cpp" line="696"/>
+        <source>Set the port number of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
+        <translation>Définir le numéro de port du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+    </message>
+    <message>
+        <location filename="../../gui/src/main.cpp" line="710"/>
+        <source>Set the scheme of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
         <translation>Définir le schéma du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="697"/>
-        <source>Set the host name of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
+        <location filename="../../gui/src/main.cpp" line="717"/>
+        <source>Set the host name of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
         <translation>Définir le nom d&apos;hôte du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="703"/>
+        <location filename="../../gui/src/main.cpp" line="723"/>
         <source>Save application&apos;s log messages into a file</source>
         <translation>Enregistrer les messages de log de l&apos;application dans un fichier</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="706"/>
+        <location filename="../../gui/src/main.cpp" line="726"/>
         <source>Set the file containing the SSL certificate.</source>
         <translation>Définir le fichier contenant le certificat SSL.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="711"/>
+        <location filename="../../gui/src/main.cpp" line="731"/>
         <source>Sets a folder to log the computing requests files.</source>
         <translation>Définir un dossier pour enregistrer les fichiers de requêtes de calcul.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="716"/>
+        <location filename="../../gui/src/main.cpp" line="736"/>
         <source>Do not group intake when imported from flat request file</source>
         <translation>Ne pas regrouper les prises lors de l&apos;importation depuis un fichier de requête à plat</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="719"/>
+        <location filename="../../gui/src/main.cpp" line="739"/>
         <source>Set the application language</source>
         <translation>Définir la langue de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="720"/>
+        <location filename="../../gui/src/main.cpp" line="740"/>
         <source>language</source>
         <translation>langue</translation>
     </message>

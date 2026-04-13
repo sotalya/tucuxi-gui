@@ -180,6 +180,8 @@ void ChartDataController::receiveResultsPopPred(Tucuxi::Gui::Core::PredictionRes
     auto existingPred = chartData->getPopPred()->getPredictive();
     existingPred->setPredictionData(pred->getPredictive()->getPredictionData());
     existingPred->getPredictionData()->setParent(existingPred);
+    // To let QML know something changed
+    chartData->popPredChanged(chartData->getPopPred());
 }
 
 void ChartDataController::initiateUpdatePopPerc()
@@ -292,6 +294,8 @@ void ChartDataController::receiveResultsAprPred(Tucuxi::Gui::Core::PredictionRes
     auto existingPred = chartData->getAprPred()->getPredictive();
     existingPred->setPredictionData(pred->getPredictive()->getPredictionData());
     existingPred->getPredictionData()->setParent(existingPred);
+    // To let QML know something changed
+    chartData->aprPredChanged(chartData->getAprPred());
 }
 
 void ChartDataController::initiateUpdateAprPerc()

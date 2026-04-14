@@ -84,8 +84,10 @@ function drawGraph(cdata)   //eslint-disable-line @typescript-eslint/no-unused-v
 
 
     //verify compatibility between drugmodel constraint and covariate
-    if (cdata.aprP.predictive.predictionData.isValid){
-        checkAndDisplayDomain(cdata, ctx, cdata.aprP)
+    if (cdata.aprP) {
+        if (cdata.aprP.predictive.predictionData.isValid) {
+            checkAndDisplayDomain(cdata, ctx, cdata.aprP)
+        }
     }
 
     if (cdata.adjP) {

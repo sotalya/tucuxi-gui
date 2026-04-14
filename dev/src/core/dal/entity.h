@@ -33,7 +33,6 @@
 #include "core/errors_core.h"
 #include "core/interfaces/abstractrepository.h"
 #include "core/utils/autoproperty.h"
-#include "core/utils/logging.h"
 #include "factory.h"
 
 namespace Tucuxi {
@@ -69,14 +68,7 @@ public:
 
     virtual bool isValid();
 
-    virtual bool save();
     [[nodiscard]] bool isModified() const;
-
-    //    Q_INVOKABLE QObject* raw(QString spropname) const {
-    //        Entity* that = this->property(&spropname.toStdString()[0]).value<Entity*>();
-    //        return that.data();
-    //    }
-    //    bool save() {DB->setDBObject(*this);}
 
     void setRecursiveModified(bool modified = false);
 
@@ -102,7 +94,6 @@ typedef QList<SharedEntity> SharedEntitySet;
 } // namespace Gui
 } // namespace Tucuxi
 
-//Q_DECLARE_METATYPE(int)
 Q_DECLARE_METATYPE(Tucuxi::Gui::Core::Entity*)
 
 #endif // ENTITY_H

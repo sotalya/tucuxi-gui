@@ -41,20 +41,6 @@ Entity::Entity(AbstractRepository* repository, const int& id, QObject* parent)
 
 Entity::~Entity() = default;
 
-bool Entity::save()
-{
-    // YTA : Remove it for now. Could be restored later, but I would prefer not to have an access through setDBObject.
-    // I think a visitor pattern would better suite the needs
-    /*
-    Tucuxi::Gui::Core::Response r = NEWDB->setDBObject(*this, 0);
-    if (r.error != NoError) {
-        return false;
-    }
-    return true;
-    */
-    return false;
-}
-
 bool Entity::isModified() const
 {
     if (_isModified)

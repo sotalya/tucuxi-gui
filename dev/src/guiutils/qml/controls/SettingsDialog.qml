@@ -124,7 +124,7 @@ DialogBase {
         pathChanged = false
         cdssPathChanged = false
 
-        language.currentValue = appGlobals.getLanguage();
+        language.currentIndex = language.indexOfValue(appGlobals.getLanguage());
     }
 
     function loadAnalyst()

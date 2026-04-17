@@ -299,7 +299,7 @@ Rectangle {
 
                     EntityLabel {
                         text: qsTr("Gender:")
-                        Layout.preferredWidth: 100
+                        Layout.preferredWidth: 50
                         tooltipText: ToolTips.patientTab.gender
                     }
 //                    ExclusiveGroup {

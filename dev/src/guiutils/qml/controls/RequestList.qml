@@ -52,7 +52,6 @@ Item {
 
                     Text {
                         Layout.minimumWidth: 50
-                        Layout.maximumWidth: 50
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
                         text: qsTr("Drug:")
@@ -67,10 +66,10 @@ Item {
 
                     Text {
                         Layout.minimumWidth: 100
-                        Layout.maximumWidth: 100
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
                         text: qsTr("Sample status:")
+                        
                     }
 
                     ComboBox {
@@ -90,7 +89,6 @@ Item {
 
                     Text {
                         Layout.minimumWidth: 75
-                        Layout.maximumWidth: 75
                         horizontalAlignment: Text.Center
                         verticalAlignment: Text.AlignVCenter
                         text: qsTr("refresh...")
@@ -109,7 +107,6 @@ Item {
                     Text {
 
                         Layout.minimumWidth: 75
-                        Layout.maximumWidth: 75
                         horizontalAlignment: Text.Center
                         verticalAlignment: Text.AlignVCenter
                         text: qsTr("more filters...")

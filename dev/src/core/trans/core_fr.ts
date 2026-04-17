@@ -861,69 +861,48 @@ Error : %3</source>
         <translation type="obsolete">Le fichier XML &apos;%1&apos; est corrompu: %2 (à la ligne %3, columne %4)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="46"/>
         <source>The directory &apos;%1&apos; is unreadable</source>
-        <translation>Impossible de lire le répertoire &apos;%1&apos;</translation>
+        <translation type="vanished">Impossible de lire le répertoire &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="47"/>
         <source>The file &apos;%1&apos; is not an XML file</source>
-        <translation>Le fichier &apos;%1&apos;  n&apos;est pas un fichier XML</translation>
+        <translation type="vanished">Le fichier &apos;%1&apos;  n&apos;est pas un fichier XML</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="48"/>
         <source>The file &apos;%1&apos; is unreadable</source>
-        <translation>Impossible de lire le fichier &apos;%1&apos;</translation>
+        <translation type="vanished">Impossible de lire le fichier &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="49"/>
         <source>The XML file &apos;%1&apos; is invalid. At line %2: %3</source>
-        <translation>Le fichier &apos;%1&apos; est invalide. A la ligne %2: %3</translation>
+        <translation type="vanished">Le fichier &apos;%1&apos; est invalide. A la ligne %2: %3</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="50"/>
         <source>The XML file &apos;%1&apos; cannot be opened</source>
-        <translation>Impossible d&apos;ouvrir le fichier XML &apos;%1&apos;</translation>
+        <translation type="vanished">Impossible d&apos;ouvrir le fichier XML &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="52"/>
         <source>The XML file &apos;%1&apos; is invalid: %2 (at line %3, column %4)</source>
-        <translation>Le fichier XML &apos;%1&apos; est invalide: %2 (ligne %3, colonne %4)</translation>
+        <translation type="vanished">Le fichier XML &apos;%1&apos; est invalide: %2 (ligne %3, colonne %4)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="54"/>
         <source>The XML file &apos;%1&apos; description is incomplete or corrupted</source>
-        <translation>La description du fichier &apos;%1&apos; est incomplète ou corrompue</translation>
+        <translation type="vanished">La description du fichier &apos;%1&apos; est incomplète ou corrompue</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="56"/>
         <source>The XML file &apos;%1&apos; contains a duplicate of the drug ID &apos;%2&apos;</source>
-        <translation>Le fichier XML &apos;%1&apos; contient un ID de médicament déjà existant: &apos;%2&apos;</translation>
+        <translation type="vanished">Le fichier XML &apos;%1&apos; contient un ID de médicament déjà existant: &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="59"/>
         <source>, ignoring...</source>
-        <translation>, ignoré...</translation>
+        <translation type="vanished">, ignoré...</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="109"/>
-        <source>Scanning drug file &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../apputils/src/druglister.cpp" line="251"/>
-        <source>Scanning directory &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../apputils/src/druglister.cpp" line="296"/>
         <source>invalid drug XML file version &apos;%1&apos;, was expecting &apos;%2&apos;)</source>
-        <translation>Numéro de version du fichier XML de médicament invalide. &apos;%1&apos; au lieu de &apos;%2&apos;</translation>
+        <translation type="vanished">Numéro de version du fichier XML de médicament invalide. &apos;%1&apos; au lieu de &apos;%2&apos;</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="354"/>
         <source>empty drug name</source>
-        <translation>Le nom du médicament est vide</translation>
+        <translation type="vanished">Le nom du médicament est vide</translation>
     </message>
     <message>
         <source>Duplicated drug detected: the drug &apos;%1&apos; in file &apos;%2&apos; already exists</source>
@@ -1132,16 +1111,6 @@ Error : %3</source>
         <source>Loading drug ID &apos;%1&apos; from file &apos;%2&apos;</source>
         <translation type="vanished">Chargement du médicament ID &apos;%1&apos; depuis le fichier &apos;%2&apos;</translation>
     </message>
-    <message>
-        <location filename="../../apputils/src/drugmanager.cpp" line="189"/>
-        <source>Drug not found with id %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../apputils/src/drugmanager.cpp" line="253"/>
-        <source>ModelId: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>DrugXmlTree</name>
@@ -1215,24 +1184,6 @@ Error : %3</source>
         <location filename="../utils/ezxmlreader.cpp" line="351"/>
         <source>Missing the attribute %1 in a tag %2 on the file %3</source>
         <translation>L&apos;attribut %1 pour le tag %2 manque dans le fichier %3</translation>
-    </message>
-</context>
-<context>
-    <name>LicenseDialog</name>
-    <message>
-        <location filename="../../gui/src/licensedialog.cpp" line="64"/>
-        <source>Install license</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/licensedialog.cpp" line="65"/>
-        <source>Exit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/licensedialog.cpp" line="108"/>
-        <source>License Dialog</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1323,456 +1274,6 @@ Error : %3</source>
         <source>Could not load the db plugin</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../../admin/src/interpretationxmlimport.cpp" line="1503"/>
-        <location filename="../../apputils/src/predictionspecimporter.cpp" line="1055"/>
-        <source>%1
-Line %2, column %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../apputils/src/calculationrequestlogger.cpp" line="74"/>
-        <location filename="../../apputils/src/calculationrequestlogger.cpp" line="93"/>
-        <source>Can not log processing requests.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="127"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="133"/>
-        <source>The covariate date: %1 was not parsed into a valid QDateTime</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="148"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="154"/>
-        <source>The covariate value: %1 was not parsed into a valid double</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="181"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="498"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="627"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="815"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="835"/>
-        <source>The date: %1 was not parsed into a valid QDateTime</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="204"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="210"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="305"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="522"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="858"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="864"/>
-        <source>The value: %1 was not parsed into a valid double</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="229"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="234"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="907"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="912"/>
-        <source>The unit: %1 is not tolerated by Tucuxi</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="271"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="277"/>
-        <source>The flow rate dosage date: %1 was not parsed into a valid QDateTime</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="292"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="298"/>
-        <source>The flow rate value: %1 was not parsed into a valid double</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="333"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="339"/>
-        <source>The dosage date: %1 was not parsed into a valid QDateTime</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="355"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="361"/>
-        <source>The dosage value: %1 was not parsed into a valid double</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="79"/>
-        <source>Drug not found, cannot build interpretationRequest for analysis.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="131"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="886"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="892"/>
-        <source>The drug corresponding to ID %1 is not available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="145"/>
-        <source>Drug not found, cannot build drug for analysis.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="181"/>
-        <source>The applied intake: %1 was not parsed into a valid intake</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="201"/>
-        <source>The applied date: %1 was not parsed into a valid QDateTime</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="219"/>
-        <source>The endtime date: %1 was not parsed into a valid QDateTime</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="233"/>
-        <source>The endtime date: %1 is earlier than starttime %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="376"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="388"/>
-        <source>The interval time: %1 was not parsed into a valid double</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="443"/>
-        <source>The infusion time: %1 was not parsed into a valid double</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="687"/>
-        <source>The date: %1 was not parsed into a valid QDate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restlogger.cpp" line="68"/>
-        <source>Can not create the LOG directory: %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restlogger.cpp" line="81"/>
-        <location filename="../../rest/restlogger.cpp" line="102"/>
-        <source>Can not log REST responses.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="495"/>
-        <source>Cannot instantiate type &apos;SentencesPalettes&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="497"/>
-        <source>Cannot instantiate type &apos;Section&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="500"/>
-        <source>Cannot instantiate type &apos;InterpretationRequest&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="502"/>
-        <source>Cannot instantiate type &apos;Patient&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="504"/>
-        <source>Cannot instantiate type &apos;Phone&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="506"/>
-        <source>Cannot instantiate type &apos;Person&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="508"/>
-        <source>Cannot instantiate type &apos;Location&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="510"/>
-        <source>Cannot instantiate type &apos;Practician&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="512"/>
-        <source>Cannot instantiate type &apos;DrugModel&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="514"/>
-        <source>Cannot instantiate type &apos;ActiveSubstance&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="516"/>
-        <source>Cannot instantiate type &apos;Target&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="522"/>
-        <source>Cannot instantiate type &apos;TargetEvaluationResult&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="528"/>
-        <source>Cannot instantiate type &apos;TargetEvaluationResults&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="530"/>
-        <source>Cannot instantiate type &apos;CoreMeasure&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="532"/>
-        <source>Cannot instantiate type &apos;PatientVariate&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="534"/>
-        <source>Cannot instantiate type &apos;DrugVariate&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="536"/>
-        <source>Cannot instantiate type &apos;DrugVariateInfo&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="538"/>
-        <source>Cannot instantiate type &apos;Adjustment&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="540"/>
-        <source>Cannot instantiate type &apos;Treatment&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="542"/>
-        <source>Cannot instantiate type &apos;PredictionSpec&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="544"/>
-        <source>Cannot instantiate type &apos;PatientVariateList&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="546"/>
-        <source>Cannot instantiate type &apos;Dosage&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="548"/>
-        <source>Cannot instantiate type &apos;DosageHistory&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="550"/>
-        <source>Cannot instantiate type &apos;CorePatient&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="552"/>
-        <source>Cannot instantiate type &apos;ADME&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="554"/>
-        <source>Cannot instantiate type &apos;Halflife&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="556"/>
-        <source>Cannot instantiate type &apos;Concentrations&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="558"/>
-        <source>Cannot instantiate type &apos;Results&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="560"/>
-        <source>Cannot instantiate type &apos;ValidDoses&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="562"/>
-        <source>Cannot instantiate type &apos;ValidIntervals&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="564"/>
-        <source>Cannot instantiate type &apos;ValidInfusions&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="566"/>
-        <source>Cannot instantiate type &apos;DrugVariateList&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="568"/>
-        <source>Cannot instantiate type &apos;Operation&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="570"/>
-        <source>Cannot instantiate type &apos;ParameterSet&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="572"/>
-        <source>Cannot instantiate type &apos;ErrorModel&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="574"/>
-        <source>Cannot instantiate type &apos;MetaData&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="576"/>
-        <source>Cannot instantiate type &apos;Prediction&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="578"/>
-        <source>Cannot instantiate type &apos;Analysis&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="580"/>
-        <source>Cannot instantiate type &apos;OperableAmount&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="582"/>
-        <source>Cannot instantiate type &apos;UncastedValue&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="584"/>
-        <source>Cannot instantiate type &apos;UncastedValueList&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="586"/>
-        <source>Cannot instantiate type &apos;Interpretation&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="592"/>
-        <source>Cannot instantiate type &apos;InterpretationController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="594"/>
-        <source>Cannot instantiate type &apos;MeasureTabController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="596"/>
-        <source>Cannot instantiate type &apos;TargetTabController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="598"/>
-        <source>Cannot instantiate type &apos;DosageTabController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="604"/>
-        <source>Cannot instantiate type &apos;CovariateTabController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="610"/>
-        <source>Cannot instantiate type &apos;AdjustmentTabController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="612"/>
-        <source>Cannot instantiate type &apos;DrugTabController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="614"/>
-        <source>Cannot instantiate type &apos;MainWindowController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="617"/>
-        <source>Cannot instantiate type &apos;RequestsController&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="625"/>
-        <source>Cannot instantiate type &apos;SortFilterEntityListProxyModel&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="629"/>
-        <source>Cannot instantiate type &apos;StartupWindow&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="631"/>
-        <source>Cannot instantiate type &apos;PredictionResult&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="633"/>
-        <source>Cannot instantiate type &apos;PercentileData&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="635"/>
-        <source>Cannot instantiate type &apos;PercentileDataList&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="637"/>
-        <source>Cannot instantiate type &apos;Predictive&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="639"/>
-        <source>Cannot instantiate type &apos;PredictionData&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="641"/>
-        <source>Cannot instantiate type &apos;Points&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="643"/>
-        <source>Cannot instantiate type &apos;ChartData&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="645"/>
-        <source>Cannot instantiate type &apos;Status&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="647"/>
-        <source>Cannot instantiate type &apos;StepType&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>SecurityManager</name>
@@ -1781,50 +1282,37 @@ Line %2, column %3</source>
         <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;justify&quot;&gt;Avec EzeCHieL vous avez la possibilité de crypter les données sensibles telles que les informations personnelles des patients et les données médicales. Le cryptage des données sensibles permet de restreindre l&apos;accès aux données uniquement aux utilisateurs possédant un nom d&apos;utilisateur et un mot de passe valides. Si une personne malveillante ou non autorisée mettaient la main sur un fichier contenant la base de données, les données seraient ainsi protégées car il serait impossible d&apos;extraire de l&apos;information de la base de données sans un nom d&apos;utilisateur et un mot de passe valide.&lt;/p&gt;&lt;p align=&quot;justifiy&quot;&gt;Si vous décidez de crypter les données, &lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt; soyez toutefois conscient que si vous perdez votre nom d&apos;utilisateur et/ou votre mot de passe, les données présentes dans la base de données seront définitivement perdues&lt;/span&gt;. Si vous décidez de ne pas crypter vos données, vous pourrez les récupérer même après un oubli de nom d&apos;utilisateur/mot de passe, mais n&apos;importe quelle personne ayant accès au fichier stockant la base de données le pourra aussi. Dans les deux cas vous devez fournir un nom d&apos;utilisateur et un mot de passe valides pour utiliser EzeCHieL.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="48"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;justify&quot;&gt;In Tucuxi, you have the possibility to encrypt sensitive data such as personal information and medical records. Encryting sensitive data may be useful as it restricts access to users with valid usernames and passwords. If a malicious or unauthorized user were to obtain an encrypted database, the data would still be well protected, and the user would be unable to retreive the data without a valid username and password.&lt;/p&gt;&lt;p align=&quot;justify&quot;&gt;If you decide to encrypt your data, &lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;be aware that if you lose your username and/or password, the data in the database will be permanently lost&lt;/span&gt;. If you decide not to encrypt your data, you would be able to recover it, but anyone else with access to the database would also. In either case, you still need to provide a valid username and password to use Tucuxi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="62"/>
         <source>The username must contain at least %1 characters</source>
-        <translation>Le nom d&apos;utilisateur doit contenir au moins %1 caractères</translation>
+        <translation type="vanished">Le nom d&apos;utilisateur doit contenir au moins %1 caractères</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="63"/>
         <source>The username already exists</source>
-        <translation>Le nom d&apos;utilisateur existe déjà</translation>
+        <translation type="vanished">Le nom d&apos;utilisateur existe déjà</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="67"/>
         <source>The password must contain at least %1 characters</source>
-        <translation>Le mot de passe doit contenir au moins %1 caractères</translation>
+        <translation type="vanished">Le mot de passe doit contenir au moins %1 caractères</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="69"/>
         <source>The password must contain at least %1 uppercase character</source>
-        <translation>Le mot de passe doit contenir au moins %1 lettres majuscules</translation>
+        <translation type="vanished">Le mot de passe doit contenir au moins %1 lettres majuscules</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="71"/>
         <source>The password must contain at least %1 lowercase character</source>
-        <translation>Le mot de passe doit contenir au moins %1 lettres minuscules</translation>
+        <translation type="vanished">Le mot de passe doit contenir au moins %1 lettres minuscules</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="73"/>
         <source>The password must contain at least %1 numeric character</source>
-        <translation>Le mot de passe doit contenir au moins %1 caractère numérique</translation>
+        <translation type="vanished">Le mot de passe doit contenir au moins %1 caractère numérique</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="75"/>
         <source>The password must be different than the username</source>
-        <translation>Le mot de passe doit être différent du nom d&apos;utilisateur</translation>
+        <translation type="vanished">Le mot de passe doit être différent du nom d&apos;utilisateur</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="432"/>
         <source>Could not retrieve the database encryption status. The database returned the following error:
 %1</source>
-        <translation>Impossible de récupérer le statut de cryptage de la base de données. La base de données a retourné l&apos;erreur suivante: %1</translation>
+        <translation type="vanished">Impossible de récupérer le statut de cryptage de la base de données. La base de données a retourné l&apos;erreur suivante: %1</translation>
     </message>
 </context>
 <context>
@@ -2024,39 +1512,32 @@ Line %2, column %3</source>
 <context>
     <name>Tucuxi::Gui::AppUtils::DataCrypter</name>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="75"/>
         <source>No masterkey available. A valid user needs to be logged in.</source>
-        <translation type="unfinished">Aucun clé master n&apos;est disponible. Un utilisateur valide doit être loggé.</translation>
+        <translation type="obsolete">Aucun clé master n&apos;est disponible. Un utilisateur valide doit être loggé.</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="92"/>
         <source>Unexpected encryption exception</source>
-        <translation type="unfinished">Erreur interne de cryptage</translation>
+        <translation type="obsolete">Erreur interne de cryptage</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="119"/>
         <source>Unexpected data format (%1)</source>
-        <translation type="unfinished">Format de données non attendu (%1)</translation>
+        <translation type="obsolete">Format de données non attendu (%1)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="134"/>
         <source>Algorithm not found (%1)</source>
-        <translation type="unfinished">Algorithme introuvable (%1)</translation>
+        <translation type="obsolete">Algorithme introuvable (%1)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="138"/>
         <source>Invalid lenght (%1)</source>
-        <translation type="unfinished">Longueur invalide (%1)</translation>
+        <translation type="obsolete">Longueur invalide (%1)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="142"/>
         <source>Decoding error (%1)</source>
-        <translation type="unfinished">Erreur de décodage (%1)</translation>
+        <translation type="obsolete">Erreur de décodage (%1)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="146"/>
         <source>Unexpected decryption exception</source>
-        <translation type="unfinished">Erreur interne de décryptage</translation>
+        <translation type="obsolete">Erreur interne de décryptage</translation>
     </message>
 </context>
 <context>
@@ -2419,534 +1900,56 @@ Line %2, column %3</source>
     </message>
 </context>
 <context>
-    <name>Tucuxi::Gui::FlatRequest::SimpleBuilder</name>
-    <message>
-        <location filename="../../flatrequests/flatrequestsclientprocessing.cpp" line="179"/>
-        <source>Could not build interpretationRequest from Pending Request. Aborting.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::GuiUtils::ChartDataController</name>
-    <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="428"/>
-        <source>Calculation timedout for Population Percentiles</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="434"/>
-        <source>Calculation timedout for Apriori Percentiles</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="440"/>
-        <source>Calculation timedout for Aposteriori Percentiles</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="446"/>
-        <source>Calculation timedout for adjustment Percentiles</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/chartdatacontroller.cpp" line="453"/>
-        <source>Toggling percentiles of type: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::GuiUtils::DrugTabController</name>
-    <message>
-        <location filename="../../guiutils/src/controllers/drugtabcontroller.cpp" line="33"/>
-        <source>No drug selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::GuiUtils::InterpretationController</name>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="458"/>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="2119"/>
-        <source>Be careful</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="459"/>
-        <source>Are you sure you want to leave? You will loose your current treatment analysis</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="493"/>
-        <source>No drug selected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="761"/>
-        <source>Error</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="762"/>
-        <source>There is no drug model compatible with the current interpretation request. Tucuxi detected this active substance Id: %1. Maybe the elimination is not compatible.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="1982"/>
-        <source>Save Request File</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="1982"/>
-        <source>Tucuxi Interpretation File (*.tui)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="2050"/>
-        <source>Save Stats File</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="2050"/>
-        <source>CSV (*.csv)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="2120"/>
-        <source>Are you sure you want to remove the patient? You will loose your current treatment analysis</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="2474"/>
-        <source>Save Graph</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="2474"/>
-        <source>Image (*.png)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="2602"/>
-        <source>Save Data</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/interpretationcontroller.cpp" line="2602"/>
-        <source>tqf File (*.tqf)</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::GuiUtils::MainWindowController</name>
-    <message>
-        <location filename="../../guiutils/src/mainwindowcontroller.cpp" line="289"/>
-        <source>Error</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/mainwindowcontroller.cpp" line="410"/>
-        <source>Open Interpretation File</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/mainwindowcontroller.cpp" line="412"/>
-        <source>Tucuxi Interpretation File (*.tui)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/mainwindowcontroller.cpp" line="459"/>
-        <source>Open Request File</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/mainwindowcontroller.cpp" line="459"/>
-        <source>XML Request File (*.xml)</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>Tucuxi::Gui::GuiUtils::StartupScreen</name>
     <message>
-        <location filename="../../guiutils/src/startupscreen.cpp" line="116"/>
-        <source>Do you agree with the above restrictions?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/startupscreen.cpp" line="119"/>
         <source>Yes</source>
-        <translation type="unfinished">Oui</translation>
+        <translation type="obsolete">Oui</translation>
     </message>
     <message>
-        <location filename="../../guiutils/src/startupscreen.cpp" line="120"/>
         <source>No</source>
-        <translation type="unfinished">Non</translation>
+        <translation type="obsolete">Non</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::GuiUtils::TargetTabController</name>
     <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="255"/>
         <source>Residual</source>
-        <translation type="unfinished">Résiduel</translation>
+        <translation type="obsolete">Résiduel</translation>
     </message>
     <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="256"/>
         <source>Peak</source>
-        <translation type="unfinished">Pic</translation>
+        <translation type="obsolete">Pic</translation>
     </message>
     <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="257"/>
         <source>Mean</source>
-        <translation type="unfinished">Moyenne</translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="258"/>
-        <source>AUC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="259"/>
-        <source>AUC 24h</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="260"/>
-        <source>Cumulative AUC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="261"/>
-        <source>AUC divided by MIC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="262"/>
-        <source>AUC 24h divided by MIC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="263"/>
-        <source>AUC over MIC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="264"/>
-        <source>AUC 24h over MIC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="265"/>
-        <source>Peak divided by MIC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="266"/>
-        <source>Time over Mic</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="267"/>
-        <source>Residual divided by MIC</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/controllers/targettabcontroller.cpp" line="268"/>
-        <source>Fraction of time over MIC</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::GuiUtils::ValidateDrugDialog</name>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="41"/>
-        <source>OK!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="42"/>
-        <source>Failed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="46"/>
-        <source>Step 1: Verifying the drug version, structure and header...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="47"/>
-        <source>
-The parser returned the following error:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="51"/>
-        <source>Step 2: Extracting the data and building the drug...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="52"/>
-        <source>
-The builder returned the following error:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="56"/>
-        <source>Step 3: Validating the data and checking the model...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="58"/>
-        <source>
-The validator returned the following error:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="61"/>
-        <source>The drug is valid!</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="63"/>
-        <source>The drug file is well formed but contains incomplete or unknown data.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="64"/>
-        <source>The drug is invalid.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="85"/>
-        <source>Select a drug</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="85"/>
-        <source>Tucuxi Drug Description files (*.tdd)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="89"/>
-        <source>Validate a drug</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="176"/>
-        <source>Please select a file.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.cpp" line="183"/>
-        <source>The file &apos;%1&apos; does not exist.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::Rest::ReplyListMessageBuilder</name>
-    <message>
-        <location filename="../../rest/builders/replylistmessagebuilder.cpp" line="65"/>
-        <source>QXmlError parsing DOM with error: %1, at line: %2, at column: %3, raw data: %4</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::Rest::RequestsClientProcessing</name>
-    <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="66"/>
-        <source>The content of the requests list is invalid (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="150"/>
-        <source>Cannot build interpretationRequest from Pending Request. The drug id %1 is unknown. Aborting this request.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="186"/>
-        <source>Cannot build interpretationRequest from Pending Request. Aborting this request.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="199"/>
-        <source>Cannot build interpretationRequest from Pending Request. Aborting.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::Rest::RestRequestsClient</name>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="103"/>
-        <source>built the query_list</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="107"/>
-        <source>Sent query_list request with from: %1, to: %2, state: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="120"/>
-        <source>Request headers: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="121"/>
-        <source>Request post data: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="134"/>
-        <source>Posting query_request</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="138"/>
-        <source>Sent query Request with requestId: %1, patientId: %2, drugId: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="190"/>
-        <source>Sent ack List with controlId: %1, ackCode: %2, ackMessage: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="216"/>
-        <source>Sent ack Request with controlId: %1, ackCode: %2, ackMessage: %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="235"/>
-        <location filename="../../rest/restrequestsclient.cpp" line="281"/>
-        <source>Processing network reply...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="245"/>
-        <location filename="../../rest/restrequestsclient.cpp" line="291"/>
-        <source>Response headers: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="248"/>
-        <location filename="../../rest/restrequestsclient.cpp" line="293"/>
-        <source>Response post data: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="253"/>
-        <location filename="../../rest/restrequestsclient.cpp" line="298"/>
-        <source>An error occured while retreiving the requests list (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="306"/>
-        <source>The content of the requests list is invalid (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="318"/>
-        <source>The content of the reply request is invalid (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="359"/>
-        <source>An error occured while sending the list acknowledgment (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="375"/>
-        <source>Processing Ack Request...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="381"/>
-        <source>An error occured while sending the request acknowledgment (%1)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="384"/>
-        <source>Processed Ack Request...</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::Rest::SimpleBuilder</name>
-    <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="229"/>
-        <source>Could not build interpretationRequest from Pending Request. Aborting.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>Tucuxi::Gui::Rest::XmlMessage</name>
-    <message>
-        <location filename="../../rest/model/xmlmessage.cpp" line="50"/>
-        <source>The message type &apos;%1&apos; appears to be empty</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../rest/model/xmlmessage.cpp" line="56"/>
-        <source>The message type &apos;%1&apos; is invalid (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Moyenne</translation>
     </message>
 </context>
 <context>
     <name>User</name>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="29"/>
         <source>Administrator</source>
-        <translation>Administrateur</translation>
+        <translation type="vanished">Administrateur</translation>
     </message>
     <message>
         <source>EzeCHieL User</source>
         <translation type="vanished">Utilisateur EzeCHieL</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="30"/>
-        <source>Tucuxi User</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../apputils/src/user.cpp" line="31"/>
         <source>Unknown Level</source>
-        <translation>Niveau inconnu</translation>
+        <translation type="vanished">Niveau inconnu</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="34"/>
         <source>An administrator can create new user as well as edit the existing users. He does have full access to the database and software functionalities.</source>
-        <translation>Un administrateur peut ajouter de nouveaux utilisateurs et modifier les détails des utilisateurs existants. Il a un accès total aux bases de données et à toutes les fonctionnalités du logiciel.</translation>
-    </message>
-    <message>
-        <location filename="../../apputils/src/user.cpp" line="36"/>
-        <source>An Tucuxi user can modify its own information and have full access to the database and software functionalities.</source>
-        <translation type="unfinished"></translation>
+        <translation type="vanished">Un administrateur peut ajouter de nouveaux utilisateurs et modifier les détails des utilisateurs existants. Il a un accès total aux bases de données et à toutes les fonctionnalités du logiciel.</translation>
     </message>
     <message>
         <source>An EzeCHieL user can modify its own information and have full access to the database and software functionalities.</source>
         <translation type="vanished">Un utilisateur EzeCHieL peut modifier ses propres informations et a un accès total aux bases de données et à toutes les fonctionnalités du logiciel.</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="38"/>
         <source>Unknown or invalid authorization level.</source>
-        <translation>Niveau d&apos;autorisation invalide ou inconnu.</translation>
-    </message>
-</context>
-<context>
-    <name>ValidateDrugDialog</name>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.ui" line="14"/>
-        <source>Dialog</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.ui" line="22"/>
-        <source>Revalidate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../guiutils/src/widgets/validatedrugdialog.ui" line="29"/>
-        <source>Browse...</source>
-        <translation type="unfinished"></translation>
+        <translation type="vanished">Niveau d&apos;autorisation invalide ou inconnu.</translation>
     </message>
 </context>
 <context>
@@ -2978,89 +1981,6 @@ The validator returned the following error:</source>
     <message>
         <location filename="../utils/xmlvalidator.cpp" line="59"/>
         <source>Error during initialization of xerces-c &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>main</name>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="669"/>
-        <source>Run Tucuxi in CDSS-only mode.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="672"/>
-        <source>Drug files path.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="677"/>
-        <source>Set the file containing a list of pending requests. This option allows to try pending requests stored locally instead of by connecting to a REST server.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="684"/>
-        <source>Set the file containing flat request. This option allows to start the software with flat requests</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="691"/>
-        <source>Set the path in which the REST logs will be stored.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="703"/>
-        <source>Set the file containing single request. This option allows to start the software with a single request.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="663"/>
-        <source>Set the base path of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="696"/>
-        <source>Set the port number of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="710"/>
-        <source>Set the scheme of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="717"/>
-        <source>Set the host name of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="723"/>
-        <source>Save application&apos;s log messages into a file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="726"/>
-        <source>Set the file containing the SSL certificate.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="731"/>
-        <source>Sets a folder to log the computing requests files.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="736"/>
-        <source>Do not group intake when imported from flat request file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="739"/>
-        <source>Set the application language</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../gui/src/main.cpp" line="740"/>
-        <source>language</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

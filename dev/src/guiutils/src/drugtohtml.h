@@ -24,6 +24,7 @@
 #define DRUGTOHTML_H
 
 #include <QString>
+#include <qcoreapplication.h>
 
 namespace Tucuxi {
 namespace Gui {
@@ -41,6 +42,8 @@ namespace GuiUtils {
 
 class DrugToHtml
 {
+    Q_DECLARE_TR_FUNCTIONS(DrugToHtml)
+
 public:
     DrugToHtml();
 

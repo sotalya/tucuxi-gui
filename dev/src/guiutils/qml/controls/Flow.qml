@@ -343,7 +343,7 @@ ColumnLayout {
             objectName: "reportButton"
             Layout.preferredWidth: menu.buttonWidth
             isLast : !appGlobals.cdssOnly // This is the last button, so don't draw the arrow
-            legend: (width > 100) ? qsTr("Reports") : "Rep."
+            legend: (width > 100) ? qsTr("Report") : "Rep."
             icon:          "qrc:/icons/toolbar/file.png"
             icon_disabled: "qrc:/icons/toolbar/file_disabled.png"
             icon_hovered:  "qrc:/icons/toolbar/file_hover.png"

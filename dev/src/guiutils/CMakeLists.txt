@@ -204,7 +204,7 @@ target_include_directories(guiutils
 set(translation_files
       trans/guiutils_fr.ts
 )
-qt_add_translations(guiutils SOURCES ${GUIUTILS_QML_FILES} TS_FILES ${translation_files})
+qt_add_translations(guiutils SOURCES ${GUIUTILS_HEADER_FILES} ${GUIUTILS_SOURCE_FILES} ${GUIUTILS_QML_FILES} TS_FILES ${translation_files})
 
 target_link_libraries(guiutils
                 PRIVATE

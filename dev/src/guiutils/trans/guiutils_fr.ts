@@ -703,6 +703,141 @@
     </message>
 </context>
 <context>
+    <name>DrugToHtml</name>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="43"/>
+        <source>Drug name</source>
+        <translation>Nom du médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="44"/>
+        <location filename="../src/drugtohtml.cpp" line="249"/>
+        <source>ATC</source>
+        <translation>ATC</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="60"/>
+        <location filename="../src/drugtohtml.cpp" line="200"/>
+        <source>Domain</source>
+        <translation>Domaine</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="61"/>
+        <location filename="../src/drugtohtml.cpp" line="201"/>
+        <source>Study</source>
+        <translation>Étude</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="62"/>
+        <source>Study description</source>
+        <translation>Description de l'étude</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="64"/>
+        <source>Study authors</source>
+        <translation>Auteurs de l'étude</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="71"/>
+        <source>Drug Model ID</source>
+        <translation>ID du modèle de médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="74"/>
+        <location filename="../src/drugtohtml.cpp" line="76"/>
+        <location filename="../src/drugtohtml.cpp" line="78"/>
+        <location filename="../src/drugtohtml.cpp" line="206"/>
+        <location filename="../src/drugtohtml.cpp" line="208"/>
+        <location filename="../src/drugtohtml.cpp" line="210"/>
+        <source>Route</source>
+        <translation>Voie</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="88"/>
+        <location filename="../src/drugtohtml.cpp" line="90"/>
+        <location filename="../src/drugtohtml.cpp" line="93"/>
+        <location filename="../src/drugtohtml.cpp" line="219"/>
+        <location filename="../src/drugtohtml.cpp" line="221"/>
+        <location filename="../src/drugtohtml.cpp" line="224"/>
+        <source>Absorption</source>
+        <translation>Absorption</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="102"/>
+        <location filename="../src/drugtohtml.cpp" line="233"/>
+        <source>Distribution</source>
+        <translation>Distribution</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="103"/>
+        <location filename="../src/drugtohtml.cpp" line="234"/>
+        <source>Elimination</source>
+        <translation>Élimination</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="109"/>
+        <source>Covariates</source>
+        <translation>Covariables</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="153"/>
+        <location filename="../src/drugtohtml.cpp" line="161"/>
+        <location filename="../src/drugtohtml.cpp" line="165"/>
+        <source>Validation</source>
+        <translation>Validation</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="155"/>
+        <source>Organization</source>
+        <translation>Organisation</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="157"/>
+        <source>Locality</source>
+        <translation>Localité</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="166"/>
+        <source>This version does not check the drug model validation status</source>
+        <translation>Cette version ne vérifie pas le statut de validation du modèle de médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="184"/>
+        <source>Model</source>
+        <translation>Modèle</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="202"/>
+        <source>Authors</source>
+        <translation>Auteurs</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="203"/>
+        <source>Absorption, distribution, metabolism, and excretion</source>
+        <translation>Absorption, distribution, métabolisme et excrétion</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="239"/>
+        <source>No drug selected</source>
+        <translation>Aucun médicament sélectionné</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="256"/>
+        <source>Brands</source>
+        <translation>Marques</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="264"/>
+        <source>Internal unique Id</source>
+        <translation>ID unique interne</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="270"/>
+        <source>No active substance selected</source>
+        <translation>Aucune substance active sélectionnée</translation>
+    </message>
+</context>
+<context>
     <name>EzXMLReader</name>
     <message>
         <source>The XML file does not exists : </source>
@@ -785,12 +920,8 @@
     </message>
     <message>
         <location filename="../qml/controls/Flow.qml" line="346"/>
-        <source>Reports</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Report</source>
-        <translation type="vanished">Rapport</translation>
+        <translation>Rapport</translation>
     </message>
 </context>
 <context>
@@ -3190,260 +3321,319 @@ Ligne %2, colonne %3</translation>
 <context>
     <name>Tucuxi::Gui::GuiUtils::ChartDataController</name>
     <message>
+        <location filename="../src/chartdatacontroller.cpp" line="428"/>
         <source>Calculation timedout for Population Percentiles</source>
-        <translation type="vanished">Délai de calcul dépassé pour les percentiles de population</translation>
+        <translation>Délai de calcul dépassé pour les percentiles de population</translation>
     </message>
     <message>
+        <location filename="../src/chartdatacontroller.cpp" line="434"/>
         <source>Calculation timedout for Apriori Percentiles</source>
-        <translation type="vanished">Délai de calcul dépassé pour les percentiles a priori</translation>
+        <translation>Délai de calcul dépassé pour les percentiles a priori</translation>
     </message>
     <message>
+        <location filename="../src/chartdatacontroller.cpp" line="440"/>
         <source>Calculation timedout for Aposteriori Percentiles</source>
-        <translation type="vanished">Délai de calcul dépassé pour les percentiles a posteriori</translation>
+        <translation>Délai de calcul dépassé pour les percentiles a posteriori</translation>
     </message>
     <message>
+        <location filename="../src/chartdatacontroller.cpp" line="446"/>
         <source>Calculation timedout for adjustment Percentiles</source>
-        <translation type="vanished">Délai de calcul dépassé pour les percentiles d&apos;ajustement</translation>
+        <translation>Délai de calcul dépassé pour les percentiles d&apos;ajustement</translation>
     </message>
     <message>
+        <location filename="../src/chartdatacontroller.cpp" line="453"/>
         <source>Toggling percentiles of type: %1</source>
-        <translation type="vanished">Basculement des percentiles de type : %1</translation>
+        <translation>Basculement des percentiles de type : %1</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::GuiUtils::DrugTabController</name>
     <message>
+        <location filename="../src/controllers/drugtabcontroller.cpp" line="33"/>
         <source>No drug selected</source>
-        <translation type="vanished">Aucun médicament sélectionné</translation>
+        <translation>Aucun médicament sélectionné</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::GuiUtils::InterpretationController</name>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="458"/>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="2119"/>
         <source>Be careful</source>
-        <translation type="vanished">Attention</translation>
+        <translation>Attention</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="459"/>
         <source>Are you sure you want to leave? You will loose your current treatment analysis</source>
-        <translation type="vanished">Êtes-vous sûr de vouloir quitter ? Vous perdrez votre analyse de traitement en cours</translation>
+        <translation>Êtes-vous sûr de vouloir quitter ? Vous perdrez votre analyse de traitement en cours</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="493"/>
         <source>No drug selected</source>
-        <translation type="vanished">Aucun médicament sélectionné</translation>
+        <translation>Aucun médicament sélectionné</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="761"/>
         <source>Error</source>
-        <translation type="vanished">Erreur</translation>
+        <translation>Erreur</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="762"/>
         <source>There is no drug model compatible with the current interpretation request. Tucuxi detected this active substance Id: %1. Maybe the elimination is not compatible.</source>
-        <translation type="vanished">Il n&apos;y a pas de modèle de médicament compatible avec la requête d&apos;interprétation actuelle. Tucuxi a détecté cet identifiant de substance active : %1. La voie d&apos;élimination n&apos;est peut-être pas compatible.</translation>
+        <translation>Il n&apos;y a pas de modèle de médicament compatible avec la requête d&apos;interprétation actuelle. Tucuxi a détecté cet identifiant de substance active : %1. La voie d&apos;élimination n&apos;est peut-être pas compatible.</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="1982"/>
         <source>Save Request File</source>
-        <translation type="vanished">Enregistrer le fichier de requête</translation>
+        <translation>Enregistrer le fichier de requête</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="1982"/>
         <source>Tucuxi Interpretation File (*.tui)</source>
-        <translation type="vanished">Fichier d&apos;interprétation Tucuxi (*.tui)</translation>
+        <translation>Fichier d&apos;interprétation Tucuxi (*.tui)</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="2050"/>
         <source>Save Stats File</source>
-        <translation type="vanished">Enregistrer le fichier de statistiques</translation>
+        <translation>Enregistrer le fichier de statistiques</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="2050"/>
         <source>CSV (*.csv)</source>
-        <translation type="vanished">CSV (*.csv)</translation>
+        <translation>CSV (*.csv)</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="2120"/>
         <source>Are you sure you want to remove the patient? You will loose your current treatment analysis</source>
-        <translation type="vanished">Êtes-vous sûr de vouloir supprimer le patient ? Vous perdrez votre analyse de traitement en cours</translation>
+        <translation>Êtes-vous sûr de vouloir supprimer le patient ? Vous perdrez votre analyse de traitement en cours</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="2474"/>
         <source>Save Graph</source>
-        <translation type="vanished">Enregistrer le graphique</translation>
+        <translation>Enregistrer le graphique</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="2474"/>
         <source>Image (*.png)</source>
-        <translation type="vanished">Image (*.png)</translation>
+        <translation>Image (*.png)</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="2602"/>
         <source>Save Data</source>
-        <translation type="vanished">Enregistrer les données</translation>
+        <translation>Enregistrer les données</translation>
     </message>
     <message>
+        <location filename="../src/controllers/interpretationcontroller.cpp" line="2602"/>
         <source>tqf File (*.tqf)</source>
-        <translation type="vanished">Fichier tqf (*.tqf)</translation>
+        <translation>Fichier tqf (*.tqf)</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::GuiUtils::MainWindowController</name>
     <message>
+        <location filename="../src/mainwindowcontroller.cpp" line="289"/>
         <source>Error</source>
-        <translation type="vanished">Erreur</translation>
+        <translation>Erreur</translation>
     </message>
     <message>
+        <location filename="../src/mainwindowcontroller.cpp" line="410"/>
         <source>Open Interpretation File</source>
-        <translation type="vanished">Ouvrir un fichier d&apos;interprétation</translation>
+        <translation>Ouvrir un fichier d&apos;interprétation</translation>
     </message>
     <message>
+        <location filename="../src/mainwindowcontroller.cpp" line="412"/>
         <source>Tucuxi Interpretation File (*.tui)</source>
-        <translation type="vanished">Fichier d&apos;interprétation Tucuxi (*.tui)</translation>
+        <translation>Fichier d&apos;interprétation Tucuxi (*.tui)</translation>
     </message>
     <message>
+        <location filename="../src/mainwindowcontroller.cpp" line="459"/>
         <source>Open Request File</source>
-        <translation type="vanished">Ouvrir un fichier de requête</translation>
+        <translation>Ouvrir un fichier de requête</translation>
     </message>
     <message>
+        <location filename="../src/mainwindowcontroller.cpp" line="459"/>
         <source>XML Request File (*.xml)</source>
-        <translation type="vanished">Fichier de requête XML (*.xml)</translation>
+        <translation>Fichier de requête XML (*.xml)</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::GuiUtils::StartupScreen</name>
     <message>
+        <location filename="../src/startupscreen.cpp" line="116"/>
         <source>Do you agree with the above restrictions?</source>
-        <translation type="vanished">Acceptez-vous les restrictions ci-dessus ?</translation>
+        <translation>Acceptez-vous les restrictions ci-dessus ?</translation>
     </message>
     <message>
+        <location filename="../src/startupscreen.cpp" line="119"/>
         <source>Yes</source>
-        <translation type="vanished">Oui</translation>
+        <translation>Oui</translation>
     </message>
     <message>
+        <location filename="../src/startupscreen.cpp" line="120"/>
         <source>No</source>
-        <translation type="vanished">Non</translation>
+        <translation>Non</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::GuiUtils::TargetTabController</name>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="255"/>
         <source>Residual</source>
-        <translation type="vanished">Résiduel</translation>
+        <translation>Résiduel</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="256"/>
         <source>Peak</source>
-        <translation type="vanished">Pic</translation>
+        <translation>Pic</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="257"/>
         <source>Mean</source>
-        <translation type="vanished">Moyenne</translation>
+        <translation>Moyenne</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="258"/>
         <source>AUC</source>
-        <translation type="vanished">ASC</translation>
+        <translation>ASC</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="259"/>
         <source>AUC 24h</source>
-        <translation type="vanished">ASC 24h</translation>
+        <translation>ASC 24h</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="260"/>
         <source>Cumulative AUC</source>
-        <translation type="vanished">ASC cumulée</translation>
+        <translation>ASC cumulée</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="261"/>
         <source>AUC divided by MIC</source>
-        <translation type="vanished">ASC divisée par la CMI</translation>
+        <translation>ASC divisée par la CMI</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="262"/>
         <source>AUC 24h divided by MIC</source>
-        <translation type="vanished">ASC 24h divisée par la CMI</translation>
+        <translation>ASC 24h divisée par la CMI</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="263"/>
         <source>AUC over MIC</source>
-        <translation type="vanished">ASC au-dessus de la CMI</translation>
+        <translation>ASC au-dessus de la CMI</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="264"/>
         <source>AUC 24h over MIC</source>
-        <translation type="vanished">ASC 24h au-dessus de la CMI</translation>
+        <translation>ASC 24h au-dessus de la CMI</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="265"/>
         <source>Peak divided by MIC</source>
-        <translation type="vanished">Pic divisé par la CMI</translation>
+        <translation>Pic divisé par la CMI</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="266"/>
         <source>Time over Mic</source>
-        <translation type="vanished">Temps au-dessus de la CMI</translation>
+        <translation>Temps au-dessus de la CMI</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="267"/>
         <source>Residual divided by MIC</source>
-        <translation type="vanished">Résiduel divisé par la CMI</translation>
+        <translation>Résiduel divisé par la CMI</translation>
     </message>
     <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="268"/>
         <source>Fraction of time over MIC</source>
-        <translation type="vanished">Fraction du temps au-dessus de la CMI</translation>
+        <translation>Fraction du temps au-dessus de la CMI</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::GuiUtils::ValidateDrugDialog</name>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="41"/>
         <source>OK!</source>
-        <translation type="vanished">OK !</translation>
+        <translation>OK !</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="42"/>
         <source>Failed.</source>
-        <translation type="vanished">Échoué.</translation>
+        <translation>Échoué.</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="46"/>
         <source>Step 1: Verifying the drug version, structure and header...</source>
-        <translation type="vanished">Étape 1 : Vérification de la version, de la structure et de l&apos;en-tête du médicament...</translation>
+        <translation>Étape 1 : Vérification de la version, de la structure et de l&apos;en-tête du médicament...</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="47"/>
         <source>
 The parser returned the following error:</source>
-        <translation type="vanished">
+        <translation>
 L&apos;analyseur a retourné l&apos;erreur suivante :</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="51"/>
         <source>Step 2: Extracting the data and building the drug...</source>
-        <translation type="vanished">Étape 2 : Extraction des données et construction du médicament...</translation>
+        <translation>Étape 2 : Extraction des données et construction du médicament...</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="52"/>
         <source>
 The builder returned the following error:</source>
-        <translation type="vanished">
+        <translation>
 Le constructeur a retourné l&apos;erreur suivante :</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="56"/>
         <source>Step 3: Validating the data and checking the model...</source>
-        <translation type="vanished">Étape 3 : Validation des données et vérification du modèle...</translation>
+        <translation>Étape 3 : Validation des données et vérification du modèle...</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="58"/>
         <source>
 The validator returned the following error:</source>
-        <translation type="vanished">
+        <translation>
 Le validateur a retourné l&apos;erreur suivante :</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="61"/>
         <source>The drug is valid!</source>
-        <translation type="vanished">Le médicament est valide !</translation>
+        <translation>Le médicament est valide !</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="63"/>
         <source>The drug file is well formed but contains incomplete or unknown data.</source>
-        <translation type="vanished">Le fichier de médicament est bien formé mais contient des données incomplètes ou inconnues.</translation>
+        <translation>Le fichier de médicament est bien formé mais contient des données incomplètes ou inconnues.</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="64"/>
         <source>The drug is invalid.</source>
-        <translation type="vanished">Le médicament est invalide.</translation>
+        <translation>Le médicament est invalide.</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="85"/>
         <source>Select a drug</source>
-        <translation type="vanished">Sélectionner un médicament</translation>
+        <translation>Sélectionner un médicament</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="85"/>
         <source>Tucuxi Drug Description files (*.tdd)</source>
-        <translation type="vanished">Fichiers de description de médicament Tucuxi (*.tdd)</translation>
+        <translation>Fichiers de description de médicament Tucuxi (*.tdd)</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="89"/>
         <source>Validate a drug</source>
-        <translation type="vanished">Valider un médicament</translation>
+        <translation>Valider un médicament</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="176"/>
         <source>Please select a file.</source>
-        <translation type="vanished">Veuillez sélectionner un fichier.</translation>
+        <translation>Veuillez sélectionner un fichier.</translation>
     </message>
     <message>
+        <location filename="../src/widgets/validatedrugdialog.cpp" line="183"/>
         <source>The file &apos;%1&apos; does not exist.</source>
-        <translation type="vanished">Le fichier « %1 » n&apos;existe pas.</translation>
+        <translation>Le fichier « %1 » n&apos;existe pas.</translation>
     </message>
 </context>
 <context>

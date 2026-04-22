@@ -730,12 +730,12 @@
     <message>
         <location filename="../src/drugtohtml.cpp" line="62"/>
         <source>Study description</source>
-        <translation>Description de l'étude</translation>
+        <translation>Description de l&apos;étude</translation>
     </message>
     <message>
         <location filename="../src/drugtohtml.cpp" line="64"/>
         <source>Study authors</source>
-        <translation>Auteurs de l'étude</translation>
+        <translation>Auteurs de l&apos;étude</translation>
     </message>
     <message>
         <location filename="../src/drugtohtml.cpp" line="71"/>

@@ -57,9 +57,9 @@ QString DrugToHtml::drugToHtml(const Tucuxi::Gui::Core::DrugModel* drug)
         }
         desc += "</h5>";*/
         desc += "<tr><td></td><td></td></tr>";
-        desc += "<tr><td><b>" + tr("Domain") + ":   </b></td><td><b>" + drug->getDomainName() + "</b></td></tr>";
-        desc += "<tr><td><b>" + tr("Study") + ":   </b></td><td><b>" + drug->getStudyName() + "</b></td></tr>";
-        desc += "<tr><td>" + tr("Study description") + ":   </td><td>" + drug->description() + "</td></tr>";
+        desc += "<tr><td><b>" + tr("Domain") + ":   </b></td><td><b>" + drug->getDomainNameTranslationMap()->value() + "</b></td></tr>";
+        desc += "<tr><td><b>" + tr("Study") + ":   </b></td><td><b>" + drug->getStudyNameTranslationMap()->value() + "</b></td></tr>";
+        desc += "<tr><td>" + tr("Study description") + ":   </td><td>" + drug->getDescriptionsTranslationMap()->value()+ "</td></tr>";
         //        desc += "<h5>Absorption, distribution, metabolism, and excretion</h5>";
         desc += "<tr><td>" + tr("Study authors") + ":   </td><td>" + drug->getStudyAuthors() + "</td></tr>";
 

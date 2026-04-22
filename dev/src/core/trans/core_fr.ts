@@ -1541,6 +1541,69 @@ Error : %3</source>
     </message>
 </context>
 <context>
+    <name>Tucuxi::Gui::Core::DMAdmin</name>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="60"/>
+        <location filename="../dal/drug/adme.cpp" line="98"/>
+        <source>Intramuscular</source>
+        <translation>Intramusculaire</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="63"/>
+        <location filename="../dal/drug/adme.cpp" line="101"/>
+        <source>Intravenous bolus</source>
+        <translation>Bolus intraveineux</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="66"/>
+        <location filename="../dal/drug/adme.cpp" line="104"/>
+        <source>Intravenous drip</source>
+        <translation>Goutte à goutte intraveineux</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="69"/>
+        <location filename="../dal/drug/adme.cpp" line="107"/>
+        <source>Nasal</source>
+        <translation>Nasal</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="72"/>
+        <location filename="../dal/drug/adme.cpp" line="110"/>
+        <source>Oral</source>
+        <translation>Oral</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="75"/>
+        <location filename="../dal/drug/adme.cpp" line="113"/>
+        <source>Rectal</source>
+        <translation>Rectal</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="78"/>
+        <location filename="../dal/drug/adme.cpp" line="116"/>
+        <source>Subcutaneous</source>
+        <translation>Subcutané</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="81"/>
+        <location filename="../dal/drug/adme.cpp" line="119"/>
+        <source>Sublingual</source>
+        <translation>Sublingual</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="84"/>
+        <location filename="../dal/drug/adme.cpp" line="122"/>
+        <source>Transdermal</source>
+        <translation>Transdermal</translation>
+    </message>
+    <message>
+        <location filename="../dal/drug/adme.cpp" line="87"/>
+        <location filename="../dal/drug/adme.cpp" line="125"/>
+        <source>Undefined</source>
+        <translation>Indéfini</translation>
+    </message>
+</context>
+<context>
     <name>Tucuxi::Gui::Core::Distributor</name>
     <message>
         <location filename="../distributor.cpp" line="77"/>

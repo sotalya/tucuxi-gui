@@ -44,10 +44,17 @@ target_include_directories(processingtucucore
 
 
 # Translations
+set(PROCESSINGTUCUCORE_TR_FILES 
+    src/guitotucucoretranslator.cpp
+    src/processingtucucore.cpp
+    src/tqflogger.cpp
+    src/tucucoretoguitranslator.cpp
+)
+
 set(translation_files
       trans/processing_fr.ts
 )
-qt_add_translations(processingtucucore TS_FILES ${translation_files})
+qt_add_translations(processingtucucore SOURCES ${PROCESSINGTUCUCORE_TR_FILES} TS_FILES ${translation_files})
 
 target_link_libraries(processingtucucore
                 PRIVATE

@@ -126,34 +126,34 @@ QString TucucoreToGuiTranslator::description(const Tucuxi::Core::FormulationAndR
     QString result;
     switch (_formulationAndRoute.getAdministrationRoute()) {
     case Tucuxi::Core::AdministrationRoute::Intramuscular:
-        result = "Intramuscular";
+        result = tr("Intramuscular");
         break;
     case Tucuxi::Core::AdministrationRoute::IntravenousBolus:
-        result = "Intravenous bolus";
+        result = tr("Intravenous bolus");
         break;
     case Tucuxi::Core::AdministrationRoute::IntravenousDrip:
-        result = "Intravenous drip";
+        result = tr("Intravenous drip");
         break;
     case Tucuxi::Core::AdministrationRoute::Nasal:
-        result = "Nasal";
+        result = tr("Nasal");
         break;
     case Tucuxi::Core::AdministrationRoute::Oral:
-        result = "Oral";
+        result = tr("Oral");
         break;
     case Tucuxi::Core::AdministrationRoute::Rectal:
-        result = "Rectal";
+        result = tr("Rectal");
         break;
     case Tucuxi::Core::AdministrationRoute::Subcutaneous:
-        result = "Subcutaneous";
+        result = tr("Subcutaneous");
         break;
     case Tucuxi::Core::AdministrationRoute::Sublingual:
-        result = "Sublingual";
+        result = tr("Sublingual");
         break;
     case Tucuxi::Core::AdministrationRoute::Transdermal:
-        result = "Transdermal";
+        result = tr("Transdermal");
         break;
     default:
-        result = "Undefined";
+        result = tr("Undefined");
         break;
     }
     return result;
@@ -329,8 +329,8 @@ Tucuxi::Gui::Core::DrugModel* TucucoreToGuiTranslator::buildLightDrugModel(
     }
     adme->setIntakes(adminList);
 
-    adme->setDistribution(QString::fromStdString(drugModel->getMetadata().getDistribution().getString()));
-    adme->setElimination(QString::fromStdString(drugModel->getMetadata().getElimination().getString()));
+    adme->setDistribution(translate(drugModel->getMetadata().getDistribution(), newModel)->value());
+    adme->setElimination(translate(drugModel->getMetadata().getElimination(), newModel)->value());
 
     newModel->setAdme(adme);
 

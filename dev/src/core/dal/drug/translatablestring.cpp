@@ -55,8 +55,11 @@ std::string TranslatableString::toStdString()
 QString TranslatableString::value(QString lang)
 {
     //TODO ASSERTS
-    //return    QMap<QString,QString>::value(lang,"");
-    return QMap<QString, QString>::value("en", "");
+    if (lang != "en") {
+        // If requested language is not available, fallback to english
+        return QMap<QString, QString>::value(lang, QMap<QString, QString>::value("en", ""));
+    }
+    return QMap<QString, QString>::value(lang, "");
 }
 void TranslatableString::insert(const QString& value)
 {

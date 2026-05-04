@@ -57,34 +57,34 @@ QString formulationAndRoutedescription(const Tucuxi::Core::DMFormulationAndRoute
     QString result;
     switch (_formulationAndRoute.getAdministrationRoute()) {
     case Tucuxi::Core::AdministrationRoute::Intramuscular:
-        result = "Intramuscular";
+        result = DMAdmin::tr("Intramuscular");
         break;
     case Tucuxi::Core::AdministrationRoute::IntravenousBolus:
-        result = "Intravenous bolus";
+        result = DMAdmin::tr("Intravenous bolus");
         break;
     case Tucuxi::Core::AdministrationRoute::IntravenousDrip:
-        result = "Intravenous drip";
+        result = DMAdmin::tr("Intravenous drip");
         break;
     case Tucuxi::Core::AdministrationRoute::Nasal:
-        result = "Nasal";
+        result = DMAdmin::tr("Nasal");
         break;
     case Tucuxi::Core::AdministrationRoute::Oral:
-        result = "Oral";
+        result = DMAdmin::tr("Oral");
         break;
     case Tucuxi::Core::AdministrationRoute::Rectal:
-        result = "Rectal";
+        result = DMAdmin::tr("Rectal");
         break;
     case Tucuxi::Core::AdministrationRoute::Subcutaneous:
-        result = "Subcutaneous";
+        result = DMAdmin::tr("Subcutaneous");
         break;
     case Tucuxi::Core::AdministrationRoute::Sublingual:
-        result = "Sublingual";
+        result = DMAdmin::tr("Sublingual");
         break;
     case Tucuxi::Core::AdministrationRoute::Transdermal:
-        result = "Transdermal";
+        result = DMAdmin::tr("Transdermal");
         break;
     default:
-        result = "Undefined";
+        result = DMAdmin::tr("Undefined");
         break;
     }
     return result;
@@ -95,34 +95,34 @@ QString formulationAndRoutedescription(const Tucuxi::Core::FormulationAndRoute& 
     QString result;
     switch (_formulationAndRoute.getAdministrationRoute()) {
     case Tucuxi::Core::AdministrationRoute::Intramuscular:
-        result = "Intramuscular";
+        result = DMAdmin::tr("Intramuscular");
         break;
     case Tucuxi::Core::AdministrationRoute::IntravenousBolus:
-        result = "Intravenous bolus";
+        result = DMAdmin::tr("Intravenous bolus");
         break;
     case Tucuxi::Core::AdministrationRoute::IntravenousDrip:
-        result = "Intravenous drip";
+        result = DMAdmin::tr("Intravenous drip");
         break;
     case Tucuxi::Core::AdministrationRoute::Nasal:
-        result = "Nasal";
+        result = DMAdmin::tr("Nasal");
         break;
     case Tucuxi::Core::AdministrationRoute::Oral:
-        result = "Oral";
+        result = DMAdmin::tr("Oral");
         break;
     case Tucuxi::Core::AdministrationRoute::Rectal:
-        result = "Rectal";
+        result = DMAdmin::tr("Rectal");
         break;
     case Tucuxi::Core::AdministrationRoute::Subcutaneous:
-        result = "Subcutaneous";
+        result = DMAdmin::tr("Subcutaneous");
         break;
     case Tucuxi::Core::AdministrationRoute::Sublingual:
-        result = "Sublingual";
+        result = DMAdmin::tr("Sublingual");
         break;
     case Tucuxi::Core::AdministrationRoute::Transdermal:
-        result = "Transdermal";
+        result = DMAdmin::tr("Transdermal");
         break;
     default:
-        result = "Undefined";
+        result = DMAdmin::tr("Undefined");
         break;
     }
     return result;

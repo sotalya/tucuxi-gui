@@ -25,6 +25,7 @@
 
 #include <QDateTime>
 #include <QString>
+#include <qcoreapplication.h>
 
 #include "tucucommon/datetime.h"
 #include "tucucommon/translatablestring.h"
@@ -70,6 +71,8 @@ namespace Processing {
 
 class TucucoreToGuiTranslator
 {
+    Q_DECLARE_TR_FUNCTIONS(TucucoreToGuiTranslator)
+
 public:
     TucucoreToGuiTranslator();
 

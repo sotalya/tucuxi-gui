@@ -52,7 +52,6 @@ Item {
 
                     Text {
                         Layout.minimumWidth: 50
-                        Layout.maximumWidth: 50
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
                         text: qsTr("Drug:")
@@ -67,10 +66,10 @@ Item {
 
                     Text {
                         Layout.minimumWidth: 100
-                        Layout.maximumWidth: 100
                         horizontalAlignment: Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
-                        text: "Sample satus:"
+                        text: qsTr("Sample status:")
+                        
                     }
 
                     ComboBox {
@@ -81,16 +80,15 @@ Item {
                         valueRole: "value"
                         model: ListModel {
                             id: abnormalSampleModel
-                            ListElement { text: "All";      value: "" }
-                            ListElement { text: "Normal";   value: "false" }
-                            ListElement { text: "Abnormal"; value: "true" }
+                            ListElement { text: qsTr("All");      value: "" }
+                            ListElement { text: qsTr("Normal");   value: "false" }
+                            ListElement { text: qsTr("Abnormal"); value: "true" }
                         }
                         onCurrentIndexChanged: abnormalSampleFilter.setRegExp(abnormalSampleModel.get(currentIndex).value)
                     }
 
                     Text {
                         Layout.minimumWidth: 75
-                        Layout.maximumWidth: 75
                         horizontalAlignment: Text.Center
                         verticalAlignment: Text.AlignVCenter
                         text: qsTr("refresh...")
@@ -109,7 +107,6 @@ Item {
                     Text {
 
                         Layout.minimumWidth: 75
-                        Layout.maximumWidth: 75
                         horizontalAlignment: Text.Center
                         verticalAlignment: Text.AlignVCenter
                         text: qsTr("more filters...")
@@ -119,15 +116,15 @@ Item {
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
-                                if (parent.text == "more filters...") {
-                                    parent.text = "less filters..."
+                                if (parent.text == qsTr("more filters...")) {
+                                    parent.text = qsTr("less filters...")
                                     filtersContainer.Layout.minimumHeight = 145
                                     filtersContainer.Layout.maximumHeight = 145
 
                                     filterMidRow.opacity = 1
                                     filterBottomRow.opacity = 1
                                 } else {
-                                    parent.text = "more filters..."
+                                    parent.text = qsTr("more filters...")
                                     filtersContainer.Layout.minimumHeight = 48
                                     filtersContainer.Layout.maximumHeight = 48
 

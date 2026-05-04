@@ -252,20 +252,20 @@ void TargetTabController::updateTvalues(int index, double& min, double& best, do
 QStringList TargetTabController::getTargetTypes()
 {
     QStringList list = {
-            "Residual",                   //  0
-            "Peak",                       //  1
-            "Mean",                       //  2
-            "AUC",                        //  3
-            "AUC 24h",                    //  4
-            "Cumulative AUC",             //  5
-            "AUC divided by MIC",         //  6
-            "AUC 24h divided by MIC",     //  7
-            "AUC over MIC",               //  8
-            "AUC 24h over MIC",           //  9
-            "Peak divided by MIC",        // 10
-            "Time over Mic",              // 11
-            "Residual divided by MIC",    // 12
-            "Fraction of time over MIC"}; // 13
+            tr("Residual"),                   //  0
+            tr("Peak"),                       //  1
+            tr("Mean"),                       //  2
+            tr("AUC"),                        //  3
+            tr("AUC 24h"),                    //  4
+            tr("Cumulative AUC"),             //  5
+            tr("AUC divided by MIC"),         //  6
+            tr("AUC 24h divided by MIC"),     //  7
+            tr("AUC over MIC"),               //  8
+            tr("AUC 24h over MIC"),           //  9
+            tr("Peak divided by MIC"),        // 10
+            tr("Time over Mic"),              // 11
+            tr("Residual divided by MIC"),    // 12
+            tr("Fraction of time over MIC")}; // 13
     return list;
 }
 

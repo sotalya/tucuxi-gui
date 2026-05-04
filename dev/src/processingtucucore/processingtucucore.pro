@@ -45,8 +45,8 @@ HEADERS	+= \
     src/tqflogger.h \
     src/tucucoretoguitranslator.h
 
-#CODECFORTR      += UTF-8
-#TRANSLATIONS    += $${TRANS_DIR}/processing_fr.ts
+CODECFORTR      += UTF-8
+TRANSLATIONS    += $${TRANS_DIR}/processing_fr.ts
 
 #Translation configuration
 include(../translation.pri)

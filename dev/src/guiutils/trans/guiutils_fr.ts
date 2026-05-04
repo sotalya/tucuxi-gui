@@ -2,6 +2,80 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr_FR">
 <context>
+    <name>AdjustmentDialog</name>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="12"/>
+        <source>Adjustment parameters</source>
+        <translation>Paramètres d&apos;ajustement</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="140"/>
+        <source>Dose:</source>
+        <translation>Dose :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="156"/>
+        <source>Interval:</source>
+        <translation>Intervalle :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="165"/>
+        <source> hours</source>
+        <translation> heures</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="173"/>
+        <source>Route:</source>
+        <translation>Voie :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="200"/>
+        <source>Infusion:</source>
+        <translation>Perfusion :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="206"/>
+        <source> minutes</source>
+        <translation> minutes</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="216"/>
+        <source>From:</source>
+        <translation>Du :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="224"/>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="250"/>
+        <source>at:</source>
+        <translation>à :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="242"/>
+        <source>To:</source>
+        <translation>Au :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="265"/>
+        <source>Dates overlapping an other dosages</source>
+        <translation>Les dates chevauchent d’autres dosages</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="275"/>
+        <source>Ok</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="286"/>
+        <source>Apply</source>
+        <translation>Appliquer</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentDialog.qml" line="295"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+</context>
+<context>
     <name>AdjustmentTab</name>
     <message>
         <location filename="../qml/controls/AdjustmentTab.qml" line="134"/>
@@ -63,6 +137,40 @@
         <translation>Info</translation>
     </message>
     <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="360"/>
+        <source> hours</source>
+        <translation> heures</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="366"/>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="393"/>
+        <source>The target details are the following:
+
+</source>
+        <translation>Les détails de la cible sont les suivants :
+
+</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="400"/>
+        <source>Target type : </source>
+        <translation>Type de cible : </translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="401"/>
+        <source>Value : </source>
+        <translation>Valeur : </translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/AdjustmentTab.qml" line="402"/>
+        <source>Score : </source>
+        <translation>Score : </translation>
+    </message>
+    <message>
         <location filename="../qml/controls/AdjustmentTab.qml" line="426"/>
         <source>Target details</source>
         <translation>Détails de la cible</translation>
@@ -86,72 +194,99 @@
 <context>
     <name>Convert</name>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="59"/>
         <source>The given QVariant is invalid (type=%1)</source>
-        <translation>Le QVariant fourni est invalide (type=%1)</translation>
+        <translation type="vanished">Le QVariant fourni est invalide (type=%1)</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="76"/>
         <source>The given QVariant is not convertible to a string (type=%1)</source>
-        <translation>Le QVariant fourni n&apos;est pas convertible en chaîne de caractères (type=%1)</translation>
+        <translation type="vanished">Le QVariant fourni n&apos;est pas convertible en chaîne de caractères (type=%1)</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="123"/>
         <source>A developper just forget to add this new parameter value in the Convert object. You can hit him if you like, or simply contact the development team.</source>
-        <translation>Un développeur a oublié d&apos;ajouter cette nouvelle valeur de paramètre dans l&apos;objet Convert. Vous pouvez le signaler ou simplement contacter l&apos;équipe de développement.</translation>
+        <translation type="vanished">Un développeur a oublié d&apos;ajouter cette nouvelle valeur de paramètre dans l&apos;objet Convert. Vous pouvez le signaler ou simplement contacter l&apos;équipe de développement.</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="131"/>
-        <location filename="../../core/utils/convert.cpp" line="274"/>
         <source>Unknown type</source>
-        <translation>Type inconnu</translation>
+        <translation type="vanished">Type inconnu</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="160"/>
         <source>Invalid time given, expecting a value in the form</source>
-        <translation>Heure invalide fournie, une valeur au format suivant est attendue</translation>
+        <translation type="vanished">Heure invalide fournie, une valeur au format suivant est attendue</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="160"/>
-        <location filename="../../core/utils/convert.cpp" line="172"/>
-        <location filename="../../core/utils/convert.cpp" line="186"/>
         <source>received</source>
-        <translation>reçu</translation>
+        <translation type="vanished">reçu</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="172"/>
         <source>Invalid date given, expecting a value in the form</source>
-        <translation>Date invalide fournie, une valeur au format suivant est attendue</translation>
+        <translation type="vanished">Date invalide fournie, une valeur au format suivant est attendue</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="185"/>
         <source>Invalid date and time given, expecting a value in the form</source>
-        <translation>Date et heure invalides fournies, une valeur au format suivant est attendue</translation>
+        <translation type="vanished">Date et heure invalides fournies, une valeur au format suivant est attendue</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="197"/>
         <source>Impossible to convert &apos;%1&apos; to the type %2(%3)</source>
-        <translation>Impossible de convertir « %1 » vers le type %2(%3)</translation>
+        <translation type="vanished">Impossible de convertir « %1 » vers le type %2(%3)</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="214"/>
         <source>Invalid duration format, expecting something like 12, 12h, 12h30 , got : %1</source>
-        <translation>Format de durée invalide, attendu quelque chose comme 12, 12h, 12h30, reçu : %1</translation>
+        <translation type="vanished">Format de durée invalide, attendu quelque chose comme 12, 12h, 12h30, reçu : %1</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="227"/>
         <source>Invalid parameter given, expecting a value in the format PID=value[:standard[:proportional[:distribution]]] . got : %1</source>
-        <translation>Paramètre invalide, attendu une valeur au format PID=valeur[:standard[:proportionnel[:distribution]]]. Reçu : %1</translation>
+        <translation type="vanished">Paramètre invalide, attendu une valeur au format PID=valeur[:standard[:proportionnel[:distribution]]]. Reçu : %1</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="267"/>
         <source>Invalide parameter type</source>
-        <translation>Type de paramètre invalide</translation>
+        <translation type="vanished">Type de paramètre invalide</translation>
     </message>
     <message>
-        <location filename="../../core/utils/convert.cpp" line="274"/>
         <source>type</source>
-        <translation>type</translation>
+        <translation type="vanished">type</translation>
+    </message>
+</context>
+<context>
+    <name>CovariateDialog</name>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="13"/>
+        <source>Covariate parameters</source>
+        <translation>Paramètres de covariable</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="188"/>
+        <source>Type:</source>
+        <translation>Type :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="202"/>
+        <source>Value:</source>
+        <translation>Valeur :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="280"/>
+        <source>Date:</source>
+        <translation>Date :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="290"/>
+        <source>at:</source>
+        <translation>à :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="304"/>
+        <source>Description:</source>
+        <translation>Description :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="317"/>
+        <source>Ok</source>
+        <translation>Ok</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/CovariateDialog.qml" line="328"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
     </message>
 </context>
 <context>
@@ -257,122 +392,107 @@
 <context>
     <name>Definitions</name>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="225"/>
         <source>Undefined</source>
-        <translation>Non défini</translation>
+        <translation type="vanished">Non défini</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="250"/>
         <source>Female</source>
-        <translation>Féminin</translation>
+        <translation type="vanished">Féminin</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="250"/>
         <source>Male</source>
-        <translation>Masculin</translation>
+        <translation type="vanished">Masculin</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="252"/>
         <source>No</source>
-        <translation>Non</translation>
+        <translation type="vanished">Non</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="252"/>
         <source>Yes</source>
-        <translation>Oui</translation>
+        <translation type="vanished">Oui</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="362"/>
         <source>Error opening definitions.xml, aborting...</source>
-        <translation>Erreur à l&apos;ouverture de definitions.xml, abandon...</translation>
+        <translation type="vanished">Erreur à l&apos;ouverture de definitions.xml, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="368"/>
         <source>Error while scanning definitions.xml, aborting...</source>
-        <translation>Erreur lors de l&apos;analyse de definitions.xml, abandon...</translation>
+        <translation type="vanished">Erreur lors de l&apos;analyse de definitions.xml, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="382"/>
         <source>Error in definitions file: missing &lt;intakes&gt; tag, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : balise &lt;intakes&gt; manquante, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : balise &lt;intakes&gt; manquante, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="388"/>
         <source>Error in definitions file: missing &lt;targets&gt; tag, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : balise &lt;targets&gt; manquante, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : balise &lt;targets&gt; manquante, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="394"/>
         <source>Error in definitions file: missing &lt;covariates&gt; tag, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : balise &lt;covariates&gt; manquante, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : balise &lt;covariates&gt; manquante, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="400"/>
         <source>Error in definitions file: missing &lt;intervals&gt; tag, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : balise &lt;intervals&gt; manquante, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : balise &lt;intervals&gt; manquante, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="408"/>
         <source>The definitions.xml file has an invalid version (&apos;%2&apos;, waited &apos;%3&apos;)</source>
-        <translation>Le fichier definitions.xml a une version invalide (« %2 », attendue « %3 »)</translation>
+        <translation type="vanished">Le fichier definitions.xml a une version invalide (« %2 », attendue « %3 »)</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="415"/>
         <source>Error in definitions file: invalid intake, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : prise invalide, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : prise invalide, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="421"/>
         <source>Error in definitions file: invalid target, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : cible invalide, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : cible invalide, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="427"/>
         <source>Error in definitions file: invalid covariate, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : covariable invalide, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : covariable invalide, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="433"/>
         <source>Error in definitions file: invalid interval, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : intervalle invalide, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : intervalle invalide, abandon...</translation>
     </message>
     <message>
-        <location filename="../../core/definitionmanager.cpp" line="438"/>
         <source>Error in definitions file: invalid clinical data, aborting...</source>
-        <translation>Erreur dans le fichier de définitions : données cliniques invalides, abandon...</translation>
+        <translation type="vanished">Erreur dans le fichier de définitions : données cliniques invalides, abandon...</translation>
     </message>
 </context>
 <context>
     <name>Descriptor</name>
     <message>
-        <location filename="../../core/utils/distribution.cpp" line="42"/>
         <source>Uniform</source>
-        <translation>Uniforme</translation>
+        <translation type="vanished">Uniforme</translation>
     </message>
     <message>
-        <location filename="../../core/utils/distribution.cpp" line="42"/>
         <source>Uniform distribution</source>
-        <translation>Distribution uniforme</translation>
+        <translation type="vanished">Distribution uniforme</translation>
     </message>
     <message>
-        <location filename="../../core/utils/distribution.cpp" line="43"/>
         <source>Log Normal</source>
-        <translation>Log-normale</translation>
+        <translation type="vanished">Log-normale</translation>
     </message>
     <message>
-        <location filename="../../core/utils/distribution.cpp" line="43"/>
         <source>Log normal distribution</source>
-        <translation>Distribution log-normale</translation>
+        <translation type="vanished">Distribution log-normale</translation>
     </message>
     <message>
-        <location filename="../../core/utils/distribution.cpp" line="44"/>
         <source>Normal</source>
-        <translation>Normale</translation>
+        <translation type="vanished">Normale</translation>
     </message>
     <message>
-        <location filename="../../core/utils/distribution.cpp" line="44"/>
         <source>Normal distribution</source>
-        <translation>Distribution normale</translation>
+        <translation type="vanished">Distribution normale</translation>
+    </message>
+</context>
+<context>
+    <name>DialogBase</name>
+    <message>
+        <location filename="../qml/controls/DialogBase.qml" line="7"/>
+        <source>Dosage parameters</source>
+        <translation>Paramètres de posologie</translation>
     </message>
 </context>
 <context>
@@ -380,7 +500,7 @@
     <message>
         <location filename="../qml/controls/DosageDialog.qml" line="14"/>
         <source>Dosage definition</source>
-        <translation>Définition du dosage</translation>
+        <translation>Définition de la posologie</translation>
     </message>
     <message>
         <location filename="../qml/controls/DosageDialog.qml" line="212"/>
@@ -450,84 +570,118 @@
     </message>
 </context>
 <context>
+    <name>DosageTab</name>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="67"/>
+        <source>Dosages History</source>
+        <translation>Historique des posologies</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="85"/>
+        <source>From</source>
+        <translation>Du</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="91"/>
+        <source>To</source>
+        <translation>Au</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="95"/>
+        <source>Dose</source>
+        <translation>Dose</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="99"/>
+        <source>Interval</source>
+        <translation>Intervalle</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="103"/>
+        <source>Infusion</source>
+        <translation>Perfusion</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="154"/>
+        <location filename="../qml/controls/DosageTab.qml" line="160"/>
+        <source>steady state</source>
+        <translation>état d’équilibre</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="172"/>
+        <source>hours</source>
+        <translation>heures</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="178"/>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+</context>
+<context>
     <name>DrugLister</name>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="46"/>
         <source>The directory &apos;%1&apos; is unreadable</source>
-        <translation>Le répertoire « %1 » est illisible</translation>
+        <translation type="vanished">Le répertoire « %1 » est illisible</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="47"/>
         <source>The file &apos;%1&apos; is not an XML file</source>
-        <translation>Le fichier « %1 » n&apos;est pas un fichier XML</translation>
+        <translation type="vanished">Le fichier « %1 » n&apos;est pas un fichier XML</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="48"/>
         <source>The file &apos;%1&apos; is unreadable</source>
-        <translation>Le fichier « %1 » est illisible</translation>
+        <translation type="vanished">Le fichier « %1 » est illisible</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="49"/>
         <source>The XML file &apos;%1&apos; is invalid. At line %2: %3</source>
-        <translation>Le fichier XML « %1 » est invalide. À la ligne %2 : %3</translation>
+        <translation type="vanished">Le fichier XML « %1 » est invalide. À la ligne %2 : %3</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="50"/>
         <source>The XML file &apos;%1&apos; cannot be opened</source>
-        <translation>Le fichier XML « %1 » ne peut pas être ouvert</translation>
+        <translation type="vanished">Le fichier XML « %1 » ne peut pas être ouvert</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="52"/>
         <source>The XML file &apos;%1&apos; is invalid: %2 (at line %3, column %4)</source>
-        <translation>Le fichier XML « %1 » est invalide : %2 (à la ligne %3, colonne %4)</translation>
+        <translation type="vanished">Le fichier XML « %1 » est invalide : %2 (à la ligne %3, colonne %4)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="54"/>
         <source>The XML file &apos;%1&apos; description is incomplete or corrupted</source>
-        <translation>La description du fichier XML « %1 » est incomplète ou corrompue</translation>
+        <translation type="vanished">La description du fichier XML « %1 » est incomplète ou corrompue</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="56"/>
         <source>The XML file &apos;%1&apos; contains a duplicate of the drug ID &apos;%2&apos;</source>
-        <translation>Le fichier XML « %1 » contient un doublon de l&apos;identifiant de médicament « %2 »</translation>
+        <translation type="vanished">Le fichier XML « %1 » contient un doublon de l&apos;identifiant de médicament « %2 »</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="59"/>
         <source>, ignoring...</source>
-        <translation>, ignoré...</translation>
+        <translation type="vanished">, ignoré...</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="109"/>
         <source>Scanning drug file &apos;%1&apos;</source>
-        <translation>Analyse du fichier de médicament « %1 »</translation>
+        <translation type="vanished">Analyse du fichier de médicament « %1 »</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="251"/>
         <source>Scanning directory &apos;%1&apos;</source>
-        <translation>Analyse du répertoire « %1 »</translation>
+        <translation type="vanished">Analyse du répertoire « %1 »</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="296"/>
         <source>invalid drug XML file version &apos;%1&apos;, was expecting &apos;%2&apos;)</source>
-        <translation>version invalide du fichier XML de médicament « %1 », attendue « %2 »)</translation>
+        <translation type="vanished">version invalide du fichier XML de médicament « %1 », attendue « %2 »)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/druglister.cpp" line="354"/>
         <source>empty drug name</source>
-        <translation>nom de médicament vide</translation>
+        <translation type="vanished">nom de médicament vide</translation>
     </message>
 </context>
 <context>
     <name>DrugManager</name>
     <message>
-        <location filename="../../apputils/src/drugmanager.cpp" line="189"/>
         <source>Drug not found with id %1</source>
-        <translation>Médicament non trouvé avec l&apos;identifiant %1</translation>
+        <translation type="vanished">Médicament non trouvé avec l&apos;identifiant %1</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/drugmanager.cpp" line="253"/>
         <source>ModelId: %1</source>
-        <translation>Identifiant du modèle : %1</translation>
+        <translation type="vanished">Identifiant du modèle : %1</translation>
     </message>
 </context>
 <context>
@@ -549,51 +703,177 @@
     </message>
 </context>
 <context>
+    <name>DrugToHtml</name>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="43"/>
+        <source>Drug name</source>
+        <translation>Nom du médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="44"/>
+        <location filename="../src/drugtohtml.cpp" line="249"/>
+        <source>ATC</source>
+        <translation>ATC</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="60"/>
+        <location filename="../src/drugtohtml.cpp" line="200"/>
+        <source>Domain</source>
+        <translation>Domaine</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="61"/>
+        <location filename="../src/drugtohtml.cpp" line="201"/>
+        <source>Study</source>
+        <translation>Étude</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="62"/>
+        <source>Study description</source>
+        <translation>Description de l&apos;étude</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="64"/>
+        <source>Study authors</source>
+        <translation>Auteurs de l&apos;étude</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="71"/>
+        <source>Drug Model ID</source>
+        <translation>ID du modèle de médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="74"/>
+        <location filename="../src/drugtohtml.cpp" line="76"/>
+        <location filename="../src/drugtohtml.cpp" line="78"/>
+        <location filename="../src/drugtohtml.cpp" line="206"/>
+        <location filename="../src/drugtohtml.cpp" line="208"/>
+        <location filename="../src/drugtohtml.cpp" line="210"/>
+        <source>Route</source>
+        <translation>Voie</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="88"/>
+        <location filename="../src/drugtohtml.cpp" line="90"/>
+        <location filename="../src/drugtohtml.cpp" line="93"/>
+        <location filename="../src/drugtohtml.cpp" line="219"/>
+        <location filename="../src/drugtohtml.cpp" line="221"/>
+        <location filename="../src/drugtohtml.cpp" line="224"/>
+        <source>Absorption</source>
+        <translation>Absorption</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="102"/>
+        <location filename="../src/drugtohtml.cpp" line="233"/>
+        <source>Distribution</source>
+        <translation>Distribution</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="103"/>
+        <location filename="../src/drugtohtml.cpp" line="234"/>
+        <source>Elimination</source>
+        <translation>Élimination</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="109"/>
+        <source>Covariates</source>
+        <translation>Covariables</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="153"/>
+        <location filename="../src/drugtohtml.cpp" line="161"/>
+        <location filename="../src/drugtohtml.cpp" line="165"/>
+        <source>Validation</source>
+        <translation>Validation</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="155"/>
+        <source>Organization</source>
+        <translation>Organisation</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="157"/>
+        <source>Locality</source>
+        <translation>Localité</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="166"/>
+        <source>This version does not check the drug model validation status</source>
+        <translation>Cette version ne vérifie pas le statut de validation du modèle de médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="184"/>
+        <source>Model</source>
+        <translation>Modèle</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="202"/>
+        <source>Authors</source>
+        <translation>Auteurs</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="203"/>
+        <source>Absorption, distribution, metabolism, and excretion</source>
+        <translation>Absorption, distribution, métabolisme et excrétion</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="239"/>
+        <source>No drug selected</source>
+        <translation>Aucun médicament sélectionné</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="256"/>
+        <source>Brands</source>
+        <translation>Marques</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="264"/>
+        <source>Internal unique Id</source>
+        <translation>ID unique interne</translation>
+    </message>
+    <message>
+        <location filename="../src/drugtohtml.cpp" line="270"/>
+        <source>No active substance selected</source>
+        <translation>Aucune substance active sélectionnée</translation>
+    </message>
+</context>
+<context>
     <name>EzXMLReader</name>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="69"/>
         <source>The XML file does not exists : </source>
-        <translation>Le fichier XML n&apos;existe pas : </translation>
+        <translation type="vanished">Le fichier XML n&apos;existe pas : </translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="137"/>
         <source>The XML file has not been set</source>
-        <translation>Le fichier XML n&apos;a pas été défini</translation>
+        <translation type="vanished">Le fichier XML n&apos;a pas été défini</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="146"/>
         <source>The XML file cannot be opened</source>
-        <translation>Le fichier XML ne peut pas être ouvert</translation>
+        <translation type="vanished">Le fichier XML ne peut pas être ouvert</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="191"/>
         <source>The attribute %1 for the tag %2 is missing</source>
-        <translation>L&apos;attribut %1 de la balise %2 est manquant</translation>
+        <translation type="vanished">L&apos;attribut %1 de la balise %2 est manquant</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="202"/>
         <source>The attribute %1 for the tag %2 is not in the good format (expecting a %3, found : %4)</source>
-        <translation>L&apos;attribut %1 de la balise %2 n&apos;est pas au bon format (attendu %3, trouvé : %4)</translation>
+        <translation type="vanished">L&apos;attribut %1 de la balise %2 n&apos;est pas au bon format (attendu %3, trouvé : %4)</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="334"/>
         <source>Invalid XML tag found : %1</source>
-        <translation>Balise XML invalide trouvée : %1</translation>
+        <translation type="vanished">Balise XML invalide trouvée : %1</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="339"/>
         <source>Invalid XML, the tag &quot;%1&quot; should be in a tag %2 but found in a tag &quot;%3&quot;</source>
-        <translation>XML invalide, la balise « %1 » devrait être dans une balise %2 mais a été trouvée dans une balise « %3 »</translation>
+        <translation type="vanished">XML invalide, la balise « %1 » devrait être dans une balise %2 mais a été trouvée dans une balise « %3 »</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="351"/>
         <source>Missing the attribute %1 in a tag %2 on the file %3</source>
-        <translation>Attribut %1 manquant dans la balise %2 du fichier %3</translation>
+        <translation type="vanished">Attribut %1 manquant dans la balise %2 du fichier %3</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezxmlreader.cpp" line="455"/>
         <source>Fatal error on line %1, column %2 : %3</source>
-        <translation>Erreur fatale à la ligne %1, colonne %2 : %3</translation>
+        <translation type="vanished">Erreur fatale à la ligne %1, colonne %2 : %3</translation>
     </message>
 </context>
 <context>
@@ -611,7 +891,7 @@
     <message>
         <location filename="../qml/controls/Flow.qml" line="213"/>
         <source>Dosages</source>
-        <translation>Dosages</translation>
+        <translation>Posologies</translation>
     </message>
     <message>
         <location filename="../qml/controls/Flow.qml" line="235"/>
@@ -640,8 +920,8 @@
     </message>
     <message>
         <location filename="../qml/controls/Flow.qml" line="346"/>
-        <source>Reports</source>
-        <translation>Rapports</translation>
+        <source>Report</source>
+        <translation>Rapport</translation>
     </message>
 </context>
 <context>
@@ -753,19 +1033,16 @@
 <context>
     <name>LicenseDialog</name>
     <message>
-        <location filename="../../gui/src/licensedialog.cpp" line="64"/>
         <source>Install license</source>
-        <translation>Installer la licence</translation>
+        <translation type="vanished">Installer la licence</translation>
     </message>
     <message>
-        <location filename="../../gui/src/licensedialog.cpp" line="65"/>
         <source>Exit</source>
-        <translation>Quitter</translation>
+        <translation type="vanished">Quitter</translation>
     </message>
     <message>
-        <location filename="../../gui/src/licensedialog.cpp" line="108"/>
         <source>License Dialog</source>
-        <translation>Dialogue de licence</translation>
+        <translation type="vanished">Dialogue de licence</translation>
     </message>
 </context>
 <context>
@@ -1055,496 +1332,386 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../../admin/src/interpretationxmlimport.cpp" line="1503"/>
-        <location filename="../../apputils/src/predictionspecimporter.cpp" line="1055"/>
         <source>%1
 Line %2, column %3</source>
-        <translation>%1
+        <translation type="vanished">%1
 Ligne %2, colonne %3</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/calculationrequestlogger.cpp" line="74"/>
-        <location filename="../../apputils/src/calculationrequestlogger.cpp" line="93"/>
         <source>Can not log processing requests.</source>
-        <translation>Impossible d&apos;enregistrer les requêtes de traitement.</translation>
+        <translation type="vanished">Impossible d&apos;enregistrer les requêtes de traitement.</translation>
     </message>
     <message>
-        <location filename="../../core/core.cpp" line="85"/>
         <source>Copying the global directory to the local one (%1 -&gt; %2)</source>
-        <translation>Copie du répertoire global vers le répertoire local (%1 -&gt; %2)</translation>
+        <translation type="vanished">Copie du répertoire global vers le répertoire local (%1 -&gt; %2)</translation>
     </message>
     <message>
-        <location filename="../../core/core.cpp" line="221"/>
         <source>The translation file &apos;%1&apos; could not be found</source>
-        <translation>Le fichier de traduction « %1 » est introuvable</translation>
+        <translation type="vanished">Le fichier de traduction « %1 » est introuvable</translation>
     </message>
     <message>
-        <location filename="../../core/core.cpp" line="230"/>
         <source>The translation file &apos;%1&apos; could not be installed</source>
-        <translation>Le fichier de traduction « %1 » n&apos;a pas pu être installé</translation>
+        <translation type="vanished">Le fichier de traduction « %1 » n&apos;a pas pu être installé</translation>
     </message>
     <message>
-        <location filename="../../core/core.cpp" line="236"/>
         <source>The translation file &apos;%1&apos; was successfully installed for the component &apos;%2&apos;</source>
-        <translation>Le fichier de traduction « %1 » a été installé avec succès pour le composant « %2 »</translation>
+        <translation type="vanished">Le fichier de traduction « %1 » a été installé avec succès pour le composant « %2 »</translation>
     </message>
     <message>
-        <location filename="../../core/core.cpp" line="273"/>
         <source>loading db</source>
-        <translation>chargement de la base de données</translation>
+        <translation type="vanished">chargement de la base de données</translation>
     </message>
     <message>
-        <location filename="../../core/pluginmanager.cpp" line="257"/>
         <source>casted db, loaded plugin</source>
-        <translation>base de données castée, plugin chargé</translation>
+        <translation type="vanished">base de données castée, plugin chargé</translation>
     </message>
     <message>
-        <location filename="../../core/pluginmanager.cpp" line="261"/>
         <source>Could not cast db</source>
-        <translation>Impossible de caster la base de données</translation>
+        <translation type="vanished">Impossible de caster la base de données</translation>
     </message>
     <message>
-        <location filename="../../core/pluginmanager.cpp" line="265"/>
         <source>Could not load the db plugin</source>
-        <translation>Impossible de charger le plugin de base de données</translation>
+        <translation type="vanished">Impossible de charger le plugin de base de données</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="127"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="133"/>
         <source>The covariate date: %1 was not parsed into a valid QDateTime</source>
-        <translation>La date de covariable : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
+        <translation type="vanished">La date de covariable : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="148"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="154"/>
         <source>The covariate value: %1 was not parsed into a valid double</source>
-        <translation>La valeur de covariable : %1 n&apos;a pas pu être convertie en double valide</translation>
+        <translation type="vanished">La valeur de covariable : %1 n&apos;a pas pu être convertie en double valide</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="181"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="498"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="627"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="815"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="835"/>
         <source>The date: %1 was not parsed into a valid QDateTime</source>
-        <translation>La date : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
+        <translation type="vanished">La date : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="204"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="210"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="305"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="522"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="858"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="864"/>
         <source>The value: %1 was not parsed into a valid double</source>
-        <translation>La valeur : %1 n&apos;a pas pu être convertie en double valide</translation>
+        <translation type="vanished">La valeur : %1 n&apos;a pas pu être convertie en double valide</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="229"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="234"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="907"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="912"/>
         <source>The unit: %1 is not tolerated by Tucuxi</source>
-        <translation>L&apos;unité : %1 n&apos;est pas acceptée par Tucuxi</translation>
+        <translation type="vanished">L&apos;unité : %1 n&apos;est pas acceptée par Tucuxi</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="271"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="277"/>
         <source>The flow rate dosage date: %1 was not parsed into a valid QDateTime</source>
-        <translation>La date de dosage du débit : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
+        <translation type="vanished">La date de dosage du débit : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="292"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="298"/>
         <source>The flow rate value: %1 was not parsed into a valid double</source>
-        <translation>La valeur du débit : %1 n&apos;a pas pu être convertie en double valide</translation>
+        <translation type="vanished">La valeur du débit : %1 n&apos;a pas pu être convertie en double valide</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="333"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="339"/>
         <source>The dosage date: %1 was not parsed into a valid QDateTime</source>
-        <translation>La date de dosage : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
+        <translation type="vanished">La date de dosage : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
     </message>
     <message>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="355"/>
-        <location filename="../../flatrequests/flatinterpretationrequestbuilder.cpp" line="361"/>
         <source>The dosage value: %1 was not parsed into a valid double</source>
-        <translation>La valeur de dosage : %1 n&apos;a pas pu être convertie en double valide</translation>
+        <translation type="vanished">La valeur de dosage : %1 n&apos;a pas pu être convertie en double valide</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="79"/>
         <source>Drug not found, cannot build interpretationRequest for analysis.</source>
-        <translation>Médicament non trouvé, impossible de construire la requête d&apos;interprétation pour l&apos;analyse.</translation>
+        <translation type="vanished">Médicament non trouvé, impossible de construire la requête d&apos;interprétation pour l&apos;analyse.</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="131"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="886"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="892"/>
         <source>The drug corresponding to ID %1 is not available</source>
-        <translation>Le médicament correspondant à l&apos;identifiant %1 n&apos;est pas disponible</translation>
+        <translation type="vanished">Le médicament correspondant à l&apos;identifiant %1 n&apos;est pas disponible</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="145"/>
         <source>Drug not found, cannot build drug for analysis.</source>
-        <translation>Médicament non trouvé, impossible de construire le médicament pour l&apos;analyse.</translation>
+        <translation type="vanished">Médicament non trouvé, impossible de construire le médicament pour l&apos;analyse.</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="181"/>
         <source>The applied intake: %1 was not parsed into a valid intake</source>
-        <translation>La prise appliquée : %1 n&apos;a pas pu être convertie en prise valide</translation>
+        <translation type="vanished">La prise appliquée : %1 n&apos;a pas pu être convertie en prise valide</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="201"/>
         <source>The applied date: %1 was not parsed into a valid QDateTime</source>
-        <translation>La date appliquée : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
+        <translation type="vanished">La date appliquée : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="219"/>
         <source>The endtime date: %1 was not parsed into a valid QDateTime</source>
-        <translation>La date de fin : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
+        <translation type="vanished">La date de fin : %1 n&apos;a pas pu être convertie en QDateTime valide</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="233"/>
         <source>The endtime date: %1 is earlier than starttime %2</source>
-        <translation>La date de fin : %1 est antérieure à la date de début %2</translation>
+        <translation type="vanished">La date de fin : %1 est antérieure à la date de début %2</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="376"/>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="388"/>
         <source>The interval time: %1 was not parsed into a valid double</source>
-        <translation>Le temps d&apos;intervalle : %1 n&apos;a pas pu être converti en double valide</translation>
+        <translation type="vanished">Le temps d&apos;intervalle : %1 n&apos;a pas pu être converti en double valide</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="443"/>
         <source>The infusion time: %1 was not parsed into a valid double</source>
-        <translation>Le temps d&apos;infusion : %1 n&apos;a pas pu être converti en double valide</translation>
+        <translation type="vanished">Le temps d&apos;infusion : %1 n&apos;a pas pu être converti en double valide</translation>
     </message>
     <message>
-        <location filename="../../rest/builders/interpretationrequestbuilder.cpp" line="687"/>
         <source>The date: %1 was not parsed into a valid QDate</source>
-        <translation>La date : %1 n&apos;a pas pu être convertie en QDate valide</translation>
+        <translation type="vanished">La date : %1 n&apos;a pas pu être convertie en QDate valide</translation>
     </message>
     <message>
-        <location filename="../../rest/restlogger.cpp" line="68"/>
         <source>Can not create the LOG directory: %1.</source>
-        <translation>Impossible de créer le répertoire LOG : %1.</translation>
+        <translation type="vanished">Impossible de créer le répertoire LOG : %1.</translation>
     </message>
     <message>
-        <location filename="../../rest/restlogger.cpp" line="81"/>
-        <location filename="../../rest/restlogger.cpp" line="102"/>
         <source>Can not log REST responses.</source>
-        <translation>Impossible d&apos;enregistrer les réponses REST.</translation>
+        <translation type="vanished">Impossible d&apos;enregistrer les réponses REST.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="326"/>
         <source>Cannot instantiate type &apos;SentencesPalettes&apos;</source>
-        <translation>Impossible d&apos;instancier le type « SentencesPalettes »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « SentencesPalettes »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="328"/>
         <source>Cannot instantiate type &apos;Section&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Section »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Section »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="333"/>
         <source>Cannot instantiate type &apos;InterpretationRequest&apos;</source>
-        <translation>Impossible d&apos;instancier le type « InterpretationRequest »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « InterpretationRequest »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="335"/>
         <source>Cannot instantiate type &apos;Patient&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Patient »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Patient »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="337"/>
         <source>Cannot instantiate type &apos;Phone&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Phone »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Phone »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="339"/>
         <source>Cannot instantiate type &apos;Person&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Person »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Person »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="341"/>
         <source>Cannot instantiate type &apos;Location&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Location »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Location »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="343"/>
         <source>Cannot instantiate type &apos;Practician&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Practician »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Practician »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="345"/>
         <source>Cannot instantiate type &apos;DrugModel&apos;</source>
-        <translation>Impossible d&apos;instancier le type « DrugModel »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « DrugModel »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="347"/>
         <source>Cannot instantiate type &apos;ActiveSubstance&apos;</source>
-        <translation>Impossible d&apos;instancier le type « ActiveSubstance »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « ActiveSubstance »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="349"/>
         <source>Cannot instantiate type &apos;Target&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Target »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Target »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="355"/>
         <source>Cannot instantiate type &apos;TargetEvaluationResult&apos;</source>
-        <translation>Impossible d&apos;instancier le type « TargetEvaluationResult »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « TargetEvaluationResult »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="361"/>
         <source>Cannot instantiate type &apos;TargetEvaluationResults&apos;</source>
-        <translation>Impossible d&apos;instancier le type « TargetEvaluationResults »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « TargetEvaluationResults »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="363"/>
         <source>Cannot instantiate type &apos;CoreMeasure&apos;</source>
-        <translation>Impossible d&apos;instancier le type « CoreMeasure »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « CoreMeasure »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="365"/>
         <source>Cannot instantiate type &apos;PatientVariate&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PatientVariate »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PatientVariate »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="367"/>
         <source>Cannot instantiate type &apos;DrugVariate&apos;</source>
-        <translation>Impossible d&apos;instancier le type « DrugVariate »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « DrugVariate »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="369"/>
         <source>Cannot instantiate type &apos;DrugVariateInfo&apos;</source>
-        <translation>Impossible d&apos;instancier le type « DrugVariateInfo »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « DrugVariateInfo »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="371"/>
         <source>Cannot instantiate type &apos;Adjustment&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Adjustment »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Adjustment »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="373"/>
         <source>Cannot instantiate type &apos;Treatment&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Treatment »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Treatment »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="375"/>
         <source>Cannot instantiate type &apos;PredictionSpec&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PredictionSpec »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PredictionSpec »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="377"/>
         <source>Cannot instantiate type &apos;PatientVariateList&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PatientVariateList »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PatientVariateList »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="379"/>
         <source>Cannot instantiate type &apos;Dosage&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Dosage »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Dosage »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="381"/>
         <source>Cannot instantiate type &apos;DosageHistory&apos;</source>
-        <translation>Impossible d&apos;instancier le type « DosageHistory »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « DosageHistory »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="383"/>
-        <location filename="../../gui/src/main.cpp" line="487"/>
         <source>Cannot instantiate type &apos;CorePatient&apos;</source>
-        <translation>Impossible d&apos;instancier le type « CorePatient »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « CorePatient »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="385"/>
         <source>Cannot instantiate type &apos;ADME&apos;</source>
-        <translation>Impossible d&apos;instancier le type « ADME »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « ADME »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="387"/>
         <source>Cannot instantiate type &apos;Halflife&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Halflife »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Halflife »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="389"/>
         <source>Cannot instantiate type &apos;Concentrations&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Concentrations »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Concentrations »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="391"/>
         <source>Cannot instantiate type &apos;Results&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Results »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Results »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="393"/>
         <source>Cannot instantiate type &apos;ValidDoses&apos;</source>
-        <translation>Impossible d&apos;instancier le type « ValidDoses »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « ValidDoses »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="395"/>
         <source>Cannot instantiate type &apos;ValidIntervals&apos;</source>
-        <translation>Impossible d&apos;instancier le type « ValidIntervals »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « ValidIntervals »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="397"/>
         <source>Cannot instantiate type &apos;ValidInfusions&apos;</source>
-        <translation>Impossible d&apos;instancier le type « ValidInfusions »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « ValidInfusions »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="399"/>
         <source>Cannot instantiate type &apos;DrugVariateList&apos;</source>
-        <translation>Impossible d&apos;instancier le type « DrugVariateList »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « DrugVariateList »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="401"/>
         <source>Cannot instantiate type &apos;Operation&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Operation »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Operation »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="403"/>
         <source>Cannot instantiate type &apos;ParameterSet&apos;</source>
-        <translation>Impossible d&apos;instancier le type « ParameterSet »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « ParameterSet »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="405"/>
         <source>Cannot instantiate type &apos;ErrorModel&apos;</source>
-        <translation>Impossible d&apos;instancier le type « ErrorModel »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « ErrorModel »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="407"/>
         <source>Cannot instantiate type &apos;MetaData&apos;</source>
-        <translation>Impossible d&apos;instancier le type « MetaData »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « MetaData »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="409"/>
         <source>Cannot instantiate type &apos;Prediction&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Prediction »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Prediction »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="411"/>
         <source>Cannot instantiate type &apos;Analysis&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Analysis »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Analysis »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="413"/>
         <source>Cannot instantiate type &apos;OperableAmount&apos;</source>
-        <translation>Impossible d&apos;instancier le type « OperableAmount »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « OperableAmount »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="415"/>
         <source>Cannot instantiate type &apos;UncastedValue&apos;</source>
-        <translation>Impossible d&apos;instancier le type « UncastedValue »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « UncastedValue »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="417"/>
         <source>Cannot instantiate type &apos;UncastedValueList&apos;</source>
-        <translation>Impossible d&apos;instancier le type « UncastedValueList »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « UncastedValueList »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="419"/>
         <source>Cannot instantiate type &apos;Interpretation&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Interpretation »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Interpretation »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="425"/>
         <source>Cannot instantiate type &apos;InterpretationController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « InterpretationController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « InterpretationController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="427"/>
         <source>Cannot instantiate type &apos;MeasureTabController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « MeasureTabController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « MeasureTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="429"/>
         <source>Cannot instantiate type &apos;TargetTabController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « TargetTabController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « TargetTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="431"/>
         <source>Cannot instantiate type &apos;DosageTabController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « DosageTabController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « DosageTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="437"/>
         <source>Cannot instantiate type &apos;CovariateTabController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « CovariateTabController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « CovariateTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="443"/>
         <source>Cannot instantiate type &apos;AdjustmentTabController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « AdjustmentTabController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « AdjustmentTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="445"/>
         <source>Cannot instantiate type &apos;DrugTabController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « DrugTabController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « DrugTabController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="447"/>
         <source>Cannot instantiate type &apos;MainWindowController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « MainWindowController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « MainWindowController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="458"/>
         <source>Cannot instantiate type &apos;RequestsController&apos;</source>
-        <translation>Impossible d&apos;instancier le type « RequestsController »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « RequestsController »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="466"/>
         <source>Cannot instantiate type &apos;SortFilterEntityListProxyModel&apos;</source>
-        <translation>Impossible d&apos;instancier le type « SortFilterEntityListProxyModel »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « SortFilterEntityListProxyModel »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="470"/>
         <source>Cannot instantiate type &apos;StartupWindow&apos;</source>
-        <translation>Impossible d&apos;instancier le type « StartupWindow »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « StartupWindow »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="473"/>
         <source>Cannot instantiate type &apos;PredictionResult&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PredictionResult »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PredictionResult »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="475"/>
+        <source>Cannot instantiate type &apos;PercentileData&apos;</source>
+        <translation type="vanished">Impossible d&apos;instancier le type « PercentileData »</translation>
+    </message>
+    <message>
+        <source>Cannot instantiate type &apos;PercentileDataList&apos;</source>
+        <translation type="vanished">Impossible d&apos;instancier le type « PercentileDataList »</translation>
+    </message>
+    <message>
         <source>Cannot instantiate type &apos;PercentilePair&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PercentilePair »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PercentilePair »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="477"/>
         <source>Cannot instantiate type &apos;PecentilePairs&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PecentilePairs »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PecentilePairs »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="479"/>
         <source>Cannot instantiate type &apos;Predictive&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Predictive »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Predictive »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="481"/>
         <source>Cannot instantiate type &apos;PredictionData&apos;</source>
-        <translation>Impossible d&apos;instancier le type « PredictionData »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « PredictionData »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="483"/>
         <source>Cannot instantiate type &apos;Points&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Points »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Points »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="485"/>
         <source>Cannot instantiate type &apos;ChartData&apos;</source>
-        <translation>Impossible d&apos;instancier le type « ChartData »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « ChartData »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="489"/>
         <source>Cannot instantiate type &apos;Status&apos;</source>
-        <translation>Impossible d&apos;instancier le type « Status »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « Status »</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="491"/>
         <source>Cannot instantiate type &apos;StepType&apos;</source>
-        <translation>Impossible d&apos;instancier le type « StepType »</translation>
+        <translation type="vanished">Impossible d&apos;instancier le type « StepType »</translation>
     </message>
 </context>
 <context>
@@ -1563,82 +1730,109 @@ Ligne %2, colonne %3</translation>
 <context>
     <name>RequestList</name>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="58"/>
+        <location filename="../qml/controls/RequestList.qml" line="57"/>
         <source>Drug:</source>
         <translation>Médicament :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="64"/>
+        <location filename="../qml/controls/RequestList.qml" line="63"/>
         <source>drug</source>
         <translation>médicament</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="96"/>
+        <location filename="../qml/controls/RequestList.qml" line="71"/>
+        <source>Sample status:</source>
+        <translation>Statut de l’échantillon :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="83"/>
+        <source>All</source>
+        <translation>Tous</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="84"/>
+        <source>Normal</source>
+        <translation>Normale</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="85"/>
+        <source>Abnormal</source>
+        <translation>Anormal</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="94"/>
         <source>refresh...</source>
         <translation>actualiser...</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="115"/>
+        <location filename="../qml/controls/RequestList.qml" line="112"/>
+        <location filename="../qml/controls/RequestList.qml" line="119"/>
+        <location filename="../qml/controls/RequestList.qml" line="127"/>
         <source>more filters...</source>
         <translation>plus de filtres...</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="155"/>
+        <location filename="../qml/controls/RequestList.qml" line="120"/>
+        <source>less filters...</source>
+        <translation>moins de filtres...</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/RequestList.qml" line="152"/>
         <source>ID:</source>
         <translation>ID :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="162"/>
+        <location filename="../qml/controls/RequestList.qml" line="159"/>
         <source>request id</source>
         <translation>id de la requête</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="171"/>
+        <location filename="../qml/controls/RequestList.qml" line="168"/>
         <source>First Name:</source>
         <translation>Prénom :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="178"/>
+        <location filename="../qml/controls/RequestList.qml" line="175"/>
         <source>first name</source>
         <translation>prénom</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="187"/>
+        <location filename="../qml/controls/RequestList.qml" line="184"/>
         <source>Last Name:</source>
         <translation>Nom :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="194"/>
+        <location filename="../qml/controls/RequestList.qml" line="191"/>
         <source>last name</source>
         <translation>nom</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="203"/>
+        <location filename="../qml/controls/RequestList.qml" line="200"/>
         <source>Institute:</source>
         <translation>Institut :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="210"/>
+        <location filename="../qml/controls/RequestList.qml" line="207"/>
         <source>institute</source>
         <translation>institut</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="219"/>
+        <location filename="../qml/controls/RequestList.qml" line="216"/>
         <source>Status:</source>
         <translation>Statut :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="225"/>
+        <location filename="../qml/controls/RequestList.qml" line="222"/>
         <source>status</source>
         <translation>statut</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="239"/>
+        <location filename="../qml/controls/RequestList.qml" line="236"/>
         <source>From:</source>
         <translation>Du :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/RequestList.qml" line="251"/>
+        <location filename="../qml/controls/RequestList.qml" line="248"/>
         <source>To:</source>
         <translation>Au :</translation>
     </message>
@@ -1646,50 +1840,41 @@ Ligne %2, colonne %3</translation>
 <context>
     <name>SecurityManager</name>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="48"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;justify&quot;&gt;In Tucuxi, you have the possibility to encrypt sensitive data such as personal information and medical records. Encryting sensitive data may be useful as it restricts access to users with valid usernames and passwords. If a malicious or unauthorized user were to obtain an encrypted database, the data would still be well protected, and the user would be unable to retreive the data without a valid username and password.&lt;/p&gt;&lt;p align=&quot;justify&quot;&gt;If you decide to encrypt your data, &lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;be aware that if you lose your username and/or password, the data in the database will be permanently lost&lt;/span&gt;. If you decide not to encrypt your data, you would be able to recover it, but anyone else with access to the database would also. In either case, you still need to provide a valid username and password to use Tucuxi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;justify&quot;&gt;Dans Tucuxi, vous avez la possibilité de chiffrer les données sensibles telles que les informations personnelles et les dossiers médicaux. Le chiffrement des données sensibles peut être utile car il restreint l&apos;accès aux utilisateurs disposant d&apos;identifiants et de mots de passe valides. Si un utilisateur malveillant ou non autorisé obtenait une base de données chiffrée, les données seraient toujours bien protégées et il ne pourrait pas les récupérer sans identifiant et mot de passe valides.&lt;/p&gt;&lt;p align=&quot;justify&quot;&gt;Si vous décidez de chiffrer vos données, &lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;sachez que si vous perdez votre identifiant et/ou votre mot de passe, les données de la base seront définitivement perdues&lt;/span&gt;. Si vous décidez de ne pas chiffrer vos données, vous pourrez les récupérer, mais toute autre personne ayant accès à la base de données le pourra également. Dans tous les cas, vous devez fournir un identifiant et un mot de passe valides pour utiliser Tucuxi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="vanished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;justify&quot;&gt;Dans Tucuxi, vous avez la possibilité de chiffrer les données sensibles telles que les informations personnelles et les dossiers médicaux. Le chiffrement des données sensibles peut être utile car il restreint l&apos;accès aux utilisateurs disposant d&apos;identifiants et de mots de passe valides. Si un utilisateur malveillant ou non autorisé obtenait une base de données chiffrée, les données seraient toujours bien protégées et il ne pourrait pas les récupérer sans identifiant et mot de passe valides.&lt;/p&gt;&lt;p align=&quot;justify&quot;&gt;Si vous décidez de chiffrer vos données, &lt;span style=&quot; font-weight:600; color:#ff0000;&quot;&gt;sachez que si vous perdez votre identifiant et/ou votre mot de passe, les données de la base seront définitivement perdues&lt;/span&gt;. Si vous décidez de ne pas chiffrer vos données, vous pourrez les récupérer, mais toute autre personne ayant accès à la base de données le pourra également. Dans tous les cas, vous devez fournir un identifiant et un mot de passe valides pour utiliser Tucuxi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="62"/>
         <source>The username must contain at least %1 characters</source>
-        <translation>Le nom d&apos;utilisateur doit contenir au moins %1 caractères</translation>
+        <translation type="vanished">Le nom d&apos;utilisateur doit contenir au moins %1 caractères</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="63"/>
         <source>The username already exists</source>
-        <translation>Le nom d&apos;utilisateur existe déjà</translation>
+        <translation type="vanished">Le nom d&apos;utilisateur existe déjà</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="67"/>
         <source>The password must contain at least %1 characters</source>
-        <translation>Le mot de passe doit contenir au moins %1 caractères</translation>
+        <translation type="vanished">Le mot de passe doit contenir au moins %1 caractères</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="69"/>
         <source>The password must contain at least %1 uppercase character</source>
-        <translation>Le mot de passe doit contenir au moins %1 caractère(s) majuscule(s)</translation>
+        <translation type="vanished">Le mot de passe doit contenir au moins %1 caractère(s) majuscule(s)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="71"/>
         <source>The password must contain at least %1 lowercase character</source>
-        <translation>Le mot de passe doit contenir au moins %1 caractère(s) minuscule(s)</translation>
+        <translation type="vanished">Le mot de passe doit contenir au moins %1 caractère(s) minuscule(s)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="73"/>
         <source>The password must contain at least %1 numeric character</source>
-        <translation>Le mot de passe doit contenir au moins %1 caractère(s) numérique(s)</translation>
+        <translation type="vanished">Le mot de passe doit contenir au moins %1 caractère(s) numérique(s)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="75"/>
         <source>The password must be different than the username</source>
-        <translation>Le mot de passe doit être différent du nom d&apos;utilisateur</translation>
+        <translation type="vanished">Le mot de passe doit être différent du nom d&apos;utilisateur</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/securitymanager.cpp" line="432"/>
         <source>Could not retrieve the database encryption status. The database returned the following error:
 %1</source>
-        <translation>Impossible de récupérer le statut de chiffrement de la base de données. La base de données a retourné l&apos;erreur suivante :
+        <translation type="vanished">Impossible de récupérer le statut de chiffrement de la base de données. La base de données a retourné l&apos;erreur suivante :
 %1</translation>
     </message>
 </context>
@@ -1937,42 +2122,42 @@ Ligne %2, colonne %3</translation>
         <translation>(Redémarrer l&apos;application pour appliquer)</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="561"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="562"/>
         <source>Sentences XML file saving path</source>
         <translation>Chemin d&apos;enregistrement du fichier XML de phrases</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="574"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="575"/>
         <source>Import sentences</source>
         <translation>Importer des phrases</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="626"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="627"/>
         <source>Ok</source>
         <translation>Ok</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="643"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="644"/>
         <source>Apply</source>
         <translation>Appliquer</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="655"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="656"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="667"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="668"/>
         <source>Warning</source>
         <translation>Avertissement</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="668"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="669"/>
         <source>The path you want to use is already used. If you continue, the older file will be overwritten.</source>
         <translation>Le chemin que vous souhaitez utiliser est déjà utilisé. Si vous continuez, l&apos;ancien fichier sera écrasé.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/SettingsDialog.qml" line="693"/>
+        <location filename="../qml/controls/SettingsDialog.qml" line="694"/>
         <source>Import</source>
         <translation>Importer</translation>
     </message>
@@ -2154,11 +2339,11 @@ Ligne %2, colonne %3</translation>
                                 The first dosage can be considered either at steady state or not. Recent dosage changes can be specified by adding new dosages.&lt;br/&gt;
                                 &lt;i&gt;Typical patient percentiles&lt;/i&gt; are then computed, which show the range of likely concentration profiles&lt;br/&gt;
                                 predicted under the defined dosage history in a typical patient.</source>
-        <translation>Cet onglet permet de saisir le dosage actuel et l&apos;historique des dosages. &lt;br/&gt;
-                                Utilisez le bouton &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt; pour introduire une nouvelle spécification de dosage.&lt;br/&gt;
-                                Le premier dosage peut être considéré à l&apos;état d&apos;équilibre ou non. Les changements récents de dosage peuvent être spécifiés en ajoutant de nouveaux dosages.&lt;br/&gt;
+        <translation>Cet onglet permet de saisir la posologie actuelle et l&apos;historique des posologies. &lt;br/&gt;
+                                Utilisez le bouton &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt; pour introduire une nouvelle spécification de posologie.&lt;br/&gt;
+                                La première posologie peut être considérée à l&apos;état d&apos;équilibre ou non. Les changements récents de posologie peuvent être spécifiés en ajoutant de nouvelles posologies.&lt;br/&gt;
                                 Les &lt;i&gt;percentiles du patient typique&lt;/i&gt; sont alors calculés, montrant la plage de profils de concentration probables&lt;br/&gt;
-                                prédits sous l&apos;historique de dosage défini pour un patient typique.</translation>
+                                prédits sous l&apos;historique de posologie défini pour un patient typique.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="33"/>
@@ -2209,7 +2394,7 @@ Ligne %2, colonne %3</translation>
         <translation>Cet onglet affiche un ou plusieurs ajustements proposés, correspondant au mieux aux cibles précédemment définies.&lt;br/&gt;
                                Cliquer sur un ajustement donné affichera sa courbe de prédiction correspondante.&lt;br/&gt;
                                Cliquer sur la colonne intitulée &lt;i&gt;i&lt;/i&gt; affichera les valeurs cibles.&lt;br/&gt;
-                               L&apos;ajustement à appliquer au dosage du patient peut être sélectionné en appuyant sur le bouton &lt;img src=&quot;qrc:/icons/buttons/check.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt;.&lt;br/&gt;
+                               L&apos;ajustement à appliquer a la posologie du patient peut être sélectionné en appuyant sur le bouton &lt;img src=&quot;qrc:/icons/buttons/check.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt;.&lt;br/&gt;
                                Cet ajustement peut encore être édité et modifié en bas du panneau, tout en observant la prédiction résultante de la courbe de concentration</translation>
     </message>
     <message>
@@ -2271,36 +2456,36 @@ Ligne %2, colonne %3</translation>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="84"/>
         <source>Specify a new dosage.</source>
-        <translation>Spécifier un nouveau dosage.</translation>
+        <translation>Spécifier une nouvelle posologie.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="85"/>
         <source>Edit this dosage specification.</source>
-        <translation>Modifier cette spécification de dosage.</translation>
+        <translation>Modifier cette spécification de posologie.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="86"/>
         <source>Remove this dosage specification.</source>
-        <translation>Supprimer cette spécification de dosage.</translation>
+        <translation>Supprimer cette spécification de posologie.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="87"/>
         <source>This list shows the dosage history.&lt;br/&gt;
                                  A new dosage can be added by clicking on the &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt; button.</source>
-        <translation>Cette liste affiche l&apos;historique des dosages.&lt;br/&gt;
-                                 Un nouveau dosage peut être ajouté en cliquant sur le bouton &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt;.</translation>
+        <translation>Cette liste affiche l&apos;historique des posologies.&lt;br/&gt;
+                                 Une nouvelle posologie peut être ajoutée en cliquant sur le bouton &lt;img src=&quot;qrc:/icons/buttons/add.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt;.</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="89"/>
         <location filename="../qml/controls/ToolTips.qml" line="103"/>
         <source>Starting date for this dosage</source>
-        <translation>Date de début pour ce dosage</translation>
+        <translation>Date de début pour cette posologie</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="90"/>
         <location filename="../qml/controls/ToolTips.qml" line="104"/>
         <source>Ending date for this dosage</source>
-        <translation>Date de fin pour ce dosage</translation>
+        <translation>Date de fin pour cette posologie</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="91"/>
@@ -2312,7 +2497,7 @@ Ligne %2, colonne %3</translation>
         <location filename="../qml/controls/ToolTips.qml" line="92"/>
         <location filename="../qml/controls/ToolTips.qml" line="99"/>
         <source>Dosing interval (time between two doses)</source>
-        <translation>Intervalle de dosage (temps entre deux doses)</translation>
+        <translation>Intervalle de posologie (temps entre deux doses)</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="93"/>
@@ -2322,7 +2507,7 @@ Ligne %2, colonne %3</translation>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="97"/>
         <source>Indicate here whether the dosage starts at a specific time or is considered at steady state (introduced long ago).</source>
-        <translation>Indiquez ici si le dosage commence à un moment précis ou s&apos;il est considéré à l&apos;état d&apos;équilibre (introduit depuis longtemps).</translation>
+        <translation>Indiquez ici si la posologie commence à un moment précis ou s&apos;il est considéré à l&apos;état d&apos;équilibre (introduit depuis longtemps).</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="100"/>
@@ -2589,25 +2774,25 @@ Ligne %2, colonne %3</translation>
         <location filename="../qml/controls/ToolTips.qml" line="185"/>
         <location filename="../qml/controls/ToolTips.qml" line="199"/>
         <source>Starting date for the adjusted dosage</source>
-        <translation>Date de début pour le dosage ajusté</translation>
+        <translation>Date de début pour la posologie ajustée</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="186"/>
         <location filename="../qml/controls/ToolTips.qml" line="200"/>
         <source>Ending date of for the adjusted dosage</source>
-        <translation>Date de fin pour le dosage ajusté</translation>
+        <translation>Date de fin pour la posologie ajustée</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="187"/>
         <location filename="../qml/controls/ToolTips.qml" line="202"/>
         <source>Unitary dose for the adjusted dosage (with its unit)</source>
-        <translation>Dose unitaire pour le dosage ajusté (avec son unité)</translation>
+        <translation>Dose unitaire pour la posologie ajustée (avec son unité)</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="188"/>
         <location filename="../qml/controls/ToolTips.qml" line="203"/>
         <source>Dosing interval for the adjusted dosage</source>
-        <translation>Intervalle de dosage pour le dosage ajusté</translation>
+        <translation>Intervalle de posologie pour la posologie ajustée</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="190"/>
@@ -2671,13 +2856,14 @@ Ligne %2, colonne %3</translation>
         <source>Comment about the &lt;i&gt;expectedness&lt;/i&gt; of observed concentration measurements &lt;br/&gt;
                                  with regard to the current drug dosage and patient&apos;s characteristics (refer to &lt;i&gt;a priori&lt;/i&gt; concentration percentiles)</source>
         <translation>Commentaire sur le caractère &lt;i&gt;attendu&lt;/i&gt; des mesures de concentration observées &lt;br/&gt;
-                                 au regard du dosage actuel du médicament et des caractéristiques du patient (se référer aux percentiles de concentration &lt;i&gt;a priori&lt;/i&gt;)</translation>
+                                 au regard de la posologie actuelle
+                                  du médicament et des caractéristiques du patient (se référer aux percentiles de concentration &lt;i&gt;a priori&lt;/i&gt;)</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="216"/>
         <source>Comment about the &lt;i&gt;suitability&lt;/i&gt; of concentration exposure under the current dosage &lt;br/&gt;
                                  with respect to the defined targets (compare &lt;i&gt;a posteriori&lt;/i&gt; concentration curves with therapeutic targets)</source>
-        <translation>Commentaire sur l&apos;&lt;i&gt;adéquation&lt;/i&gt; de l&apos;exposition en concentration sous le dosage actuel &lt;br/&gt;
+        <translation>Commentaire sur l&apos;&lt;i&gt;adéquation&lt;/i&gt; de l&apos;exposition en concentration sous la posologie actuelle &lt;br/&gt;
                                  par rapport aux cibles définies (comparer les courbes de concentration &lt;i&gt;a posteriori&lt;/i&gt; avec les cibles thérapeutiques)</translation>
     </message>
     <message>
@@ -2813,432 +2999,349 @@ Ligne %2, colonne %3</translation>
 <context>
     <name>Tucuxi::Gui::AppUtils::DataCrypter</name>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="75"/>
         <source>No masterkey available. A valid user needs to be logged in.</source>
-        <translation>Aucune clé maître disponible. Un utilisateur valide doit être connecté.</translation>
+        <translation type="vanished">Aucune clé maître disponible. Un utilisateur valide doit être connecté.</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="92"/>
         <source>Unexpected encryption exception</source>
-        <translation>Exception de chiffrement inattendue</translation>
+        <translation type="vanished">Exception de chiffrement inattendue</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="119"/>
         <source>Unexpected data format (%1)</source>
-        <translation>Format de données inattendu (%1)</translation>
+        <translation type="vanished">Format de données inattendu (%1)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="134"/>
         <source>Algorithm not found (%1)</source>
-        <translation>Algorithme non trouvé (%1)</translation>
+        <translation type="vanished">Algorithme non trouvé (%1)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="138"/>
         <source>Invalid lenght (%1)</source>
-        <translation>Longueur invalide (%1)</translation>
+        <translation type="vanished">Longueur invalide (%1)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="142"/>
         <source>Decoding error (%1)</source>
-        <translation>Erreur de décodage (%1)</translation>
+        <translation type="vanished">Erreur de décodage (%1)</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/datacrypter.cpp" line="146"/>
         <source>Unexpected decryption exception</source>
-        <translation>Exception de déchiffrement inattendue</translation>
+        <translation type="vanished">Exception de déchiffrement inattendue</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::Core::Distributor</name>
     <message>
-        <location filename="../../core/distributor.cpp" line="77"/>
         <source>A network error has occured (error %1)</source>
-        <translation>Une erreur réseau s&apos;est produite (erreur %1)</translation>
+        <translation type="vanished">Une erreur réseau s&apos;est produite (erreur %1)</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="86"/>
         <source>Error while reading the downloaded data :</source>
-        <translation>Erreur lors de la lecture des données téléchargées :</translation>
+        <translation type="vanished">Erreur lors de la lecture des données téléchargées :</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="129"/>
         <source>The last available version given is invalid : %1.</source>
-        <translation>La dernière version disponible indiquée est invalide : %1.</translation>
+        <translation type="vanished">La dernière version disponible indiquée est invalide : %1.</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="144"/>
         <source>The change log is empty</source>
-        <translation>Le journal des modifications est vide</translation>
+        <translation type="vanished">Le journal des modifications est vide</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="159"/>
         <source>The given installer link is invalid : %1.</source>
-        <translation>Le lien d&apos;installation indiqué est invalide : %1.</translation>
+        <translation type="vanished">Le lien d&apos;installation indiqué est invalide : %1.</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="195"/>
         <source>Unable to launch the installer executable</source>
-        <translation>Impossible de lancer l&apos;exécutable d&apos;installation</translation>
+        <translation type="vanished">Impossible de lancer l&apos;exécutable d&apos;installation</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="222"/>
         <source>Error while opening the file %1</source>
-        <translation>Erreur à l&apos;ouverture du fichier %1</translation>
+        <translation type="vanished">Erreur à l&apos;ouverture du fichier %1</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="254"/>
         <source>Development</source>
-        <translation>Développement</translation>
+        <translation type="vanished">Développement</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="254"/>
         <source>Development channel, the latest non-tested version.</source>
-        <translation>Canal de développement, la dernière version non testée.</translation>
+        <translation type="vanished">Canal de développement, la dernière version non testée.</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="256"/>
         <source>Beta</source>
-        <translation>Bêta</translation>
+        <translation type="vanished">Bêta</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="256"/>
         <source>Beta release channel, tested but not field tested.</source>
-        <translation>Canal de version bêta, testée mais non testée sur le terrain.</translation>
+        <translation type="vanished">Canal de version bêta, testée mais non testée sur le terrain.</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="258"/>
         <source>Stable</source>
-        <translation>Stable</translation>
+        <translation type="vanished">Stable</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="258"/>
         <source>Stable release channel, field tested.</source>
-        <translation>Canal de version stable, testée sur le terrain.</translation>
+        <translation type="vanished">Canal de version stable, testée sur le terrain.</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="260"/>
         <source>Test</source>
-        <translation>Test</translation>
+        <translation type="vanished">Test</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="260"/>
         <source>Test channel, should not be shown. DO NOT USE!!!</source>
-        <translation>Canal de test, ne devrait pas être affiché. NE PAS UTILISER !!!</translation>
+        <translation type="vanished">Canal de test, ne devrait pas être affiché. NE PAS UTILISER !!!</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="262"/>
         <source>Invalid</source>
-        <translation>Invalide</translation>
+        <translation type="vanished">Invalide</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="262"/>
         <source>Invalid channel</source>
-        <translation>Canal invalide</translation>
+        <translation type="vanished">Canal invalide</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="278"/>
         <source>Change log requested but not fetched</source>
-        <translation>Journal des modifications demandé mais non récupéré</translation>
+        <translation type="vanished">Journal des modifications demandé mais non récupéré</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="290"/>
         <source>Installer path requested but not fetched</source>
-        <translation>Chemin de l&apos;installateur demandé mais non récupéré</translation>
+        <translation type="vanished">Chemin de l&apos;installateur demandé mais non récupéré</translation>
     </message>
     <message>
-        <location filename="../../core/distributor.cpp" line="302"/>
         <source>Last version requested but not fetched</source>
-        <translation>Dernière version demandée mais non récupérée</translation>
+        <translation type="vanished">Dernière version demandée mais non récupérée</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::Core::EzChoice</name>
     <message>
-        <location filename="../../core/utils/ezchoice.cpp" line="53"/>
         <source>ID not found in choices : %1</source>
-        <translation>ID non trouvé dans les choix : %1</translation>
+        <translation type="vanished">ID non trouvé dans les choix : %1</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezchoice.cpp" line="106"/>
         <source>ID &apos;%1&apos; not found in choices when deleting</source>
-        <translation>ID « %1 » non trouvé dans les choix lors de la suppression</translation>
+        <translation type="vanished">ID « %1 » non trouvé dans les choix lors de la suppression</translation>
     </message>
     <message>
-        <location filename="../../core/utils/ezchoice.cpp" line="134"/>
         <source>ID &apos;%1&apos; not found in choices when selecting</source>
-        <translation>ID « %1 » non trouvé dans les choix lors de la sélection</translation>
+        <translation type="vanished">ID « %1 » non trouvé dans les choix lors de la sélection</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::Core::PluginManager</name>
     <message>
-        <location filename="../../core/pluginmanager.cpp" line="240"/>
-        <location filename="../../core/pluginmanager.cpp" line="282"/>
         <source>The file %1 is not readable</source>
-        <translation>Le fichier %1 n&apos;est pas lisible</translation>
+        <translation type="vanished">Le fichier %1 n&apos;est pas lisible</translation>
     </message>
     <message>
-        <location filename="../../core/pluginmanager.cpp" line="253"/>
         <source>Unable to load the db %1 with error %2</source>
-        <translation>Impossible de charger la base de données %1 avec l&apos;erreur %2</translation>
+        <translation type="vanished">Impossible de charger la base de données %1 avec l&apos;erreur %2</translation>
     </message>
     <message>
-        <location filename="../../core/pluginmanager.cpp" line="290"/>
         <source>Unable to load the model</source>
-        <translation>Impossible de charger le modèle</translation>
+        <translation type="vanished">Impossible de charger le modèle</translation>
     </message>
     <message>
-        <location filename="../../core/pluginmanager.cpp" line="303"/>
         <source>That&apos;s strange, I was able to load this plugin, but it doesn&apos;t corresponds to any of the type I accept. Alien plugin?</source>
-        <translation>C&apos;est étrange, le plugin a pu être chargé, mais il ne correspond à aucun des types acceptés. Plugin inconnu ?</translation>
+        <translation type="vanished">C&apos;est étrange, le plugin a pu être chargé, mais il ne correspond à aucun des types acceptés. Plugin inconnu ?</translation>
     </message>
     <message>
-        <location filename="../../core/pluginmanager.cpp" line="327"/>
         <source>Unable to load the translation file for %1</source>
-        <translation>Impossible de charger le fichier de traduction pour %1</translation>
+        <translation type="vanished">Impossible de charger le fichier de traduction pour %1</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::Core::StdParamNames</name>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="155"/>
         <source>Clearance</source>
-        <translation>Clairance</translation>
+        <translation type="vanished">Clairance</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="159"/>
         <source>Ratio of the drug&apos;s elimination rate from the body over its circulating concentration, [L/h]</source>
-        <translation>Rapport entre le taux d&apos;élimination du médicament de l&apos;organisme et sa concentration circulante, [L/h]</translation>
+        <translation type="vanished">Rapport entre le taux d&apos;élimination du médicament de l&apos;organisme et sa concentration circulante, [L/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="164"/>
         <source>Volume of distribution</source>
-        <translation>Volume de distribution</translation>
+        <translation type="vanished">Volume de distribution</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="168"/>
         <source>Ratio of the drug&apos;s amount present in the body over its circulating concentration, [L]</source>
-        <translation>Rapport entre la quantité de médicament présente dans l&apos;organisme et sa concentration circulante, [L]</translation>
+        <translation type="vanished">Rapport entre la quantité de médicament présente dans l&apos;organisme et sa concentration circulante, [L]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="173"/>
         <source>Absorption rate constant</source>
-        <translation>Constante de vitesse d&apos;absorption</translation>
+        <translation type="vanished">Constante de vitesse d&apos;absorption</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="177"/>
         <source>Relative rate constant of the drug&apos;s absorption into the body, [1/h]</source>
-        <translation>Constante de vitesse relative d&apos;absorption du médicament dans l&apos;organisme, [1/h]</translation>
+        <translation type="vanished">Constante de vitesse relative d&apos;absorption du médicament dans l&apos;organisme, [1/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="182"/>
         <source>Bioavailability</source>
-        <translation>Biodisponibilité</translation>
+        <translation type="vanished">Biodisponibilité</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="186"/>
         <source>Fraction of the drug&apos;s administered dose that reaches unchanged the systemic circulation, [%]</source>
-        <translation>Fraction de la dose administrée du médicament qui atteint inchangée la circulation systémique, [%]</translation>
+        <translation type="vanished">Fraction de la dose administrée du médicament qui atteint inchangée la circulation systémique, [%]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="191"/>
         <source>Central Volume of distribution</source>
-        <translation>Volume de distribution central</translation>
+        <translation type="vanished">Volume de distribution central</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="195"/>
         <source>Volume into which the drug distributes initially without delay after its delivery into the circulation, [L]</source>
-        <translation>Volume dans lequel le médicament se distribue initialement sans délai après son introduction dans la circulation, [L]</translation>
+        <translation type="vanished">Volume dans lequel le médicament se distribue initialement sans délai après son introduction dans la circulation, [L]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="200"/>
         <source>Peripheral volume of distribution, second compartment</source>
-        <translation>Volume de distribution périphérique, deuxième compartiment</translation>
+        <translation type="vanished">Volume de distribution périphérique, deuxième compartiment</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="204"/>
         <source>Volume into which a drug is considered to distribute secondly with retardation, from and back to the central compartment, [L]</source>
-        <translation>Volume dans lequel le médicament est considéré se distribuer secondairement avec retard, depuis et vers le compartiment central, [L]</translation>
+        <translation type="vanished">Volume dans lequel le médicament est considéré se distribuer secondairement avec retard, depuis et vers le compartiment central, [L]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="209"/>
         <source>Peripheral volume of distribution, third compartment</source>
-        <translation>Volume de distribution périphérique, troisième compartiment</translation>
+        <translation type="vanished">Volume de distribution périphérique, troisième compartiment</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="213"/>
         <source>Volume into which a drug is considered to distribute thirdly with further retardation, from and back to the central compartment, [L]</source>
-        <translation>Volume dans lequel le médicament est considéré se distribuer en troisième lieu avec un retard supplémentaire, depuis et vers le compartiment central, [L]</translation>
+        <translation type="vanished">Volume dans lequel le médicament est considéré se distribuer en troisième lieu avec un retard supplémentaire, depuis et vers le compartiment central, [L]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="218"/>
         <source>Inter-compartmental clearance</source>
-        <translation>Clairance intercompartimentale</translation>
+        <translation type="vanished">Clairance intercompartimentale</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="222"/>
         <source>Ratio of the drug&apos;s distribution rate between the central compartment and the peripheral compartments over its circulating concentration , [L/h]</source>
-        <translation>Rapport entre le taux de distribution du médicament entre le compartiment central et les compartiments périphériques et sa concentration circulante, [L/h]</translation>
+        <translation type="vanished">Rapport entre le taux de distribution du médicament entre le compartiment central et les compartiments périphériques et sa concentration circulante, [L/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="227"/>
         <source>Inter-compartmental clearance 1-2</source>
-        <translation>Clairance intercompartimentale 1-2</translation>
+        <translation type="vanished">Clairance intercompartimentale 1-2</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="231"/>
         <source>Ratio of the drug&apos;s distribution rate between compartments 1 and 2 over its circulating concentration, [L/h]</source>
-        <translation>Rapport entre le taux de distribution du médicament entre les compartiments 1 et 2 et sa concentration circulante, [L/h]</translation>
+        <translation type="vanished">Rapport entre le taux de distribution du médicament entre les compartiments 1 et 2 et sa concentration circulante, [L/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="236"/>
         <source>Inter-compartmental clearance 1-3</source>
-        <translation>Clairance intercompartimentale 1-3</translation>
+        <translation type="vanished">Clairance intercompartimentale 1-3</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="240"/>
         <source>Ratio of the drug&apos;s distribution rate between compartment 1 and 3 over its circulating concentration, [L/h]</source>
-        <translation>Rapport entre le taux de distribution du médicament entre les compartiments 1 et 3 et sa concentration circulante, [L/h]</translation>
+        <translation type="vanished">Rapport entre le taux de distribution du médicament entre les compartiments 1 et 3 et sa concentration circulante, [L/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="245"/>
         <source>Maximum rate of elimination</source>
-        <translation>Taux d&apos;élimination maximal</translation>
+        <translation type="vanished">Taux d&apos;élimination maximal</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="249"/>
         <source>Maximum rate of elimination of the drug from the circulation through a saturable pathway, [mg/h]</source>
-        <translation>Taux maximal d&apos;élimination du médicament de la circulation par une voie saturable, [mg/h]</translation>
+        <translation type="vanished">Taux maximal d&apos;élimination du médicament de la circulation par une voie saturable, [mg/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="253"/>
         <source>Michaelis-Menten constant</source>
-        <translation>Constante de Michaelis-Menten</translation>
+        <translation type="vanished">Constante de Michaelis-Menten</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="257"/>
         <source>Substrate concentration at which a saturable elimination rate reaches half of its maximum value, [mg/L]</source>
-        <translation>Concentration du substrat à laquelle un taux d&apos;élimination saturable atteint la moitié de sa valeur maximale, [mg/L]</translation>
+        <translation type="vanished">Concentration du substrat à laquelle un taux d&apos;élimination saturable atteint la moitié de sa valeur maximale, [mg/L]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="262"/>
         <source>Inter-compartmental absorption rate 1-2</source>
-        <translation>Taux d&apos;absorption intercompartimental 1-2</translation>
+        <translation type="vanished">Taux d&apos;absorption intercompartimental 1-2</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="266"/>
         <source>Relative rate constant of the drug&apos;s absorption between compartment 1 and 2,  [1/h]</source>
-        <translation>Constante de vitesse relative d&apos;absorption du médicament entre les compartiments 1 et 2, [1/h]</translation>
+        <translation type="vanished">Constante de vitesse relative d&apos;absorption du médicament entre les compartiments 1 et 2, [1/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="270"/>
         <source>Inter-compartmental absorption rate 2-1</source>
-        <translation>Taux d&apos;absorption intercompartimental 2-1</translation>
+        <translation type="vanished">Taux d&apos;absorption intercompartimental 2-1</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="274"/>
         <source>Relative rate constant of the drug&apos;s absorption between compartment 2 and 1,  [1/h]</source>
-        <translation>Constante de vitesse relative d&apos;absorption du médicament entre les compartiments 2 et 1, [1/h]</translation>
+        <translation type="vanished">Constante de vitesse relative d&apos;absorption du médicament entre les compartiments 2 et 1, [1/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="278"/>
         <source>Inter-compartmental absorption rate 1-3</source>
-        <translation>Taux d&apos;absorption intercompartimental 1-3</translation>
+        <translation type="vanished">Taux d&apos;absorption intercompartimental 1-3</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="282"/>
         <source>Relative rate constant of the drug&apos;s absorption between compartment 1 and 3,  [1/h]</source>
-        <translation>Constante de vitesse relative d&apos;absorption du médicament entre les compartiments 1 et 3, [1/h]</translation>
+        <translation type="vanished">Constante de vitesse relative d&apos;absorption du médicament entre les compartiments 1 et 3, [1/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="286"/>
         <source>Inter-compartmental absorption rate 3-1</source>
-        <translation>Taux d&apos;absorption intercompartimental 3-1</translation>
+        <translation type="vanished">Taux d&apos;absorption intercompartimental 3-1</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="290"/>
         <source>Relative rate constant of the drug&apos;s absorption between compartment 3 and 1,  [1/h]</source>
-        <translation>Constante de vitesse relative d&apos;absorption du médicament entre les compartiments 3 et 1, [1/h]</translation>
+        <translation type="vanished">Constante de vitesse relative d&apos;absorption du médicament entre les compartiments 3 et 1, [1/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="294"/>
         <source>Elimination rate constant</source>
-        <translation>Constante de vitesse d&apos;élimination</translation>
+        <translation type="vanished">Constante de vitesse d&apos;élimination</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="298"/>
         <source>Relative rate constant of the drug&apos;s elimination from the body, [1/h]</source>
-        <translation>Constante de vitesse relative d&apos;élimination du médicament de l&apos;organisme, [1/h]</translation>
+        <translation type="vanished">Constante de vitesse relative d&apos;élimination du médicament de l&apos;organisme, [1/h]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="302"/>
-        <location filename="../../core/stdparamnames.cpp" line="306"/>
         <source>Gamma function parameter a1 [-]</source>
-        <translation>Paramètre a1 de la fonction gamma [-]</translation>
+        <translation type="vanished">Paramètre a1 de la fonction gamma [-]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="310"/>
-        <location filename="../../core/stdparamnames.cpp" line="314"/>
         <source>Gamma function parameter b1 [-]</source>
-        <translation>Paramètre b1 de la fonction gamma [-]</translation>
+        <translation type="vanished">Paramètre b1 de la fonction gamma [-]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="318"/>
-        <location filename="../../core/stdparamnames.cpp" line="322"/>
         <source>Gamma function parameter a2 [-]</source>
-        <translation>Paramètre a2 de la fonction gamma [-]</translation>
+        <translation type="vanished">Paramètre a2 de la fonction gamma [-]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="326"/>
-        <location filename="../../core/stdparamnames.cpp" line="330"/>
         <source>Gamma function parameter b2 [-]</source>
-        <translation>Paramètre b2 de la fonction gamma [-]</translation>
+        <translation type="vanished">Paramètre b2 de la fonction gamma [-]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="334"/>
-        <location filename="../../core/stdparamnames.cpp" line="338"/>
         <source>Gamma model parameter A [-]</source>
-        <translation>Paramètre A du modèle gamma [-]</translation>
+        <translation type="vanished">Paramètre A du modèle gamma [-]</translation>
     </message>
     <message>
-        <location filename="../../core/stdparamnames.cpp" line="342"/>
-        <location filename="../../core/stdparamnames.cpp" line="346"/>
         <source>Gamma model parameter R [-]</source>
-        <translation>Paramètre R du modèle gamma [-]</translation>
+        <translation type="vanished">Paramètre R du modèle gamma [-]</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::FlatRequest::SimpleBuilder</name>
     <message>
-        <location filename="../../flatrequests/flatrequestsclientprocessing.cpp" line="179"/>
         <source>Could not build interpretationRequest from Pending Request. Aborting.</source>
-        <translation>Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. Abandon.</translation>
+        <translation type="vanished">Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. Abandon.</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::GuiUtils::ChartDataController</name>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="418"/>
+        <location filename="../src/chartdatacontroller.cpp" line="428"/>
         <source>Calculation timedout for Population Percentiles</source>
         <translation>Délai de calcul dépassé pour les percentiles de population</translation>
     </message>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="424"/>
+        <location filename="../src/chartdatacontroller.cpp" line="434"/>
         <source>Calculation timedout for Apriori Percentiles</source>
         <translation>Délai de calcul dépassé pour les percentiles a priori</translation>
     </message>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="430"/>
+        <location filename="../src/chartdatacontroller.cpp" line="440"/>
         <source>Calculation timedout for Aposteriori Percentiles</source>
         <translation>Délai de calcul dépassé pour les percentiles a posteriori</translation>
     </message>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="436"/>
+        <location filename="../src/chartdatacontroller.cpp" line="446"/>
         <source>Calculation timedout for adjustment Percentiles</source>
         <translation>Délai de calcul dépassé pour les percentiles d&apos;ajustement</translation>
     </message>
     <message>
-        <location filename="../src/chartdatacontroller.cpp" line="443"/>
+        <location filename="../src/chartdatacontroller.cpp" line="453"/>
         <source>Toggling percentiles of type: %1</source>
         <translation>Basculement des percentiles de type : %1</translation>
     </message>
@@ -3372,6 +3475,79 @@ Ligne %2, colonne %3</translation>
     </message>
 </context>
 <context>
+    <name>Tucuxi::Gui::GuiUtils::TargetTabController</name>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="255"/>
+        <source>Residual</source>
+        <translation>Résiduel</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="256"/>
+        <source>Peak</source>
+        <translation>Pic</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="257"/>
+        <source>Mean</source>
+        <translation>Moyenne</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="258"/>
+        <source>AUC</source>
+        <translation>ASC</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="259"/>
+        <source>AUC 24h</source>
+        <translation>ASC 24h</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="260"/>
+        <source>Cumulative AUC</source>
+        <translation>ASC cumulée</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="261"/>
+        <source>AUC divided by MIC</source>
+        <translation>ASC divisée par la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="262"/>
+        <source>AUC 24h divided by MIC</source>
+        <translation>ASC 24h divisée par la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="263"/>
+        <source>AUC over MIC</source>
+        <translation>ASC au-dessus de la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="264"/>
+        <source>AUC 24h over MIC</source>
+        <translation>ASC 24h au-dessus de la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="265"/>
+        <source>Peak divided by MIC</source>
+        <translation>Pic divisé par la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="266"/>
+        <source>Time over Mic</source>
+        <translation>Temps au-dessus de la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="267"/>
+        <source>Residual divided by MIC</source>
+        <translation>Résiduel divisé par la CMI</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/targettabcontroller.cpp" line="268"/>
+        <source>Fraction of time over MIC</source>
+        <translation>Fraction du temps au-dessus de la CMI</translation>
+    </message>
+</context>
+<context>
     <name>Tucuxi::Gui::GuiUtils::ValidateDrugDialog</name>
     <message>
         <location filename="../src/widgets/validatedrugdialog.cpp" line="41"/>
@@ -3463,150 +3639,120 @@ Le validateur a retourné l&apos;erreur suivante :</translation>
 <context>
     <name>Tucuxi::Gui::Rest::ReplyListMessageBuilder</name>
     <message>
-        <location filename="../../rest/builders/replylistmessagebuilder.cpp" line="65"/>
         <source>QXmlError parsing DOM with error: %1, at line: %2, at column: %3, raw data: %4</source>
-        <translation>Erreur QXml lors de l&apos;analyse DOM avec l&apos;erreur : %1, à la ligne : %2, à la colonne : %3, données brutes : %4</translation>
+        <translation type="vanished">Erreur QXml lors de l&apos;analyse DOM avec l&apos;erreur : %1, à la ligne : %2, à la colonne : %3, données brutes : %4</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::Rest::RequestsClientProcessing</name>
     <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="66"/>
         <source>The content of the requests list is invalid (%1)</source>
-        <translation>Le contenu de la liste des requêtes est invalide (%1)</translation>
+        <translation type="vanished">Le contenu de la liste des requêtes est invalide (%1)</translation>
     </message>
     <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="150"/>
         <source>Cannot build interpretationRequest from Pending Request. The drug id %1 is unknown. Aborting this request.</source>
-        <translation>Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. L&apos;identifiant de médicament %1 est inconnu. Abandon de cette requête.</translation>
+        <translation type="vanished">Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. L&apos;identifiant de médicament %1 est inconnu. Abandon de cette requête.</translation>
     </message>
     <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="186"/>
         <source>Cannot build interpretationRequest from Pending Request. Aborting this request.</source>
-        <translation>Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. Abandon de cette requête.</translation>
+        <translation type="vanished">Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. Abandon de cette requête.</translation>
     </message>
     <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="199"/>
         <source>Cannot build interpretationRequest from Pending Request. Aborting.</source>
-        <translation>Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. Abandon.</translation>
+        <translation type="vanished">Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. Abandon.</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::Rest::RestRequestsClient</name>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="103"/>
         <source>built the query_list</source>
-        <translation>query_list construite</translation>
+        <translation type="vanished">query_list construite</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="107"/>
         <source>Sent query_list request with from: %1, to: %2, state: %3</source>
-        <translation>Requête query_list envoyée avec du : %1, au : %2, état : %3</translation>
+        <translation type="vanished">Requête query_list envoyée avec du : %1, au : %2, état : %3</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="120"/>
         <source>Request headers: %1</source>
-        <translation>En-têtes de la requête : %1</translation>
+        <translation type="vanished">En-têtes de la requête : %1</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="121"/>
         <source>Request post data: %1</source>
-        <translation>Données POST de la requête : %1</translation>
+        <translation type="vanished">Données POST de la requête : %1</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="134"/>
         <source>Posting query_request</source>
-        <translation>Envoi de query_request</translation>
+        <translation type="vanished">Envoi de query_request</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="138"/>
         <source>Sent query Request with requestId: %1, patientId: %2, drugId: %3</source>
-        <translation>Requête query envoyée avec requestId : %1, patientId : %2, drugId : %3</translation>
+        <translation type="vanished">Requête query envoyée avec requestId : %1, patientId : %2, drugId : %3</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="190"/>
         <source>Sent ack List with controlId: %1, ackCode: %2, ackMessage: %3</source>
-        <translation>Liste ack envoyée avec controlId : %1, ackCode : %2, ackMessage : %3</translation>
+        <translation type="vanished">Liste ack envoyée avec controlId : %1, ackCode : %2, ackMessage : %3</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="216"/>
         <source>Sent ack Request with controlId: %1, ackCode: %2, ackMessage: %3</source>
-        <translation>Requête ack envoyée avec controlId : %1, ackCode : %2, ackMessage : %3</translation>
+        <translation type="vanished">Requête ack envoyée avec controlId : %1, ackCode : %2, ackMessage : %3</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="235"/>
-        <location filename="../../rest/restrequestsclient.cpp" line="281"/>
         <source>Processing network reply...</source>
-        <translation>Traitement de la réponse réseau...</translation>
+        <translation type="vanished">Traitement de la réponse réseau...</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="245"/>
-        <location filename="../../rest/restrequestsclient.cpp" line="291"/>
         <source>Response headers: %1</source>
-        <translation>En-têtes de la réponse : %1</translation>
+        <translation type="vanished">En-têtes de la réponse : %1</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="248"/>
-        <location filename="../../rest/restrequestsclient.cpp" line="293"/>
         <source>Response post data: %1</source>
-        <translation>Données POST de la réponse : %1</translation>
+        <translation type="vanished">Données POST de la réponse : %1</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="253"/>
-        <location filename="../../rest/restrequestsclient.cpp" line="298"/>
         <source>An error occured while retreiving the requests list (%1)</source>
-        <translation>Une erreur s&apos;est produite lors de la récupération de la liste des requêtes (%1)</translation>
+        <translation type="vanished">Une erreur s&apos;est produite lors de la récupération de la liste des requêtes (%1)</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="306"/>
         <source>The content of the requests list is invalid (%1)</source>
-        <translation>Le contenu de la liste des requêtes est invalide (%1)</translation>
+        <translation type="vanished">Le contenu de la liste des requêtes est invalide (%1)</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="318"/>
         <source>The content of the reply request is invalid (%1)</source>
-        <translation>Le contenu de la réponse à la requête est invalide (%1)</translation>
+        <translation type="vanished">Le contenu de la réponse à la requête est invalide (%1)</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="359"/>
         <source>An error occured while sending the list acknowledgment (%1)</source>
-        <translation>Une erreur s&apos;est produite lors de l&apos;envoi de l&apos;accusé de réception de la liste (%1)</translation>
+        <translation type="vanished">Une erreur s&apos;est produite lors de l&apos;envoi de l&apos;accusé de réception de la liste (%1)</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="375"/>
         <source>Processing Ack Request...</source>
-        <translation>Traitement de la requête d&apos;accusé de réception...</translation>
+        <translation type="vanished">Traitement de la requête d&apos;accusé de réception...</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="381"/>
         <source>An error occured while sending the request acknowledgment (%1)</source>
-        <translation>Une erreur s&apos;est produite lors de l&apos;envoi de l&apos;accusé de réception de la requête (%1)</translation>
+        <translation type="vanished">Une erreur s&apos;est produite lors de l&apos;envoi de l&apos;accusé de réception de la requête (%1)</translation>
     </message>
     <message>
-        <location filename="../../rest/restrequestsclient.cpp" line="384"/>
         <source>Processed Ack Request...</source>
-        <translation>Requête d&apos;accusé de réception traitée...</translation>
+        <translation type="vanished">Requête d&apos;accusé de réception traitée...</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::Rest::SimpleBuilder</name>
     <message>
-        <location filename="../../rest/requestsclientprocessing.cpp" line="229"/>
         <source>Could not build interpretationRequest from Pending Request. Aborting.</source>
-        <translation>Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. Abandon.</translation>
+        <translation type="vanished">Impossible de construire la requête d&apos;interprétation à partir de la requête en attente. Abandon.</translation>
     </message>
 </context>
 <context>
     <name>Tucuxi::Gui::Rest::XmlMessage</name>
     <message>
-        <location filename="../../rest/model/xmlmessage.cpp" line="50"/>
         <source>The message type &apos;%1&apos; appears to be empty</source>
-        <translation>Le type de message « %1 » semble être vide</translation>
+        <translation type="vanished">Le type de message « %1 » semble être vide</translation>
     </message>
     <message>
-        <location filename="../../rest/model/xmlmessage.cpp" line="56"/>
         <source>The message type &apos;%1&apos; is invalid (%2)</source>
-        <translation>Le type de message « %1 » est invalide (%2)</translation>
+        <translation type="vanished">Le type de message « %1 » est invalide (%2)</translation>
     </message>
 </context>
 <context>
@@ -3620,52 +3766,43 @@ Le validateur a retourné l&apos;erreur suivante :</translation>
 <context>
     <name>User</name>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="29"/>
         <source>Administrator</source>
-        <translation>Administrateur</translation>
+        <translation type="vanished">Administrateur</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="30"/>
         <source>Tucuxi User</source>
-        <translation>Utilisateur Tucuxi</translation>
+        <translation type="vanished">Utilisateur Tucuxi</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="31"/>
         <source>Unknown Level</source>
-        <translation>Niveau inconnu</translation>
+        <translation type="vanished">Niveau inconnu</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="34"/>
         <source>An administrator can create new user as well as edit the existing users. He does have full access to the database and software functionalities.</source>
-        <translation>Un administrateur peut créer de nouveaux utilisateurs et modifier les utilisateurs existants. Il dispose d&apos;un accès complet à la base de données et aux fonctionnalités du logiciel.</translation>
+        <translation type="vanished">Un administrateur peut créer de nouveaux utilisateurs et modifier les utilisateurs existants. Il dispose d&apos;un accès complet à la base de données et aux fonctionnalités du logiciel.</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="36"/>
         <source>An Tucuxi user can modify its own information and have full access to the database and software functionalities.</source>
-        <translation>Un utilisateur Tucuxi peut modifier ses propres informations et dispose d&apos;un accès complet à la base de données et aux fonctionnalités du logiciel.</translation>
+        <translation type="vanished">Un utilisateur Tucuxi peut modifier ses propres informations et dispose d&apos;un accès complet à la base de données et aux fonctionnalités du logiciel.</translation>
     </message>
     <message>
-        <location filename="../../apputils/src/user.cpp" line="38"/>
         <source>Unknown or invalid authorization level.</source>
-        <translation>Niveau d&apos;autorisation inconnu ou invalide.</translation>
+        <translation type="vanished">Niveau d&apos;autorisation inconnu ou invalide.</translation>
     </message>
 </context>
 <context>
     <name>ValidateDrugDialog</name>
     <message>
-        <location filename="../src/widgets/validatedrugdialog.ui" line="14"/>
         <source>Dialog</source>
-        <translation>Dialogue</translation>
+        <translation type="vanished">Dialogue</translation>
     </message>
     <message>
-        <location filename="../src/widgets/validatedrugdialog.ui" line="22"/>
         <source>Revalidate</source>
-        <translation>Revalider</translation>
+        <translation type="vanished">Revalider</translation>
     </message>
     <message>
-        <location filename="../src/widgets/validatedrugdialog.ui" line="29"/>
         <source>Browse...</source>
-        <translation>Parcourir...</translation>
+        <translation type="vanished">Parcourir...</translation>
     </message>
 </context>
 <context>
@@ -3703,7 +3840,7 @@ Le validateur a retourné l&apos;erreur suivante :</translation>
     <message>
         <location filename="../qml/controls/ValidationTab.qml" line="430"/>
         <source>Dosage:</source>
-        <translation>Dosage :</translation>
+        <translation>Posologie :</translation>
     </message>
     <message>
         <location filename="../qml/controls/ValidationTab.qml" line="457"/>
@@ -3774,97 +3911,95 @@ Le validateur a retourné l&apos;erreur suivante :</translation>
 <context>
     <name>XmlValidator</name>
     <message>
-        <location filename="../../core/utils/xmlvalidator.cpp" line="59"/>
         <source>Error during initialization of xerces-c &apos;%1&apos;</source>
-        <translation>Erreur lors de l&apos;initialisation de xerces-c « %1 »</translation>
+        <translation type="vanished">Erreur lors de l&apos;initialisation de xerces-c « %1 »</translation>
     </message>
 </context>
 <context>
     <name>main</name>
     <message>
-        <location filename="../../gui/src/main.cpp" line="638"/>
         <source>Run Tucuxi as a standalone software, effectively disabling any feature relying on retrieving medical data from a server.</source>
-        <translation>Exécuter Tucuxi en mode autonome, désactivant toute fonctionnalité nécessitant la récupération de données médicales depuis un serveur.</translation>
+        <translation type="vanished">Exécuter Tucuxi en mode autonome, désactivant toute fonctionnalité nécessitant la récupération de données médicales depuis un serveur.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="643"/>
         <source>Set the base path of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
-        <translation>Définir le chemin de base du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+        <translation type="vanished">Définir le chemin de base du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="649"/>
         <source>Run Tucuxi in CDSS-only mode.</source>
-        <translation>Exécuter Tucuxi en mode CDSS uniquement.</translation>
+        <translation type="vanished">Exécuter Tucuxi en mode CDSS uniquement.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="652"/>
         <source>Drug files path.</source>
-        <translation>Chemin des fichiers de médicaments.</translation>
+        <translation type="vanished">Chemin des fichiers de médicaments.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="657"/>
         <source>Set the file containing a list of pending requests. This option allows to try pending requests stored locally instead of by connecting to a REST server.</source>
-        <translation>Définir le fichier contenant une liste de requêtes en attente. Cette option permet d&apos;essayer les requêtes en attente stockées localement au lieu de se connecter à un serveur REST.</translation>
+        <translation type="vanished">Définir le fichier contenant une liste de requêtes en attente. Cette option permet d&apos;essayer les requêtes en attente stockées localement au lieu de se connecter à un serveur REST.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="664"/>
         <source>Set the file containing flat request. This option allows to start the software with flat requests</source>
-        <translation>Définir le fichier contenant les requêtes à plat. Cette option permet de démarrer le logiciel avec des requêtes à plat</translation>
+        <translation type="vanished">Définir le fichier contenant les requêtes à plat. Cette option permet de démarrer le logiciel avec des requêtes à plat</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="671"/>
         <source>Set the path in which the REST logs will be stored.</source>
-        <translation>Définir le chemin dans lequel les journaux REST seront stockés.</translation>
+        <translation type="vanished">Définir le chemin dans lequel les journaux REST seront stockés.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="676"/>
         <source>Set the port number of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
-        <translation>Définir le numéro de port du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+        <translation type="vanished">Définir le numéro de port du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="683"/>
         <source>Set the file containing single request. This option allows to start the software with a single request.</source>
-        <translation>Définir le fichier contenant une requête unique. Cette option permet de démarrer le logiciel avec une requête unique.</translation>
+        <translation type="vanished">Définir le fichier contenant une requête unique. Cette option permet de démarrer le logiciel avec une requête unique.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="690"/>
         <source>Set the scheme of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
-        <translation>Définir le schéma du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+        <translation type="vanished">Définir le schéma du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="697"/>
         <source>Set the host name of the medical institution&apos;s server from which interpretion request can be retrieved.</source>
-        <translation>Définir le nom d&apos;hôte du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+        <translation type="vanished">Définir le nom d&apos;hôte du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="703"/>
+        <source>Set the base path of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
+        <translation type="vanished">Définir le chemin de base du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+    </message>
+    <message>
+        <source>Set the port number of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
+        <translation type="vanished">Définir le numéro de port du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+    </message>
+    <message>
+        <source>Set the scheme of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
+        <translation type="vanished">Définir le schéma du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+    </message>
+    <message>
+        <source>Set the host name of the medical institution&apos;s server from which interpretation request can be retrieved.</source>
+        <translation type="vanished">Définir le nom d&apos;hôte du serveur de l&apos;institution médicale depuis lequel les requêtes d&apos;interprétation peuvent être récupérées.</translation>
+    </message>
+    <message>
         <source>Save application&apos;s log messages into a file</source>
-        <translation>Enregistrer les messages de log de l&apos;application dans un fichier</translation>
+        <translation type="vanished">Enregistrer les messages de log de l&apos;application dans un fichier</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="706"/>
         <source>Set the file containing the SSL certificate.</source>
-        <translation>Définir le fichier contenant le certificat SSL.</translation>
+        <translation type="vanished">Définir le fichier contenant le certificat SSL.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="711"/>
         <source>Sets a folder to log the computing requests files.</source>
-        <translation>Définir un dossier pour enregistrer les fichiers de requêtes de calcul.</translation>
+        <translation type="vanished">Définir un dossier pour enregistrer les fichiers de requêtes de calcul.</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="716"/>
         <source>Do not group intake when imported from flat request file</source>
-        <translation>Ne pas regrouper les prises lors de l&apos;importation depuis un fichier de requête à plat</translation>
+        <translation type="vanished">Ne pas regrouper les prises lors de l&apos;importation depuis un fichier de requête à plat</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="719"/>
         <source>Set the application language</source>
-        <translation>Définir la langue de l&apos;application</translation>
+        <translation type="vanished">Définir la langue de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../../gui/src/main.cpp" line="720"/>
         <source>language</source>
-        <translation>langue</translation>
+        <translation type="vanished">langue</translation>
     </message>
 </context>
 </TS>

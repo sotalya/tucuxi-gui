@@ -31,6 +31,7 @@ MKDIR %deploy_dir%\%target%\dbs
 MKDIR %deploy_dir%\%target%\drugfiles
 MKDIR %deploy_dir%\%target%\requests
 MKDIR %deploy_dir%\%target%\reports
+MKDIR %deploy_dir%\%target%\trans
 
 REM Copy the application
 COPY %dist_dir%\tucuxi.exe %deploy_dir%\%target%\Tucuxi.exe
@@ -43,6 +44,7 @@ REM COPY %src_dir%\drugs\*.xsl %deploy_dir%\%target%\drugs\
 REM COPY %src_dir%\drugs\*.css %deploy_dir%\%target%\drugs\
 COPY %dist_dir%\drugfiles\*.tdd %deploy_dir%\%target%\drugfiles\
 COPY %dist_dir%\reports\* %deploy_dir%\%target%\reports\
+COPY %dist_dir%\trans\*.qm %deploy_dir%\%target%\trans\
 
 REM Copy openssl libs
 COPY libeay32.dll %deploy_dir%\%target%

@@ -806,6 +806,11 @@ void parseOptions()
         QString lang = parser.value(appLanguage);
         CORE->setLanguage(lang);
     }
+    else {
+        QString lang = QLocale::system().name().toLower();
+        lang.truncate(2);
+        CORE->setLanguage(lang);
+    }
 
 
 #ifdef CONFIG_CONNECTED
@@ -880,10 +885,12 @@ void initLanguage()
 {
     // Set the path to the translation files
     // translation files are available as resources in the i18n prefix
-    CORE->setPath(Tucuxi::Gui::Core::Core::PathType::Translations, ":/i18n/");
+    // CORE->setPath(Tucuxi::Gui::Core::Core::PathType::Translations, ":/i18n/");
+    CORE->setPath(Tucuxi::Gui::Core::Core::PathType::Translations, QApplication::applicationDirPath() + "/trans");
 
     // Set language and load translators for the given language
-    QDir translationDir(":/i18n");
+    //QDir translationDir(":/i18n");
+    QDir translationDir(QApplication::applicationDirPath() + "/trans");
     QStringList translationFiles = translationDir.entryList(QStringList({"*_" + CORE->language() + ".qm"}));
 
     for (auto filename_i = translationFiles.begin(); filename_i != translationFiles.end(); ++filename_i) {

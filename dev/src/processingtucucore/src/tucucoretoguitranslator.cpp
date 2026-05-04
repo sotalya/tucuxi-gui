@@ -699,7 +699,7 @@ Tucuxi::Gui::Core::TranslatableString* TucucoreToGuiTranslator::translate(
             Tucuxi::Gui::Core::CoreFactory::createEntity<Tucuxi::Gui::Core::TranslatableString>(ABSTRACTREPO, parent);
     // Now we only insert the english translation
 
-    for (std::string lang : str.getLanguages()) {
+    for (const std::string& lang : str.getLanguages()) {
         newString->insert(QString::fromStdString(lang), QString::fromStdString(str.getString(lang)));
     }
 

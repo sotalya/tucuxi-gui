@@ -24,7 +24,14 @@
 #define DOSAGE_H
 
 #include <QJsonObject>
+#include <qdatetime.h>
+#include <qlist.h>
+#include <qmap.h>
+#include <qnamespace.h>
+#include <qset.h>
+#include <qtmetamacros.h>
 
+#include "autoproperty.h"
 #include "core/dal/drug/adme.h"
 #include "core/dal/drug/operableamount.h"
 #include "core/dal/entity.h"
@@ -60,6 +67,12 @@ protected:
     QList<AbstractDosage*> list;
 };
 
+enum class DosageType
+{
+    Interval,
+    Scheduled
+};
+
 class Dosage : public Entity, AbstractDosage
 {
     Q_OBJECT
@@ -79,10 +92,18 @@ class Dosage : public Entity, AbstractDosage
     AUTO_PROPERTY_DECL(bool, hasEndDate, HasEndDate)
     AUTO_PROPERTY_DECL(bool, isAtSteadyState, IsAtSteadyState)
     AUTO_PROPERTY_DECL(UncastedValueList*, uncastedValues, UncastedValues)
+    AUTO_PROPERTY_DECL(DosageType, dosageType, DosageType)
 
 public:
     Q_INVOKABLE Dosage(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
     Q_INVOKABLE Dosage(AbstractRepository* repository, QObject* parent, Dosage*& other);
+
+    Q_INVOKABLE QMap<QTime, IdentifiableAmount*>& getDoses();
+    Q_INVOKABLE QSet<Qt::DayOfWeek>& getDays();
+
+    Q_INVOKABLE void addDose();
+    Q_INVOKABLE void removeDose(const QTime& time);
+    Q_INVOKABLE void setDay(Qt::DayOfWeek day, bool value);
 
 public:
     [[nodiscard]] Admin* getRoute() const;
@@ -115,6 +136,8 @@ signals:
 
 private:
     Admin* _route;
+    QMap<QTime, IdentifiableAmount*> _doses;
+    QSet<Qt::DayOfWeek> _days;
 };
 
 class AdjustmentDosage : public Dosage

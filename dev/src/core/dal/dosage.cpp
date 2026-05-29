@@ -21,6 +21,7 @@
 
 
 #include <QDebug>
+#include <qmap.h>
 
 #include "core/dal/dosage.h"
 
@@ -44,6 +45,7 @@ AUTO_PROPERTY_IMPL(Dosage, bool, hasEndDate, HasEndDate)
 AUTO_PROPERTY_IMPL(Dosage, bool, isAtSteadyState, IsAtSteadyState)
 AUTO_PROPERTY_IMPL(Dosage, QDateTime, steadyStateLastDoseDate, SteadyStateLastDoseDate)
 AUTO_PROPERTY_IMPL(Dosage, UncastedValueList*, uncastedValues, UncastedValues)
+AUTO_PROPERTY_IMPL(Dosage, DosageType, dosageType, DosageType)
 
 Dosage::Dosage(AbstractRepository* repository, QObject* parent)
     : Entity(repository, parent), _interval(Duration(24, 0, 0, 0)), _tinf(Duration()),
@@ -145,6 +147,36 @@ bool Dosage::getNextIntake(const QDateTime& fromTime, QDateTime& nextTime)
     int nIntervals = dT / getInterval().toSeconds();
     nextTime = time.addSecs((nIntervals + 1) * getInterval().toSeconds());
     return true;
+}
+
+QMap<QTime, IdentifiableAmount*>& Dosage::getDoses()
+{
+    return _doses;
+}
+
+QSet<Qt::DayOfWeek>& Dosage::getDays()
+{
+    return _days;
+}
+
+void Dosage::addDose()
+{
+    _doses.insert(QTime(8, 0), CoreFactory::createEntity<IdentifiableAmount>(ABSTRACTREPO, this));
+}
+
+void Dosage::removeDose(const QTime& time)
+{
+    _doses.remove(time);
+}
+
+void Dosage::setDay(Qt::DayOfWeek day, bool value)
+{
+    if (value) {
+        _days.insert(day);
+    }
+    else {
+        _days.remove(day);
+    }
 }
 
 AUTO_PROPERTY_IMPL(AdjustmentDosage, QString, type, Type)

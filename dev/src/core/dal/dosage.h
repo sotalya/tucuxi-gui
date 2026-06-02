@@ -101,8 +101,7 @@ public:
     Q_INVOKABLE QMap<QTime, IdentifiableAmount*>& getDoses();
     Q_INVOKABLE QSet<Qt::DayOfWeek>& getDays();
 
-    Q_INVOKABLE void addDose();
-    Q_INVOKABLE void removeDose(const QTime& time);
+    Q_INVOKABLE void setDoses(const QMap<QTime, IdentifiableAmount*>& doses);
     Q_INVOKABLE void setDay(Qt::DayOfWeek day, bool value);
 
 public:

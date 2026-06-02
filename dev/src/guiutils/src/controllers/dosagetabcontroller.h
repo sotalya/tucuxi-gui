@@ -25,6 +25,7 @@
 
 #include <QDateTime>
 #include <QObject>
+#include <qtmetamacros.h>
 
 #include "abstractviewcontroller.h"
 #include "core/dal/dosage.h"
@@ -89,6 +90,9 @@ public:
     Q_INVOKABLE void setAtSteadyState(int index, bool isAtSteadyState, QDateTime lastDoseTime);
     Q_INVOKABLE void forceRefresh();
     Q_INVOKABLE bool checkModifiedDates(int index, const QDateTime& appliedDate, const QDateTime& endDate);
+    Q_INVOKABLE void setType(int index, Core::DosageType type);
+    Q_INVOKABLE void setSchedules(int index, const QVariantList& schedules);
+    Q_INVOKABLE void setWeekDays(int index, const QVariantList& weekDays);
 
     Q_INVOKABLE int getNbDosages();
 

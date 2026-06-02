@@ -159,14 +159,9 @@ QSet<Qt::DayOfWeek>& Dosage::getDays()
     return _days;
 }
 
-void Dosage::addDose()
+void Dosage::setDoses(const QMap<QTime, IdentifiableAmount*>& doses)
 {
-    _doses.insert(QTime(8, 0), CoreFactory::createEntity<IdentifiableAmount>(ABSTRACTREPO, this));
-}
-
-void Dosage::removeDose(const QTime& time)
-{
-    _doses.remove(time);
+    _doses = doses;
 }
 
 void Dosage::setDay(Qt::DayOfWeek day, bool value)

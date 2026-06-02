@@ -33,6 +33,7 @@
 #include "core/dal/drugresponseanalysis.h"
 #include "core/utils/duration.h"
 #include "core/utils/units.h"
+#include "drug/operableamount.h"
 #include "interpretationcontroller.h"
 
 using namespace Tucuxi::Gui::GuiUtils;
@@ -148,19 +149,25 @@ int Tucuxi::Gui::GuiUtils::DosageTabController::getRelativeRouteValue(int index)
 
 void Tucuxi::Gui::GuiUtils::DosageTabController::setRouteValue(int index, int routeValue)
 {
-    if (!isIndexValid(index)) return;
+    if (!isIndexValid(index))
+        return;
 
-    Tucuxi::Gui::Core::DMAdminList* adminList = masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel()->getAdme()->getIntakes();
-    if (routeValue > adminList->size()) return;
+    Tucuxi::Gui::Core::DMAdminList* adminList =
+            masterController->getInterpretation()->getDrugResponseAnalysis()->getDrugModel()->getAdme()->getIntakes();
+    if (routeValue > adminList->size())
+        return;
 
     auto dosageRoute = _dosages->at(index)->getRoute();
     // Get the formulation and route of index routeValue
     auto form = adminList->at(routeValue)->getFormulationAndRoute();
     // If already set, do not modify it
-    if (form.isCompatible(dosageRoute->getFormulationAndRoute())) return;
+    if (form.isCompatible(dosageRoute->getFormulationAndRoute()))
+        return;
 
     // Set it to the right dosage
-    dosageRoute->setFormulationAndRoute(Tucuxi::Core::FormulationAndRoute(form.getFormulation(), form.getAdministrationRoute(), form.getAdministrationName()));
+    dosageRoute->setFormulationAndRoute(
+            Tucuxi::Core::FormulationAndRoute(
+                    form.getFormulation(), form.getAdministrationRoute(), form.getAdministrationName()));
 }
 
 
@@ -327,4 +334,43 @@ bool Tucuxi::Gui::GuiUtils::DosageTabController::checkModifiedDates(
         it++;
     }
     return true;
+}
+
+void Tucuxi::Gui::GuiUtils::DosageTabController::setType(int index, Core::DosageType type)
+{
+    if (!isIndexValid(index))
+        return;
+
+    _dosages->at(index)->setDosageType(type);
+}
+
+void Tucuxi::Gui::GuiUtils::DosageTabController::setSchedules(int index, const QVariantList& schedules)
+{
+    if (!isIndexValid(index))
+        return;
+
+    // We convert the QVariantList to a list of QTime and set it to the dosage
+    QMap<QTime, Core::IdentifiableAmount*> doses;
+    for (const QVariant& schedule : schedules) {
+        QVariantMap item = schedule.toMap();
+
+        QTime time = item["time"].toTime();
+        Core::IdentifiableAmount* amount =
+                Core::CoreFactory::createEntity<Core::IdentifiableAmount>(ABSTRACTREPO, _dosages->at(index));
+        amount->setValue(item["dose"].toDouble());
+        doses.insert(time, amount);
+    }
+    _dosages->at(index)->setDoses(doses);
+}
+
+void Tucuxi::Gui::GuiUtils::DosageTabController::setWeekDays(int index, const QVariantList& weekDays)
+{
+    if (!isIndexValid(index))
+        return;
+
+    for (int i = 0; i < weekDays.size(); ++i) {
+        QVariantMap item = weekDays.at(i).toMap();
+
+        _dosages->at(index)->setDay(static_cast<Qt::DayOfWeek>(item["day"].toInt()), item["value"].toBool());
+    }
 }

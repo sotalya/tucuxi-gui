@@ -264,6 +264,9 @@ Rectangle {
                 dosageTabController.setEndTime(idx, endDate);
                 dosageTabController.setHasEndDate(idx, !this.isAtSteadyState() && this.hasEndDate());
                 dosageTabController.setAtSteadyState(idx, this.isAtSteadyState(), this.getAppliedDate());
+                dosageTabController.setType(idx, this.getType());
+                dosageTabController.setSchedules(idx, this.getSchedules());
+                dosageTabController.setWeekDays(idx, this.getWeekdays());
                 dosageTabController.forceRefresh()
                 this.showOverlappingMessage(false);
                 return true;

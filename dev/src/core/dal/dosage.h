@@ -31,10 +31,10 @@
 #include <qset.h>
 #include <qtmetamacros.h>
 
-#include "autoproperty.h"
 #include "core/dal/drug/adme.h"
 #include "core/dal/drug/operableamount.h"
 #include "core/dal/entity.h"
+#include "core/utils/autoproperty.h"
 #include "core/utils/duration.h"
 #include "core/utils/ezutils.h"
 

@@ -205,6 +205,25 @@ DialogBase {
         bOk = stoppedDateInput.validate() && bOk;
         bOk = appliedTimeInput.validate() && bOk;
         bOk = stoppedTimeInput.validate() && bOk;
+        
+        if (getType() === 1) {
+            // Validate scheduled type fields
+
+            if (getSchedules().length === 0) {
+                bOk = false;
+            }
+            var atLeastOneDayChecked = false;
+            var weekdays = getWeekdays();
+            for (var i = 0; i < weekdays.length; ++i) {
+                if (weekdays[i].value) {
+                    atLeastOneDayChecked = true;
+                    break;
+                }
+            }
+
+            bOk = atLeastOneDayChecked && bOk;
+        }
+
         return bOk;
     }
 

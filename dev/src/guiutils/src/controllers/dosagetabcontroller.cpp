@@ -29,11 +29,11 @@
 #include "core/dal/drug/drug.h"
 #include "core/dal/drug/infusions.h"
 #include "core/dal/drug/intervals.h"
+#include "core/dal/drug/operableamount.h"
 #include "core/dal/drug/standardtreatment.h"
 #include "core/dal/drugresponseanalysis.h"
 #include "core/utils/duration.h"
 #include "core/utils/units.h"
-#include "drug/operableamount.h"
 #include "interpretationcontroller.h"
 
 using namespace Tucuxi::Gui::GuiUtils;

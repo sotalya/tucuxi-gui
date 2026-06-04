@@ -82,6 +82,7 @@ class Dosage : public Entity, AbstractDosage
     Q_PROPERTY(double dbinterval READ getDbinterval WRITE setDbinterval NOTIFY dbintervalChanged)
     Q_PROPERTY(double dbtinf READ getDbtinf WRITE setDbtinf NOTIFY dbtinfChanged)
     Q_PROPERTY(Admin* route READ getRoute WRITE setRoute NOTIFY routeChanged)
+    Q_PROPERTY(QVariantMap doses READ doses NOTIFY dosesChanged)
     AUTO_PROPERTY_DECL(IdentifiableAmount*, quantity, Quantity)
     AUTO_PROPERTY_DECL(double, stepQuantity, StepQuantity)
     AUTO_PROPERTY_DECL(QDateTime, applied, Applied)
@@ -93,17 +94,18 @@ class Dosage : public Entity, AbstractDosage
     AUTO_PROPERTY_DECL(bool, isAtSteadyState, IsAtSteadyState)
     AUTO_PROPERTY_DECL(UncastedValueList*, uncastedValues, UncastedValues)
     AUTO_PROPERTY_DECL(DosageType, dosageType, DosageType)
+    AUTO_PROPERTY_DECL(QList<bool>, days, Days)
 
 public:
     Q_INVOKABLE Dosage(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
     Q_INVOKABLE Dosage(AbstractRepository* repository, QObject* parent, Dosage*& other);
 
     Q_INVOKABLE QMap<QTime, IdentifiableAmount*>& getDoses();
-    Q_INVOKABLE QSet<Qt::DayOfWeek>& getDays();
 
     Q_INVOKABLE void setDoses(const QMap<QTime, IdentifiableAmount*>& doses);
     Q_INVOKABLE void setDay(Qt::DayOfWeek day, bool value);
 
+    QVariantMap doses() const;
 public:
     [[nodiscard]] Admin* getRoute() const;
     void setRoute(Admin* route);
@@ -132,11 +134,11 @@ signals:
     void intervalChanged(double);
     void dbintervalChanged(double);
     void dbtinfChanged(double);
+    void dosesChanged();
 
 private:
     Admin* _route;
     QMap<QTime, IdentifiableAmount*> _doses;
-    QSet<Qt::DayOfWeek> _days;
 };
 
 class AdjustmentDosage : public Dosage

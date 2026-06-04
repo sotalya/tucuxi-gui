@@ -22,6 +22,7 @@
 
 #include <QDebug>
 #include <qmap.h>
+#include <qvariant.h>
 
 #include "core/dal/dosage.h"
 
@@ -46,6 +47,7 @@ AUTO_PROPERTY_IMPL(Dosage, bool, isAtSteadyState, IsAtSteadyState)
 AUTO_PROPERTY_IMPL(Dosage, QDateTime, steadyStateLastDoseDate, SteadyStateLastDoseDate)
 AUTO_PROPERTY_IMPL(Dosage, UncastedValueList*, uncastedValues, UncastedValues)
 AUTO_PROPERTY_IMPL(Dosage, DosageType, dosageType, DosageType)
+AUTO_PROPERTY_IMPL(Dosage, QList<bool>, days, Days)
 
 Dosage::Dosage(AbstractRepository* repository, QObject* parent)
     : Entity(repository, parent), _interval(Duration(24, 0, 0, 0)), _tinf(Duration()),
@@ -54,7 +56,9 @@ Dosage::Dosage(AbstractRepository* repository, QObject* parent)
       _applied(QDateTime(QDate::currentDate(), QTime(8, 0))),
       _endtime(QDateTime(QDate::currentDate(), QTime(8, 0)).addDays(1)), _hasEndDate(true), _isAtSteadyState(true),
       _steadyStateLastDoseDate(QDateTime(QDate::currentDate(), QTime(8, 0))),
-      _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
+      _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this)),
+      _dosageType(DosageType::Interval),
+      _days(QList<bool>(7, false))
 {
     //_route->setRoute(DMAdmin::EXTRA);
     _quantity->setValue(0.5);
@@ -68,7 +72,9 @@ Dosage::Dosage(AbstractRepository* repository, QObject* parent, Dosage*& other)
       _endtime(other->getEndTime()), _interval(other->getInterval()), _tinf(other->getTinf()),
       _hasEndDate(other->getHasEndDate()), _isAtSteadyState(other->getIsAtSteadyState()),
       _steadyStateLastDoseDate(other->getSteadyStateLastDoseDate()),
-      _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this))
+      _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this)),
+      _dosageType(other->getDosageType()),
+      _days(other->getDays())
 {
 }
 
@@ -154,25 +160,24 @@ QMap<QTime, IdentifiableAmount*>& Dosage::getDoses()
     return _doses;
 }
 
-QSet<Qt::DayOfWeek>& Dosage::getDays()
-{
-    return _days;
-}
-
 void Dosage::setDoses(const QMap<QTime, IdentifiableAmount*>& doses)
 {
     _doses.clear();
     _doses = doses;
 }
 
+QVariantMap Dosage::doses() const
+{
+    QVariantMap result;
+    for (auto it = _doses.begin(); it != _doses.end(); ++it) {
+        result.insert(it.key().toString("HH:mm"), QVariant::fromValue(it.value()));
+    }
+    return result;
+}
+
 void Dosage::setDay(Qt::DayOfWeek day, bool value)
 {
-    if (value) {
-        _days.insert(day);
-    }
-    else {
-        _days.remove(day);
-    }
+    _days[day - 1] = value;
 }
 
 AUTO_PROPERTY_IMPL(AdjustmentDosage, QString, type, Type)

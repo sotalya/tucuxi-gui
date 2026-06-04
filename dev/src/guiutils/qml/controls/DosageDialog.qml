@@ -32,7 +32,7 @@ DialogBase {
         }
     }
 
-    function init(quantity, interval, route, tinf, appliedDate, endDate, hasEndDate, isAtSteadyState, routes, routeNames, disableAtSteadyState, standardTreatment, drugmodel) {
+    function init(quantity, interval, route, tinf, appliedDate, endDate, hasEndDate, isAtSteadyState, routes, routeNames, disableAtSteadyState, standardTreatment, drugmodel, type, weekdays, doses) {
         self = this;
         stdTreatment = standardTreatment;
         availableRoutes = routes;
@@ -104,6 +104,26 @@ DialogBase {
 
         //        noEndDateRadio.checked = !hasEndDate
         //        endDateRadio.checked = hasEndDate
+
+        dosageType.currentIndex = type;
+
+        monCheckBox.checked = weekdays[0];
+        tueCheckBox.checked = weekdays[1];
+        wedCheckBox.checked = weekdays[2];
+        thuCheckBox.checked = weekdays[3];
+        friCheckBox.checked = weekdays[4];
+        satCheckBox.checked = weekdays[5];
+        sunCheckBox.checked = weekdays[6];
+
+        schedulesModel.clear();
+        for (let key in doses) {
+            schedulesModel.append({
+                "initialTime": key,
+                "time": key,
+                "dose": doses[key].dbvalue
+            });
+        }
+        
 
         validate();
 
@@ -348,8 +368,9 @@ DialogBase {
                             image.source: "qrc:/icons/buttons/add.png"
                             mousearea.onClicked: {
                                 schedulesModel.append({
-                                        "time": "",
-                                        "dose": 100
+                                        "initialTime": "08:00",
+                                        "time": "08:00",
+                                        "dose": 100.00
                                     });
                             }
                         }
@@ -377,6 +398,7 @@ DialogBase {
                                     tooltipText: ToolTips.dosageDialog.interval
                                 }
                                 TimePicker {
+                                    date: Date.fromLocaleTimeString(Qt.locale(), model.initialTime, "hh:mm")
                                     onTextChanged: {
                                         schedulesModel.setProperty(index, "time", text);
                                     }
@@ -396,7 +418,7 @@ DialogBase {
                                     decimals: 2
                                     suffix: doseSpinBox.suffix
                                     valuesList: doseSpinBox.valuesList
-                                    value: 100
+                                    value: model.dose
                                     onTextChangedSignal: {
                                         schedulesModel.setProperty(index, "dose", value);
                                     }

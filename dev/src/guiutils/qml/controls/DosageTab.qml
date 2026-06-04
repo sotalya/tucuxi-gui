@@ -239,7 +239,10 @@ Rectangle {
                     routesName,
                     disableAtSteadyState,
                     interpretation.drugResponseAnalysis.drugModel.standardTreatment,
-                    interpretation.drugResponseAnalysis.drugModel
+                    interpretation.drugResponseAnalysis.drugModel,
+                    model.dosageType,
+                    model.days,
+                    model.doses
                 );
                 this.open(bCreatingNewItem);
             }

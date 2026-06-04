@@ -1,34 +1,34 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-
 import guiutils.qml.styles
 import guiutils.qml.controls
-
 import ezechiel
 
 Rectangle {
     id: dosagePanel
-    property int index:  -1
-    property int status: Status.invalid;
-    property bool enabled: false;
+    property int index: -1
+    property int status: Status.invalid
+    property bool enabled: false
 
     property var routes
 
-    property var routeobjs: routes? routes.objlist : 0
+    property var routeobjs: routes ? routes.objlist : 0
 
-    property var routesName : []
+    property var routesName: []
 
     onRouteobjsChanged: {
         routesName = [];
-        if (!routeobjs) {return;}
+        if (!routeobjs) {
+            return;
+        }
         for (var i = 0; i < routeobjs.length; ++i) {
             routesName[i] = routeobjs[i].label;
         }
     }
 
     signal currentIndexChanged(int index)
-    signal reset()
+    signal reset
 
     function fullyValid(modelData) {
         if (modelData.uncastedValues.isEmpty()) {
@@ -51,8 +51,8 @@ Rectangle {
         return Style.table.background.partiallyCasted;
     }
 
-    onIndexChanged:  {
-        currentIndexChanged(index)
+    onIndexChanged: {
+        currentIndexChanged(index);
     }
 
     anchors.fill: parent
@@ -62,10 +62,9 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: 5
 
-
         EntityTitle {
-            label.text: qsTr("Dosages History")
             id: dosagesListExpandHeader
+            label.text: qsTr("Dosages History")
             tooltipText: ToolTips.dosageTab.dosageHistoryTitle
         }
 
@@ -73,7 +72,7 @@ Rectangle {
         EntityList {
             id: dosageList
 
-            visible : dosagesListExpandHeader.expanded
+            visible: dosagesListExpandHeader.expanded
 
             columnlayout.children: [
                 //DosageList header
@@ -81,13 +80,13 @@ Rectangle {
                     spacing: 2
 
                     EntityListHeaderItem {
-                        Layout.preferredWidth: 115;
+                        Layout.preferredWidth: 115
                         label.text: qsTr("From")
                         tooltipText: ToolTips.dosageTab.from
                     }
                     EntityListHeaderItem {
-                        Layout.fillWidth: true;
-                        Layout.preferredWidth: 85;
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 85
                         label.text: qsTr("To")
                         tooltipText: ToolTips.dosageTab.to
                     }
@@ -108,17 +107,16 @@ Rectangle {
                         image.source: dosageTabController.canHaveMoreDosages ? "qrc:/icons/buttons/add.png" : ""
                         mousearea.onClicked: {
                             dosageTabController.addDosage();
-                            dosageListView.currentIndex = dosageListView.count-1;
-                            var model = interpretation.drugResponseAnalysis.treatment.dosages.objlist[dosageListView.currentIndex]
-                            dosageDialog.exec(model, routes, routesName, true, false)
+                            dosageListView.currentIndex = dosageListView.count - 1;
+                            var model = interpretation.drugResponseAnalysis.treatment.dosages.objlist[dosageListView.currentIndex];
+                            dosageDialog.exec(model, routes, routesName, true, false);
                         }
 
                         tooltipText: ToolTips.dosageTab.add
                     }
                 },
-
                 EntityHeaderEnd {
-                    visible : true
+                    visible: true
                     objectName: "dosageTab"
                 },
 
@@ -126,7 +124,7 @@ Rectangle {
                 EntityListView {
                     id: dosageListView
 
-                    property var dosages: interpretation.drugResponseAnalysis.treatment.dosages;
+                    property var dosages: interpretation.drugResponseAnalysis.treatment.dosages
                     model: dosages.objlist
 
                     delegate: EntityListDelegate {
@@ -134,17 +132,12 @@ Rectangle {
 
                         property var selected_model: model
 
-                        property color rowBg: fullyValid(modelData)
-                            ? (mousearea.hovered ? dosageList.rowBackgroundHover
-                               : (ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground))
-                            : colorData(modelData)
+                        property color rowBg: fullyValid(modelData) ? (mousearea.hovered ? dosageList.rowBackgroundHover : (ListView.isCurrentItem ? dosageList.rowBackgroundSelected : dosageList.rowBackground)) : colorData(modelData)
 
-                        property color rowFg: mousearea.hovered
-                            ? dosageList.rowForegroundHover
-                            : (ListView.isCurrentItem ? dosageList.rowForegroundSelected : dosageList.rowForeground)
+                        property color rowFg: mousearea.hovered ? dosageList.rowForegroundHover : (ListView.isCurrentItem ? dosageList.rowForegroundSelected : dosageList.rowForeground)
 
                         mousearea.onClicked: {
-                            dosageListDelegate.ListView.view.currentIndex = index
+                            dosageListDelegate.ListView.view.currentIndex = index;
                             currentIndexChanged(index);
                         }
                         rowlayout.children: [
@@ -161,15 +154,24 @@ Rectangle {
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListDelegateItem {
+                                visible: modelData.dosageType === 0
                                 Layout.fillWidth: true
                                 color: dosageListDelegate.rowBg
                                 label.text: modelData.quantity.dbvalue + " " + modelData.quantity.unitstring
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListDelegateItem {
+                                visible: modelData.dosageType === 0
                                 Layout.preferredWidth: 85
                                 color: dosageListDelegate.rowBg
                                 label.text: modelData.dbinterval + " " + qsTr("hours")
+                                label.color: dosageListDelegate.rowFg
+                            },
+                            EntityListDelegateItem {
+                                visible: modelData.dosageType === 1
+                                Layout.fillWidth: true
+                                color: dosageListDelegate.rowBg
+                                label.text: "WIP: Scheduled dosage type"
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListDelegateItem {
@@ -179,16 +181,16 @@ Rectangle {
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListImage {
-                                objectName: "editDosage_" + index;
+                                objectName: "editDosage_" + index
                                 image.source: "qrc:/icons/buttons/edit.png"
                                 mousearea.onClicked: {
                                     dosageListView.currentIndex = index;
-                                    dosageDialog.exec(modelData, routes, routesName, false, index == 0)
+                                    dosageDialog.exec(modelData, routes, routesName, false, index == 0);
                                 }
                                 tooltipText: ToolTips.dosageTab.edit
                             },
                             EntityListImage {
-                                objectName: "removeDosage_" + index;
+                                objectName: "removeDosage_" + index
                                 image.source: "qrc:/icons/buttons/remove.png"
                                 mousearea.onClicked: {
                                     dosageTabController.removeDosage(index);
@@ -196,7 +198,6 @@ Rectangle {
                                 tooltipText: ToolTips.dosageTab.remove
                             }
                         ]
-
                     }
 
                     onCurrentIndexChanged: index = currentIndex
@@ -206,18 +207,12 @@ Rectangle {
                         currentIndex = -1;
                     }
                 },
-
                 UncastedListView {
 
                     Layout.preferredHeight: 300
-                    Layout.minimumHeight:   150
+                    Layout.minimumHeight: 150
 
-                    values : dosageListView.currentItem?
-                                 (dosageListView.currentItem.selected_model ?
-                                      (dosageListView.currentItem.selected_model.modelData.uncastedValues.size() > 0 ?
-                                           dosageListView.currentItem.selected_model.modelData.uncastedValues : 0
-                                       ) : 0
-                                  ) : 0
+                    values: dosageListView.currentItem ? (dosageListView.currentItem.selected_model ? (dosageListView.currentItem.selected_model.modelData.uncastedValues.size() > 0 ? dosageListView.currentItem.selected_model.modelData.uncastedValues : 0) : 0) : 0
                 }
             ]
         }
@@ -227,8 +222,7 @@ Rectangle {
         id: dosageDialog
         objectName: "dosageDialog"
 
-        function exec(model, routes, routesName, bCreatingNewItem, allowSteadyState)
-        {
+        function exec(model, routes, routesName, bCreatingNewItem, allowSteadyState) {
             if (model) {
                 var enableAtSteadyState = allowSteadyState || (bCreatingNewItem && (dosageTabController.getNbDosages() === 1));
                 var disableAtSteadyState = !enableAtSteadyState; //((!allowSteadyState) && bCreatingNewItem && dosageTabController.getNbDosages() > 1);
@@ -241,20 +235,20 @@ Rectangle {
                     model.endtime,
                     model.hasEndDate,
                     model.isAtSteadyState,
-                         routes,
+                    routes,
                     routesName,
                     disableAtSteadyState,
                     interpretation.drugResponseAnalysis.drugModel.standardTreatment,
-                    interpretation.drugResponseAnalysis.drugModel);
+                    interpretation.drugResponseAnalysis.drugModel
+                );
                 this.open(bCreatingNewItem);
             }
         }
 
-        function applyChanges()
-        {
-            var appliedDate = this.getAppliedDate()
-            var endDate = this.getEndDate()
-            var idx = dosageListView.currentIndex
+        function applyChanges() {
+            var appliedDate = this.getAppliedDate();
+            var endDate = this.getEndDate();
+            var idx = dosageListView.currentIndex;
             if (dosageTabController.checkModifiedDates(idx, appliedDate, endDate)) {
                 dosageTabController.setDbValue(idx, this.getQuantity());
                 dosageTabController.setDbInterval(idx, this.getInterval());
@@ -267,7 +261,7 @@ Rectangle {
                 dosageTabController.setType(idx, this.getType());
                 dosageTabController.setSchedules(idx, this.getSchedules());
                 dosageTabController.setWeekDays(idx, this.getWeekdays());
-                dosageTabController.forceRefresh()
+                dosageTabController.forceRefresh();
                 this.showOverlappingMessage(false);
                 return true;
             }
@@ -275,8 +269,7 @@ Rectangle {
             return false;
         }
 
-        function onUpdated(bApplied, bCreatingNewItem)
-        {
+        function onUpdated(bApplied, bCreatingNewItem) {
             if (bCreatingNewItem && !bApplied) {
                 dosageTabController.removeDosage(dosageListView.currentIndex);
             }

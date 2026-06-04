@@ -161,6 +161,7 @@ QSet<Qt::DayOfWeek>& Dosage::getDays()
 
 void Dosage::setDoses(const QMap<QTime, IdentifiableAmount*>& doses)
 {
+    _doses.clear();
     _doses = doses;
 }
 

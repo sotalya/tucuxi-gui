@@ -358,6 +358,7 @@ void Tucuxi::Gui::GuiUtils::DosageTabController::setSchedules(int index, const Q
         Core::IdentifiableAmount* amount =
                 Core::CoreFactory::createEntity<Core::IdentifiableAmount>(ABSTRACTREPO, _dosages->at(index));
         amount->setValue(item["dose"].toDouble());
+        amount->setUnit(Tucuxi::Gui::Core::Unit("mg"));
         doses.insert(time, amount);
     }
     _dosages->at(index)->setDoses(doses);

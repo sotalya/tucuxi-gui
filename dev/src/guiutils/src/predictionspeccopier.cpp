@@ -172,6 +172,9 @@ Tucuxi::Gui::Core::Dosage* PredictionSpecCopier::copy(Tucuxi::Gui::Core::Dosage*
     newDosage->setTinf(dosage->getTinf());
     newDosage->setIsAtSteadyState(dosage->getIsAtSteadyState());
     newDosage->setSteadyStateLastDoseDate(dosage->getSteadyStateLastDoseDate());
+    newDosage->setDosageType(dosage->getDosageType());
+    newDosage->setDays(dosage->getDays());
+    newDosage->setDoses(dosage->getDoses());
 
     return newDosage;
 }

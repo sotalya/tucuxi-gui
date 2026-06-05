@@ -418,9 +418,9 @@ DialogBase {
                                     decimals: 2
                                     suffix: doseSpinBox.suffix
                                     valuesList: doseSpinBox.valuesList
-                                    value: model.dose
+                                    value: model.dose * 100
                                     onTextChangedSignal: {
-                                        schedulesModel.setProperty(index, "dose", value);
+                                        schedulesModel.setProperty(index, "dose", getRealValue());
                                     }
                                 }
                             }

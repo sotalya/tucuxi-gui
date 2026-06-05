@@ -22,6 +22,7 @@
 
 #include "guitotucucoretranslator.h"
 
+#include "tucucommon/timeofday.h"
 #include "tucucommon/utils.h"
 
 #include "tucucore/definitions.h"
@@ -88,48 +89,87 @@ Tucuxi::Core::PredictionParameterType GuiToTucucoreTranslator::buildParameterTyp
 Tucuxi::Core::DosageTimeRange* GuiToTucucoreTranslator::buildTimeRange(const Tucuxi::Gui::Core::Dosage* guiDosage)
 {
     Tucuxi::Core::FormulationAndRoute formulationAndRoute = guiDosage->getRoute()->getFormulationAndRoute();
-    Tucuxi::Core::LastingDose lastingDose(
-            guiDosage->getQuantity()->getDbvalue(),
-            Tucuxi::Common::TucuUnit(guiDosage->getQuantity()->getUnitstring().toStdString()),
-            formulationAndRoute,
-            std::chrono::seconds(static_cast<int>(guiDosage->getDbtinf() * 60.0)),
-            std::chrono::seconds(static_cast<int>(guiDosage->getDbinterval() * 3600.0)));
-
     Tucuxi::Common::DateTime appliedDate = buildDateTime(guiDosage->getApplied());
-
-
     Tucuxi::Common::DateTime endDate = buildDateTime(guiDosage->getEndTime());
 
-    if (appliedDate == endDate) {
-        if (guiDosage->getDbinterval() > 0.0) {
-            // Seems that the user wants a single dose, so add the interval
-            endDate =
-                    appliedDate + Duration(std::chrono::seconds(static_cast<int>(guiDosage->getDbinterval() * 3600.0)));
+    if (guiDosage->getDosageType() == Tucuxi::Gui::Core::DosageType::Interval) {
+        Tucuxi::Core::LastingDose lastingDose(
+                guiDosage->getQuantity()->getDbvalue(),
+                Tucuxi::Common::TucuUnit(guiDosage->getQuantity()->getUnitstring().toStdString()),
+                formulationAndRoute,
+                std::chrono::seconds(static_cast<int>(guiDosage->getDbtinf() * 60.0)),
+                std::chrono::seconds(static_cast<int>(guiDosage->getDbinterval() * 3600.0)));
+
+        if (appliedDate == endDate) {
+            if (guiDosage->getDbinterval() > 0.0) {
+                // Seems that the user wants a single dose, so add the interval
+                endDate = appliedDate
+                          + Duration(std::chrono::seconds(static_cast<int>(guiDosage->getDbinterval() * 3600.0)));
+            }
+            else {
+                // Don't know how to manage a 0 time interval with no end time
+                return nullptr;
+            }
         }
-        else {
-            // Don't know how to manage a 0 time interval with no end time
+        else if (appliedDate > endDate) {
+            // Something wrong here
             return nullptr;
         }
-    }
-    else if (appliedDate > endDate) {
-        // Something wrong here
-        return nullptr;
-    }
 
-
-    if (guiDosage->getIsAtSteadyState()) {
-        Tucuxi::Core::DosageSteadyState steadyState(lastingDose, buildDateTime(guiDosage->getApplied()));
-        return new Tucuxi::Core::DosageTimeRange(
-                appliedDate,  // startDate,
-                endDate,      // endDate,
-                steadyState); // dosage
+        if (guiDosage->getIsAtSteadyState()) {
+            Tucuxi::Core::DosageSteadyState steadyState(lastingDose, buildDateTime(guiDosage->getApplied()));
+            return new Tucuxi::Core::DosageTimeRange(
+                    appliedDate,  // startDate,
+                    endDate,      // endDate,
+                    steadyState); // dosage
+        }
+        else {
+            Tucuxi::Core::DosageLoop loop(lastingDose);
+            return new Tucuxi::Core::DosageTimeRange(
+                    appliedDate, // startDate,
+                    endDate,     // endDate,
+                    loop);       // dosage
+        }
     }
     else {
-        Tucuxi::Core::DosageLoop loop(lastingDose);
-        return new Tucuxi::Core::DosageTimeRange(
-                appliedDate, // startDate,
-                endDate,     // endDate,
-                loop);       // dosage
+        Tucuxi::Core::DosageBoundedList boundedList;
+        for (auto dose = guiDosage->getDoses().begin(); dose != guiDosage->getDoses().end(); ++dose) {
+            for (auto day = 0; day < guiDosage->getDays().size(); ++day) {
+                if (guiDosage->getDays().at(day) == true) {
+                    Tucuxi::Core::FormulationAndRoute formulationAndRoute =
+                            guiDosage->getRoute()->getFormulationAndRoute();
+
+                    Tucuxi::Core::WeeklyDose weeklyDose(
+                            dose.value()->getDbvalue(),
+                            Tucuxi::Common::TucuUnit(dose.value()->getUnitstring().toStdString()),
+                            formulationAndRoute,
+                            std::chrono::seconds(static_cast<int>(guiDosage->getDbtinf() * 60.0)),
+                            TimeOfDay(std::chrono::seconds(QTime(0, 0).secsTo(dose.key()))),
+                            Tucuxi::Core::DayOfWeek(
+                                    day == 6 ? 0 : day + 1) // Convert from Qt (0=Monday) to TucuCore (0=Sunday)
+                    );
+
+                    boundedList.push_back(weeklyDose.clone());
+                }
+            }
+        }
+
+        Tucuxi::Core::DosageSequence sequence(boundedList);
+
+        if (guiDosage->getIsAtSteadyState()) {
+            Tucuxi::Core::DosageSteadyState steadyState(sequence, buildDateTime(guiDosage->getApplied()));
+            return new Tucuxi::Core::DosageTimeRange(
+                    appliedDate,  // startDate,
+                    endDate,      // endDate,
+                    steadyState); // dosage
+        }
+        else {
+            Tucuxi::Core::DosageLoop loop(sequence);
+            return new Tucuxi::Core::DosageTimeRange(
+                    appliedDate, // startDate,
+                    endDate,     // endDate,
+                    loop);       // dosage
+        }
     }
 }
 

@@ -100,12 +100,13 @@ public:
     Q_INVOKABLE Dosage(AbstractRepository* repository = nullptr, QObject* parent = nullptr);
     Q_INVOKABLE Dosage(AbstractRepository* repository, QObject* parent, Dosage*& other);
 
-    Q_INVOKABLE QMap<QTime, IdentifiableAmount*>& getDoses();
+    Q_INVOKABLE QMap<QTime, IdentifiableAmount*> const& getDoses() const;
 
     Q_INVOKABLE void setDoses(const QMap<QTime, IdentifiableAmount*>& doses);
     Q_INVOKABLE void setDay(Qt::DayOfWeek day, bool value);
 
     QVariantMap doses() const;
+
 public:
     [[nodiscard]] Admin* getRoute() const;
     void setRoute(Admin* route);

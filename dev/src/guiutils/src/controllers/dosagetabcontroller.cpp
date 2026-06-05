@@ -165,9 +165,8 @@ void Tucuxi::Gui::GuiUtils::DosageTabController::setRouteValue(int index, int ro
         return;
 
     // Set it to the right dosage
-    dosageRoute->setFormulationAndRoute(
-            Tucuxi::Core::FormulationAndRoute(
-                    form.getFormulation(), form.getAdministrationRoute(), form.getAdministrationName()));
+    dosageRoute->setFormulationAndRoute(Tucuxi::Core::FormulationAndRoute(
+            form.getFormulation(), form.getAdministrationRoute(), form.getAdministrationName()));
 }
 
 
@@ -189,13 +188,13 @@ void Tucuxi::Gui::GuiUtils::DosageTabController::setAtSteadyState(
 #ifdef CONFIG_STOPSTEADY
         // The last dose is really the last dose
         _dosages->at(index)->setEndTime(lastDoseTime.addSecs(_dosages->at(index)->getDbinterval() * 3600));
-#else   // CONFIG_STOPSTEADY \
+#else  // CONFIG_STOPSTEADY \
         // The last dose is not the true last, just one of the doses
         _dosages->at(index)->setEndTime(lastDoseTime.addMonths(12));
-#endif  // CONFIG_STOPSTEADY                                                              \
+#endif // CONFIG_STOPSTEADY                                                              \
         // Because of changing clock, the two next lines are better than the two previous \
-        // Well, that was true previously, but now it is not
-        //        _dosages->at(index)->setApplied(lastDoseTime.addSecs(-2*30*24*3600));
+        // Well, that was true previously, but now it is not \
+        //        _dosages->at(index)->setApplied(lastDoseTime.addSecs(-2*30*24*3600));    \
         //        _dosages->at(index)->setEndTime(lastDoseTime.addSecs(12*30*24*3600));
         _dosages->at(index)->setSteadyStateLastDoseDate(lastDoseTime);
     }
@@ -357,7 +356,8 @@ void Tucuxi::Gui::GuiUtils::DosageTabController::setSchedules(int index, const Q
         QTime time = item["time"].toTime();
         Core::IdentifiableAmount* amount =
                 Core::CoreFactory::createEntity<Core::IdentifiableAmount>(ABSTRACTREPO, _dosages->at(index));
-        amount->setValue(item["dose"].toDouble());
+        double value = item["dose"].toDouble();
+        amount->setValue(value);
         amount->setUnit(Tucuxi::Gui::Core::Unit("mg"));
         doses.insert(time, amount);
     }

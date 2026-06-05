@@ -971,6 +971,17 @@ Tucuxi::Gui::Core::Dosage* InterpretationXmlImport::loadDosage(const QString& ta
             else if (name == "interval") {
                 dosage->setInterval(Tucuxi::Gui::Core::Duration(0, 0, 60.0 * extractDouble()));
             }
+            else if (name == "dosageType") {
+                dosage->setDosageType(
+                        extractor() == "interval" ? Tucuxi::Gui::Core::DosageType::Interval
+                                                  : Tucuxi::Gui::Core::DosageType::Scheduled);
+            }
+            else if (name == "days") {
+                dosage->setDays(loadDosageDays("days", dosage));
+            }
+            else if (name == "scheduledDoses") {
+                dosage->setDoses(loadScheduledDoses("scheduledDoses", dosage));
+            }
             else if (name == "uncastedValues") {
                 // Handle uncasted values
             }
@@ -981,6 +992,63 @@ Tucuxi::Gui::Core::Dosage* InterpretationXmlImport::loadDosage(const QString& ta
     return dosage;
 }
 
+QList<bool> InterpretationXmlImport::loadDosageDays(const QString& tagName, QObject* parent)
+{
+    Q_UNUSED(parent);
+    QList<bool> days;
+
+    WHILE_NOT_END_ELEM(tagName)
+    {
+
+        if (isOk && reader.readNextStartElement()) {
+            QString name = reader.name().toString();
+
+            if (name.contains("day")) {
+                days.push_back(extractBool());
+            }
+        }
+    }
+
+    checkReaderError();
+
+    return days;
+}
+
+QMap<QTime, Tucuxi::Gui::Core::IdentifiableAmount*> InterpretationXmlImport::loadScheduledDoses(
+        const QString& tagName, QObject* parent)
+{
+    QMap<QTime, Tucuxi::Gui::Core::IdentifiableAmount*> scheduledDoses;
+
+    WHILE_NOT_END_ELEM(tagName)
+    {
+        if (isOk && reader.readNextStartElement()) {
+            QString name = reader.name().toString();
+
+            if (name == "dose") {
+                QTime time;
+                Tucuxi::Gui::Core::IdentifiableAmount* amount;
+                WHILE_NOT_END_ELEM("dose")
+                {
+                    if (isOk && reader.readNextStartElement()) {
+                        QString name = reader.name().toString();
+
+                        if (name == "time") {
+                            time = QTime::fromString(extractor(), "HH:mm");
+                        }
+                        else if (name == "quantity") {
+                            amount = loadIdentifiableAmount("quantity", parent);
+                        }
+                    }
+                }
+                scheduledDoses[time] = amount;
+            }
+        }
+    }
+
+    checkReaderError();
+
+    return scheduledDoses;
+}
 
 Tucuxi::Gui::Core::ValidDoses* InterpretationXmlImport::loadValidDoses(const QString& tagName, QObject* parent)
 {

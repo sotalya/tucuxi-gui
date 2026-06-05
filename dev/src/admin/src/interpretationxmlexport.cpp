@@ -492,6 +492,25 @@ bool InterpretationXmlExport::save(Tucuxi::Gui::Core::Dosage* dosage, const QStr
     writer.writeTextElement("steadyStateLastDoseTime", writeDate(dosage->getSteadyStateLastDoseDate()));
     writer.writeTextElement("tinf", QString("%1").arg(dosage->getTinf().toMinutes()));
     writer.writeTextElement("interval", QString("%1").arg(dosage->getInterval().toMinutes()));
+    writer.writeTextElement(
+            "dosageType",
+            (dosage->getDosageType() == Tucuxi::Gui::Core::DosageType::Interval) ? "interval" : "scheduled");
+
+    writer.writeStartElement("days");
+    for (int i = 0; i < dosage->getDays().size(); ++i) {
+        writer.writeTextElement(QString("day%1").arg(i + 1), dosage->getDays().at(i) ? "true" : "false");
+    }
+    writer.writeEndElement();
+
+    writer.writeStartElement("scheduledDoses");
+    for (auto it = dosage->getDoses().begin(); it != dosage->getDoses().end(); ++it) {
+        writer.writeStartElement("dose");
+        writer.writeTextElement("time", it.key().toString("HH:mm"));
+        saveIdentifiableAmount("quantity", it.value());
+        writer.writeEndElement();
+    }
+    writer.writeEndElement();
+
     save(dosage->getUncastedValues());
     writer.writeEndElement();
     return true;

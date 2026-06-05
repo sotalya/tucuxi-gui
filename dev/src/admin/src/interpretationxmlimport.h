@@ -116,6 +116,8 @@ protected:
             const QString& tagName, QObject* parent, bool isAdjustment = false);
     Tucuxi::Gui::Core::AdjustmentDosage* loadAdjustmentDosage(const QString& tagName, QObject* parent);
     Tucuxi::Gui::Core::Dosage* loadDosage(const QString& tagName, QObject* parent);
+    QList<bool> loadDosageDays(const QString& tagName, QObject* parent);
+    QMap<QTime, Tucuxi::Gui::Core::IdentifiableAmount*> loadScheduledDoses(const QString& tagName, QObject* parent);
     Tucuxi::Gui::Core::TargetList* loadTargets(const QString& tagName, QObject* parent);
 
     Tucuxi::Gui::Core::Target* loadTarget(const QString& tagName, QObject* parent);

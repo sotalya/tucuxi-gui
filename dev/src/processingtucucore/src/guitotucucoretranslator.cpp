@@ -20,8 +20,10 @@
  */
 
 
+#include <vector>
 #include "guitotucucoretranslator.h"
 
+#include "tucucommon/duration.h"
 #include "tucucommon/timeofday.h"
 #include "tucucommon/utils.h"
 
@@ -132,7 +134,7 @@ Tucuxi::Core::DosageTimeRange* GuiToTucucoreTranslator::buildTimeRange(const Tuc
         }
     }
     else {
-        Tucuxi::Core::DosageBoundedList boundedList;
+        std::vector<Tucuxi::Core::WeeklyDose> weeklyDoses;
         for (auto dose = guiDosage->getDoses().begin(); dose != guiDosage->getDoses().end(); ++dose) {
             for (auto day = 0; day < guiDosage->getDays().size(); ++day) {
                 if (guiDosage->getDays().at(day) == true) {
@@ -149,12 +151,21 @@ Tucuxi::Core::DosageTimeRange* GuiToTucucoreTranslator::buildTimeRange(const Tuc
                                     day == 6 ? 0 : day + 1) // Convert from Qt (0=Monday) to TucuCore (0=Sunday)
                     );
 
-                    boundedList.push_back(weeklyDose.clone());
+                    weeklyDoses.push_back(weeklyDose);
                 }
             }
         }
 
-        Tucuxi::Core::DosageSequence sequence(boundedList);
+        if (weeklyDoses.empty()) {
+            // No dose
+            return nullptr;
+        }
+
+        Tucuxi::Core::ParallelDosageSequence sequence(weeklyDoses[0], Duration());
+
+        for (auto dose = weeklyDoses.begin() + 1; dose != weeklyDoses.end(); ++dose) {
+            sequence.addDosage(*dose, Duration());
+        }
 
         if (guiDosage->getIsAtSteadyState()) {
             Tucuxi::Core::DosageSteadyState steadyState(sequence, buildDateTime(guiDosage->getApplied()));

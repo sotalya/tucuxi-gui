@@ -171,7 +171,7 @@ Rectangle {
                                 visible: modelData.dosageType === 1
                                 Layout.fillWidth: true
                                 color: dosageListDelegate.rowBg
-                                label.text: "WIP: Scheduled dosage type"
+                                label.text: qsTr("Scheduled dosage")
                                 label.color: dosageListDelegate.rowFg
                             },
                             EntityListDelegateItem {

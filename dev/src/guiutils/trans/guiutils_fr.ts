@@ -498,73 +498,139 @@
 <context>
     <name>DosageDialog</name>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="14"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="13"/>
         <source>Dosage definition</source>
         <translation>Définition de la posologie</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="212"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="285"/>
+        <source>Type:</source>
+        <translation>Type :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="293"/>
+        <source>Interval</source>
+        <translation>Intervalle</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="296"/>
+        <source>Scheduled</source>
+        <translation>Programmé</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="315"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="411"/>
         <source>Dose:</source>
         <translation>Dose :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="230"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="337"/>
         <source>Interval:</source>
         <translation>Intervalle :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="249"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="363"/>
+        <source>Schedule:</source>
+        <translation>Programme :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="396"/>
+        <source>Time:</source>
+        <translation>Heure :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="441"/>
+        <source>Days:</source>
+        <translation>Jours :</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="449"/>
+        <source>Mon</source>
+        <translation>Lun</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="453"/>
+        <source>Tue</source>
+        <translation>Mar</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="457"/>
+        <source>Wed</source>
+        <translation>Mer</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="461"/>
+        <source>Thu</source>
+        <translation>Jeu</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="465"/>
+        <source>Fri</source>
+        <translation>Ven</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="469"/>
+        <source>Sat</source>
+        <translation>Sam</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="473"/>
+        <source>Sun</source>
+        <translation>Dim</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageDialog.qml" line="483"/>
         <source>Route:</source>
         <translation>Voie :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="277"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="511"/>
         <source>Infusion:</source>
         <translation>Perfusion :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="297"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="535"/>
         <source>At steady state?</source>
         <translation>À l’état d’équilibre ?</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="326"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="564"/>
         <source>Last dose:</source>
         <translation>Dernière dose :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="326"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="564"/>
         <source>From:</source>
         <translation>Du :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="338"/>
-        <location filename="../qml/controls/DosageDialog.qml" line="384"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="576"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="624"/>
         <source>at:</source>
         <translation>à :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="360"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="598"/>
         <source>To:</source>
         <translation>Au :</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="405"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="647"/>
         <source>Dates overlapping an other dosages</source>
         <translation>Les dates chevauchent d’autres dosages</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="414"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="656"/>
         <source>Ok</source>
         <translation>Ok</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="426"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="668"/>
         <source>Apply</source>
         <translation>Appliquer</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageDialog.qml" line="435"/>
+        <location filename="../qml/controls/DosageDialog.qml" line="677"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
@@ -577,43 +643,48 @@
         <translation>Historique des posologies</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageTab.qml" line="85"/>
+        <location filename="../qml/controls/DosageTab.qml" line="84"/>
         <source>From</source>
         <translation>Du</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageTab.qml" line="91"/>
+        <location filename="../qml/controls/DosageTab.qml" line="90"/>
         <source>To</source>
         <translation>Au</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageTab.qml" line="95"/>
+        <location filename="../qml/controls/DosageTab.qml" line="94"/>
         <source>Dose</source>
         <translation>Dose</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageTab.qml" line="99"/>
+        <location filename="../qml/controls/DosageTab.qml" line="98"/>
         <source>Interval</source>
         <translation>Intervalle</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageTab.qml" line="103"/>
+        <location filename="../qml/controls/DosageTab.qml" line="102"/>
         <source>Infusion</source>
         <translation>Perfusion</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageTab.qml" line="154"/>
-        <location filename="../qml/controls/DosageTab.qml" line="160"/>
+        <location filename="../qml/controls/DosageTab.qml" line="147"/>
+        <location filename="../qml/controls/DosageTab.qml" line="153"/>
         <source>steady state</source>
         <translation>état d’équilibre</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageTab.qml" line="172"/>
+        <location filename="../qml/controls/DosageTab.qml" line="167"/>
         <source>hours</source>
         <translation>heures</translation>
     </message>
     <message>
-        <location filename="../qml/controls/DosageTab.qml" line="178"/>
+        <location filename="../qml/controls/DosageTab.qml" line="174"/>
+        <source>Scheduled dosage</source>
+        <translation>Posologie programmée</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/DosageTab.qml" line="180"/>
         <source>min</source>
         <translation>min</translation>
     </message>

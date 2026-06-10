@@ -4,7 +4,7 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/interpretationxmlimport.cpp" line="1503"/>
+        <location filename="../src/interpretationxmlimport.cpp" line="1571"/>
         <source>%1
 Line %2, column %3</source>
         <translation type="unfinished"></translation>

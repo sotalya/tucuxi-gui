@@ -2364,7 +2364,7 @@ Ligne %2, colonne %3</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="12"/>
-        <location filename="../qml/controls/ToolTips.qml" line="241"/>
+        <location filename="../qml/controls/ToolTips.qml" line="242"/>
         <source>Quit Tucuxi</source>
         <translation>Quitter Tucuxi</translation>
     </message>
@@ -2582,14 +2582,14 @@ Ligne %2, colonne %3</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="100"/>
-        <location filename="../qml/controls/ToolTips.qml" line="201"/>
+        <location filename="../qml/controls/ToolTips.qml" line="202"/>
         <source>Route of administration (bolus intravenous injection, intravenous infusion or extravascular administration</source>
         <translation>Voie d&apos;administration (injection intraveineuse en bolus, perfusion intraveineuse ou administration extravasculaire</translation>
     </message>
     <message>
         <location filename="../qml/controls/ToolTips.qml" line="101"/>
-        <location filename="../qml/controls/ToolTips.qml" line="189"/>
-        <location filename="../qml/controls/ToolTips.qml" line="204"/>
+        <location filename="../qml/controls/ToolTips.qml" line="190"/>
+        <location filename="../qml/controls/ToolTips.qml" line="205"/>
         <source>Infusion duration, for intravenous infusions</source>
         <translation>Durée de perfusion, pour les perfusions intraveineuses</translation>
     </message>
@@ -2599,14 +2599,19 @@ Ligne %2, colonne %3</translation>
         <translation>Date de la dernière administration de dose</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="108"/>
+        <location filename="../qml/controls/ToolTips.qml" line="105"/>
+        <source>Type of the dosage, a dosage can be defined on an interval of time, or with a weekly schedule</source>
+        <translation>Type de la posologie, une posologie peut être définie sur un intervalle de temps, ou avec un programme hebdomadaire</translation>
+    </message>
+    <message>
+        <location filename="../qml/controls/ToolTips.qml" line="109"/>
         <source>This list contains the covariates used by the drug pharmacokinetic model.&lt;br/&gt;
                                  Default values might be kept if the corresponding information about the patient is missing.&lt;br/&gt;</source>
         <translation>Cette liste contient les covariables utilisées par le modèle pharmacocinétique du médicament.&lt;br/&gt;
                                  Les valeurs par défaut peuvent être conservées si les informations correspondantes sur le patient sont manquantes.&lt;br/&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="110"/>
+        <location filename="../qml/controls/ToolTips.qml" line="111"/>
         <source>This list shows the modifications of specific covariates over time.&lt;br/&gt;
                                  Multiple modifications can be introduced, each of them applying since the date entered.&lt;br/&gt;
                                  For certain covariates, levels will be automatically interpolated between two modifications.</source>
@@ -2615,29 +2620,29 @@ Ligne %2, colonne %3</translation>
                                  Pour certaines covariables, les niveaux seront automatiquement interpolés entre deux modifications.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="113"/>
+        <location filename="../qml/controls/ToolTips.qml" line="114"/>
         <source>Name of the covariate</source>
         <translation>Nom de la covariable</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="114"/>
+        <location filename="../qml/controls/ToolTips.qml" line="115"/>
         <source>Default value of the covariate, as defined in the drug model.</source>
         <translation>Valeur par défaut de la covariable, telle que définie dans le modèle de médicament.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="115"/>
+        <location filename="../qml/controls/ToolTips.qml" line="116"/>
         <source>The current value reflects the covariate level from the indicated time onwards.&lt;br/&gt;
                                  Previous values can be entered or modified as well for the covariates.</source>
         <translation>La valeur actuelle reflète le niveau de la covariable à partir du moment indiqué.&lt;br/&gt;
                                  Les valeurs précédentes peuvent également être saisies ou modifiées pour les covariables.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="117"/>
+        <location filename="../qml/controls/ToolTips.qml" line="118"/>
         <source>Value of the covariate at the specified date</source>
         <translation>Valeur de la covariable à la date spécifiée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="118"/>
+        <location filename="../qml/controls/ToolTips.qml" line="119"/>
         <source>Date at which the covariate value is observed.&lt;br/&gt;
                                  Depending on the drug model, either the value is applied constantly from that specific time onwards,&lt;br/&gt;
                                  or levels are interpolated linearly between pairs of observed value.&lt;br/&gt;
@@ -2648,80 +2653,80 @@ Ligne %2, colonne %3</translation>
                                  Si une seule valeur est fournie pour une covariable, elle est appliquée sur toute la durée.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="122"/>
+        <location filename="../qml/controls/ToolTips.qml" line="123"/>
         <source>Add a patient value for the selected covariate.</source>
         <translation>Ajouter une valeur patient pour la covariable sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="126"/>
+        <location filename="../qml/controls/ToolTips.qml" line="127"/>
         <source>Type of covariate</source>
         <translation>Type de covariable</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="127"/>
+        <location filename="../qml/controls/ToolTips.qml" line="128"/>
         <source>Value of the covariate</source>
         <translation>Valeur de la covariable</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="128"/>
+        <location filename="../qml/controls/ToolTips.qml" line="129"/>
         <source>Correspnding date of observation for the covariate</source>
         <translation>Date d&apos;observation correspondante pour la covariable</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="132"/>
+        <location filename="../qml/controls/ToolTips.qml" line="133"/>
         <source>List of concentration measurement values</source>
         <translation>Liste des valeurs de mesure de concentration</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="133"/>
-        <location filename="../qml/controls/ToolTips.qml" line="144"/>
+        <location filename="../qml/controls/ToolTips.qml" line="134"/>
+        <location filename="../qml/controls/ToolTips.qml" line="145"/>
         <source>Id of the sample (not used in computation)</source>
         <translation>Identifiant de l&apos;échantillon (non utilisé dans le calcul)</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="134"/>
+        <location filename="../qml/controls/ToolTips.qml" line="135"/>
         <source>Measured concentration value</source>
         <translation>Valeur de concentration mesurée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="135"/>
-        <location filename="../qml/controls/ToolTips.qml" line="146"/>
+        <location filename="../qml/controls/ToolTips.qml" line="136"/>
+        <location filename="../qml/controls/ToolTips.qml" line="147"/>
         <source>Date of sampling</source>
         <translation>Date de prélèvement</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="136"/>
-        <location filename="../qml/controls/ToolTips.qml" line="147"/>
+        <location filename="../qml/controls/ToolTips.qml" line="137"/>
+        <location filename="../qml/controls/ToolTips.qml" line="148"/>
         <source>Date sample entry in the lab (not used in computation)</source>
         <translation>Date d&apos;entrée de l&apos;échantillon au laboratoire (non utilisée dans le calcul)</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="137"/>
+        <location filename="../qml/controls/ToolTips.qml" line="138"/>
         <source>Add a new concentration measurement value</source>
         <translation>Ajouter une nouvelle valeur de mesure de concentration</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="138"/>
+        <location filename="../qml/controls/ToolTips.qml" line="139"/>
         <source>Modify the selected concentration value</source>
         <translation>Modifier la valeur de concentration sélectionnée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="139"/>
+        <location filename="../qml/controls/ToolTips.qml" line="140"/>
         <source>Remove the selected concentration measurement</source>
         <translation>Supprimer la mesure de concentration sélectionnée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="140"/>
+        <location filename="../qml/controls/ToolTips.qml" line="141"/>
         <source>Enable/Disable the measurement</source>
         <translation>Activer/Désactiver la mesure</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="145"/>
+        <location filename="../qml/controls/ToolTips.qml" line="146"/>
         <source>Measured concentration value </source>
         <translation>Valeur de concentration mesurée </translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="151"/>
+        <location filename="../qml/controls/ToolTips.qml" line="152"/>
         <source>List of targets used for dosage adjustment.&lt;br/&gt;
                                  Initial default target values are defined in the drug model.&lt;br/&gt;
                                  These targets can be modified, removed or complemented if the patient requires different values.</source>
@@ -2730,110 +2735,110 @@ Ligne %2, colonne %3</translation>
                                  Ces cibles peuvent être modifiées, supprimées ou complétées si le patient nécessite des valeurs différentes.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="154"/>
+        <location filename="../qml/controls/ToolTips.qml" line="155"/>
         <source>Type of target, defined as a pharmacokinetic quantity</source>
         <translation>Type de cible, défini comme une grandeur pharmacocinétique</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="155"/>
+        <location filename="../qml/controls/ToolTips.qml" line="156"/>
         <source>Minimum acceptable value for the target, if it exists</source>
         <translation>Valeur minimale acceptable pour la cible, si elle existe</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="156"/>
+        <location filename="../qml/controls/ToolTips.qml" line="157"/>
         <source>Optimal value for the target.&lt;br/&gt; The adjustment score will be maximized according to closeness to this value.</source>
         <translation>Valeur optimale pour la cible.&lt;br/&gt; Le score d&apos;ajustement sera maximisé en fonction de la proximité avec cette valeur.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="157"/>
+        <location filename="../qml/controls/ToolTips.qml" line="158"/>
         <source>Maximum acceptable value for the target, if it exists</source>
         <translation>Valeur maximale acceptable pour la cible, si elle existe</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="158"/>
+        <location filename="../qml/controls/ToolTips.qml" line="159"/>
         <source>Add another target. Be aware that all targets will have to be met simultaneously&lt;br/&gt;
                                  to propose an adjustment. Overconstraint may end up with no propositions at all.</source>
         <translation>Ajouter une autre cible. Sachez que toutes les cibles devront être satisfaites simultanément&lt;br/&gt;
                                  pour proposer un ajustement. Une surcontrainte peut aboutir à aucune proposition.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="160"/>
+        <location filename="../qml/controls/ToolTips.qml" line="161"/>
         <source>Edit the selected target</source>
         <translation>Modifier la cible sélectionnée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="161"/>
+        <location filename="../qml/controls/ToolTips.qml" line="162"/>
         <source>Remove the selected target</source>
         <translation>Supprimer la cible sélectionnée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="165"/>
+        <location filename="../qml/controls/ToolTips.qml" line="166"/>
         <source>Type of target, defined as a pharmacokinetic quantity </source>
         <translation>Type de cible, défini comme une grandeur pharmacocinétique </translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="166"/>
+        <location filename="../qml/controls/ToolTips.qml" line="167"/>
         <source>Concentrations</source>
         <translation>Concentrations</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="167"/>
+        <location filename="../qml/controls/ToolTips.qml" line="168"/>
         <source>Minimum acceptable value for the target</source>
         <translation>Valeur minimale acceptable pour la cible</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="168"/>
+        <location filename="../qml/controls/ToolTips.qml" line="169"/>
         <source>Maximum acceptable value for the target</source>
         <translation>Valeur maximale acceptable pour la cible</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="169"/>
-        <location filename="../qml/controls/ToolTips.qml" line="173"/>
+        <location filename="../qml/controls/ToolTips.qml" line="170"/>
+        <location filename="../qml/controls/ToolTips.qml" line="174"/>
         <source>Optimal value for the target</source>
         <translation>Valeur optimale pour la cible</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="170"/>
+        <location filename="../qml/controls/ToolTips.qml" line="171"/>
         <source>Times</source>
         <translation>Temps</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="171"/>
+        <location filename="../qml/controls/ToolTips.qml" line="172"/>
         <source>Minimum acceptable value for the target </source>
         <translation>Valeur minimale acceptable pour la cible </translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="172"/>
+        <location filename="../qml/controls/ToolTips.qml" line="173"/>
         <source>Maximum acceptable value for the target </source>
         <translation>Valeur maximale acceptable pour la cible </translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="174"/>
+        <location filename="../qml/controls/ToolTips.qml" line="175"/>
         <source>Minimum inhibitory concentration</source>
         <translation>Concentration minimale inhibitrice</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="178"/>
+        <location filename="../qml/controls/ToolTips.qml" line="179"/>
         <source>Select the proposed adjustment and apply it in the patient</source>
         <translation>Sélectionner l&apos;ajustement proposé et l&apos;appliquer au patient</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="179"/>
+        <location filename="../qml/controls/ToolTips.qml" line="180"/>
         <source>Add a manual adjustment</source>
         <translation>Ajouter un ajustement manuel</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="180"/>
+        <location filename="../qml/controls/ToolTips.qml" line="181"/>
         <source>Modify the selected adjustment</source>
         <translation>Modifier l&apos;ajustement sélectionné</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="181"/>
+        <location filename="../qml/controls/ToolTips.qml" line="182"/>
         <source>Remove the selected adjustment</source>
         <translation>Supprimer l&apos;ajustement sélectionné</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="182"/>
+        <location filename="../qml/controls/ToolTips.qml" line="183"/>
         <source>List of suggested dosage adjustments.&lt;br/&gt;
                                                              Every adjustment fits within the targets limits.&lt;br/&gt;
                                                              The adjustments are sorted according to closeness to the targets.</source>
@@ -2842,88 +2847,88 @@ Ligne %2, colonne %3</translation>
                                                              Les ajustements sont triés en fonction de la proximité avec les cibles.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="185"/>
-        <location filename="../qml/controls/ToolTips.qml" line="199"/>
+        <location filename="../qml/controls/ToolTips.qml" line="186"/>
+        <location filename="../qml/controls/ToolTips.qml" line="200"/>
         <source>Starting date for the adjusted dosage</source>
         <translation>Date de début pour la posologie ajustée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="186"/>
-        <location filename="../qml/controls/ToolTips.qml" line="200"/>
+        <location filename="../qml/controls/ToolTips.qml" line="187"/>
+        <location filename="../qml/controls/ToolTips.qml" line="201"/>
         <source>Ending date of for the adjusted dosage</source>
         <translation>Date de fin pour la posologie ajustée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="187"/>
-        <location filename="../qml/controls/ToolTips.qml" line="202"/>
+        <location filename="../qml/controls/ToolTips.qml" line="188"/>
+        <location filename="../qml/controls/ToolTips.qml" line="203"/>
         <source>Unitary dose for the adjusted dosage (with its unit)</source>
         <translation>Dose unitaire pour la posologie ajustée (avec son unité)</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="188"/>
-        <location filename="../qml/controls/ToolTips.qml" line="203"/>
+        <location filename="../qml/controls/ToolTips.qml" line="189"/>
+        <location filename="../qml/controls/ToolTips.qml" line="204"/>
         <source>Dosing interval for the adjusted dosage</source>
         <translation>Intervalle de posologie pour la posologie ajustée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="190"/>
+        <location filename="../qml/controls/ToolTips.qml" line="191"/>
         <source>Passing the cursor over this field will show the targets values and their score.</source>
         <translation>Passer le curseur sur ce champ affichera les valeurs cibles et leur score.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="191"/>
+        <location filename="../qml/controls/ToolTips.qml" line="192"/>
         <source>Adjustment selected among suggestions or edited manually</source>
         <translation>Ajustement sélectionné parmi les suggestions ou édité manuellement</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="192"/>
+        <location filename="../qml/controls/ToolTips.qml" line="193"/>
         <source>Time at which the dosage adjustment starts</source>
         <translation>Moment auquel l&apos;ajustement posologique commence</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="193"/>
+        <location filename="../qml/controls/ToolTips.qml" line="194"/>
         <source>List of selected or edited adjustments</source>
         <translation>Liste des ajustements sélectionnés ou édités</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="194"/>
+        <location filename="../qml/controls/ToolTips.qml" line="195"/>
         <source>Shall Tucuxi try to add a loading dose?</source>
         <translation>Tucuxi doit-il essayer d&apos;ajouter une dose de charge ?</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="195"/>
+        <location filename="../qml/controls/ToolTips.qml" line="196"/>
         <source>Shall Tucuxi try to add a rest period?</source>
         <translation>Tucuxi doit-il essayer d&apos;ajouter une période de repos ?</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="208"/>
+        <location filename="../qml/controls/ToolTips.qml" line="209"/>
         <source>Typical patient, prior and posterior values of each pharmacokinetic parameter</source>
         <translation>Patient typique, valeurs a priori et a posteriori de chaque paramètre pharmacocinétique</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="209"/>
+        <location filename="../qml/controls/ToolTips.qml" line="210"/>
         <source>Pk  parameter values for a typical patient</source>
         <translation>Valeurs des paramètres PK pour un patient typique</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="210"/>
+        <location filename="../qml/controls/ToolTips.qml" line="211"/>
         <source>&lt;i&gt;A priori&lt;/i&gt; parameter values computed based on the patient&apos;s individual covariates</source>
         <translation>Valeurs des paramètres &lt;i&gt;a priori&lt;/i&gt; calculées à partir des covariables individuelles du patient</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="211"/>
+        <location filename="../qml/controls/ToolTips.qml" line="212"/>
         <source>Bayesian maximum likelihood &lt;i&gt;a posteriori&lt;/i&gt; parameter values, &lt;br/&gt;
                                  computed based on both the patient&apos;s covariates and his/her measured concentrations</source>
         <translation>Valeurs des paramètres &lt;i&gt;a posteriori&lt;/i&gt; par maximum de vraisemblance bayésien, &lt;br/&gt;
                                  calculées à partir des covariables du patient et de ses concentrations mesurées</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="213"/>
+        <location filename="../qml/controls/ToolTips.qml" line="214"/>
         <source>Press on this button to validate the clinical interpretation</source>
         <translation>Appuyez sur ce bouton pour valider l&apos;interprétation clinique</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="214"/>
+        <location filename="../qml/controls/ToolTips.qml" line="215"/>
         <source>Comment about the &lt;i&gt;expectedness&lt;/i&gt; of observed concentration measurements &lt;br/&gt;
                                  with regard to the current drug dosage and patient&apos;s characteristics (refer to &lt;i&gt;a priori&lt;/i&gt; concentration percentiles)</source>
         <translation>Commentaire sur le caractère &lt;i&gt;attendu&lt;/i&gt; des mesures de concentration observées &lt;br/&gt;
@@ -2931,96 +2936,96 @@ Ligne %2, colonne %3</translation>
                                   du médicament et des caractéristiques du patient (se référer aux percentiles de concentration &lt;i&gt;a priori&lt;/i&gt;)</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="216"/>
+        <location filename="../qml/controls/ToolTips.qml" line="217"/>
         <source>Comment about the &lt;i&gt;suitability&lt;/i&gt; of concentration exposure under the current dosage &lt;br/&gt;
                                  with respect to the defined targets (compare &lt;i&gt;a posteriori&lt;/i&gt; concentration curves with therapeutic targets)</source>
         <translation>Commentaire sur l&apos;&lt;i&gt;adéquation&lt;/i&gt; de l&apos;exposition en concentration sous la posologie actuelle &lt;br/&gt;
                                  par rapport aux cibles définies (comparer les courbes de concentration &lt;i&gt;a posteriori&lt;/i&gt; avec les cibles thérapeutiques)</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="218"/>
+        <location filename="../qml/controls/ToolTips.qml" line="219"/>
         <source>Comment about the proposed dosage adjustment and its predicted effect on target attainment &lt;br/&gt;
                                  compare &lt;i&gt;a posteriori&lt;/i&gt; concentration curves after adjustment with therapeutic targets)</source>
         <translation>Commentaire sur l&apos;ajustement posologique proposé et son effet prédit sur l&apos;atteinte des cibles &lt;br/&gt;
                                  comparer les courbes de concentration &lt;i&gt;a posteriori&lt;/i&gt; après ajustement avec les cibles thérapeutiques)</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="220"/>
+        <location filename="../qml/controls/ToolTips.qml" line="221"/>
         <source>Comment about suggestions to repeat monitoring</source>
         <translation>Commentaire sur les suggestions de renouveler le suivi</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="221"/>
+        <location filename="../qml/controls/ToolTips.qml" line="222"/>
         <source>Express any warning that applies to this interpretation</source>
         <translation>Exprimer tout avertissement applicable à cette interprétation</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="246"/>
+        <location filename="../qml/controls/ToolTips.qml" line="247"/>
         <source>Display the &lt;i&gt;typical patient&lt;/i&gt; prediction for a typical patient</source>
         <translation>Afficher la prédiction du &lt;i&gt;patient typique&lt;/i&gt; pour un patient typique</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="247"/>
+        <location filename="../qml/controls/ToolTips.qml" line="248"/>
         <source>Display the &lt;i&gt;typical patient&lt;/i&gt; percentiles for typical patients</source>
         <translation>Afficher les percentiles du &lt;i&gt;patient typique&lt;/i&gt; pour les patients typiques</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="248"/>
+        <location filename="../qml/controls/ToolTips.qml" line="249"/>
         <source>Display the &lt;I&gt;a priori&lt;/i&gt; prediction for the current patient</source>
         <translation>Afficher la prédiction &lt;I&gt;a priori&lt;/i&gt; pour le patient actuel</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="249"/>
+        <location filename="../qml/controls/ToolTips.qml" line="250"/>
         <source>Display the &lt;I&gt;a priori&lt;/i&gt; percentiles for patients similar to the current one</source>
         <translation>Afficher les percentiles &lt;I&gt;a priori&lt;/i&gt; pour les patients similaires au patient actuel</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="250"/>
+        <location filename="../qml/controls/ToolTips.qml" line="251"/>
         <source>Display the &lt;i&gt;a posteriori&lt;/i&gt; prediction for the current patient</source>
         <translation>Afficher la prédiction &lt;i&gt;a posteriori&lt;/i&gt; pour le patient actuel</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="251"/>
+        <location filename="../qml/controls/ToolTips.qml" line="252"/>
         <source>Display the &lt;i&gt;a posteriori&lt;/i&gt; percentiles for further measurements in this patient</source>
         <translation>Afficher les percentiles &lt;i&gt;a posteriori&lt;/i&gt; pour les mesures ultérieures chez ce patient</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="252"/>
+        <location filename="../qml/controls/ToolTips.qml" line="253"/>
         <source>Display &lt;i&gt;a posteriori&lt;/i&gt; predictions resulting from dosage adjustments</source>
         <translation>Afficher les prédictions &lt;i&gt;a posteriori&lt;/i&gt; résultant des ajustements posologiques</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="253"/>
+        <location filename="../qml/controls/ToolTips.qml" line="254"/>
         <source>Highlight the &lt;i&gt;a posteriori&lt;/i&gt; prediction resulting from the suggested dosage adjustment</source>
         <translation>Mettre en évidence la prédiction &lt;i&gt;a posteriori&lt;/i&gt; résultant de l&apos;ajustement posologique suggéré</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="254"/>
+        <location filename="../qml/controls/ToolTips.qml" line="255"/>
         <source>Display the measures on the graph</source>
         <translation>Afficher les mesures sur le graphique</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="255"/>
+        <location filename="../qml/controls/ToolTips.qml" line="256"/>
         <source>Display the targets on the graph</source>
         <translation>Afficher les cibles sur le graphique</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="256"/>
+        <location filename="../qml/controls/ToolTips.qml" line="257"/>
         <source>Display the current time on the graph, thanks to a vertical line</source>
         <translation>Afficher l&apos;heure actuelle sur le graphique grâce à une ligne verticale</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="257"/>
+        <location filename="../qml/controls/ToolTips.qml" line="258"/>
         <source>Display covariate changes on the X-axis</source>
         <translation>Afficher les changements de covariable sur l&apos;axe X</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="258"/>
+        <location filename="../qml/controls/ToolTips.qml" line="259"/>
         <source>Display annotations when the mouse is on the graph</source>
         <translation>Afficher les annotations lorsque la souris est sur le graphique</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="262"/>
+        <location filename="../qml/controls/ToolTips.qml" line="263"/>
         <source>List of information that could not be casted from the data sent by the institutional database.&lt;br/&gt;
                                                   Modify the ambiguous values above and check the validity of all data shown. Once this is done, &lt;br/&gt;
                                                   press on the check button &lt;img src=&quot;qrc:/icons/buttons/check.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt; to launch Tucuxi.</source>
@@ -3029,22 +3034,22 @@ Ligne %2, colonne %3</translation>
                                                   appuyez sur le bouton de validation &lt;img src=&quot;qrc:/icons/buttons/check.png&quot; height=&quot;22&quot; width=&quot;22&quot;/&gt; pour lancer Tucuxi.</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="265"/>
+        <location filename="../qml/controls/ToolTips.qml" line="266"/>
         <source>Field containing an ambiguous value</source>
         <translation>Champ contenant une valeur ambiguë</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="266"/>
+        <location filename="../qml/controls/ToolTips.qml" line="267"/>
         <source>Value (string) found in the pending request</source>
         <translation>Valeur (chaîne) trouvée dans la requête en attente</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="267"/>
+        <location filename="../qml/controls/ToolTips.qml" line="268"/>
         <source>comment from Tucuxi about how the value was handled</source>
         <translation>commentaire de Tucuxi sur la façon dont la valeur a été traitée</translation>
     </message>
     <message>
-        <location filename="../qml/controls/ToolTips.qml" line="268"/>
+        <location filename="../qml/controls/ToolTips.qml" line="269"/>
         <source>Press here to let Tucuxi know that you handled this ambiguous value</source>
         <translation>Appuyez ici pour signaler à Tucuxi que vous avez traité cette valeur ambiguë</translation>
     </message>

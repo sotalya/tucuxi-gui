@@ -11,8 +11,8 @@ import ezechiel
 DialogBase {
     id: root
     title: qsTr("Dosage definition")
-    width: 600
-    height: 400
+    width: 620
+    height: dosageType.currentIndex === 0 ? 400 : 520
 
     property var self
 
@@ -174,6 +174,7 @@ DialogBase {
     }
 
     function changeType() {
+        schedulesModel.clear();
         dosageTypeStack.currentIndex = dosageType.currentIndex;
     }
 

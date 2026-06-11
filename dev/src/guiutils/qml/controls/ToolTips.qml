@@ -102,6 +102,7 @@ QtObject {
         readonly property string date : qsTr("Date of last dose administration")
         readonly property string from :      qsTr("Starting date for this dosage")
         readonly property string to :      qsTr("Ending date for this dosage")
+        readonly property string type : qsTr("Type of the dosage, a dosage can be defined on an interval of time, or with a weekly schedule")
     }
 
     property QtObject covariateTab: QtObject {

@@ -698,7 +698,7 @@ Tucuxi::ProcessingResult ProcessingTucucore::computeSuggestedAdjustments(
                                 .buildDateTime(
                                         cycleData.m_start
                                         + Tucuxi::Common::Duration(std::chrono::milliseconds(
-                                                static_cast<int>(cycleData.m_times[0][i] * 3600000.0))))
+                                                static_cast<int64>(cycleData.m_times[0][i] * 3600000.0))))
                                 .toMSecsSinceEpoch()
                         / 1000.0);
                 // The following requires Qt 5.8

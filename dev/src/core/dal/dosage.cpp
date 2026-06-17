@@ -57,7 +57,7 @@ Dosage::Dosage(AbstractRepository* repository, QObject* parent)
       _endtime(QDateTime(QDate::currentDate(), QTime(8, 0)).addDays(1)), _hasEndDate(true), _isAtSteadyState(true),
       _steadyStateLastDoseDate(QDateTime(QDate::currentDate(), QTime(8, 0))),
       _uncastedValues(CoreFactory::createEntity<UncastedValueList>(repository, this)),
-      _dosageType(DosageType::Interval), _days(QList<bool>(7, false))
+      _dosageType(DosageType::Interval), _days(QList<bool>(7, true))
 {
     //_route->setRoute(DMAdmin::EXTRA);
     _quantity->setValue(0.5);

@@ -43,45 +43,28 @@ set(CMAKE_OSX_ARCHITECTURES "arm64")
 set(CMAKE_OSX_DEPLOYMENT_TARGET "15.3")
 
 ### Qt set configs and find components
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Core5Compat Xml Network Svg Qml Widgets LinguistTools Gui Quick QuickWidgets PrintSupport WebChannel WebSockets WebEngineCore)
+set(QT_COMPONENTS Qt::Core
+                    Qt::Core5Compat
+                    Qt::Network
+                    Qt::Qml
+                    Qt::Svg
+                    Qt::Widgets
+                    Qt::Xml
+                    Qt::Gui
+                    Qt::Quick
+                    Qt::QuickWidgets
+                    Qt::PrintSupport
+                    Qt::WebChannel
+                    Qt::WebSockets
+                    Qt::WebEngineCore
+)
 
 if (config_guitest)
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Core5Compat Xml Network Svg Qml Widgets LinguistTools Gui Quick QuickWidgets PrintSupport Test WebChannel WebSockets WebEngineCore)
-set(QT_COMPONENTS Qt::Core
-                  Qt::Core5Compat
-                  Qt::Network
-                  Qt::Qml
-                  Qt::Svg
-                  Qt::Widgets
-                  Qt::Xml
-                  Qt::Gui
-                  Qt::PrintSupport
-                  Qt::Quick
-                  Qt::QuickWidgets
-                  Qt::PrintSupport
-                  Qt::Test
-                  Qt::WebChannel
-                  Qt::WebSockets
-                  Qt::WebEngineCore
-)
-else()
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Core5Compat Xml Network Svg Qml Widgets LinguistTools Gui Quick QuickWidgets PrintSupport WebChannel WebSockets WebEngineCore)
-    set(QT_COMPONENTS Qt::Core
-                      Qt::Core5Compat
-                      Qt::Network
-                      Qt::Qml
-                      Qt::Svg
-                      Qt::Widgets
-                      Qt::Xml
-                      Qt::Gui
-                      Qt::PrintSupport
-                      Qt::Quick
-                      Qt::QuickWidgets
-                      Qt::PrintSupport
-                      Qt::WebChannel
-                      Qt::WebSockets
-                      Qt::WebEngineCore
-    )
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Test)
+    list(APPEND QT_COMPONENTS Qt::Test)
 endif()
+
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
@@ -127,6 +110,10 @@ if(config_sign)
     add_compile_definitions(CONFIG_SIGN)
 endif(config_sign)
 
+if(config_unittest)
+    add_compile_definitions(CONFIG_UNITTEST)
+endif(config_unittest)
+
 if(config_guitest)
     add_compile_definitions(CONFIG_GUITEST)
 endif(config_guitest)
@@ -167,12 +154,11 @@ endif(APPLE)
 ### Dependencies
 add_subdirectory(libs/)
 
-### Build
-add_subdirectory(src/)
-
 ### Tests
 if(config_guitest)
-    ## TODO Add test libraries
     enable_testing(true)
     add_subdirectory(test/gui)
 endif(config_guitest)
+
+### Build
+add_subdirectory(src/)

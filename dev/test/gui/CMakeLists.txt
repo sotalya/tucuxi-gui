@@ -1,119 +1,34 @@
 set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
-#include(FetchContent)
-#FetchContent_Declare(
-#  googletest
-#  URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
-#)
-## For Windows: Prevent overriding the parent project's compiler/linker settings
-#set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-#FetchContent_MakeAvailable(googletest)
-
-#find_package(Spix REQUIRED)
-
 ### Build
 set(GUITEST_HEADER_FILES
-    src/defaultdrugconfig.h
-    src/guitest.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/defaultdrugconfig.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guitest.h
 )
 
 set(GUITEST_SOURCE_FILES
-    src/guitest.cpp
-    src/addeditremovetest.cpp
-    src/adjustmenttest.cpp
-    src/cachetest.cpp
-    src/daylightsavingtest.cpp
-    src/flatrequeststest.cpp
-    src/functionstester.cpp
-    src/guidedstresstest.cpp
-    src/issueshighlighter.cpp
-    src/minimaldatatest.cpp
-    src/pendingrequesttest.cpp
-    src/randomtest.cpp
-    src/reporttest.cpp
-    src/savedtestcomparison.cpp
-    src/sentencesshortcutstest.cpp
-    src/signaturetest.cpp
-    src/stresstest.cpp
-    src/targettest.cpp
-    src/validationloadfile.cpp
-    src/validationtest.cpp
-    src/voriconazoletest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guitest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/addeditremovetest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/adjustmenttest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/cachetest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/daylightsavingtest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/flatrequeststest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/functionstester.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/guidedstresstest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/issueshighlighter.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/minimaldatatest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/pendingrequesttest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/randomtest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/reporttest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/savedtestcomparison.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/sentencesshortcutstest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/signaturetest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/stresstest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/targettest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/validationloadfile.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/validationtest.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/voriconazoletest.cpp
 )
 
-add_library(guitest
-                SHARED
-                    ${GUITEST_HEADER_FILES}
-                    ${GUITEST_SOURCE_FILES}
-)
-
-if(WIN32)
-    target_include_directories(guitest
-                    PUBLIC
-                        ${CMAKE_CURRENT_SOURCE_DIR}
-                    PRIVATE
-                        ${APPUTILS_INCLUDES}
-                        ${ADMIN_INCLUDES}
-                        ${CORE_INCLUDES}
-                        ${GUIUTILS_INCLUDES}
-                        ${CMAKE_CURRENT_SOURCE_DIR}/../../src
-                        ${TUCUXI_BASE_DIR_INCLUDE}
-                        ${LIBS_INCLUDES}
-                        "C:/Program Files (x86)/googletest-distribution/include"
-                        "C:/Program Files (x86)/Spix/include"
-    )
-else()
-    target_include_directories(guitest
-                    PUBLIC
-                        ${CMAKE_CURRENT_SOURCE_DIR}
-                    PRIVATE
-                        ${APPUTILS_INCLUDES}
-                        ${ADMIN_INCLUDES}
-                        ${CORE_INCLUDES}
-                        ${GUIUTILS_INCLUDES}
-                        ${CMAKE_CURRENT_SOURCE_DIR}/../../src
-                        ${TUCUXI_BASE_DIR_INCLUDE}
-                        ${LIBS_INCLUDES}
-    )
-endif(WIN32)
-
-
-
-if(WIN32)
-target_link_libraries(guitest
-                PRIVATE
-                    xerces
-                    guiutils
-                    apputils
-                    admin
-                    core
-                    tucucore
-                    tucucommon
-                    #googletest
-                    "C:/Program Files (x86)/googletest-distribution/lib/gtest.lib"
-                    "C:/Program Files (x86)/Spix/lib/Spix.lib"
-                    ${QT_COMPONENTS}
-)
-else()
-target_link_libraries(guitest
-                PRIVATE
-                    xerces
-                    guiutils
-                    apputils
-                    admin
-                    core
-                    tucucore
-                    tucucommon
-                    /usr/local/lib/libSpix.a
-                    ${QT_COMPONENTS}
-)
-endif(WIN32)
-
-
-# Install rules
-include(GNUInstallDirs)
-install(TARGETS guitest
-        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
-
+set(GUITEST_SOURCE_FILES ${GUITEST_SOURCE_FILES} PARENT_SCOPE)
+set(GUITEST_INCLUDE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/src PARENT_SCOPE)

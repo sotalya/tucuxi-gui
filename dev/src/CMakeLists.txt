@@ -47,19 +47,9 @@ if(config_demo)
     set(TUCUXI_APP_RESOURCES ${CMAKE_CURRENT_SOURCE_DIR}/gui/resources/demo/demo.qrc)
 endif(config_demo)
 
-## TODO Config gui tests
-if(config_guitest)
-    ### TODO
-
-    set(GUI_INCLUDES_DIRS
-            ${CMAKE_CURRENT_SOURCE_DIR}/gui
-            ${CMAKE_CURRENT_SOURCE_DIR}/gui/src
-            "C:/Program Files (x86)/Spix/include")
-else()
-    set(GUI_INCLUDES_DIRS
-            ${CMAKE_CURRENT_SOURCE_DIR}/gui
-            ${CMAKE_CURRENT_SOURCE_DIR}/gui/src)
-endif(config_guitest)
+set(GUI_INCLUDES_DIRS
+        ${CMAKE_CURRENT_SOURCE_DIR}/gui
+        ${CMAKE_CURRENT_SOURCE_DIR}/gui/src)
 
 
 ## Sources
@@ -68,6 +58,10 @@ set(GUI_SOURCE_FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/gui/src/restconfigdialog.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/gui/src/licensedialog.cpp
 )
+
+if (config_guitest)
+    LIST(APPEND GUI_SOURCE_FILES ${GUITEST_SOURCE_FILES})
+endif()
 
 ## Install the definition xml file
 set(DEFINITION_PATH ${CMAKE_INSTALL_BINDIR})
@@ -98,6 +92,11 @@ endif(NOT config_demo)
 
 #add_custom_command(tucuxi ephemeraldb POST_BUILD COMMAND copy ${ephemeraldbdll} ${ephemeraldb})
 
+## Set WIN32 for windows to avoid console getting opened on start on windows
+if(WIN32)
+    set_target_properties(tucuxi PROPERTIES WIN32_EXECUTABLE true)
+endif()
+
 ### Building
 qt_add_executable(tucuxi
     current_version.h
@@ -106,59 +105,46 @@ qt_add_executable(tucuxi
     ${QM_FILES}
 )
 
-## Set WIN32 for windows to avoid console getting opened on start on windows
-if(WIN32)
-    set_target_properties(tucuxi PROPERTIES WIN32_EXECUTABLE true)
-endif()
-
-set(spixwin "C:/Program Files (x86)/Spix/lib/Spix.lib")
+target_link_libraries(tucuxi
+    PRIVATE
+        admin
+        apputils
+        core
+        flatrequests
+        guiutils
+        processingtucucore
+        rest
+        ${QT_COMPONENTS}
+)
 
 if (config_guitest)
-    if (WIN32)
-        target_link_libraries(tucuxi
-        PRIVATE
-            admin
-            apputils
-            core
-            flatrequests
-            guiutils
-            processingtucucore
-            rest
-            guitest
-            "C:/Program Files (x86)/googletest-distribution/lib/gtest.lib"
-            ${spixwin}
-            ${QT_COMPONENTS}
-        )
-    else()
-        target_link_libraries(tucuxi
+    include(FetchContent)
+    FetchContent_Declare(
+    googletest
+    URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
+    )
+    # For Windows: Prevent overriding the parent project's compiler/linker settings
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(googletest)
+
+    list(APPEND CMAKE_MODULE_PATH /usr/local/share/Spix/cmake/)
+    find_package(Spix REQUIRED)
+
+    target_link_libraries(tucuxi
             PRIVATE
-                admin
-                apputils
-                core
-                flatrequests
-                guiutils
-                processingtucucore
-                rest
-                guitest
-                gtest
-                /usr/local/lib/libSpix.a
-                ${QT_COMPONENTS}
+                GTest::gtest_main
+                Spix::QtQuick
             )
 
-    endif()
-else()
-    target_link_libraries(tucuxi
+    target_include_directories(tucuxi
         PRIVATE
-            admin
-            apputils
-            core
-            flatrequests
-            guiutils
-            processingtucucore
-            rest
-            ${QT_COMPONENTS}
+            ${GUITEST_INCLUDE_DIRS}
     )
+
+    include(GoogleTest)
+    gtest_discover_tests(tucuxi)
 endif()
+
 target_include_directories(tucuxi
     PRIVATE
         ${ADMIN_INCLUDES}
@@ -198,6 +184,7 @@ target_compile_definitions(tucuxi
 )
 
 target_link_options(tucuxi PRIVATE ${TUCUXI_LFLAGS})
+
 
 # Install rules
 include(GNUInstallDirs)

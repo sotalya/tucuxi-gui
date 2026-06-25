@@ -38,7 +38,7 @@ config_guitest {
         LIBS += "C:\Program Files (x86)\Spix\lib\Spix.lib"
     }
     else {
-        LIBS += -lSpixQtQuick -lSpixCore -lanyrpc
+        LIBS += -lSpixQtQuick -lSpixCore
     }
     QT += testlib
 }

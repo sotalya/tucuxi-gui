@@ -33,6 +33,7 @@
 #include <QDateTime>
 #include <QTest>
 
+#include "core/dal/dosage.h"
 #include "core/dal/drug/target.h"
 
 enum Gender
@@ -72,12 +73,17 @@ struct PatientData
 
 struct DosageData
 {
-    double dose;
-    double intervalInHours;
+    // --- Common data ---
+    Tucuxi::Gui::Core::DosageType dosageType = Tucuxi::Gui::Core::DosageType::Interval;
     double infusionTimeInMinutes;
     bool steadyState = false;
     QDateTime dateTimeDos1 = QDateTime::currentDateTime().addMonths(-6);
     QDateTime dateTimeDos2 = QDateTime::currentDateTime().addMonths(6);
+    // --- Interval data ---
+    double dose;
+    double intervalInHours;
+    // --- Scheduled data ---
+    QMap<QTime, double> doses;
 };
 
 

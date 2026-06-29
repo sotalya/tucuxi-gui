@@ -132,6 +132,14 @@ TextField {
         lastTextOk = date.toLocaleTimeString(Qt.locale(),"hh:mm")
     }
 
+    function setDateFromString(dateString)
+    {
+        var newDate = Date.fromLocaleTimeString(Qt.locale(), dateString, "hh:mm");
+        date = newDate;
+        text = date.toLocaleTimeString(Qt.locale(),"hh:mm")
+        lastTextOk = date.toLocaleTimeString(Qt.locale(),"hh:mm")
+    }
+
     onDateChanged: {
         text = date.toLocaleTimeString(Qt.locale(),"hh:mm")
         lastTextOk = date.toLocaleTimeString(Qt.locale(),"hh:mm")

@@ -289,6 +289,7 @@ DialogBase {
                 }
                 ComboBox {
                     id: dosageType
+                    objectName: "dosageType" 
                     model: [{
                             "value": 0,
                             "text": qsTr("Interval")
@@ -366,6 +367,8 @@ DialogBase {
                             tooltipText: ToolTips.dosageDialog.dose
                         }
                         EntityListHeaderImage {
+                            id: addScheduleButton
+                            objectName: "addScheduleButton"
                             image.source: "qrc:/icons/buttons/add.png"
                             mousearea.onClicked: {
                                 schedulesModel.append({
@@ -382,6 +385,7 @@ DialogBase {
                     }
 
                     ListView {
+                        objectName: "schedulesListView"
                         Layout.fillWidth: true
                         Layout.preferredHeight: contentHeight
                         interactive: false
@@ -399,9 +403,12 @@ DialogBase {
                                     tooltipText: ToolTips.dosageDialog.interval
                                 }
                                 TimePicker {
-                                    date: Date.fromLocaleTimeString(Qt.locale(), model.initialTime, "hh:mm")
+                                    objectName: "scheduleTime_" + index
                                     onTextChanged: {
                                         schedulesModel.setProperty(index, "time", text);
+                                    }
+                                    Component.onCompleted: {
+                                        setDateFromString(model.initialTime);
                                     }
                                 }
                             }
@@ -414,6 +421,7 @@ DialogBase {
                                     tooltipText: ToolTips.dosageDialog.interval
                                 }
                                 EntitySpinBoxList {
+                                    objectName: "scheduleDose_" + index
                                     Layout.preferredWidth: 250
                                     horizontalAlignment: Text.AlignLeft
                                     decimals: 2
@@ -447,30 +455,37 @@ DialogBase {
                             spacing: 1
                             CheckBox {
                                 id: monCheckBox
+                                objectName: "dayCheckBox_0"
                                 text: qsTr("Mon")
                             }
                             CheckBox {
                                 id: tueCheckBox
+                                objectName: "dayCheckBox_1"
                                 text: qsTr("Tue")
                             }
                             CheckBox {
                                 id: wedCheckBox
+                                objectName: "dayCheckBox_2"
                                 text: qsTr("Wed")
                             }
                             CheckBox {
                                 id: thuCheckBox
+                                objectName: "dayCheckBox_3"
                                 text: qsTr("Thu")
                             }
                             CheckBox {
                                 id: friCheckBox
+                                objectName: "dayCheckBox_4"
                                 text: qsTr("Fri")
                             }
                             CheckBox {
                                 id: satCheckBox
+                                objectName: "dayCheckBox_5"
                                 text: qsTr("Sat")
                             }
                             CheckBox {
                                 id: sunCheckBox
+                                objectName: "dayCheckBox_6"
                                 text: qsTr("Sun")
                             }
                         }

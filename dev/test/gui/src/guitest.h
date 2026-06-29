@@ -80,9 +80,13 @@ public:
 
     void findDateObjectAndSetValue(QString dateObjectName, QString timeObjectName, QDateTime date);
 
+    void findTimeObjectAndSetValue(QString timeObjectName, QTime time);
+
     void findEntityTextFieldAndSetValue(QString objectName, QString textString);
 
     void findEntityTextValueFieldAndSetValue(QString objectName, double value);
+
+    void findComboBoxAndSetValue(QString objectName, int index);
 
     void mouseClickIfPathOk(std::string clickPath);
     // void mouseClickCheck(std::string clickPath);
@@ -97,6 +101,8 @@ public:
     QVariant getSteadyStateDosage();
     void setSteadyStateDosage(bool value);
     void fillInDosageData(struct DosageData, bool checkData = true);
+    void fillInIntervalDosageData(struct DosageData);
+    void fillInScheduledDosageData(struct DosageData);
 
     void addCovariates(struct CovariatesData, int covariateType);
     void editCovariates(struct CovariatesData, int covariateType, int editIndex);

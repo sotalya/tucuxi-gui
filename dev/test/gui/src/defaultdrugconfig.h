@@ -84,6 +84,7 @@ struct DosageData
     double intervalInHours;
     // --- Scheduled data ---
     QMap<QTime, double> doses;
+    QVector<bool> weekdays = QVector<bool>(7, true);
 };
 
 

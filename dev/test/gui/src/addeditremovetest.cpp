@@ -75,6 +75,7 @@ TEST(AddEditRemoveTest, Test1)
     //_____Adding dosage, covariates, measure & target (n times)___________________________________________________________________________________
 
     DosageData dosageData1;
+    DosageData dosageData2;
     CovariatesData covariatesData1;
     MeasureData measureData1;
     TargetData targetData1;
@@ -96,7 +97,22 @@ TEST(AddEditRemoveTest, Test1)
         dosageData1.dateTimeDos2.setDate(QDate(2022, n + 1, n + 1)); // end date(n)
         dosageData1.dateTimeDos2.setTime(QTime(n + 1, n + 1));       // end time(n)
 
-        srv->addDosage(dosageData1);
+        // srv->addDosage(dosageData1);
+        // srv->waitPeriod(waitTime1);
+
+        //_____Add scheduled dosage_____________________________________
+
+        dosageData2.dosageType = Tucuxi::Gui::Core::DosageType::Scheduled;
+        dosageData2.steadyState = false;
+        dosageData2.dateTimeDos1.setDate(QDate(2022, n + 2, n + 2)); // start date(n)
+        dosageData2.dateTimeDos1.setTime(QTime(n + 2, n + 2));       // start time(n)
+        dosageData2.dateTimeDos2.setDate(QDate(2022, n + 3, n + 3)); // end date(n)
+        dosageData2.dateTimeDos2.setTime(QTime(n + 3, n + 3));       // end time(n)
+        dosageData2.doses.insert(QTime(n + 2, n + 2), n * 50 + n * 10);
+        dosageData2.doses.insert(QTime(n + 2, n + 12), n * 100 + n * 10);
+        dosageData2.weekdays = {true, false, true, false, true, false, true};
+
+        srv->addDosage(dosageData2);
         srv->waitPeriod(waitTime1);
 
         //_____Add covariates___________________________________________

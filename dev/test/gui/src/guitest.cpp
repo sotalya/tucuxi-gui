@@ -24,6 +24,7 @@
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 #include <QTest>
+#include <QQuickItem>
 
 #include <Spix/Events/Identifiers.h>
 #include <Spix/QtQmlBot.h>
@@ -279,6 +280,16 @@ void SpixGTest::findDateObjectAndSetValue(QString dateObjectName, QString timeOb
     srv->waitPeriod(waitTime1);
 }
 
+void SpixGTest::findTimeObjectAndSetValue(QString timeObjectName, QTime time)
+{
+    srv->synchronize();
+    QMetaObject::invokeMethod(
+            srv->m_mainWindowController->getRootObject()->findChild<QObject*>(timeObjectName),
+            "setDate",
+            Q_ARG(QVariant, QVariant::fromValue(time)));
+    srv->waitPeriod(waitTime1);
+}
+
 void SpixGTest::findEntityTextFieldAndSetValue(QString objectName, QString textString)
 {
     srv->synchronize();
@@ -299,6 +310,14 @@ void SpixGTest::findEntityTextValueFieldAndSetValue(QString objectName, double v
     srv->waitPeriod(waitTime1);
 }
 
+void SpixGTest::findComboBoxAndSetValue(QString objectName, int index)
+{
+    srv->synchronize();
+    srv->m_mainWindowController->getRootObject()
+            ->findChild<QObject*>(objectName)
+            ->setProperty("currentIndex", QVariant::fromValue(index));
+    srv->waitPeriod(waitTime1);
+}
 
 
 void SpixGTest::removeFromList(
@@ -514,12 +533,8 @@ void SpixGTest::fillInDosageData(DosageData dosageData1, bool checkData)
     }
     // fills in Dose, Interval, reads Route, fills in Infusion, ...
 
-    // fills in Dose value, in [µg]
-    srv->waitPeriod(waitTime1);
-    findObjectAndSetValue("doseSpinBox", dosageData1.dose);
-
-    // fills in Interval value, in [h]
-    findObjectAndSetValue("intervalSpinBox", dosageData1.intervalInHours);
+    // set dosage type
+    findComboBoxAndSetValue("dosageType", static_cast<int>(dosageData1.dosageType));
 
     //srv->synchronize();
     QVariant routeText;
@@ -552,6 +567,15 @@ void SpixGTest::fillInDosageData(DosageData dosageData1, bool checkData)
 
     //    else qInfo() << "At steady state? YES";
 
+    switch (dosageData1.dosageType) {
+        case Tucuxi::Gui::Core::DosageType::Interval:
+            fillInIntervalDosageData(dosageData1);
+            break;
+        case Tucuxi::Gui::Core::DosageType::Scheduled:
+            fillInScheduledDosageData(dosageData1);
+            break;
+    }
+
     srv->synchronize();
     srv->mouseClickCheck(spix::ItemPath("dosageDialog/applyDosage"));
 
@@ -563,6 +587,42 @@ void SpixGTest::fillInDosageData(DosageData dosageData1, bool checkData)
     // Runs ok
 }
 
+void SpixGTest::fillInIntervalDosageData(DosageData dosageData1)
+{
+    // fills in Dose value, in [µg]
+    srv->waitPeriod(waitTime1);
+    findObjectAndSetValue("doseSpinBox", dosageData1.dose);
+
+    // fills in Interval value, in [h]
+    findObjectAndSetValue("intervalSpinBox", dosageData1.intervalInHours);
+}
+
+void SpixGTest::fillInScheduledDosageData(DosageData dosageData1)
+{
+    srv->waitPeriod(waitTime1);
+    for (int i = 0; i < dosageData1.doses.size(); ++i) {
+        QTime doseTime = dosageData1.doses.keys().at(i);
+        double doseValue = dosageData1.doses.values().at(i);
+
+        srv->mouseClickCheck(spix::ItemPath("dosageDialog/addScheduleButton"));
+        srv->waitPeriod(waitTime1);
+
+        srv->synchronize();
+        srv->invokeMethod(spix::ItemPath("dosageDialog/scheduleTime_" + std::to_string(i)), "setDateFromString", std::vector<spix::Variant>(1, spix::Variant(doseTime.toString("hh:mm").toStdString())));
+        srv->waitPeriod(waitTime1);
+
+        srv->synchronize();
+        srv->invokeMethod(spix::ItemPath("dosageDialog/scheduleDose_" + std::to_string(i)), "setRealValue", std::vector<spix::Variant>(1, spix::Variant(doseValue)));
+        srv->waitPeriod(waitTime1);
+    }
+
+    for (int i = 0; i < dosageData1.weekdays.size(); ++i) {
+        bool checked = dosageData1.weekdays.at(i);
+        srv->synchronize();
+        srv->invokeMethod(spix::ItemPath("dosageDialog/dayCheckBox_" + std::to_string(i)), "setChecked", std::vector<spix::Variant>(1, spix::Variant(checked)));
+        srv->waitPeriod(waitTime1);
+    }
+}
 
 void SpixGTest::addCovariates(CovariatesData covariatesData1, int covariateType)
 {

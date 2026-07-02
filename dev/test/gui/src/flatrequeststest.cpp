@@ -28,17 +28,17 @@
 #include <Spix/QtQmlBot.h>
 #include <gtest/gtest.h>
 
-#include "admin/src/dal/partialrequest.h"
-#include "core/dal/drug/drug.h"
-#include "flatrequests/flatrequestfileclient.h"
-#include "guitest.h"
-#include "guiutils/src/requestscontroller.h"
-#include "guiutils/src/controllers/interpretationcontroller.h"
 #include "admin/src/dal/interpretation.h"
 #include "admin/src/dal/interpretationrequest.h"
-#include "core/dal/drugtreatment.h"
+#include "admin/src/dal/partialrequest.h"
 #include "core/dal/coremeasure.h"
+#include "core/dal/drug/drug.h"
+#include "core/dal/drugtreatment.h"
 #include "core/dal/uncastedvalue.h"
+#include "flatrequests/flatrequestfileclient.h"
+#include "guitest.h"
+#include "guiutils/src/controllers/interpretationcontroller.h"
+#include "guiutils/src/requestscontroller.h"
 
 extern SpixGTest* srv;
 

@@ -79,7 +79,8 @@ TEST(DaylightSavingTest, Test1)
     int pIndex = 1;       // point index
     double fValueMin = 0; // c value [g/L]
     QDateTime fDateMin;
-    int daysToGo = static_cast<int>(dosageData1.dateTimeDos1.daysTo(dosageData1.dateTimeDos2)); // number of days between two chosen dates
+    int daysToGo = static_cast<int>(
+            dosageData1.dateTimeDos1.daysTo(dosageData1.dateTimeDos2)); // number of days between two chosen dates
 
     std::cout << "Days to go : " << daysToGo << std::endl;
 

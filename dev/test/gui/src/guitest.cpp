@@ -22,9 +22,9 @@
 
 #include <QMessageBox>
 #include <QQmlApplicationEngine>
+#include <QQuickItem>
 #include <QQuickWindow>
 #include <QTest>
-#include <QQuickItem>
 
 #include <Spix/Events/Identifiers.h>
 #include <Spix/QtQmlBot.h>
@@ -568,12 +568,12 @@ void SpixGTest::fillInDosageData(DosageData dosageData1, bool checkData)
     //    else qInfo() << "At steady state? YES";
 
     switch (dosageData1.dosageType) {
-        case Tucuxi::Gui::Core::DosageType::Interval:
-            fillInIntervalDosageData(dosageData1);
-            break;
-        case Tucuxi::Gui::Core::DosageType::Scheduled:
-            fillInScheduledDosageData(dosageData1);
-            break;
+    case Tucuxi::Gui::Core::DosageType::Interval:
+        fillInIntervalDosageData(dosageData1);
+        break;
+    case Tucuxi::Gui::Core::DosageType::Scheduled:
+        fillInScheduledDosageData(dosageData1);
+        break;
     }
 
     // srv->synchronize();
@@ -614,7 +614,7 @@ void SpixGTest::fillInScheduledDosageData(DosageData dosageData1)
             srv->waitPeriod(waitTime1);
             continue;
         }
-            
+
         QTime doseTime = dosageData1.doses.keys().at(i);
         double doseValue = dosageData1.doses.values().at(i);
 
@@ -624,17 +624,24 @@ void SpixGTest::fillInScheduledDosageData(DosageData dosageData1)
         }
 
         srv->synchronize();
-        srv->invokeMethod(spix::ItemPath("dosageDialog/scheduleTime_" + std::to_string(i)), "setDateFromString", std::vector<spix::Variant>(1, spix::Variant(doseTime.toString("hh:mm").toStdString())));
+        srv->invokeMethod(
+                spix::ItemPath("dosageDialog/scheduleTime_" + std::to_string(i)),
+                "setDateFromString",
+                std::vector<spix::Variant>(1, spix::Variant(doseTime.toString("hh:mm").toStdString())));
         srv->waitPeriod(waitTime1);
 
-        srv->invokeMethod(spix::ItemPath("dosageDialog/scheduleDose_" + std::to_string(i)), "setRealValue", std::vector<spix::Variant>(1, spix::Variant(doseValue)));
+        srv->invokeMethod(
+                spix::ItemPath("dosageDialog/scheduleDose_" + std::to_string(i)),
+                "setRealValue",
+                std::vector<spix::Variant>(1, spix::Variant(doseValue)));
         srv->waitPeriod(waitTime1);
     }
 
     for (int i = 0; i < dosageData1.weekdays.size(); ++i) {
         bool checked = dosageData1.weekdays.at(i);
         srv->synchronize();
-        srv->setStringProperty(spix::ItemPath("dosageDialog/dayCheckBox_" + std::to_string(i)), "checked", checked ? "true" : "false");
+        srv->setStringProperty(
+                spix::ItemPath("dosageDialog/dayCheckBox_" + std::to_string(i)), "checked", checked ? "true" : "false");
         srv->waitPeriod(waitTime1);
     }
 }
@@ -1492,7 +1499,7 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation* inte
     map["dosageSteadyStateLastDoseDate"] = dosage->getSteadyStateLastDoseDate().toString(Qt::ISODate);
     map["dosageTinf"] = QString::number(dosage->getTinf().toMinutes());
     map["dosageInterval"] = QString::number(dosage->getInterval().toMinutes());
-    
+
     map["dosageAdministrationRoute"] = dosageRoute->getAdministrationRouteString();
     map["dosageAdministrationName"] = dosageRoute->getAdministrationName();
     map["dosageFormulation"] = dosageRoute->getFormulationString();
@@ -1569,7 +1576,7 @@ QMap<QString, QString> SpixGTest::fillMapWithInterpretation(Interpretation* inte
     map["adjustmentsEndTime"] = adjustments->getEndTime().toString(Qt::ISODate);
     map["adjustmentsTinf"] = QString::number(adjustments->getTinf().toMinutes());
     map["adjustmentsInterval"] = QString::number(adjustments->getInterval().toMinutes());
-    
+
     map["adjustmentsAdministrationRoute"] = adjustmentsRoute->getAdministrationRouteString();
     map["adjustmentsAdministrationName"] = adjustmentsRoute->getAdministrationName();
     map["adjustmentsFormulation"] = adjustmentsRoute->getFormulationString();

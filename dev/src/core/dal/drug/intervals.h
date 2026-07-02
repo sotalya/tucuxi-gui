@@ -104,7 +104,7 @@ public:
         QList<Duration> _durations;
 
         for (auto interval : *this)
-            _durations.append(Duration(interval->getQuantity()->value()));
+            _durations.append(Duration(static_cast<qint64>(interval->getQuantity()->value())));
 
         return _durations;
     }

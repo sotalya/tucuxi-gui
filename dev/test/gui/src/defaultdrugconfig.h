@@ -250,12 +250,7 @@ public:
         dosageData.dose = 50.0;            // mg
         dosageData.intervalInHours = 24.0; // h
 
-        covariateData;
-        covarTypeIndex;
-
         measureData.measure = 3100.0; // ug/l
-
-        targetData;
     }
 };
 
@@ -323,12 +318,7 @@ public:
         dosageData.dose = 400.0;           // mg
         dosageData.intervalInHours = 24.0; // h
 
-        covariateData;
-        covarTypeIndex;
-
         measureData.measure = 3000.0; // ug/l
-
-        targetData;
     }
 };
 
@@ -420,9 +410,6 @@ public:
     QString drugName = "xxxxxx";
     Drugx()
     {
-        patientData;
-        dosageData;
-
         covariateData.sex = "sex";
         covariateData.weight = 0.0;
         covariateData.height = 0.0;
@@ -465,8 +452,6 @@ public:
         covarTypeIndex.gestionalAge = 18;
         covarTypeIndex.heamatologicalMalignacy = 19;
 
-        measureData;
-
         targetData.targetType = TargetType::ResidualTarget;
         targetData.cMinInput = 0.0;
         targetData.cBestInput = 0.0;
@@ -475,10 +460,6 @@ public:
         targetData.tBestInput = 0.0;
         targetData.tMaxInput = 0.0;
         targetData.micInput = 0.0;
-
-        adjustmentData;
-        validationData;
-        analystData;
     }
 };
 #endif // DEFAULTDRUGCONFIG_H

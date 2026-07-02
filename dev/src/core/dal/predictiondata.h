@@ -253,9 +253,9 @@ public:
         if (nullptr != pStats) {
             double hours = (timeAt(index) - pStats->cycleStart) / 3600.0;
             hours = (hours * 10) / 10;
-            return floor(hours * 2 + 0.5) / 2;
+            return static_cast<int>(floor(hours * 2 + 0.5)) / 2;
         }
-        return 0.0;
+        return 0;
     }
 
     Q_INVOKABLE int hoursAfterDose(const int index)
@@ -349,12 +349,12 @@ public:
         return m_measureValues;
     }
 
-    [[nodiscard]] int getNbCycles() const
+    [[nodiscard]] size_t getNbCycles() const
     {
         return m_stats.size();
     }
 
-    [[nodiscard]] const CycleStatistics& getCycleStatistics(int index) const
+    [[nodiscard]] const CycleStatistics& getCycleStatistics(size_t index) const
     {
         return m_stats[index];
     }

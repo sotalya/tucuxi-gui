@@ -71,4 +71,6 @@ Tucuxi::Gui::Core::ProcessingInterface* ProcessingFactory::createProcessing(std:
         return nullptr;
         //        return new ProcessingMath();
     }
+
+    return nullptr;
 }

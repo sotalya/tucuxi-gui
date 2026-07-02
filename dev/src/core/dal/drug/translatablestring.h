@@ -78,7 +78,7 @@ public:
     Q_INVOKABLE void insert(const QString& value);
     Q_INVOKABLE void insert(const QString& key, const QString& value);
     //    Q_INVOKABLE QList<QString> getKeys();
-    Q_INVOKABLE int size()
+    Q_INVOKABLE size_t size()
     {
         return QMap<QString, QString>::size();
     }

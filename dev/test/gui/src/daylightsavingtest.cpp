@@ -49,7 +49,7 @@ extern SpixGTest* srv;
 TEST(DaylightSavingTest, Test1)
 {
     int waitTime1 = 1;
-    int waitTimeLong = 5;
+    // int waitTimeLong = 5;
 
     srv->waitPeriod(waitTime1);
 
@@ -79,7 +79,7 @@ TEST(DaylightSavingTest, Test1)
     int pIndex = 1;       // point index
     double fValueMin = 0; // c value [g/L]
     QDateTime fDateMin;
-    int daysToGo = dosageData1.dateTimeDos1.daysTo(dosageData1.dateTimeDos2); // number of days between two chosen dates
+    int daysToGo = static_cast<int>(dosageData1.dateTimeDos1.daysTo(dosageData1.dateTimeDos2)); // number of days between two chosen dates
 
     std::cout << "Days to go : " << daysToGo << std::endl;
 
@@ -120,7 +120,7 @@ TEST(DaylightSavingTest, Test1)
             pIndex++;
         }
         fValueMin = fPoints->at(pIndex)->getValue();
-        fDateMin = QDateTime::fromMSecsSinceEpoch((fPoints->at(pIndex)->getTime() * 1000));
+        fDateMin = QDateTime::fromMSecsSinceEpoch(static_cast<qint64>(fPoints->at(pIndex)->getTime() * 1000));
 
         std::cout << "\nMinimum nbr " << minimumIndex;
         std::cout << " :\t value : " << fValueMin;

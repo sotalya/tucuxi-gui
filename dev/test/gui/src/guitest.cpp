@@ -576,8 +576,8 @@ void SpixGTest::fillInDosageData(DosageData dosageData1, bool checkData)
             break;
     }
 
-    srv->synchronize();
-    srv->mouseClickCheck(spix::ItemPath("dosageDialog/applyDosage"));
+    // srv->synchronize();
+    // srv->mouseClickCheck(spix::ItemPath("dosageDialog/applyDosage"));
 
     // closes Dosage dialog window when editing is done
     srv->synchronize();
@@ -600,18 +600,33 @@ void SpixGTest::fillInIntervalDosageData(DosageData dosageData1)
 void SpixGTest::fillInScheduledDosageData(DosageData dosageData1)
 {
     srv->waitPeriod(waitTime1);
-    for (int i = 0; i < dosageData1.doses.size(); ++i) {
+    int i = -1;
+    while (true) {
+        i += 1;
+        srv->synchronize();
+
+        if (i >= dosageData1.doses.size()) {
+            if (!srv->existsAndVisible(spix::ItemPath("dosageDialog/scheduleTime_" + std::to_string(i)))) {
+                break;
+            }
+
+            srv->mouseClickCheck(spix::ItemPath("dosageDialog/removeScheduleButton_" + std::to_string(i)));
+            srv->waitPeriod(waitTime1);
+            continue;
+        }
+            
         QTime doseTime = dosageData1.doses.keys().at(i);
         double doseValue = dosageData1.doses.values().at(i);
 
-        srv->mouseClickCheck(spix::ItemPath("dosageDialog/addScheduleButton"));
-        srv->waitPeriod(waitTime1);
+        if (!srv->existsAndVisible(spix::ItemPath("dosageDialog/scheduleTime_" + std::to_string(i)))) {
+            srv->mouseClickCheck(spix::ItemPath("dosageDialog/addScheduleButton"));
+            srv->waitPeriod(waitTime1);
+        }
 
         srv->synchronize();
         srv->invokeMethod(spix::ItemPath("dosageDialog/scheduleTime_" + std::to_string(i)), "setDateFromString", std::vector<spix::Variant>(1, spix::Variant(doseTime.toString("hh:mm").toStdString())));
         srv->waitPeriod(waitTime1);
 
-        srv->synchronize();
         srv->invokeMethod(spix::ItemPath("dosageDialog/scheduleDose_" + std::to_string(i)), "setRealValue", std::vector<spix::Variant>(1, spix::Variant(doseValue)));
         srv->waitPeriod(waitTime1);
     }
@@ -619,7 +634,7 @@ void SpixGTest::fillInScheduledDosageData(DosageData dosageData1)
     for (int i = 0; i < dosageData1.weekdays.size(); ++i) {
         bool checked = dosageData1.weekdays.at(i);
         srv->synchronize();
-        srv->invokeMethod(spix::ItemPath("dosageDialog/dayCheckBox_" + std::to_string(i)), "setChecked", std::vector<spix::Variant>(1, spix::Variant(checked)));
+        srv->setStringProperty(spix::ItemPath("dosageDialog/dayCheckBox_" + std::to_string(i)), "checked", checked ? "true" : "false");
         srv->waitPeriod(waitTime1);
     }
 }

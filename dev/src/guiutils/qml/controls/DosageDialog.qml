@@ -435,6 +435,7 @@ DialogBase {
                             }
 
                             EntityListImage {
+                                objectName: "removeScheduleButton_" + index
                                 image.source: "qrc:/icons/buttons/remove.png"
                                 mousearea.onClicked: {
                                     schedulesModel.remove(index);

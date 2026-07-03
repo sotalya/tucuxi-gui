@@ -576,8 +576,8 @@ void SpixGTest::fillInDosageData(DosageData dosageData1, bool checkData)
         break;
     }
 
-    // srv->synchronize();
-    // srv->mouseClickCheck(spix::ItemPath("dosageDialog/applyDosage"));
+    srv->synchronize();
+    srv->mouseClickCheck(spix::ItemPath("dosageDialog/applyDosage"));
 
     // closes Dosage dialog window when editing is done
     srv->synchronize();

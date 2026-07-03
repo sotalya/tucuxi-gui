@@ -104,9 +104,9 @@ TEST(AddEditRemoveTest, Test1)
 
         dosageData2.dosageType = Tucuxi::Gui::Core::DosageType::Scheduled;
         dosageData2.steadyState = false;
-        dosageData2.dateTimeDos1.setDate(QDate(2023, n + 2, n + 2)); // start date(n)
+        dosageData2.dateTimeDos1.setDate(QDate(2022, n + 2, n + 2)); // start date(n)
         dosageData2.dateTimeDos1.setTime(QTime(n + 2, n + 2));       // start time(n)
-        dosageData2.dateTimeDos2.setDate(QDate(2023, n + 3, n + 3)); // end date(n)
+        dosageData2.dateTimeDos2.setDate(QDate(2022, n + 3, n + 3)); // end date(n)
         dosageData2.dateTimeDos2.setTime(QTime(n + 3, n + 3));       // end time(n)
         dosageData2.doses.clear();
         dosageData2.doses.insert(QTime(n + 2, n + 2), n * 50 + n * 10);
@@ -263,4 +263,95 @@ TEST(AddEditRemoveTest, Test1)
     //    srv->synchronize();
 
     std::cout << "End of test AddEditRemoveTest..." << std::endl;
+}
+
+TEST(AddEditRemoveTest, OutOfOrderDosageInsertion) {
+    int waitTime1 = 1; // wait time in [s/2]
+    int waitTimeLong = 4;
+
+    std::cout << "Test name : OutOfOrderDosageInsertion" << std::endl;
+
+    srv->waitPeriod(waitTimeLong);
+
+    //*****Launch view*****//
+
+    //_____Start a new patient____________________________________________________________________________________________________________________
+
+    srv->startNewPatient();
+
+    srv->waitPeriod(waitTimeLong);
+
+
+    //*****Main window*****//
+
+    //_____Select drug____________________________________________________________________________________________________________________________
+
+    int modelIndex = 0; // model index: domain & study
+    srv->getCurrentTabIndex();
+    srv->selectDrugInList("Imatinib", modelIndex);
+    srv->getCurrentTabIndex();
+    srv->waitPeriod(waitTimeLong);
+
+    //_____Adding dosage, covariates, measure & target (n times)___________________________________________________________________________________
+
+    DosageData dosageData1;
+    DosageData dosageData2;
+    CovariatesData covariatesData1;
+    MeasureData measureData1;
+    TargetData targetData1;
+
+     //_____Add first dosage_______________________________________________
+
+    dosageData1.dose = 10;                
+    dosageData1.infusionTimeInMinutes = 100;
+    dosageData1.intervalInHours = 12;
+    dosageData1.steadyState = false;
+    dosageData1.dateTimeDos1.setDate(QDate(2022, 1, 1));
+    dosageData1.dateTimeDos1.setTime(QTime(8, 0));
+    dosageData1.dateTimeDos2.setDate(QDate(2022, 2, 2));
+    dosageData1.dateTimeDos2.setTime(QTime(8, 0));
+
+    srv->addDosage(dosageData1);
+    srv->waitPeriod(waitTime1);
+
+    //_____Add second dosage_______________________________________________
+
+    dosageData1.dose = 20;                
+    dosageData1.infusionTimeInMinutes = 100;
+    dosageData1.intervalInHours = 12;
+    dosageData1.steadyState = false;
+    dosageData1.dateTimeDos1.setDate(QDate(2022, 3, 3));
+    dosageData1.dateTimeDos1.setTime(QTime(8, 0));
+    dosageData1.dateTimeDos2.setDate(QDate(2022, 4, 4));
+    dosageData1.dateTimeDos2.setTime(QTime(8, 0));
+
+    srv->addDosage(dosageData1);
+    srv->waitPeriod(waitTime1);
+
+    //_____Add third dosage between first and second dosage________________
+
+    dosageData1.dose = 30;                
+    dosageData1.infusionTimeInMinutes = 100;
+    dosageData1.intervalInHours = 12;
+    dosageData1.steadyState = false;
+    dosageData1.dateTimeDos1.setDate(QDate(2022, 2, 2));
+    dosageData1.dateTimeDos1.setTime(QTime(8, 0));
+    dosageData1.dateTimeDos2.setDate(QDate(2022, 3, 3));
+    dosageData1.dateTimeDos2.setTime(QTime(8, 0));
+
+    srv->addDosage(dosageData1);
+    srv->waitPeriod(waitTime1);
+
+    // Dosages in the list should be
+    // 10
+    // 30
+    // 20
+    //
+    // But it's actually
+    // 30
+    // 30
+    // 20
+
+    srv->waitPeriod(waitTimeLong);
+    std::cout << "End of test OutOfOrderDosageInsertion..." << std::endl;
 }

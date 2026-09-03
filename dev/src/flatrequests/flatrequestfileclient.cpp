@@ -93,11 +93,16 @@ void FlatRequestFileClient::constructFileFromDB()
     process.start(pythonCommand, arguments);
     process.waitForFinished();
 
-    QTextStream informer(stdout);
+    if ((process.exitStatus() == QProcess::CrashExit) || (process.exitCode() != 0)) {
+        QTextStream informer(stdout);
 
-    informer << "Python script output: " << process.readAllStandardOutput();
-    informer << Qt::endl;
-    informer.flush();
+        informer << "Process exit code: " << process.exitCode() << Qt::endl;
+        informer << "Python script output: " << process.readAllStandardOutput();
+        informer << Qt::endl;
+        informer.flush();
+
+        QMessageBox::warning(nullptr, "Error with the execution of dbConnect", informer.readAll());
+    }
 
     m_listFileName = "import.xml";
 }

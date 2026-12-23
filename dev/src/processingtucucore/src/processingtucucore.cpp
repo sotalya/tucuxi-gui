@@ -188,19 +188,19 @@ Tucuxi::ProcessingResult ProcessingTucucore::points(
         // The traits for the curve prediction
         std::unique_ptr<Tucuxi::Core::ComputingTrait> computingTrait =
                 std::make_unique<Tucuxi::Core::ComputingTraitConcentration>(
-                        std::to_string(m_requestID), startDate, endDate, nbPointsPerHour, options);
+                        std::to_string(m_requestID) + "points", startDate, endDate, nbPointsPerHour, options);
 
         // The traits for the prediction at measure times
         std::unique_ptr<Tucuxi::Core::ComputingTrait> computingTraitAtMeasure =
-                std::make_unique<Tucuxi::Core::ComputingTraitAtMeasures>(std::to_string(m_requestID), optionsForSamples);
+                std::make_unique<Tucuxi::Core::ComputingTraitAtMeasures>(std::to_string(m_requestID) + "samples", optionsForSamples);
 
         Tucuxi::Core::ComputingRequest request(
-                std::to_string(m_requestID), *drugModel, *drugTreatment, std::move(computingTrait));
+                std::to_string(m_requestID) + "points", *drugModel, *drugTreatment, std::move(computingTrait));
         std::unique_ptr<Tucuxi::Core::ComputingResponse> response =
                 std::make_unique<Tucuxi::Core::ComputingResponse>(std::to_string(m_requestID));
 
         Tucuxi::Core::ComputingRequest request1(
-                std::to_string(m_requestID), *drugModel, *drugTreatment, std::move(computingTraitAtMeasure));
+                std::to_string(m_requestID) + "samples", *drugModel, *drugTreatment, std::move(computingTraitAtMeasure));
         std::unique_ptr<Tucuxi::Core::ComputingResponse> response1 =
                 std::make_unique<Tucuxi::Core::ComputingResponse>(std::to_string(m_requestID));
 

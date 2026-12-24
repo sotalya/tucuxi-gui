@@ -67,10 +67,10 @@ INCLUDEPATH+=$$PWD/../libs/xerces-c/build/src
 # qt taken out of the configs because otherwise it didnt compile on windows
 CONFIG += thread rtti silent c++20 warn_off embed_manifest_dll embed_manifest_exe
 macx {
-     QMAKE_CXXFLAGS += -arch arm64
-     QMAKE_LFLAGS += -arch arm64
-     QMAKE_MACOSX_DEPLOYMENT_TARGET = 15.3
-     CXXFLAGS += -arch arm64
+    QMAKE_CXXFLAGS += -arch arm64 -arch x86_64
+    QMAKE_LFLAGS += -arch arm64 -arch x86_64
+    QMAKE_MACOSX_DEPLOYMENT_TARGET = 13.0
+    CXXFLAGS += -arch arm64 -arch x86_64
 }
 
 CXXFLAGS += -Wwrite-strings -fexceptions -Wall

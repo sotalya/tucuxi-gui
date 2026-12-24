@@ -28,7 +28,7 @@ DESTDIR     = $${OUT_PWD}/../$${DIST_DIR}
 
 # CONFIG += warn_on
 unix {
-    QMAKE_CXXFLAGS = -Wunused-variable
+    QMAKE_CXXFLAGS += -Wunused-variable
 }
 
 tucuxi-gui-processingtucucore.depends = ../core

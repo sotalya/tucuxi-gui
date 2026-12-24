@@ -167,6 +167,16 @@ int main(int argc, char* argv[])
     signal(SIGFPE, signalHandler);
 */
 
+    // Workaround for a Qt WebEngine 6.10.1 crash (EXC_BAD_ACCESS in
+    // ContentClientQt::SetGpuInfo when the GPU process initializes,
+    // observed on some macOS versions, e.g. 26.x). Fixed upstream in
+    // Qt 6.10.2 ("Move GPU info logging to the GPU thread"); keep this
+    // flag until Tucuxi is built against a patched Qt release.
+    // Users can override by setting QTWEBENGINE_CHROMIUM_FLAGS themselves.
+    if (qEnvironmentVariableIsEmpty("QTWEBENGINE_CHROMIUM_FLAGS")) {
+        qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu");
+    }
+
 
 #ifdef CONFIG_UNITTEST
     testing::InitGoogleTest(&argc, argv);
